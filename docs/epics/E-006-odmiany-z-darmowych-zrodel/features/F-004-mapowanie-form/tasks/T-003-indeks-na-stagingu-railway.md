@@ -189,7 +189,7 @@ Do czasu przebudowy readiness zgłasza `inflection source mismatch` (503). Dlate
 5. Kolejność z punktu B5.
    - W PowerShell wartość z przecinkami trzeba cytować: `railway variable set 'INFLECTION_CHECK_LANGS=es,fr,it,pl,de,en,ja'`. Bez cudzysłowu zapisuje się `es fr it …`. Walidacja słusznie zgłasza wtedy `inflection_check_langs` i blokuje start.
 6. Właściciel wpisuje prawdziwy `OPENAI_API_KEY` stagingu przed smoke testem B7. Zmiana zmiennej uruchamia nowy deploy, a indeks zostaje na wolumenie.
-7. Po oknie testowym zatrzymać backend: `railway down --environment staging --service vocabulario --yes`.
+7. Po oknie testowym zatrzymać backend: `railway down --environment staging --service vocabulario --yes`. Każdy push na gałąź stagingu automatycznie uruchamia go ponownie, więc po pushu poza oknem testowym trzeba powtórzyć `railway down`.
 
 ## Dowody
 
