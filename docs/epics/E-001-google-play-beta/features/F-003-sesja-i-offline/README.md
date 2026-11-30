@@ -4,6 +4,8 @@
 
 **Wartość:** chwilowa awaria nie zabiera dostępu ani postępu; użytkownik wie, co zapisano i na którym koncie.
 
+**Jednorazowy wyjątek:** po wejściu bety do Play obecna baza zostanie wyczyszczona, a dwaj obecni testerzy godzą się na utratę kart i postępu. Nie wymagamy przeniesienia ich obecnych danych; przejście urządzeń trzeba przygotować przed resetem. Ochrona sesji i pracy użytkowników po resecie nadal obowiązuje ([decyzja E-001](../../README.md)).
+
 ## Zakres i akceptacja
 
 - Odwoływalna sesja backendu i spójny stan Androida, DataStore, nawigacji i zadań w tle.

@@ -29,7 +29,8 @@ docs/
 - **Task** to wykonalny, sprawdzalny krok feature'a. Numer lokalny: `T-001`, `T-002`, ….
 - Pełne ID: `E-001/F-004/T-001`. Poza folderem rodzica używamy pełnego ID i linku, nie samego `T-001`.
 - Numery mają co najmniej trzy cyfry; po 999 używamy 1000, nie zerujemy licznika. Nowy numer to najwyższy istniejący + 1 w danym zakresie, nigdy „pierwsza luka”.
-- Numer i slug ścieżki są **stałe** po zarejestrowaniu. Zmiana tytułu, priorytetu, statusu lub zakończenie nie przenosi dokumentu i nie renumeruje elementów. Numerów nie odzyskujemy po anulowaniu.
+- Numer i slug ścieżki są **stałe** po rozpoczęciu implementacji; zwykła zmiana tytułu, priorytetu, statusu lub zakończenie nie przenosi dokumentu i nie renumeruje elementów. Numerów nie odzyskujemy po anulowaniu.
+- **Korekta draftowego planu:** przed rozpoczęciem implementacji wolno poprawić błędny albo nadmiernie rozdrobniony podział, połączyć lub usunąć zbędne features/taski i ponownie ponumerować pozostałe elementy w obrębie epica. Dotyczy to także elementów `ready`, jeśli ich zakres wraca do `draft`; powód korekty zapisujemy w README epica. W tej samej zmianie aktualizujemy indeks, nazwy ścieżek, pełne ID, zależności i wszystkie odnośniki w repozytorium. Usunięte ID nie są aliasami ani osobnymi planami. Po rozpoczęciu implementacji zachowujemy ID; korektę zakresu opisujemy bez renumerowania.
 - Nie kodujemy statusu, priorytetu ani daty sprintu w nazwie folderu. Kolejność wykonania wynika z zależności, nie numerów.
 - Nie tworzymy równoległych katalogów `docs/features/` i `docs/tasks/`. Dzieci są przy rodzicu; mają kontekst bez szukania po całym repo.
 

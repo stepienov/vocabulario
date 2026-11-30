@@ -22,7 +22,7 @@
 ## Uzgodnienia i pozostałe fakty wykonawcze
 
 - Internal → closed, bez publicznej premiery E-001; 5–30 dorosłych. Świat jest celem, rozszerzenie tylko o kraje rzeczywistych testerów po sprawdzeniu obowiązków.
-- Właściciel chce **nowy applicationId**, konta/postęp pozostają również po becie. Dotychczasowy debug to inna instalacja, nie in-place update ani powód do resetu danych.
+- Właściciel chce **nowy applicationId**. Dotychczasowy debug to inna instalacja, nie in-place update. Po wejściu bety do Play obecna baza zostanie jednorazowo wyczyszczona; obecni dwaj testerzy godzą się na utratę kart i postępu ([decyzja w E-001](../../README.md)). Nie planujemy przeniesienia tych danych. Konta i postęp nowych użytkowników bety mają pozostać również po becie; nie jest to zgoda na ich późniejszy reset.
 - Konto deweloperskie założone w 2026, prawdopodobnie opłacone; typ/weryfikacje/upload niepotwierdzone. T-002 ma obie procedury, nie przypisuje personal na podstawie daty.
 - Nazwa/domena/konkretny identyfikator, realne kontakty, stan Console i kraje to checklista przed uploadem/dystrybucją. Nie są upoważnieniem do kupowania lub klikania Console teraz.
 

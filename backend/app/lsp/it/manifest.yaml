@@ -200,3 +200,2811 @@ ui_labels:
     imperativo: 祈使
     gerundio: 动名词
     participio: 分词
+
+inflection_grids:
+  version: 1
+  categories:
+    verb:
+      state: conditional
+      axes:
+        form:
+          label: Forma
+          values:
+            present_1sg: Presente
+            present_3sg: Presente
+            past_1sg: Passato
+            future_1sg: Futuro
+            imperative_2sg: Imperativo
+            infinitive: Infinito
+            gerund: Gerundio
+            participle: Participio
+            subjunctive: Congiuntivo
+            presente: Presente
+            passato_prossimo: Passato prossimo
+            imperfetto: Imperfetto
+            futuro_semplice: Futuro semplice
+            condizionale: Condizionale
+            congiuntivo_presente: Congiuntivo presente
+            imperativo: Imperativo
+            gerundio: Gerundio
+            participio: Participio
+            infinito: Infinito
+            passato_remoto: Passato remoto
+            trapassato_prossimo: Trapassato prossimo
+            futuro_anteriore: Futuro anteriore
+            congiuntivo_imperfetto: Congiuntivo imperfetto
+            congiuntivo_passato: Congiuntivo passato
+            congiuntivo_trapassato: Congiuntivo trapassato
+            condizionale_passato: Condizionale passato
+        person:
+          label: Persona
+          values:
+            p_io: io
+            p_tu: tu
+            p_lui: lui/lei
+            p_noi: noi
+            p_voi: voi
+            p_loro: loro
+      features:
+        paradigm:
+          label: Classe di flessione
+          values:
+            inflecting: Variabile
+            invariant: Invariabile
+        allows_presente:
+          label: Presente
+          values:
+            'yes': Presente
+            'no': Presente ∅
+        allows_passato_prossimo:
+          label: Passato prossimo
+          values:
+            'yes': Passato prossimo
+            'no': Passato prossimo ∅
+        allows_imperfetto:
+          label: Imperfetto
+          values:
+            'yes': Imperfetto
+            'no': Imperfetto ∅
+        allows_futuro_semplice:
+          label: Futuro semplice
+          values:
+            'yes': Futuro semplice
+            'no': Futuro semplice ∅
+        allows_condizionale:
+          label: Condizionale
+          values:
+            'yes': Condizionale
+            'no': Condizionale ∅
+        allows_congiuntivo_presente:
+          label: Congiuntivo presente
+          values:
+            'yes': Congiuntivo presente
+            'no': Congiuntivo presente ∅
+        allows_imperativo:
+          label: Imperativo
+          values:
+            'yes': Imperativo
+            'no': Imperativo ∅
+        allows_gerundio:
+          label: Gerundio
+          values:
+            'yes': Gerundio
+            'no': Gerundio ∅
+        allows_participio:
+          label: Participio
+          values:
+            'yes': Participio
+            'no': Participio ∅
+        allows_infinito:
+          label: Infinito
+          values:
+            'yes': Infinito
+            'no': Infinito ∅
+        allows_passato_remoto:
+          label: Passato remoto
+          values:
+            'yes': Passato remoto
+            'no': Passato remoto ∅
+        allows_trapassato_prossimo:
+          label: Trapassato prossimo
+          values:
+            'yes': Trapassato prossimo
+            'no': Trapassato prossimo ∅
+        allows_futuro_anteriore:
+          label: Futuro anteriore
+          values:
+            'yes': Futuro anteriore
+            'no': Futuro anteriore ∅
+        allows_congiuntivo_imperfetto:
+          label: Congiuntivo imperfetto
+          values:
+            'yes': Congiuntivo imperfetto
+            'no': Congiuntivo imperfetto ∅
+        allows_congiuntivo_passato:
+          label: Congiuntivo passato
+          values:
+            'yes': Congiuntivo passato
+            'no': Congiuntivo passato ∅
+        allows_congiuntivo_trapassato:
+          label: Congiuntivo trapassato
+          values:
+            'yes': Congiuntivo trapassato
+            'no': Congiuntivo trapassato ∅
+        allows_condizionale_passato:
+          label: Condizionale passato
+          values:
+            'yes': Condizionale passato
+            'no': Condizionale passato ∅
+        has_person_p_io:
+          label: Forma lessicale · io
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_person_p_tu:
+          label: Forma lessicale · tu
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_person_p_lui:
+          label: Forma lessicale · lui/lei
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_person_p_noi:
+          label: Forma lessicale · noi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_person_p_voi:
+          label: Forma lessicale · voi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_person_p_loro:
+          label: Forma lessicale · loro
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_presente_p_io:
+          label: Forma lessicale · Presente · io
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_presente_p_tu:
+          label: Forma lessicale · Presente · tu
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_presente_p_lui:
+          label: Forma lessicale · Presente · lui/lei
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_presente_p_noi:
+          label: Forma lessicale · Presente · noi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_presente_p_voi:
+          label: Forma lessicale · Presente · voi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_presente_p_loro:
+          label: Forma lessicale · Presente · loro
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_passato_prossimo_p_io:
+          label: Forma lessicale · Passato prossimo · io
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_passato_prossimo_p_tu:
+          label: Forma lessicale · Passato prossimo · tu
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_passato_prossimo_p_lui:
+          label: Forma lessicale · Passato prossimo · lui/lei
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_passato_prossimo_p_noi:
+          label: Forma lessicale · Passato prossimo · noi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_passato_prossimo_p_voi:
+          label: Forma lessicale · Passato prossimo · voi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_passato_prossimo_p_loro:
+          label: Forma lessicale · Passato prossimo · loro
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_imperfetto_p_io:
+          label: Forma lessicale · Imperfetto · io
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_imperfetto_p_tu:
+          label: Forma lessicale · Imperfetto · tu
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_imperfetto_p_lui:
+          label: Forma lessicale · Imperfetto · lui/lei
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_imperfetto_p_noi:
+          label: Forma lessicale · Imperfetto · noi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_imperfetto_p_voi:
+          label: Forma lessicale · Imperfetto · voi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_imperfetto_p_loro:
+          label: Forma lessicale · Imperfetto · loro
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_futuro_semplice_p_io:
+          label: Forma lessicale · Futuro semplice · io
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_futuro_semplice_p_tu:
+          label: Forma lessicale · Futuro semplice · tu
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_futuro_semplice_p_lui:
+          label: Forma lessicale · Futuro semplice · lui/lei
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_futuro_semplice_p_noi:
+          label: Forma lessicale · Futuro semplice · noi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_futuro_semplice_p_voi:
+          label: Forma lessicale · Futuro semplice · voi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_futuro_semplice_p_loro:
+          label: Forma lessicale · Futuro semplice · loro
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_condizionale_p_io:
+          label: Forma lessicale · Condizionale · io
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_condizionale_p_tu:
+          label: Forma lessicale · Condizionale · tu
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_condizionale_p_lui:
+          label: Forma lessicale · Condizionale · lui/lei
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_condizionale_p_noi:
+          label: Forma lessicale · Condizionale · noi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_condizionale_p_voi:
+          label: Forma lessicale · Condizionale · voi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_condizionale_p_loro:
+          label: Forma lessicale · Condizionale · loro
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_presente_p_io:
+          label: Forma lessicale · Congiuntivo presente · io
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_presente_p_tu:
+          label: Forma lessicale · Congiuntivo presente · tu
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_presente_p_lui:
+          label: Forma lessicale · Congiuntivo presente · lui/lei
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_presente_p_noi:
+          label: Forma lessicale · Congiuntivo presente · noi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_presente_p_voi:
+          label: Forma lessicale · Congiuntivo presente · voi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_presente_p_loro:
+          label: Forma lessicale · Congiuntivo presente · loro
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_imperativo_p_tu:
+          label: Forma lessicale · Imperativo · tu
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_imperativo_p_noi:
+          label: Forma lessicale · Imperativo · noi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_imperativo_p_voi:
+          label: Forma lessicale · Imperativo · voi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_passato_remoto_p_io:
+          label: Forma lessicale · Passato remoto · io
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_passato_remoto_p_tu:
+          label: Forma lessicale · Passato remoto · tu
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_passato_remoto_p_lui:
+          label: Forma lessicale · Passato remoto · lui/lei
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_passato_remoto_p_noi:
+          label: Forma lessicale · Passato remoto · noi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_passato_remoto_p_voi:
+          label: Forma lessicale · Passato remoto · voi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_passato_remoto_p_loro:
+          label: Forma lessicale · Passato remoto · loro
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_trapassato_prossimo_p_io:
+          label: Forma lessicale · Trapassato prossimo · io
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_trapassato_prossimo_p_tu:
+          label: Forma lessicale · Trapassato prossimo · tu
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_trapassato_prossimo_p_lui:
+          label: Forma lessicale · Trapassato prossimo · lui/lei
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_trapassato_prossimo_p_noi:
+          label: Forma lessicale · Trapassato prossimo · noi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_trapassato_prossimo_p_voi:
+          label: Forma lessicale · Trapassato prossimo · voi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_trapassato_prossimo_p_loro:
+          label: Forma lessicale · Trapassato prossimo · loro
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_futuro_anteriore_p_io:
+          label: Forma lessicale · Futuro anteriore · io
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_futuro_anteriore_p_tu:
+          label: Forma lessicale · Futuro anteriore · tu
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_futuro_anteriore_p_lui:
+          label: Forma lessicale · Futuro anteriore · lui/lei
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_futuro_anteriore_p_noi:
+          label: Forma lessicale · Futuro anteriore · noi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_futuro_anteriore_p_voi:
+          label: Forma lessicale · Futuro anteriore · voi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_futuro_anteriore_p_loro:
+          label: Forma lessicale · Futuro anteriore · loro
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_imperfetto_p_io:
+          label: Forma lessicale · Congiuntivo imperfetto · io
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_imperfetto_p_tu:
+          label: Forma lessicale · Congiuntivo imperfetto · tu
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_imperfetto_p_lui:
+          label: Forma lessicale · Congiuntivo imperfetto · lui/lei
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_imperfetto_p_noi:
+          label: Forma lessicale · Congiuntivo imperfetto · noi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_imperfetto_p_voi:
+          label: Forma lessicale · Congiuntivo imperfetto · voi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_imperfetto_p_loro:
+          label: Forma lessicale · Congiuntivo imperfetto · loro
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_passato_p_io:
+          label: Forma lessicale · Congiuntivo passato · io
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_passato_p_tu:
+          label: Forma lessicale · Congiuntivo passato · tu
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_passato_p_lui:
+          label: Forma lessicale · Congiuntivo passato · lui/lei
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_passato_p_noi:
+          label: Forma lessicale · Congiuntivo passato · noi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_passato_p_voi:
+          label: Forma lessicale · Congiuntivo passato · voi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_passato_p_loro:
+          label: Forma lessicale · Congiuntivo passato · loro
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_trapassato_p_io:
+          label: Forma lessicale · Congiuntivo trapassato · io
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_trapassato_p_tu:
+          label: Forma lessicale · Congiuntivo trapassato · tu
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_trapassato_p_lui:
+          label: Forma lessicale · Congiuntivo trapassato · lui/lei
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_trapassato_p_noi:
+          label: Forma lessicale · Congiuntivo trapassato · noi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_trapassato_p_voi:
+          label: Forma lessicale · Congiuntivo trapassato · voi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_congiuntivo_trapassato_p_loro:
+          label: Forma lessicale · Congiuntivo trapassato · loro
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_condizionale_passato_p_io:
+          label: Forma lessicale · Condizionale passato · io
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_condizionale_passato_p_tu:
+          label: Forma lessicale · Condizionale passato · tu
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_condizionale_passato_p_lui:
+          label: Forma lessicale · Condizionale passato · lui/lei
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_condizionale_passato_p_noi:
+          label: Forma lessicale · Condizionale passato · noi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_condizionale_passato_p_voi:
+          label: Forma lessicale · Condizionale passato · voi
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_cell_catalog_condizionale_passato_p_loro:
+          label: Forma lessicale · Condizionale passato · loro
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+      slots:
+      - key: catalog_presente_p_io
+        label: Presente · io
+        axes:
+          form: presente
+          person: p_io
+        kind: synthetic
+        when:
+        - feature: allows_presente
+          one_of:
+          - 'yes'
+        - feature: has_person_p_io
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_presente_p_io
+          one_of:
+          - 'yes'
+      - key: catalog_presente_p_tu
+        label: Presente · tu
+        axes:
+          form: presente
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_presente
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_presente_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_presente_p_lui
+        label: Presente · lui/lei
+        axes:
+          form: presente
+          person: p_lui
+        kind: synthetic
+        when:
+        - feature: allows_presente
+          one_of:
+          - 'yes'
+        - feature: has_person_p_lui
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_presente_p_lui
+          one_of:
+          - 'yes'
+      - key: catalog_presente_p_noi
+        label: Presente · noi
+        axes:
+          form: presente
+          person: p_noi
+        kind: synthetic
+        when:
+        - feature: allows_presente
+          one_of:
+          - 'yes'
+        - feature: has_person_p_noi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_presente_p_noi
+          one_of:
+          - 'yes'
+      - key: catalog_presente_p_voi
+        label: Presente · voi
+        axes:
+          form: presente
+          person: p_voi
+        kind: synthetic
+        when:
+        - feature: allows_presente
+          one_of:
+          - 'yes'
+        - feature: has_person_p_voi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_presente_p_voi
+          one_of:
+          - 'yes'
+      - key: catalog_presente_p_loro
+        label: Presente · loro
+        axes:
+          form: presente
+          person: p_loro
+        kind: synthetic
+        when:
+        - feature: allows_presente
+          one_of:
+          - 'yes'
+        - feature: has_person_p_loro
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_presente_p_loro
+          one_of:
+          - 'yes'
+      - key: catalog_passato_prossimo_p_io
+        label: Passato prossimo · io
+        axes:
+          form: passato_prossimo
+          person: p_io
+        kind: construction
+        when:
+        - feature: allows_passato_prossimo
+          one_of:
+          - 'yes'
+        - feature: has_person_p_io
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passato_prossimo_p_io
+          one_of:
+          - 'yes'
+      - key: catalog_passato_prossimo_p_tu
+        label: Passato prossimo · tu
+        axes:
+          form: passato_prossimo
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_passato_prossimo
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passato_prossimo_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_passato_prossimo_p_lui
+        label: Passato prossimo · lui/lei
+        axes:
+          form: passato_prossimo
+          person: p_lui
+        kind: construction
+        when:
+        - feature: allows_passato_prossimo
+          one_of:
+          - 'yes'
+        - feature: has_person_p_lui
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passato_prossimo_p_lui
+          one_of:
+          - 'yes'
+      - key: catalog_passato_prossimo_p_noi
+        label: Passato prossimo · noi
+        axes:
+          form: passato_prossimo
+          person: p_noi
+        kind: construction
+        when:
+        - feature: allows_passato_prossimo
+          one_of:
+          - 'yes'
+        - feature: has_person_p_noi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passato_prossimo_p_noi
+          one_of:
+          - 'yes'
+      - key: catalog_passato_prossimo_p_voi
+        label: Passato prossimo · voi
+        axes:
+          form: passato_prossimo
+          person: p_voi
+        kind: construction
+        when:
+        - feature: allows_passato_prossimo
+          one_of:
+          - 'yes'
+        - feature: has_person_p_voi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passato_prossimo_p_voi
+          one_of:
+          - 'yes'
+      - key: catalog_passato_prossimo_p_loro
+        label: Passato prossimo · loro
+        axes:
+          form: passato_prossimo
+          person: p_loro
+        kind: construction
+        when:
+        - feature: allows_passato_prossimo
+          one_of:
+          - 'yes'
+        - feature: has_person_p_loro
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passato_prossimo_p_loro
+          one_of:
+          - 'yes'
+      - key: catalog_imperfetto_p_io
+        label: Imperfetto · io
+        axes:
+          form: imperfetto
+          person: p_io
+        kind: synthetic
+        when:
+        - feature: allows_imperfetto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_io
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfetto_p_io
+          one_of:
+          - 'yes'
+      - key: catalog_imperfetto_p_tu
+        label: Imperfetto · tu
+        axes:
+          form: imperfetto
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_imperfetto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfetto_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_imperfetto_p_lui
+        label: Imperfetto · lui/lei
+        axes:
+          form: imperfetto
+          person: p_lui
+        kind: synthetic
+        when:
+        - feature: allows_imperfetto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_lui
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfetto_p_lui
+          one_of:
+          - 'yes'
+      - key: catalog_imperfetto_p_noi
+        label: Imperfetto · noi
+        axes:
+          form: imperfetto
+          person: p_noi
+        kind: synthetic
+        when:
+        - feature: allows_imperfetto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_noi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfetto_p_noi
+          one_of:
+          - 'yes'
+      - key: catalog_imperfetto_p_voi
+        label: Imperfetto · voi
+        axes:
+          form: imperfetto
+          person: p_voi
+        kind: synthetic
+        when:
+        - feature: allows_imperfetto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_voi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfetto_p_voi
+          one_of:
+          - 'yes'
+      - key: catalog_imperfetto_p_loro
+        label: Imperfetto · loro
+        axes:
+          form: imperfetto
+          person: p_loro
+        kind: synthetic
+        when:
+        - feature: allows_imperfetto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_loro
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfetto_p_loro
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_semplice_p_io
+        label: Futuro semplice · io
+        axes:
+          form: futuro_semplice
+          person: p_io
+        kind: synthetic
+        when:
+        - feature: allows_futuro_semplice
+          one_of:
+          - 'yes'
+        - feature: has_person_p_io
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_semplice_p_io
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_semplice_p_tu
+        label: Futuro semplice · tu
+        axes:
+          form: futuro_semplice
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_futuro_semplice
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_semplice_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_semplice_p_lui
+        label: Futuro semplice · lui/lei
+        axes:
+          form: futuro_semplice
+          person: p_lui
+        kind: synthetic
+        when:
+        - feature: allows_futuro_semplice
+          one_of:
+          - 'yes'
+        - feature: has_person_p_lui
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_semplice_p_lui
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_semplice_p_noi
+        label: Futuro semplice · noi
+        axes:
+          form: futuro_semplice
+          person: p_noi
+        kind: synthetic
+        when:
+        - feature: allows_futuro_semplice
+          one_of:
+          - 'yes'
+        - feature: has_person_p_noi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_semplice_p_noi
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_semplice_p_voi
+        label: Futuro semplice · voi
+        axes:
+          form: futuro_semplice
+          person: p_voi
+        kind: synthetic
+        when:
+        - feature: allows_futuro_semplice
+          one_of:
+          - 'yes'
+        - feature: has_person_p_voi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_semplice_p_voi
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_semplice_p_loro
+        label: Futuro semplice · loro
+        axes:
+          form: futuro_semplice
+          person: p_loro
+        kind: synthetic
+        when:
+        - feature: allows_futuro_semplice
+          one_of:
+          - 'yes'
+        - feature: has_person_p_loro
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_semplice_p_loro
+          one_of:
+          - 'yes'
+      - key: catalog_condizionale_p_io
+        label: Condizionale · io
+        axes:
+          form: condizionale
+          person: p_io
+        kind: synthetic
+        when:
+        - feature: allows_condizionale
+          one_of:
+          - 'yes'
+        - feature: has_person_p_io
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condizionale_p_io
+          one_of:
+          - 'yes'
+      - key: catalog_condizionale_p_tu
+        label: Condizionale · tu
+        axes:
+          form: condizionale
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_condizionale
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condizionale_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_condizionale_p_lui
+        label: Condizionale · lui/lei
+        axes:
+          form: condizionale
+          person: p_lui
+        kind: synthetic
+        when:
+        - feature: allows_condizionale
+          one_of:
+          - 'yes'
+        - feature: has_person_p_lui
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condizionale_p_lui
+          one_of:
+          - 'yes'
+      - key: catalog_condizionale_p_noi
+        label: Condizionale · noi
+        axes:
+          form: condizionale
+          person: p_noi
+        kind: synthetic
+        when:
+        - feature: allows_condizionale
+          one_of:
+          - 'yes'
+        - feature: has_person_p_noi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condizionale_p_noi
+          one_of:
+          - 'yes'
+      - key: catalog_condizionale_p_voi
+        label: Condizionale · voi
+        axes:
+          form: condizionale
+          person: p_voi
+        kind: synthetic
+        when:
+        - feature: allows_condizionale
+          one_of:
+          - 'yes'
+        - feature: has_person_p_voi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condizionale_p_voi
+          one_of:
+          - 'yes'
+      - key: catalog_condizionale_p_loro
+        label: Condizionale · loro
+        axes:
+          form: condizionale
+          person: p_loro
+        kind: synthetic
+        when:
+        - feature: allows_condizionale
+          one_of:
+          - 'yes'
+        - feature: has_person_p_loro
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condizionale_p_loro
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_presente_p_io
+        label: Congiuntivo presente · io
+        axes:
+          form: congiuntivo_presente
+          person: p_io
+        kind: synthetic
+        when:
+        - feature: allows_congiuntivo_presente
+          one_of:
+          - 'yes'
+        - feature: has_person_p_io
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_presente_p_io
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_presente_p_tu
+        label: Congiuntivo presente · tu
+        axes:
+          form: congiuntivo_presente
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_congiuntivo_presente
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_presente_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_presente_p_lui
+        label: Congiuntivo presente · lui/lei
+        axes:
+          form: congiuntivo_presente
+          person: p_lui
+        kind: synthetic
+        when:
+        - feature: allows_congiuntivo_presente
+          one_of:
+          - 'yes'
+        - feature: has_person_p_lui
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_presente_p_lui
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_presente_p_noi
+        label: Congiuntivo presente · noi
+        axes:
+          form: congiuntivo_presente
+          person: p_noi
+        kind: synthetic
+        when:
+        - feature: allows_congiuntivo_presente
+          one_of:
+          - 'yes'
+        - feature: has_person_p_noi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_presente_p_noi
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_presente_p_voi
+        label: Congiuntivo presente · voi
+        axes:
+          form: congiuntivo_presente
+          person: p_voi
+        kind: synthetic
+        when:
+        - feature: allows_congiuntivo_presente
+          one_of:
+          - 'yes'
+        - feature: has_person_p_voi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_presente_p_voi
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_presente_p_loro
+        label: Congiuntivo presente · loro
+        axes:
+          form: congiuntivo_presente
+          person: p_loro
+        kind: synthetic
+        when:
+        - feature: allows_congiuntivo_presente
+          one_of:
+          - 'yes'
+        - feature: has_person_p_loro
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_presente_p_loro
+          one_of:
+          - 'yes'
+      - key: catalog_imperativo_p_tu
+        label: Imperativo · tu
+        axes:
+          form: imperativo
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_imperativo
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperativo_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_imperativo_p_noi
+        label: Imperativo · noi
+        axes:
+          form: imperativo
+          person: p_noi
+        kind: synthetic
+        when:
+        - feature: allows_imperativo
+          one_of:
+          - 'yes'
+        - feature: has_person_p_noi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperativo_p_noi
+          one_of:
+          - 'yes'
+      - key: catalog_imperativo_p_voi
+        label: Imperativo · voi
+        axes:
+          form: imperativo
+          person: p_voi
+        kind: synthetic
+        when:
+        - feature: allows_imperativo
+          one_of:
+          - 'yes'
+        - feature: has_person_p_voi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperativo_p_voi
+          one_of:
+          - 'yes'
+      - key: catalog_gerundio
+        label: Gerundio
+        axes:
+          form: gerundio
+        kind: synthetic
+        when:
+        - feature: allows_gerundio
+          one_of:
+          - 'yes'
+      - key: catalog_participio
+        label: Participio
+        axes:
+          form: participio
+        kind: synthetic
+        when:
+        - feature: allows_participio
+          one_of:
+          - 'yes'
+      - key: catalog_infinito
+        label: Infinito
+        axes:
+          form: infinito
+        kind: synthetic
+        when:
+        - feature: allows_infinito
+          one_of:
+          - 'yes'
+      - key: catalog_passato_remoto_p_io
+        label: Passato remoto · io
+        axes:
+          form: passato_remoto
+          person: p_io
+        kind: synthetic
+        when:
+        - feature: allows_passato_remoto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_io
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passato_remoto_p_io
+          one_of:
+          - 'yes'
+      - key: catalog_passato_remoto_p_tu
+        label: Passato remoto · tu
+        axes:
+          form: passato_remoto
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_passato_remoto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passato_remoto_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_passato_remoto_p_lui
+        label: Passato remoto · lui/lei
+        axes:
+          form: passato_remoto
+          person: p_lui
+        kind: synthetic
+        when:
+        - feature: allows_passato_remoto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_lui
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passato_remoto_p_lui
+          one_of:
+          - 'yes'
+      - key: catalog_passato_remoto_p_noi
+        label: Passato remoto · noi
+        axes:
+          form: passato_remoto
+          person: p_noi
+        kind: synthetic
+        when:
+        - feature: allows_passato_remoto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_noi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passato_remoto_p_noi
+          one_of:
+          - 'yes'
+      - key: catalog_passato_remoto_p_voi
+        label: Passato remoto · voi
+        axes:
+          form: passato_remoto
+          person: p_voi
+        kind: synthetic
+        when:
+        - feature: allows_passato_remoto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_voi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passato_remoto_p_voi
+          one_of:
+          - 'yes'
+      - key: catalog_passato_remoto_p_loro
+        label: Passato remoto · loro
+        axes:
+          form: passato_remoto
+          person: p_loro
+        kind: synthetic
+        when:
+        - feature: allows_passato_remoto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_loro
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passato_remoto_p_loro
+          one_of:
+          - 'yes'
+      - key: catalog_trapassato_prossimo_p_io
+        label: Trapassato prossimo · io
+        axes:
+          form: trapassato_prossimo
+          person: p_io
+        kind: construction
+        when:
+        - feature: allows_trapassato_prossimo
+          one_of:
+          - 'yes'
+        - feature: has_person_p_io
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_trapassato_prossimo_p_io
+          one_of:
+          - 'yes'
+      - key: catalog_trapassato_prossimo_p_tu
+        label: Trapassato prossimo · tu
+        axes:
+          form: trapassato_prossimo
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_trapassato_prossimo
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_trapassato_prossimo_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_trapassato_prossimo_p_lui
+        label: Trapassato prossimo · lui/lei
+        axes:
+          form: trapassato_prossimo
+          person: p_lui
+        kind: construction
+        when:
+        - feature: allows_trapassato_prossimo
+          one_of:
+          - 'yes'
+        - feature: has_person_p_lui
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_trapassato_prossimo_p_lui
+          one_of:
+          - 'yes'
+      - key: catalog_trapassato_prossimo_p_noi
+        label: Trapassato prossimo · noi
+        axes:
+          form: trapassato_prossimo
+          person: p_noi
+        kind: construction
+        when:
+        - feature: allows_trapassato_prossimo
+          one_of:
+          - 'yes'
+        - feature: has_person_p_noi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_trapassato_prossimo_p_noi
+          one_of:
+          - 'yes'
+      - key: catalog_trapassato_prossimo_p_voi
+        label: Trapassato prossimo · voi
+        axes:
+          form: trapassato_prossimo
+          person: p_voi
+        kind: construction
+        when:
+        - feature: allows_trapassato_prossimo
+          one_of:
+          - 'yes'
+        - feature: has_person_p_voi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_trapassato_prossimo_p_voi
+          one_of:
+          - 'yes'
+      - key: catalog_trapassato_prossimo_p_loro
+        label: Trapassato prossimo · loro
+        axes:
+          form: trapassato_prossimo
+          person: p_loro
+        kind: construction
+        when:
+        - feature: allows_trapassato_prossimo
+          one_of:
+          - 'yes'
+        - feature: has_person_p_loro
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_trapassato_prossimo_p_loro
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_anteriore_p_io
+        label: Futuro anteriore · io
+        axes:
+          form: futuro_anteriore
+          person: p_io
+        kind: construction
+        when:
+        - feature: allows_futuro_anteriore
+          one_of:
+          - 'yes'
+        - feature: has_person_p_io
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_anteriore_p_io
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_anteriore_p_tu
+        label: Futuro anteriore · tu
+        axes:
+          form: futuro_anteriore
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_futuro_anteriore
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_anteriore_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_anteriore_p_lui
+        label: Futuro anteriore · lui/lei
+        axes:
+          form: futuro_anteriore
+          person: p_lui
+        kind: construction
+        when:
+        - feature: allows_futuro_anteriore
+          one_of:
+          - 'yes'
+        - feature: has_person_p_lui
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_anteriore_p_lui
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_anteriore_p_noi
+        label: Futuro anteriore · noi
+        axes:
+          form: futuro_anteriore
+          person: p_noi
+        kind: construction
+        when:
+        - feature: allows_futuro_anteriore
+          one_of:
+          - 'yes'
+        - feature: has_person_p_noi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_anteriore_p_noi
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_anteriore_p_voi
+        label: Futuro anteriore · voi
+        axes:
+          form: futuro_anteriore
+          person: p_voi
+        kind: construction
+        when:
+        - feature: allows_futuro_anteriore
+          one_of:
+          - 'yes'
+        - feature: has_person_p_voi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_anteriore_p_voi
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_anteriore_p_loro
+        label: Futuro anteriore · loro
+        axes:
+          form: futuro_anteriore
+          person: p_loro
+        kind: construction
+        when:
+        - feature: allows_futuro_anteriore
+          one_of:
+          - 'yes'
+        - feature: has_person_p_loro
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_anteriore_p_loro
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_imperfetto_p_io
+        label: Congiuntivo imperfetto · io
+        axes:
+          form: congiuntivo_imperfetto
+          person: p_io
+        kind: synthetic
+        when:
+        - feature: allows_congiuntivo_imperfetto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_io
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_imperfetto_p_io
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_imperfetto_p_tu
+        label: Congiuntivo imperfetto · tu
+        axes:
+          form: congiuntivo_imperfetto
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_congiuntivo_imperfetto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_imperfetto_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_imperfetto_p_lui
+        label: Congiuntivo imperfetto · lui/lei
+        axes:
+          form: congiuntivo_imperfetto
+          person: p_lui
+        kind: synthetic
+        when:
+        - feature: allows_congiuntivo_imperfetto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_lui
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_imperfetto_p_lui
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_imperfetto_p_noi
+        label: Congiuntivo imperfetto · noi
+        axes:
+          form: congiuntivo_imperfetto
+          person: p_noi
+        kind: synthetic
+        when:
+        - feature: allows_congiuntivo_imperfetto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_noi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_imperfetto_p_noi
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_imperfetto_p_voi
+        label: Congiuntivo imperfetto · voi
+        axes:
+          form: congiuntivo_imperfetto
+          person: p_voi
+        kind: synthetic
+        when:
+        - feature: allows_congiuntivo_imperfetto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_voi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_imperfetto_p_voi
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_imperfetto_p_loro
+        label: Congiuntivo imperfetto · loro
+        axes:
+          form: congiuntivo_imperfetto
+          person: p_loro
+        kind: synthetic
+        when:
+        - feature: allows_congiuntivo_imperfetto
+          one_of:
+          - 'yes'
+        - feature: has_person_p_loro
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_imperfetto_p_loro
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_passato_p_io
+        label: Congiuntivo passato · io
+        axes:
+          form: congiuntivo_passato
+          person: p_io
+        kind: construction
+        when:
+        - feature: allows_congiuntivo_passato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_io
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_passato_p_io
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_passato_p_tu
+        label: Congiuntivo passato · tu
+        axes:
+          form: congiuntivo_passato
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_congiuntivo_passato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_passato_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_passato_p_lui
+        label: Congiuntivo passato · lui/lei
+        axes:
+          form: congiuntivo_passato
+          person: p_lui
+        kind: construction
+        when:
+        - feature: allows_congiuntivo_passato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_lui
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_passato_p_lui
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_passato_p_noi
+        label: Congiuntivo passato · noi
+        axes:
+          form: congiuntivo_passato
+          person: p_noi
+        kind: construction
+        when:
+        - feature: allows_congiuntivo_passato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_noi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_passato_p_noi
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_passato_p_voi
+        label: Congiuntivo passato · voi
+        axes:
+          form: congiuntivo_passato
+          person: p_voi
+        kind: construction
+        when:
+        - feature: allows_congiuntivo_passato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_voi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_passato_p_voi
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_passato_p_loro
+        label: Congiuntivo passato · loro
+        axes:
+          form: congiuntivo_passato
+          person: p_loro
+        kind: construction
+        when:
+        - feature: allows_congiuntivo_passato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_loro
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_passato_p_loro
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_trapassato_p_io
+        label: Congiuntivo trapassato · io
+        axes:
+          form: congiuntivo_trapassato
+          person: p_io
+        kind: construction
+        when:
+        - feature: allows_congiuntivo_trapassato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_io
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_trapassato_p_io
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_trapassato_p_tu
+        label: Congiuntivo trapassato · tu
+        axes:
+          form: congiuntivo_trapassato
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_congiuntivo_trapassato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_trapassato_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_trapassato_p_lui
+        label: Congiuntivo trapassato · lui/lei
+        axes:
+          form: congiuntivo_trapassato
+          person: p_lui
+        kind: construction
+        when:
+        - feature: allows_congiuntivo_trapassato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_lui
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_trapassato_p_lui
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_trapassato_p_noi
+        label: Congiuntivo trapassato · noi
+        axes:
+          form: congiuntivo_trapassato
+          person: p_noi
+        kind: construction
+        when:
+        - feature: allows_congiuntivo_trapassato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_noi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_trapassato_p_noi
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_trapassato_p_voi
+        label: Congiuntivo trapassato · voi
+        axes:
+          form: congiuntivo_trapassato
+          person: p_voi
+        kind: construction
+        when:
+        - feature: allows_congiuntivo_trapassato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_voi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_trapassato_p_voi
+          one_of:
+          - 'yes'
+      - key: catalog_congiuntivo_trapassato_p_loro
+        label: Congiuntivo trapassato · loro
+        axes:
+          form: congiuntivo_trapassato
+          person: p_loro
+        kind: construction
+        when:
+        - feature: allows_congiuntivo_trapassato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_loro
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_congiuntivo_trapassato_p_loro
+          one_of:
+          - 'yes'
+      - key: catalog_condizionale_passato_p_io
+        label: Condizionale passato · io
+        axes:
+          form: condizionale_passato
+          person: p_io
+        kind: construction
+        when:
+        - feature: allows_condizionale_passato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_io
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condizionale_passato_p_io
+          one_of:
+          - 'yes'
+      - key: catalog_condizionale_passato_p_tu
+        label: Condizionale passato · tu
+        axes:
+          form: condizionale_passato
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_condizionale_passato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condizionale_passato_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_condizionale_passato_p_lui
+        label: Condizionale passato · lui/lei
+        axes:
+          form: condizionale_passato
+          person: p_lui
+        kind: construction
+        when:
+        - feature: allows_condizionale_passato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_lui
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condizionale_passato_p_lui
+          one_of:
+          - 'yes'
+      - key: catalog_condizionale_passato_p_noi
+        label: Condizionale passato · noi
+        axes:
+          form: condizionale_passato
+          person: p_noi
+        kind: construction
+        when:
+        - feature: allows_condizionale_passato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_noi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condizionale_passato_p_noi
+          one_of:
+          - 'yes'
+      - key: catalog_condizionale_passato_p_voi
+        label: Condizionale passato · voi
+        axes:
+          form: condizionale_passato
+          person: p_voi
+        kind: construction
+        when:
+        - feature: allows_condizionale_passato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_voi
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condizionale_passato_p_voi
+          one_of:
+          - 'yes'
+      - key: catalog_condizionale_passato_p_loro
+        label: Condizionale passato · loro
+        axes:
+          form: condizionale_passato
+          person: p_loro
+        kind: construction
+        when:
+        - feature: allows_condizionale_passato
+          one_of:
+          - 'yes'
+        - feature: has_person_p_loro
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condizionale_passato_p_loro
+          one_of:
+          - 'yes'
+    noun:
+      state: conditional
+      axes:
+        case:
+          label: Caso
+          values:
+            nom: Nominativo
+        number:
+          label: Numero
+          values:
+            singular: Singolare
+            plural: Plurale
+      features:
+        paradigm:
+          label: Classe di flessione
+          values:
+            inflecting: Variabile
+            invariant: Invariabile
+        gender:
+          label: Genere
+          values:
+            masc: Maschile
+            fem: Femminile
+        number_class:
+          label: Classe di numero
+          values:
+            singular_plural: Singolare e plurale
+            singular_only: Solo singolare
+            plural_only: Solo plurale
+      slots:
+      - key: nominative_singular
+        label: Nominativo · Singolare
+        axes:
+          case: nom
+          number: singular
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+      - key: nominative_plural
+        label: Nominativo · Plurale
+        axes:
+          case: nom
+          number: plural
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+    adj:
+      state: conditional
+      axes:
+        degree:
+          label: Grado
+          values:
+            positive: Positivo
+            comparative: Comparativo
+            superlative: Superlativo
+        number:
+          label: Numero
+          values:
+            singular: Singolare
+            plural: Plurale
+        gender:
+          label: Genere
+          values:
+            masc: Maschile
+            fem: Femminile
+        agreement:
+          label: Genere
+          values:
+            sg_masc: singolare maschile
+            sg_fem: singolare femminile
+            pl_masc: plurale maschile
+            pl_fem: plurale femminile
+        context:
+          label: Forma davanti a vocale
+          values:
+            before_vowel: Forma davanti a vocale
+      features:
+        paradigm:
+          label: Classe di flessione
+          values:
+            inflecting: Variabile
+            invariant: Invariabile
+        gradation:
+          label: Gradabilità
+          values:
+            regular: Regolare
+            irregular: Irregolare
+            non_gradable: Non graduabile
+        comparison_style:
+          label: Tipo di grado
+          values:
+            synthetic: Sintetico
+            analytic: Analitico
+            both: Entrambi
+            none: Non graduabile
+        has_agreement_sg_masc:
+          label: Forma lessicale · singolare maschile
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_agreement_sg_fem:
+          label: Forma lessicale · singolare femminile
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_agreement_pl_masc:
+          label: Forma lessicale · plurale maschile
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_agreement_pl_fem:
+          label: Forma lessicale · plurale femminile
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_before_vowel:
+          label: Forma lessicale · Forma davanti a vocale
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+      slots:
+      - key: positive
+        label: Positivo
+        axes:
+          degree: positive
+        kind: synthetic
+        when: []
+      - key: agreement_sg_masc
+        label: singolare maschile
+        axes:
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem
+        label: singolare femminile
+        axes:
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc
+        label: plurale maschile
+        axes:
+          agreement: pl_masc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem
+        label: plurale femminile
+        axes:
+          agreement: pl_fem
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'
+      - key: comparative_synthetic
+        label: Comparativo · Sintetico
+        axes:
+          degree: comparative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: comparative_analytic
+        label: Comparativo · Analitico
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_synthetic
+        label: Superlativo · Sintetico
+        axes:
+          degree: superlative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: superlative_analytic
+        label: Superlativo · Analitico
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: before_vowel
+        label: Forma davanti a vocale
+        axes:
+          context: before_vowel
+        kind: synthetic
+        when:
+        - feature: has_before_vowel
+          one_of:
+          - 'yes'
+    adv:
+      state: conditional
+      axes:
+        degree:
+          label: Grado
+          values:
+            positive: Positivo
+            comparative: Comparativo
+            superlative: Superlativo
+      features:
+        gradation:
+          label: Gradabilità
+          values:
+            regular: Regolare
+            irregular: Irregolare
+            non_gradable: Non graduabile
+        comparison_style:
+          label: Tipo di grado
+          values:
+            synthetic: Sintetico
+            analytic: Analitico
+            both: Entrambi
+            none: Non graduabile
+      slots:
+      - key: positive
+        label: Positivo
+        axes:
+          degree: positive
+        kind: synthetic
+        when: []
+      - key: comparative_synthetic
+        label: Comparativo · Sintetico
+        axes:
+          degree: comparative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: comparative_analytic
+        label: Comparativo · Analitico
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_synthetic
+        label: Superlativo · Sintetico
+        axes:
+          degree: superlative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: superlative_analytic
+        label: Superlativo · Analitico
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    pron:
+      state: conditional
+      axes:
+        function:
+          label: Funzione
+          values:
+            subject: Soggetto
+            object: Oggetto
+            possessive: Possessivo
+        number:
+          label: Numero
+          values:
+            singular: Singolare
+            plural: Plurale
+        stress:
+          label: Forma atona
+          values:
+            clitic: Forma atona
+            stressed: Forma tonica
+        clitic_function:
+          label: Oggetto diretto atono
+          values:
+            direct: Oggetto diretto atono
+            indirect: Oggetto indiretto atono
+            reflexive: Riflessivo atono
+      features:
+        lexical_class:
+          label: Classe lessicale
+          values:
+            personal: Personale
+            demonstrative: Dimostrativo
+            interrogative: Interrogativo
+            relative: Relativo
+            possessive: Possessivo
+            reflexive: Riflessivo
+            invariant: Invariabile
+        has_function_subject:
+          label: Forma lessicale · Soggetto
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_function_object:
+          label: Forma lessicale · Oggetto
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_function_possessive:
+          label: Forma lessicale · Possessivo
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_number_singular:
+          label: Forma lessicale · Singolare
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_number_plural:
+          label: Forma lessicale · Plurale
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_stress_clitic:
+          label: Forma lessicale · Forma atona
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_stress_stressed:
+          label: Forma lessicale · Forma tonica
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_clitic_direct:
+          label: Forma lessicale · Oggetto diretto atono
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_clitic_indirect:
+          label: Forma lessicale · Oggetto indiretto atono
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_clitic_reflexive:
+          label: Forma lessicale · Riflessivo atono
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+      slots:
+      - key: function_subject
+        label: Soggetto
+        axes:
+          function: subject
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - possessive
+          - reflexive
+          - demonstrative
+          - interrogative
+          - relative
+          - invariant
+        - feature: has_function_subject
+          one_of:
+          - 'yes'
+      - key: function_object
+        label: Oggetto
+        axes:
+          function: object
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: &id001
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+          - invariant
+        - feature: has_function_object
+          one_of:
+          - 'yes'
+      - key: function_possessive
+        label: Possessivo
+        axes:
+          function: possessive
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_function_possessive
+          one_of:
+          - 'yes'
+      - key: number_singular
+        label: Singolare
+        axes:
+          number: singular
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_number_singular
+          one_of:
+          - 'yes'
+      - key: number_plural
+        label: Plurale
+        axes:
+          number: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_number_plural
+          one_of:
+          - 'yes'
+      - key: stress_clitic
+        label: Forma atona
+        axes:
+          stress: clitic
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - reflexive
+        - feature: has_stress_clitic
+          one_of:
+          - 'yes'
+      - key: stress_stressed
+        label: Forma tonica
+        axes:
+          stress: stressed
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - reflexive
+        - feature: has_stress_stressed
+          one_of:
+          - 'yes'
+      - key: clitic_direct
+        label: Oggetto diretto atono
+        axes:
+          clitic_function: direct
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - reflexive
+        - feature: has_clitic_direct
+          one_of:
+          - 'yes'
+      - key: clitic_indirect
+        label: Oggetto indiretto atono
+        axes:
+          clitic_function: indirect
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - reflexive
+        - feature: has_clitic_indirect
+          one_of:
+          - 'yes'
+      - key: clitic_reflexive
+        label: Riflessivo atono
+        axes:
+          clitic_function: reflexive
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - reflexive
+        - feature: has_clitic_reflexive
+          one_of:
+          - 'yes'
+    det:
+      state: conditional
+      axes:
+        form:
+          label: Forma
+          values:
+            base: Forma base
+            plural: Plurale
+            elided: Elisione
+        agreement:
+          label: Genere
+          values: &id002
+            sg_masc: singolare maschile
+            sg_fem: singolare femminile
+            pl_masc: plurale maschile
+            pl_fem: plurale femminile
+        context:
+          label: Forma lessicale
+          values:
+            before_vowel: Davanti a vocale
+            before_consonant: Davanti a consonante
+      features:
+        lexical_class:
+          label: Classe lessicale
+          values:
+            personal: Personale
+            demonstrative: Dimostrativo
+            interrogative: Interrogativo
+            relative: Relativo
+            possessive: Possessivo
+            reflexive: Riflessivo
+            invariant: Invariabile
+            article_definite: Articolo determinativo
+            article_indefinite: Articolo indeterminativo
+        has_form_base:
+          label: Forma lessicale · Forma base
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_form_plural:
+          label: Forma lessicale · Plurale
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_form_elided:
+          label: Forma lessicale · Elisione
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_agreement_sg_masc:
+          label: Forma lessicale · singolare maschile
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_agreement_sg_fem:
+          label: Forma lessicale · singolare femminile
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_agreement_pl_masc:
+          label: Forma lessicale · plurale maschile
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_agreement_pl_fem:
+          label: Forma lessicale · plurale femminile
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_article_before_vowel:
+          label: Forma lessicale · Davanti a vocale
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_article_before_consonant:
+          label: Forma lessicale · Davanti a consonante
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+      slots:
+      - key: form_base
+        label: Forma base
+        axes:
+          form: base
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+          - article_definite
+          - article_indefinite
+        - feature: has_form_base
+          one_of:
+          - 'yes'
+      - key: form_plural
+        label: Plurale
+        axes:
+          form: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+          - article_definite
+          - article_indefinite
+        - feature: has_form_plural
+          one_of:
+          - 'yes'
+      - key: form_elided
+        label: Elisione
+        axes:
+          form: elided
+        kind: construction
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+          - article_definite
+          - article_indefinite
+        - feature: has_form_elided
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc
+        label: singolare maschile
+        axes:
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem
+        label: singolare femminile
+        axes:
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc
+        label: plurale maschile
+        axes:
+          agreement: pl_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem
+        label: plurale femminile
+        axes:
+          agreement: pl_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'
+      - key: article_before_vowel
+        label: Davanti a vocale
+        axes:
+          context: before_vowel
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - article_definite
+          - article_indefinite
+        - feature: has_article_before_vowel
+          one_of:
+          - 'yes'
+      - key: article_before_consonant
+        label: Davanti a consonante
+        axes:
+          context: before_consonant
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - article_definite
+          - article_indefinite
+        - feature: has_article_before_consonant
+          one_of:
+          - 'yes'
+    num:
+      state: conditional
+      axes:
+        function:
+          label: Funzione
+          values:
+            cardinal: Cardinale
+            ordinal: Ordinale
+        agreement:
+          label: Forma lessicale
+          values: *id002
+      features:
+        lexical_class:
+          label: Classe lessicale
+          values:
+            personal: Personale
+            demonstrative: Dimostrativo
+            interrogative: Interrogativo
+            relative: Relativo
+            possessive: Possessivo
+            reflexive: Riflessivo
+            invariant: Invariabile
+        number_type:
+          label: Tipo di numerale
+          values:
+            cardinal: Cardinale
+            ordinal: Ordinale
+        has_cardinal:
+          label: Forma lessicale · Cardinale
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_ordinal:
+          label: Forma lessicale · Ordinale
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_agreement_sg_masc:
+          label: Forma lessicale · singolare maschile
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_agreement_sg_fem:
+          label: Forma lessicale · singolare femminile
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_agreement_pl_masc:
+          label: Forma lessicale · plurale maschile
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+        has_agreement_pl_fem:
+          label: Forma lessicale · plurale femminile
+          values:
+            'yes': Forma esistente
+            'no': Forma assente
+      slots:
+      - key: cardinal
+        label: Cardinale
+        axes:
+          function: cardinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+        - feature: has_cardinal
+          one_of:
+          - 'yes'
+      - key: ordinal
+        label: Ordinale
+        axes:
+          function: ordinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - ordinal
+        - feature: has_ordinal
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc
+        label: singolare maschile
+        axes:
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem
+        label: singolare femminile
+        axes:
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc
+        label: plurale maschile
+        axes:
+          agreement: pl_masc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem
+        label: plurale femminile
+        axes:
+          agreement: pl_fem
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'

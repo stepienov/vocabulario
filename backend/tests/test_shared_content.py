@@ -138,6 +138,34 @@ async def test_new_shared_card_removes_its_working_content(pg, path):
 
 
 @pytest.mark.pg
+async def test_new_noun_without_inflection_is_reused_by_another_user(pg):
+    from app.services.card_jobs import _persist_enrichment_result, hydrate_from_lexical_cache
+    from tests.pg_factories import create_card, create_profile, create_user
+
+    content = _complete_content("przystanek")
+    content["inflection"] = None
+    content["conjugation"] = None
+
+    async with pg() as db:
+        first_user = await create_user(db)
+        first_profile = await create_profile(db, first_user, "pl", "es")
+        second_user = await create_user(db)
+        second_profile = await create_profile(db, second_user, "pl", "es")
+        first = await create_card(db, first_profile, "la parada", "noun")
+        await _persist_enrichment_result(
+            db, first, first_profile, content, entry=None, notified=True
+        )
+        second = await create_card(db, second_profile, "la parada", "noun")
+        assert await hydrate_from_lexical_cache(db, second, second_profile)
+        assert first.enrichment_status == second.enrichment_status == "ready"
+        assert first.lexical_entry_id == second.lexical_entry_id
+        assert first.lexical_entry_id is not None
+        assert first.content == second.content
+        assert second.content["inflection_status"] == "not_applicable"
+        assert second.content["inflection"] is None
+
+
+@pytest.mark.pg
 @pytest.mark.parametrize("invalid", ["other_pair", "incomplete", "content_headword"])
 async def test_cache_hydration_does_not_share_an_invalid_pinned_entry(pg, invalid):
     from app.services.card_jobs import hydrate_from_lexical_cache

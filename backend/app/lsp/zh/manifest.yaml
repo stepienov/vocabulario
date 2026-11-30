@@ -148,3 +148,393 @@ ui_labels:
     progressive: 进行
     perfect: 完成
     base: 原形
+
+inflection_grids:
+  version: 1
+  categories:
+    verb:
+      state: invariant
+    noun:
+      state: invariant
+    adj:
+      state: conditional
+      axes:
+        degree:
+          label: 程度
+          values:
+            positive: 原级
+            comparative: 比较级
+            superlative: 最高级
+      features:
+        paradigm:
+          label: 词形变化类型
+          values:
+            inflecting: 可变化
+            invariant: 不变化
+        gradation:
+          label: 可比较性
+          values:
+            regular: 规则
+            irregular: 不规则
+            non_gradable: 不可比较
+        comparison_style:
+          label: 比较类型
+          values:
+            synthetic: 词形变化
+            analytic: 构式
+            both: 两者
+            none: 不可比较
+      slots:
+      - key: positive
+        label: 原级
+        axes:
+          degree: positive
+        kind: construction
+        when: []
+      - key: comparative_analytic
+        label: 比较级 · 构式
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_analytic
+        label: 最高级 · 构式
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    adv:
+      state: conditional
+      axes:
+        degree:
+          label: 程度
+          values:
+            positive: 原级
+            comparative: 比较级
+            superlative: 最高级
+      features:
+        gradation:
+          label: 可比较性
+          values:
+            regular: 规则
+            irregular: 不规则
+            non_gradable: 不可比较
+        comparison_style:
+          label: 比较类型
+          values:
+            synthetic: 词形变化
+            analytic: 构式
+            both: 两者
+            none: 不可比较
+      slots:
+      - key: positive
+        label: 原级
+        axes:
+          degree: positive
+        kind: construction
+        when: []
+      - key: comparative_analytic
+        label: 比较级 · 构式
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_analytic
+        label: 最高级 · 构式
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    pron:
+      state: conditional
+      axes:
+        function:
+          label: 功能
+          values:
+            subject: 主语
+            object: 宾语
+            possessive: 所有
+        number:
+          label: 数
+          values:
+            singular: 单数
+            plural: 复数
+      features:
+        lexical_class:
+          label: 词的类别
+          values:
+            personal: 人称
+            demonstrative: 指示
+            interrogative: 疑问
+            relative: 关系
+            possessive: 领属
+            reflexive: 反身
+            invariant: 不变
+        has_function_subject:
+          label: 词形 · 主语
+          values:
+            'yes': 有此形式
+            'no': 无此形式
+        has_function_object:
+          label: 词形 · 宾语
+          values:
+            'yes': 有此形式
+            'no': 无此形式
+        has_function_possessive:
+          label: 词形 · 所有
+          values:
+            'yes': 有此形式
+            'no': 无此形式
+        has_number_singular:
+          label: 词形 · 单数
+          values:
+            'yes': 有此形式
+            'no': 无此形式
+        has_number_plural:
+          label: 词形 · 复数
+          values:
+            'yes': 有此形式
+            'no': 无此形式
+      slots:
+      - key: function_subject
+        label: 主语
+        axes:
+          function: subject
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - possessive
+          - reflexive
+          - demonstrative
+          - interrogative
+          - relative
+          - invariant
+        - feature: has_function_subject
+          one_of:
+          - 'yes'
+      - key: function_object
+        label: 宾语
+        axes:
+          function: object
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: &id001
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+          - invariant
+        - feature: has_function_object
+          one_of:
+          - 'yes'
+      - key: function_possessive
+        label: 所有
+        axes:
+          function: possessive
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_function_possessive
+          one_of:
+          - 'yes'
+      - key: number_singular
+        label: 单数
+        axes:
+          number: singular
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_number_singular
+          one_of:
+          - 'yes'
+      - key: number_plural
+        label: 复数
+        axes:
+          number: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_number_plural
+          one_of:
+          - 'yes'
+    det:
+      state: conditional
+      axes:
+        form:
+          label: 形式
+          values:
+            base: 基本形式
+            plural: 复数
+      features:
+        lexical_class:
+          label: 词的类别
+          values:
+            personal: 人称
+            demonstrative: 指示
+            interrogative: 疑问
+            relative: 关系
+            possessive: 领属
+            reflexive: 反身
+            invariant: 不变
+        has_form_base:
+          label: 词形 · 基本形式
+          values:
+            'yes': 有此形式
+            'no': 无此形式
+        has_form_plural:
+          label: 词形 · 复数
+          values:
+            'yes': 有此形式
+            'no': 无此形式
+      slots:
+      - key: form_base
+        label: 基本形式
+        axes:
+          form: base
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+        - feature: has_form_base
+          one_of:
+          - 'yes'
+      - key: form_plural
+        label: 复数
+        axes:
+          form: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+        - feature: has_form_plural
+          one_of:
+          - 'yes'
+    num:
+      state: conditional
+      axes:
+        function:
+          label: 功能
+          values:
+            cardinal: 基数
+            ordinal: 序数
+        context:
+          label: 词形
+          values:
+            before_classifier: 量词前
+      features:
+        lexical_class:
+          label: 词的类别
+          values:
+            personal: 人称
+            demonstrative: 指示
+            interrogative: 疑问
+            relative: 关系
+            possessive: 领属
+            reflexive: 反身
+            invariant: 不变
+        number_type:
+          label: 数词类型
+          values:
+            cardinal: 基数
+            ordinal: 序数
+        has_cardinal:
+          label: 词形 · 基数
+          values:
+            'yes': 有此形式
+            'no': 无此形式
+        has_ordinal:
+          label: 词形 · 序数
+          values:
+            'yes': 有此形式
+            'no': 无此形式
+        has_cardinal_before_classifier:
+          label: 词形 · 量词前
+          values:
+            'yes': 有此形式
+            'no': 无此形式
+      slots:
+      - key: cardinal
+        label: 基数
+        axes:
+          function: cardinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+        - feature: has_cardinal
+          one_of:
+          - 'yes'
+      - key: ordinal
+        label: 序数
+        axes:
+          function: ordinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - ordinal
+        - feature: has_ordinal
+          one_of:
+          - 'yes'
+      - key: cardinal_before_classifier
+        label: 量词前
+        axes:
+          function: cardinal
+          context: before_classifier
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+        - feature: has_cardinal_before_classifier
+          one_of:
+          - 'yes'

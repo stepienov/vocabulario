@@ -1,0 +1,62 @@
+# E-006/F-004 · Podłączenie źródeł i dopasowanie odmian
+
+**Status:** `verification_required` · **Epic:** [E-006](../../README.md).
+
+## Problem
+
+Źródła znalezione w F-003 trzeba podłączyć do aplikacji. Opisują one formy tagami, np. `genitive, singular` albo `formal, past`, a aplikacja używa kluczy z manifestu, np. `dopelniacz/sg` albo `prateritum/ich`. Nie wszystkie formy w źródle są gotowe:
+- w hiszpańskim i włoskim brakuje czasów złożonych, np. *he comido*;
+- w angielskim jest tylko 5 form podstawowych.
+
+## Rezultat
+
+Backend pobiera formy z wybranych źródeł i dopasowuje je do siatek [F-002](../F-002-siatki-odmian/README.md). Tam, gdzie pozwalają dane i poprawne reguły, tworzy formy złożone bez AI. Wynik służy późniejszej kontroli i uzupełnianiu w [F-005](../F-005-kontrola-i-uzupelnianie/README.md); źródło nie musi dostarczać pełnej siatki.
+
+## Zakres / poza zakresem
+
+**Zakres:**
+- klienci lub importery wybranych w F-003 źródeł, ich konfiguracja, przechowywanie, indeksy i aktualizacja;
+- wyszukiwanie po języku, słowie i części mowy oraz zapis pochodzenia i wersji danych;
+- własna kopia danych po stronie backendu, bez konieczności odpytywania zewnętrznego serwera przy tworzeniu karty;
+- mapowanie dostępnych form na siatki F-002 dla wszystkich obsługiwanych języków i części mowy, których dotyczy odmiana;
+- reguły form złożonych;
+- wybór wariantu, np. vosotros, BR/PT;
+- odrzucanie form archaicznych i dialektalnych, jeśli siatka ich nie zawiera.
+
+**Poza zakresem:**
+- formy, których nie ma w źródle i których nie da się złożyć regułą — należą do [F-005](../F-005-kontrola-i-uzupelnianie/README.md).
+
+## Taski
+
+| Pełne ID | Rezultat | Status |
+|---|---|---|
+| E-006/F-004/T-001 | [Obsługa wybranych źródeł odmian](./tasks/T-001-obsluga-zrodel.md) | `done` — lokalnie, bez wdrożenia |
+| E-006/F-004/T-002 | [Formy ze źródeł dla wszystkich języków](./tasks/T-002-formy-wszystkich-jezykow.md) | `done` — osiem źródeł, mapowania i jawne luki; lokalnie |
+
+[Wyniki F-003/T-001](../../sources/badanie-zrodel-2026-11-28.md), szersze poszukiwanie [F-003/T-002](../F-003-darmowe-zrodla/tasks/T-002-szerokie-wyszukanie-zrodel.md), próby [F-003/T-003](../F-003-darmowe-zrodla/tasks/T-003-testy-znalezionych-zrodel.md) i [kwalifikacja T-004](../F-003-darmowe-zrodla/tasks/T-004-wstepna-kwalifikacja-prawna.md) posłużyły wyborowi ośmiu konkretnych źródeł w T-002. UniMorph EN/PT nie są wybierane przez nowy mapper. Pierwszy zakres T-001 pozostaje ukończony; dostępny parser starego źródła nie jest zgodą na jego użycie w nowym przebiegu.
+
+## Kryteria akceptacji
+
+1. Dla listy testowej z [F-003](../F-003-darmowe-zrodla/README.md) testy porównują wynik mapowania z oczekiwanymi formami. Wzorzec oczekiwanych form przygotowuje się ręcznie dla każdego języka i części mowy.
+2. Dla każdej wybranej kombinacji źródło × język × część mowy testy sprawdzają pobranie dostępnych form i przypisanie do właściwych pól; brak danych jest jawny, nie wymyślamy form.
+3. Każdy nierozpoznany tag źródła jest logowany w zestawieniu do przeglądu i nie trafia do karty. Testy obejmują homografy różnych części mowy i warianty językowe.
+4. Aktualizacja danych źródłowych nie zmienia automatycznie zapisanej wspólnej treści kart. Rozmiar danych, czas wyszukiwania i aktualizacji są zmierzone w środowisku zbliżonym do produkcji.
+5. Zastosowane źródła mają zweryfikowane warunki komercyjnego użycia; wymagania wydania realizuje F-008.
+
+## Zależności
+
+- Warunek dalszego doboru, podłączenia i odbioru mapowania: wyniki [F-003/T-002](../F-003-darmowe-zrodla/tasks/T-002-szerokie-wyszukanie-zrodel.md) i [F-003/T-003](../F-003-darmowe-zrodla/tasks/T-003-testy-znalezionych-zrodel.md); mapowanie wymaga siatek [F-002](../F-002-siatki-odmian/README.md).
+- Przed integracją konkretnego źródła wymagana jest wstępna kwalifikacja [F-003/T-004](../F-003-darmowe-zrodla/tasks/T-004-wstepna-kwalifikacja-prawna.md). Nie integrujemy źródeł z nierozstrzygniętymi prawami albo opłatami z zamiarem wyjaśnienia ich dopiero po implementacji.
+- Integracja kontroli braków i AI następuje w [F-005](../F-005-kontrola-i-uzupelnianie/README.md); F-004 można sprawdzić na oczekiwanych formach bez ukończenia F-005.
+- Warunek wydania: [F-008](../F-008-atrybucja-zrodel/README.md).
+
+## Otwarte decyzje
+
+- **Przechowywanie i infrastruktura:** sposób przechowywania oraz koszt wynikną z wyników F-003 i projektu wdrożenia; koszt akceptuje właściciel.
+- **Dobór źródeł:** na podstawie wyników F-003 w ramach tasków, bez zakładania pełnego pokrycia.
+
+## Dowody ukończenia
+
+T-001 jest ukończony lokalnie: importer i indeks dla pierwszych pięciu źródeł. [T-002](./tasks/T-002-formy-wszystkich-jezykow.md) rozszerza importery o pięć źródeł i mapuje osiem wybranych artefaktów: 9 660 597 rekordów, jawne pokrycie 16 × 7, testy na pełnych danych oraz pochodzenie i konflikty dla każdego pola.
+
+Feature pozostaje `verification_required` wyłącznie w zakresie pomiarów i kosztu docelowego hostingu z AC4: zmierzono pełny indeks lokalnie, nie na Railway. Nie podłączono indeksu do wzbogacania kart ani nie wdrożono danych. Nie wymaga to ponownej implementacji T-001/T-002 ani blokowania lokalnych prac F-005; przed wdrożeniem trzeba porównać koszt infrastruktury i zaakceptować go z właścicielem.

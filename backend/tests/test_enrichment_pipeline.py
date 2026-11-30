@@ -4,23 +4,29 @@ from __future__ import annotations
 
 import asyncio
 from types import SimpleNamespace
+from unittest.mock import AsyncMock
 from uuid import uuid4
 
+import pytest
+
 from app.ai.schemas.similar_words import MIN_SIMILAR_FOR_QUIZ
+from app.lsp.constants import SUPPORTED_L2_LANGS
 from app.lsp.enrichment import (
     assemble_core_card,
+    fetch_lsp_inflection,
     finish_side_jobs,
     has_required_inflection,
-    side_jobs_need_retry,
     run_lemma_enrichment,
+    side_jobs_need_retry,
 )
+from app.lsp.registry import get_manifest
 from app.services.card_jobs import (
     STATUS_LEARNABLE,
     STATUS_PREPARING,
     _apply_enrich_retry,
+    _entry_has_paid_content,
     content_is_complete,
     content_is_learnable,
-    _entry_has_paid_content,
 )
 
 
@@ -129,6 +135,18 @@ def test_side_jobs_retry_when_lookup_pos_unknown():
     assert retry_inflection is True
 
 
+def test_side_jobs_retry_when_inflection_identity_changes():
+    assert side_jobs_need_retry(
+        "la red social", "phrase", "red social", "phrase", learning_lang="es"
+    ) == (False, True)
+    assert side_jobs_need_retry(
+        "play", "verb", "play", "phrase", learning_lang="en"
+    ) == (True, True)
+    assert side_jobs_need_retry(
+        "hablar", "verb", "comer", "verb", learning_lang="es"
+    ) == (True, True)
+
+
 def test_content_is_learnable_without_similar_or_inflection():
     content = {
         "schema_version": "vocabulario.card.v1",
@@ -226,7 +244,7 @@ def test_content_complete_verb_needs_inflection_and_similar():
     assert content_is_complete(content)
 
 
-def test_content_complete_noun_needs_noun_forms_not_verb_tenses():
+def test_content_complete_noun_does_not_require_currently_unsupported_forms():
     content = {
         "schema_version": "vocabulario.card.v1",
         "lemma": "la botella",
@@ -242,10 +260,10 @@ def test_content_complete_noun_needs_noun_forms_not_verb_tenses():
     }
     assert content_is_complete(content, learning_lang="es")
     content["inflection"] = {"verbs": None, "nouns": None, "adjectives": None}
-    assert not content_is_complete(content, learning_lang="es")
+    assert content_is_complete(content, learning_lang="es")
 
 
-def test_content_complete_adj_needs_adjective_forms():
+def test_content_complete_adj_does_not_require_currently_unsupported_forms():
     content = {
         "schema_version": "vocabulario.card.v1",
         "lemma": "cariñoso",
@@ -259,6 +277,8 @@ def test_content_complete_adj_needs_adjective_forms():
             "adjectives": {"forms": {"m_sg": "cariñoso"}},
         },
     }
+    assert content_is_complete(content, learning_lang="es")
+    content["inflection"] = None
     assert content_is_complete(content, learning_lang="es")
 
 
@@ -344,6 +364,255 @@ async def _fake_related(llm, profile, lemma, pos, *, gloss_hint=None):
         "word_family_l2": [],
         "associations_l2": [],
     }
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("learning_lang", "pos", "requires_model"),
+    [
+        (language, pos, False)
+        for language in sorted(SUPPORTED_L2_LANGS)
+        for pos in ("noun", "adj")
+    ]
+    + [
+        (language, "verb", language not in {"zh", "vi"})
+        for language in sorted(SUPPORTED_L2_LANGS)
+    ],
+)
+async def test_inflection_model_calls_for_first_run_and_retry(
+    monkeypatch, learning_lang, pos, requires_model
+):
+    from app.lsp import enrichment as enrich_mod
+
+    profile = SimpleNamespace(app_lang="pl", learning_lang=learning_lang, cefr_level="A2")
+    non_finite = get_manifest(learning_lang).non_finite_keys()[0]
+    llm = SimpleNamespace(
+        generate_lsp_inflection=AsyncMock(
+            return_value={"verbs": {"non_finite": {non_finite: "test-form"}}}
+        )
+    )
+
+    async def fake_similar(llm, profile, lemma, pos):
+        return _similar()
+
+    _patch_meanings_finish(monkeypatch, enrich_mod)
+    monkeypatch.setattr(enrich_mod, "_fetch_related_part", _fake_related)
+    monkeypatch.setattr(enrich_mod, "fetch_similar_words", fake_similar)
+
+    result = await run_lemma_enrichment(profile, "testword", pos, llm=llm)
+    assert content_is_learnable(result)
+    assert content_is_complete(result, learning_lang=learning_lang)
+    assert llm.generate_lsp_inflection.await_count == int(requires_model)
+    if requires_model:
+        assert result["inflection"]["verbs"]["non_finite"][non_finite] == "test-form"
+        assert result.get("inflection_status") != "not_applicable"
+    else:
+        assert result["inflection"] is None
+        assert result["conjugation"] is None
+        assert result["inflection_status"] == "not_applicable"
+
+    retried = await finish_side_jobs(profile, result, llm=llm)
+    assert llm.generate_lsp_inflection.await_count == int(requires_model)
+    assert retried["meanings"] == result["meanings"]
+    assert retried.get("inflection_status") == result.get("inflection_status")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("learning_lang", "pos"),
+    [("es", "rzeczownik"), ("es", "adjective"), ("zh", "verbo"), ("vi", "verbo")],
+)
+async def test_inflection_exclusions_accept_pos_aliases(learning_lang, pos):
+    profile = SimpleNamespace(app_lang="pl", learning_lang=learning_lang)
+    llm = SimpleNamespace(generate_lsp_inflection=AsyncMock())
+    assert await fetch_lsp_inflection(llm, profile, "testword", pos) == {}
+    llm.generate_lsp_inflection.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("lookup_pos", "meanings_pos", "study_pos"),
+    [
+        ("noun", "verb", "verb"),
+        ("verb", "noun", "noun"),
+        ("noun", "noun", "verb"),
+        ("verb", "verb", "noun"),
+    ],
+)
+async def test_inflection_result_follows_pos_after_meanings_and_study(
+    monkeypatch, lookup_pos, meanings_pos, study_pos
+):
+    from app.lsp import enrichment as enrich_mod
+
+    llm = SimpleNamespace(
+        generate_lsp_inflection=AsyncMock(
+            return_value={"verbs": {"non_finite": {"gerundio": "test-form"}}}
+        )
+    )
+
+    async def meanings(llm, profile, lemma, pos, *, gloss_hint=None):
+        await asyncio.sleep(0.01)
+        return _meanings_payload(lemma=lemma, pos=meanings_pos)
+
+    async def finish(llm, profile, lemma, pos, locked_meanings):
+        return _core_payload(lemma=lemma, pos=study_pos)
+
+    async def fake_similar(llm, profile, lemma, pos):
+        return _similar()
+
+    _patch_meanings_finish(monkeypatch, enrich_mod, meanings_fn=meanings, finish_fn=finish)
+    monkeypatch.setattr(enrich_mod, "_fetch_related_part", _fake_related)
+    monkeypatch.setattr(enrich_mod, "fetch_similar_words", fake_similar)
+
+    result = await run_lemma_enrichment(_profile(), "testword", lookup_pos, llm=llm)
+    assert result["pos"] == study_pos
+    assert llm.generate_lsp_inflection.await_count == 1
+    if study_pos == "noun":
+        assert result["inflection"] is None
+        assert result["conjugation"] is None
+        assert result["inflection_status"] == "not_applicable"
+    else:
+        assert result["inflection"]["verbs"]["non_finite"]["gerundio"] == "test-form"
+        assert result.get("inflection_status") != "not_applicable"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("ignore_cancellation", [False, True])
+async def test_obsolete_inflection_is_discarded_after_delayed_completion(
+    monkeypatch, ignore_cancellation
+):
+    from app.lsp import enrichment as enrich_mod
+
+    started = asyncio.Event()
+
+    async def generate(*args, **kwargs):
+        started.set()
+        try:
+            await asyncio.Event().wait()
+        except asyncio.CancelledError:
+            if not ignore_cancellation:
+                raise
+            return {"verbs": {"non_finite": {"gerundio": "old-form"}}}
+
+    llm = SimpleNamespace(generate_lsp_inflection=AsyncMock(side_effect=generate))
+
+    async def meanings(llm, profile, lemma, pos, *, gloss_hint=None):
+        await started.wait()
+        return _meanings_payload(lemma=lemma, pos="noun")
+
+    async def fake_similar(llm, profile, lemma, pos):
+        return _similar()
+
+    _patch_meanings_finish(monkeypatch, enrich_mod, meanings_fn=meanings)
+    monkeypatch.setattr(enrich_mod, "_fetch_related_part", _fake_related)
+    monkeypatch.setattr(enrich_mod, "fetch_similar_words", fake_similar)
+
+    result = await asyncio.wait_for(
+        run_lemma_enrichment(_profile(), "testword", "verb", llm=llm), timeout=1
+    )
+    assert result["pos"] == "noun"
+    assert result["inflection"] is None
+    assert result["conjugation"] is None
+    assert result["inflection_status"] == "not_applicable"
+    llm.generate_lsp_inflection.assert_awaited_once()
+    await finish_side_jobs(_profile(), result, llm=llm)
+    llm.generate_lsp_inflection.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_study_is_delivered_before_obsolete_inflection_cancellation_finishes(monkeypatch):
+    from app.lsp import enrichment as enrich_mod
+
+    started = asyncio.Event()
+    cancelling = asyncio.Event()
+    release = asyncio.Event()
+    study_delivered = asyncio.Event()
+
+    async def generate(*args, **kwargs):
+        started.set()
+        try:
+            await asyncio.Event().wait()
+        except asyncio.CancelledError:
+            cancelling.set()
+            await release.wait()
+            return {"verbs": {"non_finite": {"gerundio": "old-form"}}}
+
+    async def meanings(llm, profile, lemma, pos, *, gloss_hint=None):
+        await started.wait()
+        return _meanings_payload(lemma=lemma, pos="verb")
+
+    async def finish(llm, profile, lemma, pos, locked_meanings):
+        return _core_payload(lemma=lemma, pos="noun")
+
+    async def on_study(card):
+        assert content_is_learnable(card)
+        study_delivered.set()
+
+    async def fake_similar(llm, profile, lemma, pos):
+        return _similar()
+
+    _patch_meanings_finish(monkeypatch, enrich_mod, meanings_fn=meanings, finish_fn=finish)
+    monkeypatch.setattr(enrich_mod, "_fetch_related_part", _fake_related)
+    monkeypatch.setattr(enrich_mod, "fetch_similar_words", fake_similar)
+    llm = SimpleNamespace(generate_lsp_inflection=AsyncMock(side_effect=generate))
+    task = asyncio.create_task(
+        run_lemma_enrichment(_profile(), "testword", "verb", llm=llm, on_study=on_study)
+    )
+    try:
+        await asyncio.wait_for(cancelling.wait(), timeout=1)
+        await asyncio.wait_for(study_delivered.wait(), timeout=0.1)
+    finally:
+        release.set()
+        result = await asyncio.wait_for(task, timeout=1)
+    assert result["pos"] == "noun"
+    assert result["inflection"] is None
+    assert result["inflection_status"] == "not_applicable"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("fails", [False, True])
+async def test_stale_not_applicable_cannot_complete_required_verb(fails):
+    content = {
+        "schema_version": "vocabulario.card.v1",
+        "lemma": "hablar",
+        "language": "es",
+        "pos": "verb",
+        "meanings": [{"gloss_l1": "mówić", "examples": [{"l2": "a", "l1": "b"}]}],
+        "similar_words": _similar(),
+        "inflection_status": "not_applicable",
+    }
+    llm = SimpleNamespace(
+        generate_lsp_inflection=AsyncMock(
+            side_effect=TimeoutError("inflection timeout") if fails else None,
+            return_value={"verbs": {"non_finite": {"gerundio": "hablando"}}},
+        )
+    )
+    assert not content_is_complete(content)
+    result = await finish_side_jobs(_profile(), content, llm=llm)
+    llm.generate_lsp_inflection.assert_awaited_once()
+    assert result.get("inflection_status") != "not_applicable"
+    assert content_is_complete(result) is not fails
+
+
+def test_skipped_inflection_does_not_bypass_other_readiness_requirements():
+    content = {
+        "schema_version": "vocabulario.card.v1",
+        "lemma": "botella",
+        "language": "es",
+        "pos": "noun",
+        "meanings": [{"gloss_l1": "butelka", "examples": [{"l2": "a", "l1": "b"}]}],
+        "similar_words": _similar(),
+        "inflection_status": "not_applicable",
+    }
+    assert content_is_complete(content)
+    content["related_pending"] = True
+    assert not content_is_complete(content)
+    content.pop("related_pending")
+    content["similar_words"] = _similar(MIN_SIMILAR_FOR_QUIZ - 1)
+    assert not content_is_complete(content)
+    content["meanings"][0]["examples"] = []
+    assert not content_is_learnable(content)
+    assert not content_is_complete(content)
 
 
 def test_run_lemma_enrichment_fetches_similar_for_construction(monkeypatch):

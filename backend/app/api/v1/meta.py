@@ -54,7 +54,7 @@ async def get_lsp_manifest(code: str):
 
     m = get_manifest(key)
 
-    return m.model_dump()
+    return m.model_dump(exclude={"inflection_grids"})
 
 
 

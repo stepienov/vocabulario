@@ -1157,6 +1157,31 @@ class LLMService:
             return data["inflection"]
         return data if isinstance(data, dict) else {}
 
+    async def generate_lsp_inflection_gaps(
+        self,
+        *,
+        prompt_static: str,
+        prompt_dynamic: str,
+        cache_key: str | None,
+        requested: list[str],
+    ) -> dict[str, Any]:
+        """E-006/F-005: tylko brakujące pola odmiany; {"forms": {pole: forma | null}}."""
+        if self.mock:
+            return {"forms": {key: "mock" for key in requested}}
+        data = await self._chat_json(
+            self.enrichment_model,
+            prompt_static + "\n\n" + prompt_dynamic,
+            system=(
+                "You are a rigorous morphologist. Fill only the requested fields with real "
+                "attested forms; null only for forms that do not exist. JSON only."
+            ),
+            cache_key=cache_key,
+            prompt_static=prompt_static,
+            prompt_dynamic=prompt_dynamic,
+            purpose="inflection_gaps",
+        )
+        return data if isinstance(data, dict) else {}
+
     async def enrich(
         self,
         lemma: str,

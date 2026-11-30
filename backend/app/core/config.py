@@ -125,6 +125,12 @@ class Settings(BaseSettings):
         "Vocabulario/1.0 (https://github.com/stepienov/vocabulario; wiktionary-lookup)"
     )
 
+    # E-006/F-005: L2 codes (comma separated) whose verb inflection is checked against the F-002
+    # grid, filled from the F-004 source index and completed by AI only for missing fields.
+    # Empty = old full-prompt behaviour everywhere.
+    inflection_check_langs: str = ""
+    inflection_source_index: str = ""
+
     # Zapis lexical_entries + learning_cards do Postgres (wyłączone = tylko podgląd AI)
     persist_words: bool = False
 

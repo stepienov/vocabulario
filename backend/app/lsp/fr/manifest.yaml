@@ -236,3 +236,2561 @@ ui_labels:
     infinitif: 不定式
     participe_passe: 过去分词
     gerondif: 动名词
+
+inflection_grids:
+  version: 1
+  categories:
+    verb:
+      state: conditional
+      axes:
+        form:
+          label: Forme
+          values:
+            present_1sg: Présent
+            present_3sg: Présent
+            past_1sg: Passé
+            future_1sg: Futur
+            imperative_2sg: Impératif
+            infinitive: Infinitif
+            participle: Participe
+            subjunctive: Subjonctif
+            present: Présent
+            passe_compose: Passé composé
+            imparfait: Imparfait
+            futur_simple: Futur simple
+            conditionnel: Conditionnel
+            subjonctif_present: Subjonctif présent
+            plus_que_parfait: Plus-que-parfait
+            imperatif: Impératif
+            infinitif: Infinitif
+            participe_passe: Participe passé
+            gerondif: Gérondif
+            passe_simple: Passé simple
+            futur_anterieur: Futur antérieur
+            conditionnel_passe: Conditionnel passé
+            subjonctif_passe: Subjonctif passé
+            participe_present: Participe présent
+        person:
+          label: Personne
+          values:
+            p_je: je
+            p_tu: tu
+            p_il: il/elle
+            p_nous: nous
+            p_vous: vous
+            p_ils: ils/elles
+      features:
+        paradigm:
+          label: Classe de flexion
+          values:
+            inflecting: Variable
+            invariant: Invariable
+        allows_present:
+          label: Présent
+          values:
+            'yes': Présent
+            'no': Présent ∅
+        allows_passe_compose:
+          label: Passé composé
+          values:
+            'yes': Passé composé
+            'no': Passé composé ∅
+        allows_imparfait:
+          label: Imparfait
+          values:
+            'yes': Imparfait
+            'no': Imparfait ∅
+        allows_futur_simple:
+          label: Futur simple
+          values:
+            'yes': Futur simple
+            'no': Futur simple ∅
+        allows_conditionnel:
+          label: Conditionnel
+          values:
+            'yes': Conditionnel
+            'no': Conditionnel ∅
+        allows_subjonctif_present:
+          label: Subjonctif présent
+          values:
+            'yes': Subjonctif présent
+            'no': Subjonctif présent ∅
+        allows_plus_que_parfait:
+          label: Plus-que-parfait
+          values:
+            'yes': Plus-que-parfait
+            'no': Plus-que-parfait ∅
+        allows_imperatif:
+          label: Impératif
+          values:
+            'yes': Impératif
+            'no': Impératif ∅
+        allows_infinitif:
+          label: Infinitif
+          values:
+            'yes': Infinitif
+            'no': Infinitif ∅
+        allows_participe_passe:
+          label: Participe passé
+          values:
+            'yes': Participe passé
+            'no': Participe passé ∅
+        allows_gerondif:
+          label: Gérondif
+          values:
+            'yes': Gérondif
+            'no': Gérondif ∅
+        allows_passe_simple:
+          label: Passé simple
+          values:
+            'yes': Passé simple
+            'no': Passé simple ∅
+        allows_futur_anterieur:
+          label: Futur antérieur
+          values:
+            'yes': Futur antérieur
+            'no': Futur antérieur ∅
+        allows_conditionnel_passe:
+          label: Conditionnel passé
+          values:
+            'yes': Conditionnel passé
+            'no': Conditionnel passé ∅
+        allows_subjonctif_passe:
+          label: Subjonctif passé
+          values:
+            'yes': Subjonctif passé
+            'no': Subjonctif passé ∅
+        allows_participe_present:
+          label: Participe présent
+          values:
+            'yes': Participe présent
+            'no': Participe présent ∅
+        has_person_p_je:
+          label: Forme lexicale · je
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_person_p_tu:
+          label: Forme lexicale · tu
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_person_p_il:
+          label: Forme lexicale · il/elle
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_person_p_nous:
+          label: Forme lexicale · nous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_person_p_vous:
+          label: Forme lexicale · vous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_person_p_ils:
+          label: Forme lexicale · ils/elles
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_present_p_je:
+          label: Forme lexicale · Présent · je
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_present_p_tu:
+          label: Forme lexicale · Présent · tu
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_present_p_il:
+          label: Forme lexicale · Présent · il/elle
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_present_p_nous:
+          label: Forme lexicale · Présent · nous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_present_p_vous:
+          label: Forme lexicale · Présent · vous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_present_p_ils:
+          label: Forme lexicale · Présent · ils/elles
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_passe_compose_p_je:
+          label: Forme lexicale · Passé composé · je
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_passe_compose_p_tu:
+          label: Forme lexicale · Passé composé · tu
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_passe_compose_p_il:
+          label: Forme lexicale · Passé composé · il/elle
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_passe_compose_p_nous:
+          label: Forme lexicale · Passé composé · nous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_passe_compose_p_vous:
+          label: Forme lexicale · Passé composé · vous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_passe_compose_p_ils:
+          label: Forme lexicale · Passé composé · ils/elles
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_imparfait_p_je:
+          label: Forme lexicale · Imparfait · je
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_imparfait_p_tu:
+          label: Forme lexicale · Imparfait · tu
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_imparfait_p_il:
+          label: Forme lexicale · Imparfait · il/elle
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_imparfait_p_nous:
+          label: Forme lexicale · Imparfait · nous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_imparfait_p_vous:
+          label: Forme lexicale · Imparfait · vous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_imparfait_p_ils:
+          label: Forme lexicale · Imparfait · ils/elles
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_futur_simple_p_je:
+          label: Forme lexicale · Futur simple · je
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_futur_simple_p_tu:
+          label: Forme lexicale · Futur simple · tu
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_futur_simple_p_il:
+          label: Forme lexicale · Futur simple · il/elle
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_futur_simple_p_nous:
+          label: Forme lexicale · Futur simple · nous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_futur_simple_p_vous:
+          label: Forme lexicale · Futur simple · vous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_futur_simple_p_ils:
+          label: Forme lexicale · Futur simple · ils/elles
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_conditionnel_p_je:
+          label: Forme lexicale · Conditionnel · je
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_conditionnel_p_tu:
+          label: Forme lexicale · Conditionnel · tu
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_conditionnel_p_il:
+          label: Forme lexicale · Conditionnel · il/elle
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_conditionnel_p_nous:
+          label: Forme lexicale · Conditionnel · nous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_conditionnel_p_vous:
+          label: Forme lexicale · Conditionnel · vous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_conditionnel_p_ils:
+          label: Forme lexicale · Conditionnel · ils/elles
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_subjonctif_present_p_je:
+          label: Forme lexicale · Subjonctif présent · je
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_subjonctif_present_p_tu:
+          label: Forme lexicale · Subjonctif présent · tu
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_subjonctif_present_p_il:
+          label: Forme lexicale · Subjonctif présent · il/elle
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_subjonctif_present_p_nous:
+          label: Forme lexicale · Subjonctif présent · nous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_subjonctif_present_p_vous:
+          label: Forme lexicale · Subjonctif présent · vous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_subjonctif_present_p_ils:
+          label: Forme lexicale · Subjonctif présent · ils/elles
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_plus_que_parfait_p_je:
+          label: Forme lexicale · Plus-que-parfait · je
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_plus_que_parfait_p_tu:
+          label: Forme lexicale · Plus-que-parfait · tu
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_plus_que_parfait_p_il:
+          label: Forme lexicale · Plus-que-parfait · il/elle
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_plus_que_parfait_p_nous:
+          label: Forme lexicale · Plus-que-parfait · nous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_plus_que_parfait_p_vous:
+          label: Forme lexicale · Plus-que-parfait · vous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_plus_que_parfait_p_ils:
+          label: Forme lexicale · Plus-que-parfait · ils/elles
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_imperatif_p_tu:
+          label: Forme lexicale · Impératif · tu
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_imperatif_p_nous:
+          label: Forme lexicale · Impératif · nous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_imperatif_p_vous:
+          label: Forme lexicale · Impératif · vous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_passe_simple_p_je:
+          label: Forme lexicale · Passé simple · je
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_passe_simple_p_tu:
+          label: Forme lexicale · Passé simple · tu
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_passe_simple_p_il:
+          label: Forme lexicale · Passé simple · il/elle
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_passe_simple_p_nous:
+          label: Forme lexicale · Passé simple · nous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_passe_simple_p_vous:
+          label: Forme lexicale · Passé simple · vous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_passe_simple_p_ils:
+          label: Forme lexicale · Passé simple · ils/elles
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_futur_anterieur_p_je:
+          label: Forme lexicale · Futur antérieur · je
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_futur_anterieur_p_tu:
+          label: Forme lexicale · Futur antérieur · tu
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_futur_anterieur_p_il:
+          label: Forme lexicale · Futur antérieur · il/elle
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_futur_anterieur_p_nous:
+          label: Forme lexicale · Futur antérieur · nous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_futur_anterieur_p_vous:
+          label: Forme lexicale · Futur antérieur · vous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_futur_anterieur_p_ils:
+          label: Forme lexicale · Futur antérieur · ils/elles
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_conditionnel_passe_p_je:
+          label: Forme lexicale · Conditionnel passé · je
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_conditionnel_passe_p_tu:
+          label: Forme lexicale · Conditionnel passé · tu
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_conditionnel_passe_p_il:
+          label: Forme lexicale · Conditionnel passé · il/elle
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_conditionnel_passe_p_nous:
+          label: Forme lexicale · Conditionnel passé · nous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_conditionnel_passe_p_vous:
+          label: Forme lexicale · Conditionnel passé · vous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_conditionnel_passe_p_ils:
+          label: Forme lexicale · Conditionnel passé · ils/elles
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_subjonctif_passe_p_je:
+          label: Forme lexicale · Subjonctif passé · je
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_subjonctif_passe_p_tu:
+          label: Forme lexicale · Subjonctif passé · tu
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_subjonctif_passe_p_il:
+          label: Forme lexicale · Subjonctif passé · il/elle
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_subjonctif_passe_p_nous:
+          label: Forme lexicale · Subjonctif passé · nous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_subjonctif_passe_p_vous:
+          label: Forme lexicale · Subjonctif passé · vous
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_cell_catalog_subjonctif_passe_p_ils:
+          label: Forme lexicale · Subjonctif passé · ils/elles
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+      slots:
+      - key: catalog_present_p_je
+        label: Présent · je
+        axes:
+          form: present
+          person: p_je
+        kind: synthetic
+        when:
+        - feature: allows_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_je
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_p_je
+          one_of:
+          - 'yes'
+      - key: catalog_present_p_tu
+        label: Présent · tu
+        axes:
+          form: present
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_present_p_il
+        label: Présent · il/elle
+        axes:
+          form: present
+          person: p_il
+        kind: synthetic
+        when:
+        - feature: allows_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_il
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_p_il
+          one_of:
+          - 'yes'
+      - key: catalog_present_p_nous
+        label: Présent · nous
+        axes:
+          form: present
+          person: p_nous
+        kind: synthetic
+        when:
+        - feature: allows_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_nous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_p_nous
+          one_of:
+          - 'yes'
+      - key: catalog_present_p_vous
+        label: Présent · vous
+        axes:
+          form: present
+          person: p_vous
+        kind: synthetic
+        when:
+        - feature: allows_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_vous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_p_vous
+          one_of:
+          - 'yes'
+      - key: catalog_present_p_ils
+        label: Présent · ils/elles
+        axes:
+          form: present
+          person: p_ils
+        kind: synthetic
+        when:
+        - feature: allows_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ils
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_p_ils
+          one_of:
+          - 'yes'
+      - key: catalog_passe_compose_p_je
+        label: Passé composé · je
+        axes:
+          form: passe_compose
+          person: p_je
+        kind: construction
+        when:
+        - feature: allows_passe_compose
+          one_of:
+          - 'yes'
+        - feature: has_person_p_je
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passe_compose_p_je
+          one_of:
+          - 'yes'
+      - key: catalog_passe_compose_p_tu
+        label: Passé composé · tu
+        axes:
+          form: passe_compose
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_passe_compose
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passe_compose_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_passe_compose_p_il
+        label: Passé composé · il/elle
+        axes:
+          form: passe_compose
+          person: p_il
+        kind: construction
+        when:
+        - feature: allows_passe_compose
+          one_of:
+          - 'yes'
+        - feature: has_person_p_il
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passe_compose_p_il
+          one_of:
+          - 'yes'
+      - key: catalog_passe_compose_p_nous
+        label: Passé composé · nous
+        axes:
+          form: passe_compose
+          person: p_nous
+        kind: construction
+        when:
+        - feature: allows_passe_compose
+          one_of:
+          - 'yes'
+        - feature: has_person_p_nous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passe_compose_p_nous
+          one_of:
+          - 'yes'
+      - key: catalog_passe_compose_p_vous
+        label: Passé composé · vous
+        axes:
+          form: passe_compose
+          person: p_vous
+        kind: construction
+        when:
+        - feature: allows_passe_compose
+          one_of:
+          - 'yes'
+        - feature: has_person_p_vous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passe_compose_p_vous
+          one_of:
+          - 'yes'
+      - key: catalog_passe_compose_p_ils
+        label: Passé composé · ils/elles
+        axes:
+          form: passe_compose
+          person: p_ils
+        kind: construction
+        when:
+        - feature: allows_passe_compose
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ils
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passe_compose_p_ils
+          one_of:
+          - 'yes'
+      - key: catalog_imparfait_p_je
+        label: Imparfait · je
+        axes:
+          form: imparfait
+          person: p_je
+        kind: synthetic
+        when:
+        - feature: allows_imparfait
+          one_of:
+          - 'yes'
+        - feature: has_person_p_je
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imparfait_p_je
+          one_of:
+          - 'yes'
+      - key: catalog_imparfait_p_tu
+        label: Imparfait · tu
+        axes:
+          form: imparfait
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_imparfait
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imparfait_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_imparfait_p_il
+        label: Imparfait · il/elle
+        axes:
+          form: imparfait
+          person: p_il
+        kind: synthetic
+        when:
+        - feature: allows_imparfait
+          one_of:
+          - 'yes'
+        - feature: has_person_p_il
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imparfait_p_il
+          one_of:
+          - 'yes'
+      - key: catalog_imparfait_p_nous
+        label: Imparfait · nous
+        axes:
+          form: imparfait
+          person: p_nous
+        kind: synthetic
+        when:
+        - feature: allows_imparfait
+          one_of:
+          - 'yes'
+        - feature: has_person_p_nous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imparfait_p_nous
+          one_of:
+          - 'yes'
+      - key: catalog_imparfait_p_vous
+        label: Imparfait · vous
+        axes:
+          form: imparfait
+          person: p_vous
+        kind: synthetic
+        when:
+        - feature: allows_imparfait
+          one_of:
+          - 'yes'
+        - feature: has_person_p_vous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imparfait_p_vous
+          one_of:
+          - 'yes'
+      - key: catalog_imparfait_p_ils
+        label: Imparfait · ils/elles
+        axes:
+          form: imparfait
+          person: p_ils
+        kind: synthetic
+        when:
+        - feature: allows_imparfait
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ils
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imparfait_p_ils
+          one_of:
+          - 'yes'
+      - key: catalog_futur_simple_p_je
+        label: Futur simple · je
+        axes:
+          form: futur_simple
+          person: p_je
+        kind: synthetic
+        when:
+        - feature: allows_futur_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_je
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futur_simple_p_je
+          one_of:
+          - 'yes'
+      - key: catalog_futur_simple_p_tu
+        label: Futur simple · tu
+        axes:
+          form: futur_simple
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_futur_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futur_simple_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_futur_simple_p_il
+        label: Futur simple · il/elle
+        axes:
+          form: futur_simple
+          person: p_il
+        kind: synthetic
+        when:
+        - feature: allows_futur_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_il
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futur_simple_p_il
+          one_of:
+          - 'yes'
+      - key: catalog_futur_simple_p_nous
+        label: Futur simple · nous
+        axes:
+          form: futur_simple
+          person: p_nous
+        kind: synthetic
+        when:
+        - feature: allows_futur_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_nous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futur_simple_p_nous
+          one_of:
+          - 'yes'
+      - key: catalog_futur_simple_p_vous
+        label: Futur simple · vous
+        axes:
+          form: futur_simple
+          person: p_vous
+        kind: synthetic
+        when:
+        - feature: allows_futur_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_vous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futur_simple_p_vous
+          one_of:
+          - 'yes'
+      - key: catalog_futur_simple_p_ils
+        label: Futur simple · ils/elles
+        axes:
+          form: futur_simple
+          person: p_ils
+        kind: synthetic
+        when:
+        - feature: allows_futur_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ils
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futur_simple_p_ils
+          one_of:
+          - 'yes'
+      - key: catalog_conditionnel_p_je
+        label: Conditionnel · je
+        axes:
+          form: conditionnel
+          person: p_je
+        kind: synthetic
+        when:
+        - feature: allows_conditionnel
+          one_of:
+          - 'yes'
+        - feature: has_person_p_je
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionnel_p_je
+          one_of:
+          - 'yes'
+      - key: catalog_conditionnel_p_tu
+        label: Conditionnel · tu
+        axes:
+          form: conditionnel
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_conditionnel
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionnel_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_conditionnel_p_il
+        label: Conditionnel · il/elle
+        axes:
+          form: conditionnel
+          person: p_il
+        kind: synthetic
+        when:
+        - feature: allows_conditionnel
+          one_of:
+          - 'yes'
+        - feature: has_person_p_il
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionnel_p_il
+          one_of:
+          - 'yes'
+      - key: catalog_conditionnel_p_nous
+        label: Conditionnel · nous
+        axes:
+          form: conditionnel
+          person: p_nous
+        kind: synthetic
+        when:
+        - feature: allows_conditionnel
+          one_of:
+          - 'yes'
+        - feature: has_person_p_nous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionnel_p_nous
+          one_of:
+          - 'yes'
+      - key: catalog_conditionnel_p_vous
+        label: Conditionnel · vous
+        axes:
+          form: conditionnel
+          person: p_vous
+        kind: synthetic
+        when:
+        - feature: allows_conditionnel
+          one_of:
+          - 'yes'
+        - feature: has_person_p_vous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionnel_p_vous
+          one_of:
+          - 'yes'
+      - key: catalog_conditionnel_p_ils
+        label: Conditionnel · ils/elles
+        axes:
+          form: conditionnel
+          person: p_ils
+        kind: synthetic
+        when:
+        - feature: allows_conditionnel
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ils
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionnel_p_ils
+          one_of:
+          - 'yes'
+      - key: catalog_subjonctif_present_p_je
+        label: Subjonctif présent · je
+        axes:
+          form: subjonctif_present
+          person: p_je
+        kind: synthetic
+        when:
+        - feature: allows_subjonctif_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_je
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjonctif_present_p_je
+          one_of:
+          - 'yes'
+      - key: catalog_subjonctif_present_p_tu
+        label: Subjonctif présent · tu
+        axes:
+          form: subjonctif_present
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_subjonctif_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjonctif_present_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_subjonctif_present_p_il
+        label: Subjonctif présent · il/elle
+        axes:
+          form: subjonctif_present
+          person: p_il
+        kind: synthetic
+        when:
+        - feature: allows_subjonctif_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_il
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjonctif_present_p_il
+          one_of:
+          - 'yes'
+      - key: catalog_subjonctif_present_p_nous
+        label: Subjonctif présent · nous
+        axes:
+          form: subjonctif_present
+          person: p_nous
+        kind: synthetic
+        when:
+        - feature: allows_subjonctif_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_nous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjonctif_present_p_nous
+          one_of:
+          - 'yes'
+      - key: catalog_subjonctif_present_p_vous
+        label: Subjonctif présent · vous
+        axes:
+          form: subjonctif_present
+          person: p_vous
+        kind: synthetic
+        when:
+        - feature: allows_subjonctif_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_vous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjonctif_present_p_vous
+          one_of:
+          - 'yes'
+      - key: catalog_subjonctif_present_p_ils
+        label: Subjonctif présent · ils/elles
+        axes:
+          form: subjonctif_present
+          person: p_ils
+        kind: synthetic
+        when:
+        - feature: allows_subjonctif_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ils
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjonctif_present_p_ils
+          one_of:
+          - 'yes'
+      - key: catalog_plus_que_parfait_p_je
+        label: Plus-que-parfait · je
+        axes:
+          form: plus_que_parfait
+          person: p_je
+        kind: construction
+        when:
+        - feature: allows_plus_que_parfait
+          one_of:
+          - 'yes'
+        - feature: has_person_p_je
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_plus_que_parfait_p_je
+          one_of:
+          - 'yes'
+      - key: catalog_plus_que_parfait_p_tu
+        label: Plus-que-parfait · tu
+        axes:
+          form: plus_que_parfait
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_plus_que_parfait
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_plus_que_parfait_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_plus_que_parfait_p_il
+        label: Plus-que-parfait · il/elle
+        axes:
+          form: plus_que_parfait
+          person: p_il
+        kind: construction
+        when:
+        - feature: allows_plus_que_parfait
+          one_of:
+          - 'yes'
+        - feature: has_person_p_il
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_plus_que_parfait_p_il
+          one_of:
+          - 'yes'
+      - key: catalog_plus_que_parfait_p_nous
+        label: Plus-que-parfait · nous
+        axes:
+          form: plus_que_parfait
+          person: p_nous
+        kind: construction
+        when:
+        - feature: allows_plus_que_parfait
+          one_of:
+          - 'yes'
+        - feature: has_person_p_nous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_plus_que_parfait_p_nous
+          one_of:
+          - 'yes'
+      - key: catalog_plus_que_parfait_p_vous
+        label: Plus-que-parfait · vous
+        axes:
+          form: plus_que_parfait
+          person: p_vous
+        kind: construction
+        when:
+        - feature: allows_plus_que_parfait
+          one_of:
+          - 'yes'
+        - feature: has_person_p_vous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_plus_que_parfait_p_vous
+          one_of:
+          - 'yes'
+      - key: catalog_plus_que_parfait_p_ils
+        label: Plus-que-parfait · ils/elles
+        axes:
+          form: plus_que_parfait
+          person: p_ils
+        kind: construction
+        when:
+        - feature: allows_plus_que_parfait
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ils
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_plus_que_parfait_p_ils
+          one_of:
+          - 'yes'
+      - key: catalog_imperatif_p_tu
+        label: Impératif · tu
+        axes:
+          form: imperatif
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_imperatif
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperatif_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_imperatif_p_nous
+        label: Impératif · nous
+        axes:
+          form: imperatif
+          person: p_nous
+        kind: synthetic
+        when:
+        - feature: allows_imperatif
+          one_of:
+          - 'yes'
+        - feature: has_person_p_nous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperatif_p_nous
+          one_of:
+          - 'yes'
+      - key: catalog_imperatif_p_vous
+        label: Impératif · vous
+        axes:
+          form: imperatif
+          person: p_vous
+        kind: synthetic
+        when:
+        - feature: allows_imperatif
+          one_of:
+          - 'yes'
+        - feature: has_person_p_vous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperatif_p_vous
+          one_of:
+          - 'yes'
+      - key: catalog_infinitif
+        label: Infinitif
+        axes:
+          form: infinitif
+        kind: synthetic
+        when:
+        - feature: allows_infinitif
+          one_of:
+          - 'yes'
+      - key: catalog_participe_passe
+        label: Participe passé
+        axes:
+          form: participe_passe
+        kind: synthetic
+        when:
+        - feature: allows_participe_passe
+          one_of:
+          - 'yes'
+      - key: catalog_gerondif
+        label: Gérondif
+        axes:
+          form: gerondif
+        kind: construction
+        when:
+        - feature: allows_gerondif
+          one_of:
+          - 'yes'
+      - key: catalog_passe_simple_p_je
+        label: Passé simple · je
+        axes:
+          form: passe_simple
+          person: p_je
+        kind: synthetic
+        when:
+        - feature: allows_passe_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_je
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passe_simple_p_je
+          one_of:
+          - 'yes'
+      - key: catalog_passe_simple_p_tu
+        label: Passé simple · tu
+        axes:
+          form: passe_simple
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_passe_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passe_simple_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_passe_simple_p_il
+        label: Passé simple · il/elle
+        axes:
+          form: passe_simple
+          person: p_il
+        kind: synthetic
+        when:
+        - feature: allows_passe_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_il
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passe_simple_p_il
+          one_of:
+          - 'yes'
+      - key: catalog_passe_simple_p_nous
+        label: Passé simple · nous
+        axes:
+          form: passe_simple
+          person: p_nous
+        kind: synthetic
+        when:
+        - feature: allows_passe_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_nous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passe_simple_p_nous
+          one_of:
+          - 'yes'
+      - key: catalog_passe_simple_p_vous
+        label: Passé simple · vous
+        axes:
+          form: passe_simple
+          person: p_vous
+        kind: synthetic
+        when:
+        - feature: allows_passe_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_vous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passe_simple_p_vous
+          one_of:
+          - 'yes'
+      - key: catalog_passe_simple_p_ils
+        label: Passé simple · ils/elles
+        axes:
+          form: passe_simple
+          person: p_ils
+        kind: synthetic
+        when:
+        - feature: allows_passe_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ils
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_passe_simple_p_ils
+          one_of:
+          - 'yes'
+      - key: catalog_futur_anterieur_p_je
+        label: Futur antérieur · je
+        axes:
+          form: futur_anterieur
+          person: p_je
+        kind: construction
+        when:
+        - feature: allows_futur_anterieur
+          one_of:
+          - 'yes'
+        - feature: has_person_p_je
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futur_anterieur_p_je
+          one_of:
+          - 'yes'
+      - key: catalog_futur_anterieur_p_tu
+        label: Futur antérieur · tu
+        axes:
+          form: futur_anterieur
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_futur_anterieur
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futur_anterieur_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_futur_anterieur_p_il
+        label: Futur antérieur · il/elle
+        axes:
+          form: futur_anterieur
+          person: p_il
+        kind: construction
+        when:
+        - feature: allows_futur_anterieur
+          one_of:
+          - 'yes'
+        - feature: has_person_p_il
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futur_anterieur_p_il
+          one_of:
+          - 'yes'
+      - key: catalog_futur_anterieur_p_nous
+        label: Futur antérieur · nous
+        axes:
+          form: futur_anterieur
+          person: p_nous
+        kind: construction
+        when:
+        - feature: allows_futur_anterieur
+          one_of:
+          - 'yes'
+        - feature: has_person_p_nous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futur_anterieur_p_nous
+          one_of:
+          - 'yes'
+      - key: catalog_futur_anterieur_p_vous
+        label: Futur antérieur · vous
+        axes:
+          form: futur_anterieur
+          person: p_vous
+        kind: construction
+        when:
+        - feature: allows_futur_anterieur
+          one_of:
+          - 'yes'
+        - feature: has_person_p_vous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futur_anterieur_p_vous
+          one_of:
+          - 'yes'
+      - key: catalog_futur_anterieur_p_ils
+        label: Futur antérieur · ils/elles
+        axes:
+          form: futur_anterieur
+          person: p_ils
+        kind: construction
+        when:
+        - feature: allows_futur_anterieur
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ils
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futur_anterieur_p_ils
+          one_of:
+          - 'yes'
+      - key: catalog_conditionnel_passe_p_je
+        label: Conditionnel passé · je
+        axes:
+          form: conditionnel_passe
+          person: p_je
+        kind: construction
+        when:
+        - feature: allows_conditionnel_passe
+          one_of:
+          - 'yes'
+        - feature: has_person_p_je
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionnel_passe_p_je
+          one_of:
+          - 'yes'
+      - key: catalog_conditionnel_passe_p_tu
+        label: Conditionnel passé · tu
+        axes:
+          form: conditionnel_passe
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_conditionnel_passe
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionnel_passe_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_conditionnel_passe_p_il
+        label: Conditionnel passé · il/elle
+        axes:
+          form: conditionnel_passe
+          person: p_il
+        kind: construction
+        when:
+        - feature: allows_conditionnel_passe
+          one_of:
+          - 'yes'
+        - feature: has_person_p_il
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionnel_passe_p_il
+          one_of:
+          - 'yes'
+      - key: catalog_conditionnel_passe_p_nous
+        label: Conditionnel passé · nous
+        axes:
+          form: conditionnel_passe
+          person: p_nous
+        kind: construction
+        when:
+        - feature: allows_conditionnel_passe
+          one_of:
+          - 'yes'
+        - feature: has_person_p_nous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionnel_passe_p_nous
+          one_of:
+          - 'yes'
+      - key: catalog_conditionnel_passe_p_vous
+        label: Conditionnel passé · vous
+        axes:
+          form: conditionnel_passe
+          person: p_vous
+        kind: construction
+        when:
+        - feature: allows_conditionnel_passe
+          one_of:
+          - 'yes'
+        - feature: has_person_p_vous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionnel_passe_p_vous
+          one_of:
+          - 'yes'
+      - key: catalog_conditionnel_passe_p_ils
+        label: Conditionnel passé · ils/elles
+        axes:
+          form: conditionnel_passe
+          person: p_ils
+        kind: construction
+        when:
+        - feature: allows_conditionnel_passe
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ils
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionnel_passe_p_ils
+          one_of:
+          - 'yes'
+      - key: catalog_subjonctif_passe_p_je
+        label: Subjonctif passé · je
+        axes:
+          form: subjonctif_passe
+          person: p_je
+        kind: construction
+        when:
+        - feature: allows_subjonctif_passe
+          one_of:
+          - 'yes'
+        - feature: has_person_p_je
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjonctif_passe_p_je
+          one_of:
+          - 'yes'
+      - key: catalog_subjonctif_passe_p_tu
+        label: Subjonctif passé · tu
+        axes:
+          form: subjonctif_passe
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_subjonctif_passe
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjonctif_passe_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_subjonctif_passe_p_il
+        label: Subjonctif passé · il/elle
+        axes:
+          form: subjonctif_passe
+          person: p_il
+        kind: construction
+        when:
+        - feature: allows_subjonctif_passe
+          one_of:
+          - 'yes'
+        - feature: has_person_p_il
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjonctif_passe_p_il
+          one_of:
+          - 'yes'
+      - key: catalog_subjonctif_passe_p_nous
+        label: Subjonctif passé · nous
+        axes:
+          form: subjonctif_passe
+          person: p_nous
+        kind: construction
+        when:
+        - feature: allows_subjonctif_passe
+          one_of:
+          - 'yes'
+        - feature: has_person_p_nous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjonctif_passe_p_nous
+          one_of:
+          - 'yes'
+      - key: catalog_subjonctif_passe_p_vous
+        label: Subjonctif passé · vous
+        axes:
+          form: subjonctif_passe
+          person: p_vous
+        kind: construction
+        when:
+        - feature: allows_subjonctif_passe
+          one_of:
+          - 'yes'
+        - feature: has_person_p_vous
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjonctif_passe_p_vous
+          one_of:
+          - 'yes'
+      - key: catalog_subjonctif_passe_p_ils
+        label: Subjonctif passé · ils/elles
+        axes:
+          form: subjonctif_passe
+          person: p_ils
+        kind: construction
+        when:
+        - feature: allows_subjonctif_passe
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ils
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjonctif_passe_p_ils
+          one_of:
+          - 'yes'
+      - key: catalog_participe_present
+        label: Participe présent
+        axes:
+          form: participe_present
+        kind: synthetic
+        when:
+        - feature: allows_participe_present
+          one_of:
+          - 'yes'
+    noun:
+      state: conditional
+      axes:
+        case:
+          label: Cas
+          values:
+            nom: Nominatif
+        number:
+          label: Nombre
+          values:
+            singular: Singulier
+            plural: Pluriel
+      features:
+        paradigm:
+          label: Classe de flexion
+          values:
+            inflecting: Variable
+            invariant: Invariable
+        gender:
+          label: Genre
+          values:
+            masc: Masculin
+            fem: Féminin
+        number_class:
+          label: Classe de nombre
+          values:
+            singular_plural: Singulier et pluriel
+            singular_only: Singulier seulement
+            plural_only: Pluriel seulement
+      slots:
+      - key: nominative_singular
+        label: Nominatif · Singulier
+        axes:
+          case: nom
+          number: singular
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+      - key: nominative_plural
+        label: Nominatif · Pluriel
+        axes:
+          case: nom
+          number: plural
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+    adj:
+      state: conditional
+      axes:
+        degree:
+          label: Degré
+          values:
+            positive: Positif
+            comparative: Comparatif
+            superlative: Superlatif
+        number:
+          label: Nombre
+          values:
+            singular: Singulier
+            plural: Pluriel
+        gender:
+          label: Genre
+          values:
+            masc: Masculin
+            fem: Féminin
+        agreement:
+          label: Genre
+          values:
+            sg_masc: singulier masculin
+            sg_fem: singulier féminin
+            pl_masc: pluriel masculin
+            pl_fem: pluriel féminin
+        context:
+          label: Forme devant voyelle
+          values:
+            before_vowel: Forme devant voyelle
+      features:
+        paradigm:
+          label: Classe de flexion
+          values:
+            inflecting: Variable
+            invariant: Invariable
+        gradation:
+          label: Gradabilité
+          values:
+            regular: Régulier
+            irregular: Irrégulier
+            non_gradable: Non gradable
+        comparison_style:
+          label: Type de degré
+          values:
+            synthetic: Synthétique
+            analytic: Analytique
+            both: Les deux
+            none: Non gradable
+        has_agreement_sg_masc:
+          label: Forme lexicale · singulier masculin
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_agreement_sg_fem:
+          label: Forme lexicale · singulier féminin
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_agreement_pl_masc:
+          label: Forme lexicale · pluriel masculin
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_agreement_pl_fem:
+          label: Forme lexicale · pluriel féminin
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_before_vowel:
+          label: Forme lexicale · Forme devant voyelle
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+      slots:
+      - key: positive
+        label: Positif
+        axes:
+          degree: positive
+        kind: synthetic
+        when: []
+      - key: agreement_sg_masc
+        label: singulier masculin
+        axes:
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem
+        label: singulier féminin
+        axes:
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc
+        label: pluriel masculin
+        axes:
+          agreement: pl_masc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem
+        label: pluriel féminin
+        axes:
+          agreement: pl_fem
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'
+      - key: comparative_synthetic
+        label: Comparatif · Synthétique
+        axes:
+          degree: comparative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: comparative_analytic
+        label: Comparatif · Analytique
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_synthetic
+        label: Superlatif · Synthétique
+        axes:
+          degree: superlative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: superlative_analytic
+        label: Superlatif · Analytique
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: before_vowel
+        label: Forme devant voyelle
+        axes:
+          context: before_vowel
+        kind: synthetic
+        when:
+        - feature: has_before_vowel
+          one_of:
+          - 'yes'
+    adv:
+      state: conditional
+      axes:
+        degree:
+          label: Degré
+          values:
+            positive: Positif
+            comparative: Comparatif
+            superlative: Superlatif
+      features:
+        gradation:
+          label: Gradabilité
+          values:
+            regular: Régulier
+            irregular: Irrégulier
+            non_gradable: Non gradable
+        comparison_style:
+          label: Type de degré
+          values:
+            synthetic: Synthétique
+            analytic: Analytique
+            both: Les deux
+            none: Non gradable
+      slots:
+      - key: positive
+        label: Positif
+        axes:
+          degree: positive
+        kind: synthetic
+        when: []
+      - key: comparative_synthetic
+        label: Comparatif · Synthétique
+        axes:
+          degree: comparative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: comparative_analytic
+        label: Comparatif · Analytique
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_synthetic
+        label: Superlatif · Synthétique
+        axes:
+          degree: superlative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: superlative_analytic
+        label: Superlatif · Analytique
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    pron:
+      state: conditional
+      axes:
+        function:
+          label: Fonction
+          values:
+            subject: Sujet
+            object: Objet
+            possessive: Possessif
+        number:
+          label: Nombre
+          values:
+            singular: Singulier
+            plural: Pluriel
+        stress:
+          label: Forme clitique
+          values:
+            clitic: Forme clitique
+            stressed: Forme tonique
+        clitic_function:
+          label: Objet direct clitique
+          values:
+            direct: Objet direct clitique
+            indirect: Objet indirect clitique
+            reflexive: Réfléchi clitique
+      features:
+        lexical_class:
+          label: Classe lexicale
+          values:
+            personal: Personnel
+            demonstrative: Démonstratif
+            interrogative: Interrogatif
+            relative: Relatif
+            possessive: Possessif
+            reflexive: Réfléchi
+            invariant: Invariable
+        has_function_subject:
+          label: Forme lexicale · Sujet
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_function_object:
+          label: Forme lexicale · Objet
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_function_possessive:
+          label: Forme lexicale · Possessif
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_number_singular:
+          label: Forme lexicale · Singulier
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_number_plural:
+          label: Forme lexicale · Pluriel
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_stress_clitic:
+          label: Forme lexicale · Forme clitique
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_stress_stressed:
+          label: Forme lexicale · Forme tonique
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_clitic_direct:
+          label: Forme lexicale · Objet direct clitique
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_clitic_indirect:
+          label: Forme lexicale · Objet indirect clitique
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_clitic_reflexive:
+          label: Forme lexicale · Réfléchi clitique
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+      slots:
+      - key: function_subject
+        label: Sujet
+        axes:
+          function: subject
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - possessive
+          - reflexive
+          - demonstrative
+          - interrogative
+          - relative
+          - invariant
+        - feature: has_function_subject
+          one_of:
+          - 'yes'
+      - key: function_object
+        label: Objet
+        axes:
+          function: object
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: &id001
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+          - invariant
+        - feature: has_function_object
+          one_of:
+          - 'yes'
+      - key: function_possessive
+        label: Possessif
+        axes:
+          function: possessive
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_function_possessive
+          one_of:
+          - 'yes'
+      - key: number_singular
+        label: Singulier
+        axes:
+          number: singular
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_number_singular
+          one_of:
+          - 'yes'
+      - key: number_plural
+        label: Pluriel
+        axes:
+          number: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_number_plural
+          one_of:
+          - 'yes'
+      - key: stress_clitic
+        label: Forme clitique
+        axes:
+          stress: clitic
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - reflexive
+        - feature: has_stress_clitic
+          one_of:
+          - 'yes'
+      - key: stress_stressed
+        label: Forme tonique
+        axes:
+          stress: stressed
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - reflexive
+        - feature: has_stress_stressed
+          one_of:
+          - 'yes'
+      - key: clitic_direct
+        label: Objet direct clitique
+        axes:
+          clitic_function: direct
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - reflexive
+        - feature: has_clitic_direct
+          one_of:
+          - 'yes'
+      - key: clitic_indirect
+        label: Objet indirect clitique
+        axes:
+          clitic_function: indirect
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - reflexive
+        - feature: has_clitic_indirect
+          one_of:
+          - 'yes'
+      - key: clitic_reflexive
+        label: Réfléchi clitique
+        axes:
+          clitic_function: reflexive
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - reflexive
+        - feature: has_clitic_reflexive
+          one_of:
+          - 'yes'
+    det:
+      state: conditional
+      axes:
+        form:
+          label: Forme
+          values:
+            base: Forme de base
+            plural: Pluriel
+            elided: Élision
+        agreement:
+          label: Genre
+          values: &id002
+            sg_masc: singulier masculin
+            sg_fem: singulier féminin
+            pl_masc: pluriel masculin
+            pl_fem: pluriel féminin
+        context:
+          label: Forme lexicale
+          values:
+            before_vowel: Devant voyelle
+            before_consonant: Devant consonne
+      features:
+        lexical_class:
+          label: Classe lexicale
+          values:
+            personal: Personnel
+            demonstrative: Démonstratif
+            interrogative: Interrogatif
+            relative: Relatif
+            possessive: Possessif
+            reflexive: Réfléchi
+            invariant: Invariable
+            article_definite: Article défini
+            article_indefinite: Article indéfini
+        has_form_base:
+          label: Forme lexicale · Forme de base
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_form_plural:
+          label: Forme lexicale · Pluriel
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_form_elided:
+          label: Forme lexicale · Élision
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_agreement_sg_masc:
+          label: Forme lexicale · singulier masculin
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_agreement_sg_fem:
+          label: Forme lexicale · singulier féminin
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_agreement_pl_masc:
+          label: Forme lexicale · pluriel masculin
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_agreement_pl_fem:
+          label: Forme lexicale · pluriel féminin
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_article_before_vowel:
+          label: Forme lexicale · Devant voyelle
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_article_before_consonant:
+          label: Forme lexicale · Devant consonne
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+      slots:
+      - key: form_base
+        label: Forme de base
+        axes:
+          form: base
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+          - article_definite
+          - article_indefinite
+        - feature: has_form_base
+          one_of:
+          - 'yes'
+      - key: form_plural
+        label: Pluriel
+        axes:
+          form: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+          - article_definite
+          - article_indefinite
+        - feature: has_form_plural
+          one_of:
+          - 'yes'
+      - key: form_elided
+        label: Élision
+        axes:
+          form: elided
+        kind: construction
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+          - article_definite
+          - article_indefinite
+        - feature: has_form_elided
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc
+        label: singulier masculin
+        axes:
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem
+        label: singulier féminin
+        axes:
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc
+        label: pluriel masculin
+        axes:
+          agreement: pl_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem
+        label: pluriel féminin
+        axes:
+          agreement: pl_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'
+      - key: article_before_vowel
+        label: Devant voyelle
+        axes:
+          context: before_vowel
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - article_definite
+          - article_indefinite
+        - feature: has_article_before_vowel
+          one_of:
+          - 'yes'
+      - key: article_before_consonant
+        label: Devant consonne
+        axes:
+          context: before_consonant
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - article_definite
+          - article_indefinite
+        - feature: has_article_before_consonant
+          one_of:
+          - 'yes'
+    num:
+      state: conditional
+      axes:
+        function:
+          label: Fonction
+          values:
+            cardinal: Cardinal
+            ordinal: Ordinal
+        agreement:
+          label: Forme lexicale
+          values: *id002
+      features:
+        lexical_class:
+          label: Classe lexicale
+          values:
+            personal: Personnel
+            demonstrative: Démonstratif
+            interrogative: Interrogatif
+            relative: Relatif
+            possessive: Possessif
+            reflexive: Réfléchi
+            invariant: Invariable
+        number_type:
+          label: Type de numéral
+          values:
+            cardinal: Cardinal
+            ordinal: Ordinal
+        has_cardinal:
+          label: Forme lexicale · Cardinal
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_ordinal:
+          label: Forme lexicale · Ordinal
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_agreement_sg_masc:
+          label: Forme lexicale · singulier masculin
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_agreement_sg_fem:
+          label: Forme lexicale · singulier féminin
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_agreement_pl_masc:
+          label: Forme lexicale · pluriel masculin
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+        has_agreement_pl_fem:
+          label: Forme lexicale · pluriel féminin
+          values:
+            'yes': Forme existante
+            'no': Forme inexistante
+      slots:
+      - key: cardinal
+        label: Cardinal
+        axes:
+          function: cardinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+        - feature: has_cardinal
+          one_of:
+          - 'yes'
+      - key: ordinal
+        label: Ordinal
+        axes:
+          function: ordinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - ordinal
+        - feature: has_ordinal
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc
+        label: singulier masculin
+        axes:
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem
+        label: singulier féminin
+        axes:
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc
+        label: pluriel masculin
+        axes:
+          agreement: pl_masc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem
+        label: pluriel féminin
+        axes:
+          agreement: pl_fem
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'

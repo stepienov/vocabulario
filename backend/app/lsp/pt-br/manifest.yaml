@@ -201,3 +201,3197 @@ ui_labels:
     imperativo: 祈使
     gerundio: 动名词
     participio: 分词
+
+inflection_grids:
+  version: 1
+  categories:
+    verb:
+      state: conditional
+      axes:
+        form:
+          label: Forma
+          values:
+            present_1sg: Presente
+            present_3sg: Presente
+            past_1sg: Passado
+            future_1sg: Futuro
+            imperative_2sg: Imperativo
+            infinitive_personal: Infinitivo
+            infinitive: Infinitivo
+            gerund: Gerúndio
+            participle: Particípio
+            subjunctive: Subjuntivo
+            presente: Presente
+            preterito_perfeito: Pretérito perfeito
+            preterito_imperfeito: Pretérito imperfeito
+            futuro: Futuro
+            condicional: Condicional
+            subjuntivo_presente: Subjuntivo presente
+            imperativo: Imperativo
+            gerundio: Gerúndio
+            participio: Particípio
+            infinitivo_pessoal: Infinitivo pessoal
+            infinitivo: Infinitivo
+            mais_que_perfeito: Pretérito mais-que-perfeito
+            subjuntivo_imperfeito: Subjuntivo imperfeito
+            subjuntivo_futuro: Subjuntivo futuro
+            perfeito_composto: Pretérito perfeito composto
+            mais_que_perfeito_composto: Mais-que-perfeito composto
+            futuro_composto: Futuro composto
+            condicional_composto: Condicional composto
+        person:
+          label: Pessoa
+          values:
+            p_eu: eu
+            p_tu: tu/você
+            p_ele: ele/ela
+            p_nos: nós
+            p_vos: vós
+            p_eles: eles/elas
+            p_voce: você
+            p_voces: vocês
+      features:
+        paradigm:
+          label: Classe de flexão
+          values:
+            inflecting: Flexionável
+            invariant: Invariável
+        regional_variant:
+          label: Variante regional
+          values:
+            pt_br: Brasileira
+            pt_pt: Europeia
+        allows_presente:
+          label: Presente
+          values:
+            'yes': Presente
+            'no': Presente ∅
+        allows_preterito_perfeito:
+          label: Pretérito perfeito
+          values:
+            'yes': Pretérito perfeito
+            'no': Pretérito perfeito ∅
+        allows_preterito_imperfeito:
+          label: Pretérito imperfeito
+          values:
+            'yes': Pretérito imperfeito
+            'no': Pretérito imperfeito ∅
+        allows_futuro:
+          label: Futuro
+          values:
+            'yes': Futuro
+            'no': Futuro ∅
+        allows_condicional:
+          label: Condicional
+          values:
+            'yes': Condicional
+            'no': Condicional ∅
+        allows_subjuntivo_presente:
+          label: Subjuntivo presente
+          values:
+            'yes': Subjuntivo presente
+            'no': Subjuntivo presente ∅
+        allows_imperativo:
+          label: Imperativo
+          values:
+            'yes': Imperativo
+            'no': Imperativo ∅
+        allows_gerundio:
+          label: Gerúndio
+          values:
+            'yes': Gerúndio
+            'no': Gerúndio ∅
+        allows_participio:
+          label: Particípio
+          values:
+            'yes': Particípio
+            'no': Particípio ∅
+        allows_infinitivo_pessoal:
+          label: Infinitivo pessoal
+          values:
+            'yes': Infinitivo pessoal
+            'no': Infinitivo pessoal ∅
+        allows_infinitivo:
+          label: Infinitivo
+          values:
+            'yes': Infinitivo
+            'no': Infinitivo ∅
+        allows_mais_que_perfeito:
+          label: Pretérito mais-que-perfeito
+          values:
+            'yes': Pretérito mais-que-perfeito
+            'no': Pretérito mais-que-perfeito ∅
+        allows_subjuntivo_imperfeito:
+          label: Subjuntivo imperfeito
+          values:
+            'yes': Subjuntivo imperfeito
+            'no': Subjuntivo imperfeito ∅
+        allows_subjuntivo_futuro:
+          label: Subjuntivo futuro
+          values:
+            'yes': Subjuntivo futuro
+            'no': Subjuntivo futuro ∅
+        allows_perfeito_composto:
+          label: Pretérito perfeito composto
+          values:
+            'yes': Pretérito perfeito composto
+            'no': Pretérito perfeito composto ∅
+        allows_mais_que_perfeito_composto:
+          label: Mais-que-perfeito composto
+          values:
+            'yes': Mais-que-perfeito composto
+            'no': Mais-que-perfeito composto ∅
+        allows_futuro_composto:
+          label: Futuro composto
+          values:
+            'yes': Futuro composto
+            'no': Futuro composto ∅
+        allows_condicional_composto:
+          label: Condicional composto
+          values:
+            'yes': Condicional composto
+            'no': Condicional composto ∅
+        has_person_p_eu:
+          label: Forma lexical · eu
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_person_p_tu:
+          label: Forma lexical · tu/você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_person_p_ele:
+          label: Forma lexical · ele/ela
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_person_p_nos:
+          label: Forma lexical · nós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_person_p_vos:
+          label: Forma lexical · vós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_person_p_eles:
+          label: Forma lexical · eles/elas
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_person_p_voce:
+          label: Forma lexical · você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_person_p_voces:
+          label: Forma lexical · vocês
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_presente_p_eu:
+          label: Forma lexical · Presente · eu
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_presente_p_tu:
+          label: Forma lexical · Presente · tu/você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_presente_p_ele:
+          label: Forma lexical · Presente · ele/ela
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_presente_p_nos:
+          label: Forma lexical · Presente · nós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_presente_p_vos:
+          label: Forma lexical · Presente · vós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_presente_p_eles:
+          label: Forma lexical · Presente · eles/elas
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_preterito_perfeito_p_eu:
+          label: Forma lexical · Pretérito perfeito · eu
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_preterito_perfeito_p_tu:
+          label: Forma lexical · Pretérito perfeito · tu/você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_preterito_perfeito_p_ele:
+          label: Forma lexical · Pretérito perfeito · ele/ela
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_preterito_perfeito_p_nos:
+          label: Forma lexical · Pretérito perfeito · nós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_preterito_perfeito_p_vos:
+          label: Forma lexical · Pretérito perfeito · vós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_preterito_perfeito_p_eles:
+          label: Forma lexical · Pretérito perfeito · eles/elas
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_preterito_imperfeito_p_eu:
+          label: Forma lexical · Pretérito imperfeito · eu
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_preterito_imperfeito_p_tu:
+          label: Forma lexical · Pretérito imperfeito · tu/você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_preterito_imperfeito_p_ele:
+          label: Forma lexical · Pretérito imperfeito · ele/ela
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_preterito_imperfeito_p_nos:
+          label: Forma lexical · Pretérito imperfeito · nós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_preterito_imperfeito_p_vos:
+          label: Forma lexical · Pretérito imperfeito · vós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_preterito_imperfeito_p_eles:
+          label: Forma lexical · Pretérito imperfeito · eles/elas
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_futuro_p_eu:
+          label: Forma lexical · Futuro · eu
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_futuro_p_tu:
+          label: Forma lexical · Futuro · tu/você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_futuro_p_ele:
+          label: Forma lexical · Futuro · ele/ela
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_futuro_p_nos:
+          label: Forma lexical · Futuro · nós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_futuro_p_vos:
+          label: Forma lexical · Futuro · vós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_futuro_p_eles:
+          label: Forma lexical · Futuro · eles/elas
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_condicional_p_eu:
+          label: Forma lexical · Condicional · eu
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_condicional_p_tu:
+          label: Forma lexical · Condicional · tu/você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_condicional_p_ele:
+          label: Forma lexical · Condicional · ele/ela
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_condicional_p_nos:
+          label: Forma lexical · Condicional · nós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_condicional_p_vos:
+          label: Forma lexical · Condicional · vós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_condicional_p_eles:
+          label: Forma lexical · Condicional · eles/elas
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_presente_p_eu:
+          label: Forma lexical · Subjuntivo presente · eu
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_presente_p_tu:
+          label: Forma lexical · Subjuntivo presente · tu/você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_presente_p_ele:
+          label: Forma lexical · Subjuntivo presente · ele/ela
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_presente_p_nos:
+          label: Forma lexical · Subjuntivo presente · nós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_presente_p_vos:
+          label: Forma lexical · Subjuntivo presente · vós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_presente_p_eles:
+          label: Forma lexical · Subjuntivo presente · eles/elas
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_imperativo_p_tu:
+          label: Forma lexical · Imperativo · tu
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_imperativo_p_voce:
+          label: Forma lexical · Imperativo · você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_imperativo_p_nos:
+          label: Forma lexical · Imperativo · nós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_imperativo_p_vos:
+          label: Forma lexical · Imperativo · vós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_imperativo_p_voces:
+          label: Forma lexical · Imperativo · vocês
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_infinitivo_pessoal_p_eu:
+          label: Forma lexical · Infinitivo pessoal · eu
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_infinitivo_pessoal_p_tu:
+          label: Forma lexical · Infinitivo pessoal · tu/você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_infinitivo_pessoal_p_ele:
+          label: Forma lexical · Infinitivo pessoal · ele/ela
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_infinitivo_pessoal_p_nos:
+          label: Forma lexical · Infinitivo pessoal · nós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_infinitivo_pessoal_p_vos:
+          label: Forma lexical · Infinitivo pessoal · vós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_infinitivo_pessoal_p_eles:
+          label: Forma lexical · Infinitivo pessoal · eles/elas
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_mais_que_perfeito_p_eu:
+          label: Forma lexical · Pretérito mais-que-perfeito · eu
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_mais_que_perfeito_p_tu:
+          label: Forma lexical · Pretérito mais-que-perfeito · tu/você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_mais_que_perfeito_p_ele:
+          label: Forma lexical · Pretérito mais-que-perfeito · ele/ela
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_mais_que_perfeito_p_nos:
+          label: Forma lexical · Pretérito mais-que-perfeito · nós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_mais_que_perfeito_p_vos:
+          label: Forma lexical · Pretérito mais-que-perfeito · vós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_mais_que_perfeito_p_eles:
+          label: Forma lexical · Pretérito mais-que-perfeito · eles/elas
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_imperfeito_p_eu:
+          label: Forma lexical · Subjuntivo imperfeito · eu
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_imperfeito_p_tu:
+          label: Forma lexical · Subjuntivo imperfeito · tu/você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_imperfeito_p_ele:
+          label: Forma lexical · Subjuntivo imperfeito · ele/ela
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_imperfeito_p_nos:
+          label: Forma lexical · Subjuntivo imperfeito · nós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_imperfeito_p_vos:
+          label: Forma lexical · Subjuntivo imperfeito · vós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_imperfeito_p_eles:
+          label: Forma lexical · Subjuntivo imperfeito · eles/elas
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_futuro_p_eu:
+          label: Forma lexical · Subjuntivo futuro · eu
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_futuro_p_tu:
+          label: Forma lexical · Subjuntivo futuro · tu/você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_futuro_p_ele:
+          label: Forma lexical · Subjuntivo futuro · ele/ela
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_futuro_p_nos:
+          label: Forma lexical · Subjuntivo futuro · nós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_futuro_p_vos:
+          label: Forma lexical · Subjuntivo futuro · vós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_subjuntivo_futuro_p_eles:
+          label: Forma lexical · Subjuntivo futuro · eles/elas
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_perfeito_composto_p_eu:
+          label: Forma lexical · Pretérito perfeito composto · eu
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_perfeito_composto_p_tu:
+          label: Forma lexical · Pretérito perfeito composto · tu/você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_perfeito_composto_p_ele:
+          label: Forma lexical · Pretérito perfeito composto · ele/ela
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_perfeito_composto_p_nos:
+          label: Forma lexical · Pretérito perfeito composto · nós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_perfeito_composto_p_vos:
+          label: Forma lexical · Pretérito perfeito composto · vós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_perfeito_composto_p_eles:
+          label: Forma lexical · Pretérito perfeito composto · eles/elas
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_mais_que_perfeito_composto_p_eu:
+          label: Forma lexical · Mais-que-perfeito composto · eu
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_mais_que_perfeito_composto_p_tu:
+          label: Forma lexical · Mais-que-perfeito composto · tu/você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_mais_que_perfeito_composto_p_ele:
+          label: Forma lexical · Mais-que-perfeito composto · ele/ela
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_mais_que_perfeito_composto_p_nos:
+          label: Forma lexical · Mais-que-perfeito composto · nós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_mais_que_perfeito_composto_p_vos:
+          label: Forma lexical · Mais-que-perfeito composto · vós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_mais_que_perfeito_composto_p_eles:
+          label: Forma lexical · Mais-que-perfeito composto · eles/elas
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_futuro_composto_p_eu:
+          label: Forma lexical · Futuro composto · eu
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_futuro_composto_p_tu:
+          label: Forma lexical · Futuro composto · tu/você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_futuro_composto_p_ele:
+          label: Forma lexical · Futuro composto · ele/ela
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_futuro_composto_p_nos:
+          label: Forma lexical · Futuro composto · nós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_futuro_composto_p_vos:
+          label: Forma lexical · Futuro composto · vós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_futuro_composto_p_eles:
+          label: Forma lexical · Futuro composto · eles/elas
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_condicional_composto_p_eu:
+          label: Forma lexical · Condicional composto · eu
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_condicional_composto_p_tu:
+          label: Forma lexical · Condicional composto · tu/você
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_condicional_composto_p_ele:
+          label: Forma lexical · Condicional composto · ele/ela
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_condicional_composto_p_nos:
+          label: Forma lexical · Condicional composto · nós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_condicional_composto_p_vos:
+          label: Forma lexical · Condicional composto · vós
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_cell_catalog_condicional_composto_p_eles:
+          label: Forma lexical · Condicional composto · eles/elas
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+      slots:
+      - key: catalog_presente_p_eu
+        label: Presente · eu
+        axes:
+          form: presente
+          person: p_eu
+        kind: synthetic
+        when:
+        - feature: allows_presente
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_presente_p_eu
+          one_of:
+          - 'yes'
+      - key: catalog_presente_p_tu
+        label: Presente · tu/você
+        axes:
+          form: presente
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_presente
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_presente_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_presente_p_ele
+        label: Presente · ele/ela
+        axes:
+          form: presente
+          person: p_ele
+        kind: synthetic
+        when:
+        - feature: allows_presente
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_ele
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_presente_p_ele
+          one_of:
+          - 'yes'
+      - key: catalog_presente_p_nos
+        label: Presente · nós
+        axes:
+          form: presente
+          person: p_nos
+        kind: synthetic
+        when:
+        - feature: allows_presente
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_nos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_presente_p_nos
+          one_of:
+          - 'yes'
+      - key: catalog_presente_p_vos
+        label: Presente · vós
+        axes:
+          form: presente
+          person: p_vos
+        kind: synthetic
+        when:
+        - feature: allows_presente
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_vos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_presente_p_vos
+          one_of:
+          - 'yes'
+      - key: catalog_presente_p_eles
+        label: Presente · eles/elas
+        axes:
+          form: presente
+          person: p_eles
+        kind: synthetic
+        when:
+        - feature: allows_presente
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eles
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_presente_p_eles
+          one_of:
+          - 'yes'
+      - key: catalog_preterito_perfeito_p_eu
+        label: Pretérito perfeito · eu
+        axes:
+          form: preterito_perfeito
+          person: p_eu
+        kind: synthetic
+        when:
+        - feature: allows_preterito_perfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_preterito_perfeito_p_eu
+          one_of:
+          - 'yes'
+      - key: catalog_preterito_perfeito_p_tu
+        label: Pretérito perfeito · tu/você
+        axes:
+          form: preterito_perfeito
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_preterito_perfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_preterito_perfeito_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_preterito_perfeito_p_ele
+        label: Pretérito perfeito · ele/ela
+        axes:
+          form: preterito_perfeito
+          person: p_ele
+        kind: synthetic
+        when:
+        - feature: allows_preterito_perfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_ele
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_preterito_perfeito_p_ele
+          one_of:
+          - 'yes'
+      - key: catalog_preterito_perfeito_p_nos
+        label: Pretérito perfeito · nós
+        axes:
+          form: preterito_perfeito
+          person: p_nos
+        kind: synthetic
+        when:
+        - feature: allows_preterito_perfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_nos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_preterito_perfeito_p_nos
+          one_of:
+          - 'yes'
+      - key: catalog_preterito_perfeito_p_vos
+        label: Pretérito perfeito · vós
+        axes:
+          form: preterito_perfeito
+          person: p_vos
+        kind: synthetic
+        when:
+        - feature: allows_preterito_perfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_vos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_preterito_perfeito_p_vos
+          one_of:
+          - 'yes'
+      - key: catalog_preterito_perfeito_p_eles
+        label: Pretérito perfeito · eles/elas
+        axes:
+          form: preterito_perfeito
+          person: p_eles
+        kind: synthetic
+        when:
+        - feature: allows_preterito_perfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eles
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_preterito_perfeito_p_eles
+          one_of:
+          - 'yes'
+      - key: catalog_preterito_imperfeito_p_eu
+        label: Pretérito imperfeito · eu
+        axes:
+          form: preterito_imperfeito
+          person: p_eu
+        kind: synthetic
+        when:
+        - feature: allows_preterito_imperfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_preterito_imperfeito_p_eu
+          one_of:
+          - 'yes'
+      - key: catalog_preterito_imperfeito_p_tu
+        label: Pretérito imperfeito · tu/você
+        axes:
+          form: preterito_imperfeito
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_preterito_imperfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_preterito_imperfeito_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_preterito_imperfeito_p_ele
+        label: Pretérito imperfeito · ele/ela
+        axes:
+          form: preterito_imperfeito
+          person: p_ele
+        kind: synthetic
+        when:
+        - feature: allows_preterito_imperfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_ele
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_preterito_imperfeito_p_ele
+          one_of:
+          - 'yes'
+      - key: catalog_preterito_imperfeito_p_nos
+        label: Pretérito imperfeito · nós
+        axes:
+          form: preterito_imperfeito
+          person: p_nos
+        kind: synthetic
+        when:
+        - feature: allows_preterito_imperfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_nos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_preterito_imperfeito_p_nos
+          one_of:
+          - 'yes'
+      - key: catalog_preterito_imperfeito_p_vos
+        label: Pretérito imperfeito · vós
+        axes:
+          form: preterito_imperfeito
+          person: p_vos
+        kind: synthetic
+        when:
+        - feature: allows_preterito_imperfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_vos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_preterito_imperfeito_p_vos
+          one_of:
+          - 'yes'
+      - key: catalog_preterito_imperfeito_p_eles
+        label: Pretérito imperfeito · eles/elas
+        axes:
+          form: preterito_imperfeito
+          person: p_eles
+        kind: synthetic
+        when:
+        - feature: allows_preterito_imperfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eles
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_preterito_imperfeito_p_eles
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_p_eu
+        label: Futuro · eu
+        axes:
+          form: futuro
+          person: p_eu
+        kind: synthetic
+        when:
+        - feature: allows_futuro
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_p_eu
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_p_tu
+        label: Futuro · tu/você
+        axes:
+          form: futuro
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_futuro
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_p_ele
+        label: Futuro · ele/ela
+        axes:
+          form: futuro
+          person: p_ele
+        kind: synthetic
+        when:
+        - feature: allows_futuro
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_ele
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_p_ele
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_p_nos
+        label: Futuro · nós
+        axes:
+          form: futuro
+          person: p_nos
+        kind: synthetic
+        when:
+        - feature: allows_futuro
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_nos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_p_nos
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_p_vos
+        label: Futuro · vós
+        axes:
+          form: futuro
+          person: p_vos
+        kind: synthetic
+        when:
+        - feature: allows_futuro
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_vos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_p_vos
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_p_eles
+        label: Futuro · eles/elas
+        axes:
+          form: futuro
+          person: p_eles
+        kind: synthetic
+        when:
+        - feature: allows_futuro
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eles
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_p_eles
+          one_of:
+          - 'yes'
+      - key: catalog_condicional_p_eu
+        label: Condicional · eu
+        axes:
+          form: condicional
+          person: p_eu
+        kind: synthetic
+        when:
+        - feature: allows_condicional
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condicional_p_eu
+          one_of:
+          - 'yes'
+      - key: catalog_condicional_p_tu
+        label: Condicional · tu/você
+        axes:
+          form: condicional
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_condicional
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condicional_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_condicional_p_ele
+        label: Condicional · ele/ela
+        axes:
+          form: condicional
+          person: p_ele
+        kind: synthetic
+        when:
+        - feature: allows_condicional
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_ele
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condicional_p_ele
+          one_of:
+          - 'yes'
+      - key: catalog_condicional_p_nos
+        label: Condicional · nós
+        axes:
+          form: condicional
+          person: p_nos
+        kind: synthetic
+        when:
+        - feature: allows_condicional
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_nos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condicional_p_nos
+          one_of:
+          - 'yes'
+      - key: catalog_condicional_p_vos
+        label: Condicional · vós
+        axes:
+          form: condicional
+          person: p_vos
+        kind: synthetic
+        when:
+        - feature: allows_condicional
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_vos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condicional_p_vos
+          one_of:
+          - 'yes'
+      - key: catalog_condicional_p_eles
+        label: Condicional · eles/elas
+        axes:
+          form: condicional
+          person: p_eles
+        kind: synthetic
+        when:
+        - feature: allows_condicional
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eles
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condicional_p_eles
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_presente_p_eu
+        label: Subjuntivo presente · eu
+        axes:
+          form: subjuntivo_presente
+          person: p_eu
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_presente
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_presente_p_eu
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_presente_p_tu
+        label: Subjuntivo presente · tu/você
+        axes:
+          form: subjuntivo_presente
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_presente
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_presente_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_presente_p_ele
+        label: Subjuntivo presente · ele/ela
+        axes:
+          form: subjuntivo_presente
+          person: p_ele
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_presente
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_ele
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_presente_p_ele
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_presente_p_nos
+        label: Subjuntivo presente · nós
+        axes:
+          form: subjuntivo_presente
+          person: p_nos
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_presente
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_nos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_presente_p_nos
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_presente_p_vos
+        label: Subjuntivo presente · vós
+        axes:
+          form: subjuntivo_presente
+          person: p_vos
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_presente
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_vos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_presente_p_vos
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_presente_p_eles
+        label: Subjuntivo presente · eles/elas
+        axes:
+          form: subjuntivo_presente
+          person: p_eles
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_presente
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eles
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_presente_p_eles
+          one_of:
+          - 'yes'
+      - key: catalog_imperativo_p_tu
+        label: Imperativo · tu
+        axes:
+          form: imperativo
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_imperativo
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperativo_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_imperativo_p_voce
+        label: Imperativo · você
+        axes:
+          form: imperativo
+          person: p_voce
+        kind: synthetic
+        when:
+        - feature: allows_imperativo
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_voce
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperativo_p_voce
+          one_of:
+          - 'yes'
+      - key: catalog_imperativo_p_nos
+        label: Imperativo · nós
+        axes:
+          form: imperativo
+          person: p_nos
+        kind: synthetic
+        when:
+        - feature: allows_imperativo
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_nos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperativo_p_nos
+          one_of:
+          - 'yes'
+      - key: catalog_imperativo_p_vos
+        label: Imperativo · vós
+        axes:
+          form: imperativo
+          person: p_vos
+        kind: synthetic
+        when:
+        - feature: allows_imperativo
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_vos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperativo_p_vos
+          one_of:
+          - 'yes'
+      - key: catalog_imperativo_p_voces
+        label: Imperativo · vocês
+        axes:
+          form: imperativo
+          person: p_voces
+        kind: synthetic
+        when:
+        - feature: allows_imperativo
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_voces
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperativo_p_voces
+          one_of:
+          - 'yes'
+      - key: catalog_gerundio
+        label: Gerúndio
+        axes:
+          form: gerundio
+        kind: synthetic
+        when:
+        - feature: allows_gerundio
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+      - key: catalog_participio
+        label: Particípio
+        axes:
+          form: participio
+        kind: synthetic
+        when:
+        - feature: allows_participio
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+      - key: catalog_infinitivo_pessoal_p_eu
+        label: Infinitivo pessoal · eu
+        axes:
+          form: infinitivo_pessoal
+          person: p_eu
+        kind: synthetic
+        when:
+        - feature: allows_infinitivo_pessoal
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_infinitivo_pessoal_p_eu
+          one_of:
+          - 'yes'
+      - key: catalog_infinitivo_pessoal_p_tu
+        label: Infinitivo pessoal · tu/você
+        axes:
+          form: infinitivo_pessoal
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_infinitivo_pessoal
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_infinitivo_pessoal_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_infinitivo_pessoal_p_ele
+        label: Infinitivo pessoal · ele/ela
+        axes:
+          form: infinitivo_pessoal
+          person: p_ele
+        kind: synthetic
+        when:
+        - feature: allows_infinitivo_pessoal
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_ele
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_infinitivo_pessoal_p_ele
+          one_of:
+          - 'yes'
+      - key: catalog_infinitivo_pessoal_p_nos
+        label: Infinitivo pessoal · nós
+        axes:
+          form: infinitivo_pessoal
+          person: p_nos
+        kind: synthetic
+        when:
+        - feature: allows_infinitivo_pessoal
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_nos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_infinitivo_pessoal_p_nos
+          one_of:
+          - 'yes'
+      - key: catalog_infinitivo_pessoal_p_vos
+        label: Infinitivo pessoal · vós
+        axes:
+          form: infinitivo_pessoal
+          person: p_vos
+        kind: synthetic
+        when:
+        - feature: allows_infinitivo_pessoal
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_vos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_infinitivo_pessoal_p_vos
+          one_of:
+          - 'yes'
+      - key: catalog_infinitivo_pessoal_p_eles
+        label: Infinitivo pessoal · eles/elas
+        axes:
+          form: infinitivo_pessoal
+          person: p_eles
+        kind: synthetic
+        when:
+        - feature: allows_infinitivo_pessoal
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eles
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_infinitivo_pessoal_p_eles
+          one_of:
+          - 'yes'
+      - key: catalog_infinitivo
+        label: Infinitivo
+        axes:
+          form: infinitivo
+        kind: synthetic
+        when:
+        - feature: allows_infinitivo
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+      - key: catalog_mais_que_perfeito_p_eu
+        label: Pretérito mais-que-perfeito · eu
+        axes:
+          form: mais_que_perfeito
+          person: p_eu
+        kind: synthetic
+        when:
+        - feature: allows_mais_que_perfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_mais_que_perfeito_p_eu
+          one_of:
+          - 'yes'
+      - key: catalog_mais_que_perfeito_p_tu
+        label: Pretérito mais-que-perfeito · tu/você
+        axes:
+          form: mais_que_perfeito
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_mais_que_perfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_mais_que_perfeito_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_mais_que_perfeito_p_ele
+        label: Pretérito mais-que-perfeito · ele/ela
+        axes:
+          form: mais_que_perfeito
+          person: p_ele
+        kind: synthetic
+        when:
+        - feature: allows_mais_que_perfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_ele
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_mais_que_perfeito_p_ele
+          one_of:
+          - 'yes'
+      - key: catalog_mais_que_perfeito_p_nos
+        label: Pretérito mais-que-perfeito · nós
+        axes:
+          form: mais_que_perfeito
+          person: p_nos
+        kind: synthetic
+        when:
+        - feature: allows_mais_que_perfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_nos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_mais_que_perfeito_p_nos
+          one_of:
+          - 'yes'
+      - key: catalog_mais_que_perfeito_p_vos
+        label: Pretérito mais-que-perfeito · vós
+        axes:
+          form: mais_que_perfeito
+          person: p_vos
+        kind: synthetic
+        when:
+        - feature: allows_mais_que_perfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_vos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_mais_que_perfeito_p_vos
+          one_of:
+          - 'yes'
+      - key: catalog_mais_que_perfeito_p_eles
+        label: Pretérito mais-que-perfeito · eles/elas
+        axes:
+          form: mais_que_perfeito
+          person: p_eles
+        kind: synthetic
+        when:
+        - feature: allows_mais_que_perfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eles
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_mais_que_perfeito_p_eles
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_imperfeito_p_eu
+        label: Subjuntivo imperfeito · eu
+        axes:
+          form: subjuntivo_imperfeito
+          person: p_eu
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_imperfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_imperfeito_p_eu
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_imperfeito_p_tu
+        label: Subjuntivo imperfeito · tu/você
+        axes:
+          form: subjuntivo_imperfeito
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_imperfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_imperfeito_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_imperfeito_p_ele
+        label: Subjuntivo imperfeito · ele/ela
+        axes:
+          form: subjuntivo_imperfeito
+          person: p_ele
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_imperfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_ele
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_imperfeito_p_ele
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_imperfeito_p_nos
+        label: Subjuntivo imperfeito · nós
+        axes:
+          form: subjuntivo_imperfeito
+          person: p_nos
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_imperfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_nos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_imperfeito_p_nos
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_imperfeito_p_vos
+        label: Subjuntivo imperfeito · vós
+        axes:
+          form: subjuntivo_imperfeito
+          person: p_vos
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_imperfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_vos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_imperfeito_p_vos
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_imperfeito_p_eles
+        label: Subjuntivo imperfeito · eles/elas
+        axes:
+          form: subjuntivo_imperfeito
+          person: p_eles
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_imperfeito
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eles
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_imperfeito_p_eles
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_futuro_p_eu
+        label: Subjuntivo futuro · eu
+        axes:
+          form: subjuntivo_futuro
+          person: p_eu
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_futuro
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_futuro_p_eu
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_futuro_p_tu
+        label: Subjuntivo futuro · tu/você
+        axes:
+          form: subjuntivo_futuro
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_futuro
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_futuro_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_futuro_p_ele
+        label: Subjuntivo futuro · ele/ela
+        axes:
+          form: subjuntivo_futuro
+          person: p_ele
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_futuro
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_ele
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_futuro_p_ele
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_futuro_p_nos
+        label: Subjuntivo futuro · nós
+        axes:
+          form: subjuntivo_futuro
+          person: p_nos
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_futuro
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_nos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_futuro_p_nos
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_futuro_p_vos
+        label: Subjuntivo futuro · vós
+        axes:
+          form: subjuntivo_futuro
+          person: p_vos
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_futuro
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_vos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_futuro_p_vos
+          one_of:
+          - 'yes'
+      - key: catalog_subjuntivo_futuro_p_eles
+        label: Subjuntivo futuro · eles/elas
+        axes:
+          form: subjuntivo_futuro
+          person: p_eles
+        kind: synthetic
+        when:
+        - feature: allows_subjuntivo_futuro
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eles
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_subjuntivo_futuro_p_eles
+          one_of:
+          - 'yes'
+      - key: catalog_perfeito_composto_p_eu
+        label: Pretérito perfeito composto · eu
+        axes:
+          form: perfeito_composto
+          person: p_eu
+        kind: construction
+        when:
+        - feature: allows_perfeito_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfeito_composto_p_eu
+          one_of:
+          - 'yes'
+      - key: catalog_perfeito_composto_p_tu
+        label: Pretérito perfeito composto · tu/você
+        axes:
+          form: perfeito_composto
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_perfeito_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfeito_composto_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_perfeito_composto_p_ele
+        label: Pretérito perfeito composto · ele/ela
+        axes:
+          form: perfeito_composto
+          person: p_ele
+        kind: construction
+        when:
+        - feature: allows_perfeito_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_ele
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfeito_composto_p_ele
+          one_of:
+          - 'yes'
+      - key: catalog_perfeito_composto_p_nos
+        label: Pretérito perfeito composto · nós
+        axes:
+          form: perfeito_composto
+          person: p_nos
+        kind: construction
+        when:
+        - feature: allows_perfeito_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_nos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfeito_composto_p_nos
+          one_of:
+          - 'yes'
+      - key: catalog_perfeito_composto_p_vos
+        label: Pretérito perfeito composto · vós
+        axes:
+          form: perfeito_composto
+          person: p_vos
+        kind: construction
+        when:
+        - feature: allows_perfeito_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_vos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfeito_composto_p_vos
+          one_of:
+          - 'yes'
+      - key: catalog_perfeito_composto_p_eles
+        label: Pretérito perfeito composto · eles/elas
+        axes:
+          form: perfeito_composto
+          person: p_eles
+        kind: construction
+        when:
+        - feature: allows_perfeito_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eles
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfeito_composto_p_eles
+          one_of:
+          - 'yes'
+      - key: catalog_mais_que_perfeito_composto_p_eu
+        label: Mais-que-perfeito composto · eu
+        axes:
+          form: mais_que_perfeito_composto
+          person: p_eu
+        kind: construction
+        when:
+        - feature: allows_mais_que_perfeito_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_mais_que_perfeito_composto_p_eu
+          one_of:
+          - 'yes'
+      - key: catalog_mais_que_perfeito_composto_p_tu
+        label: Mais-que-perfeito composto · tu/você
+        axes:
+          form: mais_que_perfeito_composto
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_mais_que_perfeito_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_mais_que_perfeito_composto_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_mais_que_perfeito_composto_p_ele
+        label: Mais-que-perfeito composto · ele/ela
+        axes:
+          form: mais_que_perfeito_composto
+          person: p_ele
+        kind: construction
+        when:
+        - feature: allows_mais_que_perfeito_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_ele
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_mais_que_perfeito_composto_p_ele
+          one_of:
+          - 'yes'
+      - key: catalog_mais_que_perfeito_composto_p_nos
+        label: Mais-que-perfeito composto · nós
+        axes:
+          form: mais_que_perfeito_composto
+          person: p_nos
+        kind: construction
+        when:
+        - feature: allows_mais_que_perfeito_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_nos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_mais_que_perfeito_composto_p_nos
+          one_of:
+          - 'yes'
+      - key: catalog_mais_que_perfeito_composto_p_vos
+        label: Mais-que-perfeito composto · vós
+        axes:
+          form: mais_que_perfeito_composto
+          person: p_vos
+        kind: construction
+        when:
+        - feature: allows_mais_que_perfeito_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_vos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_mais_que_perfeito_composto_p_vos
+          one_of:
+          - 'yes'
+      - key: catalog_mais_que_perfeito_composto_p_eles
+        label: Mais-que-perfeito composto · eles/elas
+        axes:
+          form: mais_que_perfeito_composto
+          person: p_eles
+        kind: construction
+        when:
+        - feature: allows_mais_que_perfeito_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eles
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_mais_que_perfeito_composto_p_eles
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_composto_p_eu
+        label: Futuro composto · eu
+        axes:
+          form: futuro_composto
+          person: p_eu
+        kind: construction
+        when:
+        - feature: allows_futuro_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_composto_p_eu
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_composto_p_tu
+        label: Futuro composto · tu/você
+        axes:
+          form: futuro_composto
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_futuro_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_composto_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_composto_p_ele
+        label: Futuro composto · ele/ela
+        axes:
+          form: futuro_composto
+          person: p_ele
+        kind: construction
+        when:
+        - feature: allows_futuro_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_ele
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_composto_p_ele
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_composto_p_nos
+        label: Futuro composto · nós
+        axes:
+          form: futuro_composto
+          person: p_nos
+        kind: construction
+        when:
+        - feature: allows_futuro_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_nos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_composto_p_nos
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_composto_p_vos
+        label: Futuro composto · vós
+        axes:
+          form: futuro_composto
+          person: p_vos
+        kind: construction
+        when:
+        - feature: allows_futuro_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_vos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_composto_p_vos
+          one_of:
+          - 'yes'
+      - key: catalog_futuro_composto_p_eles
+        label: Futuro composto · eles/elas
+        axes:
+          form: futuro_composto
+          person: p_eles
+        kind: construction
+        when:
+        - feature: allows_futuro_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eles
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_futuro_composto_p_eles
+          one_of:
+          - 'yes'
+      - key: catalog_condicional_composto_p_eu
+        label: Condicional composto · eu
+        axes:
+          form: condicional_composto
+          person: p_eu
+        kind: construction
+        when:
+        - feature: allows_condicional_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condicional_composto_p_eu
+          one_of:
+          - 'yes'
+      - key: catalog_condicional_composto_p_tu
+        label: Condicional composto · tu/você
+        axes:
+          form: condicional_composto
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_condicional_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condicional_composto_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_condicional_composto_p_ele
+        label: Condicional composto · ele/ela
+        axes:
+          form: condicional_composto
+          person: p_ele
+        kind: construction
+        when:
+        - feature: allows_condicional_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_ele
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condicional_composto_p_ele
+          one_of:
+          - 'yes'
+      - key: catalog_condicional_composto_p_nos
+        label: Condicional composto · nós
+        axes:
+          form: condicional_composto
+          person: p_nos
+        kind: construction
+        when:
+        - feature: allows_condicional_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_nos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condicional_composto_p_nos
+          one_of:
+          - 'yes'
+      - key: catalog_condicional_composto_p_vos
+        label: Condicional composto · vós
+        axes:
+          form: condicional_composto
+          person: p_vos
+        kind: construction
+        when:
+        - feature: allows_condicional_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_vos
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condicional_composto_p_vos
+          one_of:
+          - 'yes'
+      - key: catalog_condicional_composto_p_eles
+        label: Condicional composto · eles/elas
+        axes:
+          form: condicional_composto
+          person: p_eles
+        kind: construction
+        when:
+        - feature: allows_condicional_composto
+          one_of:
+          - 'yes'
+        - feature: regional_variant
+          one_of:
+          - pt_br
+        - feature: has_person_p_eles
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_condicional_composto_p_eles
+          one_of:
+          - 'yes'
+    noun:
+      state: conditional
+      axes:
+        case:
+          label: Caso
+          values:
+            nom: Nominativo
+        number:
+          label: Número
+          values:
+            singular: Singular
+            plural: Plural
+      features:
+        paradigm:
+          label: Classe de flexão
+          values:
+            inflecting: Flexionável
+            invariant: Invariável
+        gender:
+          label: Gênero
+          values:
+            masc: Masculino
+            fem: Feminino
+        number_class:
+          label: Classe de número
+          values:
+            singular_plural: Singular e plural
+            singular_only: Só singular
+            plural_only: Só plural
+      slots:
+      - key: nominative_singular
+        label: Nominativo · Singular
+        axes:
+          case: nom
+          number: singular
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+      - key: nominative_plural
+        label: Nominativo · Plural
+        axes:
+          case: nom
+          number: plural
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+    adj:
+      state: conditional
+      axes:
+        degree:
+          label: Grau
+          values:
+            positive: Positivo
+            comparative: Comparativo
+            superlative: Superlativo
+        number:
+          label: Número
+          values:
+            singular: Singular
+            plural: Plural
+        gender:
+          label: Gênero
+          values:
+            masc: Masculino
+            fem: Feminino
+        agreement:
+          label: Gênero
+          values:
+            sg_masc: singular masculino
+            sg_fem: singular feminino
+            pl_masc: plural masculino
+            pl_fem: plural feminino
+      features:
+        paradigm:
+          label: Classe de flexão
+          values:
+            inflecting: Flexionável
+            invariant: Invariável
+        gradation:
+          label: Gradabilidade
+          values:
+            regular: Regular
+            irregular: Irregular
+            non_gradable: Não graduável
+        comparison_style:
+          label: Tipo de grau
+          values:
+            synthetic: Sintético
+            analytic: Analítico
+            both: Ambos
+            none: Não graduável
+        has_agreement_sg_masc:
+          label: Forma lexical · singular masculino
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_agreement_sg_fem:
+          label: Forma lexical · singular feminino
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_agreement_pl_masc:
+          label: Forma lexical · plural masculino
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_agreement_pl_fem:
+          label: Forma lexical · plural feminino
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+      slots:
+      - key: positive
+        label: Positivo
+        axes:
+          degree: positive
+        kind: synthetic
+        when: []
+      - key: agreement_sg_masc
+        label: singular masculino
+        axes:
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem
+        label: singular feminino
+        axes:
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc
+        label: plural masculino
+        axes:
+          agreement: pl_masc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem
+        label: plural feminino
+        axes:
+          agreement: pl_fem
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'
+      - key: comparative_synthetic
+        label: Comparativo · Sintético
+        axes:
+          degree: comparative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: comparative_analytic
+        label: Comparativo · Analítico
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_synthetic
+        label: Superlativo · Sintético
+        axes:
+          degree: superlative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: superlative_analytic
+        label: Superlativo · Analítico
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    adv:
+      state: conditional
+      axes:
+        degree:
+          label: Grau
+          values:
+            positive: Positivo
+            comparative: Comparativo
+            superlative: Superlativo
+      features:
+        gradation:
+          label: Gradabilidade
+          values:
+            regular: Regular
+            irregular: Irregular
+            non_gradable: Não graduável
+        comparison_style:
+          label: Tipo de grau
+          values:
+            synthetic: Sintético
+            analytic: Analítico
+            both: Ambos
+            none: Não graduável
+      slots:
+      - key: positive
+        label: Positivo
+        axes:
+          degree: positive
+        kind: construction
+        when: []
+      - key: comparative_synthetic
+        label: Comparativo · Sintético
+        axes:
+          degree: comparative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: comparative_analytic
+        label: Comparativo · Analítico
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_synthetic
+        label: Superlativo · Sintético
+        axes:
+          degree: superlative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: superlative_analytic
+        label: Superlativo · Analítico
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    pron:
+      state: conditional
+      axes:
+        function:
+          label: Função
+          values:
+            subject: Sujeito
+            object: Objeto
+            possessive: Possessivo
+        number:
+          label: Número
+          values:
+            singular: Singular
+            plural: Plural
+        stress:
+          label: Forma átona
+          values:
+            clitic: Forma átona
+            stressed: Forma tônica
+        clitic_function:
+          label: Objeto direto átono
+          values:
+            direct: Objeto direto átono
+            indirect: Objeto indireto átono
+            reflexive: Reflexivo átono
+      features:
+        lexical_class:
+          label: Classe lexical
+          values:
+            personal: Pessoal
+            demonstrative: Demonstrativo
+            interrogative: Interrogativo
+            relative: Relativo
+            possessive: Possessivo
+            reflexive: Reflexivo
+            invariant: Invariável
+        has_function_subject:
+          label: Forma lexical · Sujeito
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_function_object:
+          label: Forma lexical · Objeto
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_function_possessive:
+          label: Forma lexical · Possessivo
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_number_singular:
+          label: Forma lexical · Singular
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_number_plural:
+          label: Forma lexical · Plural
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_stress_clitic:
+          label: Forma lexical · Forma átona
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_stress_stressed:
+          label: Forma lexical · Forma tônica
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_clitic_direct:
+          label: Forma lexical · Objeto direto átono
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_clitic_indirect:
+          label: Forma lexical · Objeto indireto átono
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_clitic_reflexive:
+          label: Forma lexical · Reflexivo átono
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+      slots:
+      - key: function_subject
+        label: Sujeito
+        axes:
+          function: subject
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - possessive
+          - reflexive
+          - demonstrative
+          - interrogative
+          - relative
+          - invariant
+        - feature: has_function_subject
+          one_of:
+          - 'yes'
+      - key: function_object
+        label: Objeto
+        axes:
+          function: object
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: &id001
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+          - invariant
+        - feature: has_function_object
+          one_of:
+          - 'yes'
+      - key: function_possessive
+        label: Possessivo
+        axes:
+          function: possessive
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_function_possessive
+          one_of:
+          - 'yes'
+      - key: number_singular
+        label: Singular
+        axes:
+          number: singular
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_number_singular
+          one_of:
+          - 'yes'
+      - key: number_plural
+        label: Plural
+        axes:
+          number: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_number_plural
+          one_of:
+          - 'yes'
+      - key: stress_clitic
+        label: Forma átona
+        axes:
+          stress: clitic
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - reflexive
+        - feature: has_stress_clitic
+          one_of:
+          - 'yes'
+      - key: stress_stressed
+        label: Forma tônica
+        axes:
+          stress: stressed
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - reflexive
+        - feature: has_stress_stressed
+          one_of:
+          - 'yes'
+      - key: clitic_direct
+        label: Objeto direto átono
+        axes:
+          clitic_function: direct
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - reflexive
+        - feature: has_clitic_direct
+          one_of:
+          - 'yes'
+      - key: clitic_indirect
+        label: Objeto indireto átono
+        axes:
+          clitic_function: indirect
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - reflexive
+        - feature: has_clitic_indirect
+          one_of:
+          - 'yes'
+      - key: clitic_reflexive
+        label: Reflexivo átono
+        axes:
+          clitic_function: reflexive
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - reflexive
+        - feature: has_clitic_reflexive
+          one_of:
+          - 'yes'
+    det:
+      state: conditional
+      axes:
+        form:
+          label: Forma
+          values:
+            base: Forma básica
+            plural: Plural
+        agreement:
+          label: Gênero
+          values: &id002
+            sg_masc: singular masculino
+            sg_fem: singular feminino
+            pl_masc: plural masculino
+            pl_fem: plural feminino
+      features:
+        lexical_class:
+          label: Classe lexical
+          values:
+            personal: Pessoal
+            demonstrative: Demonstrativo
+            interrogative: Interrogativo
+            relative: Relativo
+            possessive: Possessivo
+            reflexive: Reflexivo
+            invariant: Invariável
+            article_definite: Artigo definido
+            article_indefinite: Artigo indefinido
+        has_form_base:
+          label: Forma lexical · Forma básica
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_form_plural:
+          label: Forma lexical · Plural
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_agreement_sg_masc:
+          label: Forma lexical · singular masculino
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_agreement_sg_fem:
+          label: Forma lexical · singular feminino
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_agreement_pl_masc:
+          label: Forma lexical · plural masculino
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_agreement_pl_fem:
+          label: Forma lexical · plural feminino
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+      slots:
+      - key: form_base
+        label: Forma básica
+        axes:
+          form: base
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+          - article_definite
+          - article_indefinite
+        - feature: has_form_base
+          one_of:
+          - 'yes'
+      - key: form_plural
+        label: Plural
+        axes:
+          form: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+          - article_definite
+          - article_indefinite
+        - feature: has_form_plural
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc
+        label: singular masculino
+        axes:
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem
+        label: singular feminino
+        axes:
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc
+        label: plural masculino
+        axes:
+          agreement: pl_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem
+        label: plural feminino
+        axes:
+          agreement: pl_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'
+    num:
+      state: conditional
+      axes:
+        function:
+          label: Função
+          values:
+            cardinal: Cardinal
+            ordinal: Ordinal
+        agreement:
+          label: Forma lexical
+          values: *id002
+      features:
+        lexical_class:
+          label: Classe lexical
+          values:
+            personal: Pessoal
+            demonstrative: Demonstrativo
+            interrogative: Interrogativo
+            relative: Relativo
+            possessive: Possessivo
+            reflexive: Reflexivo
+            invariant: Invariável
+        number_type:
+          label: Tipo de numeral
+          values:
+            cardinal: Cardinal
+            ordinal: Ordinal
+        has_cardinal:
+          label: Forma lexical · Cardinal
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_ordinal:
+          label: Forma lexical · Ordinal
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_agreement_sg_masc:
+          label: Forma lexical · singular masculino
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_agreement_sg_fem:
+          label: Forma lexical · singular feminino
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_agreement_pl_masc:
+          label: Forma lexical · plural masculino
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+        has_agreement_pl_fem:
+          label: Forma lexical · plural feminino
+          values:
+            'yes': Forma existente
+            'no': Forma inexistente
+      slots:
+      - key: cardinal
+        label: Cardinal
+        axes:
+          function: cardinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+        - feature: has_cardinal
+          one_of:
+          - 'yes'
+      - key: ordinal
+        label: Ordinal
+        axes:
+          function: ordinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - ordinal
+        - feature: has_ordinal
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc
+        label: singular masculino
+        axes:
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem
+        label: singular feminino
+        axes:
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc
+        label: plural masculino
+        axes:
+          agreement: pl_masc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem
+        label: plural feminino
+        axes:
+          agreement: pl_fem
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'

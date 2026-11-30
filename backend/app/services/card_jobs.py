@@ -22,7 +22,12 @@ from app.core.deps import lang_pair_key, normalize_text
 from app.core.lemma_keys import cache_lookup_keys, canonical_lemma
 from app.db.lifecycle import LifecycleBlocked, pin_lifecycle
 from app.db.session import async_session_factory
-from app.lsp.enrichment import finish_side_jobs, has_required_inflection, run_lemma_enrichment
+from app.lsp.enrichment import (
+    finish_side_jobs,
+    has_required_inflection,
+    normalize_inflection_status,
+    run_lemma_enrichment,
+)
 from app.lsp.lang_utils import articles_for
 from app.models import LanguageProfile, LearningCard, LexicalEntry, User
 from app.services.ai_budget import AiBudgetExhausted, AiBudgetUnavailable
@@ -1198,6 +1203,10 @@ async def _persist_enrichment_result(
     from app.services.push import notify_cards_ready
 
     content = _guard_enrichment_lemma(card, content)
+    if content.get("schema_version") != "vocabulario.adaptive.v1":
+        content = normalize_inflection_status(
+            content, pos=content.get("pos"), learning_lang=profile.learning_lang
+        )
     if content_is_complete(content, learning_lang=profile.learning_lang):
         if entry is None:
             content, entry = await _store_lexical_entry(

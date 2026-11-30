@@ -87,3 +87,52 @@ def build_inflection_prompt(
     if not dynamic:
         return static
     return static + "\n\n" + dynamic
+
+
+def build_inflection_gap_prompt_parts(
+    manifest: LanguageManifest,
+    *,
+    lemma: str,
+    pos: str,
+    app_lang: str,
+    known: dict[str, str],
+    requested: list[tuple[str, str]],
+) -> tuple[str, str]:
+    """E-006/F-005: prompt only for missing fields; static part is cacheable per pair."""
+    static = f"""
+Fill ONLY the requested inflection fields of an L2 lemma. JSON shape:
+{{"forms": {{"<field key>": "form" | null}}}}
+
+L2 language: {manifest.name_en} [{manifest.code}]
+
+{language_pair_guidance(native=app_lang, learning=manifest.code)}
+
+RULES:
+1. Answer every requested field key exactly as given and no other keys.
+2. A value is one real, attested L2 form (a full analytic form when the field is periphrastic).
+3. Use null only when this form does not exist for this lemma (defective verb, aspect, meaning).
+   Never use placeholders (—, -, n/a) and never invent forms.
+4. Known forms come from a dictionary; keep them consistent, do not repeat or correct them.
+
+Morphology: {morphology_hint(manifest.code)}
+""".strip()
+
+    paradigm = (
+        manifest.verbs.paradigm_rules.format(lemma=lemma)
+        if manifest.verbs and manifest.verbs.paradigm_rules
+        else ""
+    )
+    known_lines = "\n".join(f"  {k}: {v}" for k, v in known.items()) or "  (none)"
+    requested_lines = "\n".join(f"  {k}  ({label})" for k, label in requested)
+    dynamic = f"""
+LEMMA "{lemma}" (POS={pos}) in L2={manifest.name_en} [{manifest.code}].
+
+{paradigm}
+
+Known forms:
+{known_lines}
+
+Requested field keys:
+{requested_lines}
+""".strip()
+    return static, dynamic

@@ -11,6 +11,8 @@ Uzgodnić i zapisać decyzje, od których zależy kod: odbiorcy/wiek/track, mome
 
 ## Uzgodnienia z 17.11.2026
 
+Poniższe uzgodnienia zachowują kontekst z 17.11.2026. Późniejsza [decyzja z 27.11.2026](../../../README.md) o jednorazowym wyczyszczeniu obecnej bazy po wejściu bety zastępuje wymóg migracji obecnych kont testowych; nie zmienia ochrony danych nowych użytkowników.
+
 | Obszar | Uzgodnione | Kontrakt / bramka wykonawcza |
 |---|---|---|
 | Skala i rekrutacja | Orientacyjnie 5–30 osób, początkowo znajomi, bez kampanii reklamowej; odbiorcy dorośli. Bez sztucznego ograniczania języków; potencjalni testerzy m.in. dla angielskiego, hiszpańskiego, francuskiego i chińskiego. Oświadczenie 18+ bez DOB/dokumentów; osobna akceptacja warunków | Docelowo świat, na start tylko kraje rzeczywistych testerów po kontroli F-002/T-002; PL/EN/ES dokumentów to nie ograniczenie języków nauki |

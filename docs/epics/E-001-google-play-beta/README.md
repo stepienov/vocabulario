@@ -4,7 +4,9 @@
 **Priorytet:** bieżący kierunek pracy.  
 **Odbiorca:** nowy i powracający tester Androida, bez pomocy autora aplikacji.
 
-**Etap pracy:** sesje, odzyskiwanie dostępu, Google, zarządzanie kontem, serwis publiczny i testy CI zostały zaimplementowane w różnym zakresie; ich obecność w kodzie nie jest dowodem odbioru na docelowym wydaniu. Aktualny stan i wyjątki opisują taski. Na produkcji są dane właściciela i jego żony; obecnie nie ma innych użytkowników ani testerów. Nie wolno ich usuwać ani zastępować danymi testowymi.
+**Etap pracy:** sesje, odzyskiwanie dostępu, Google, zarządzanie kontem, serwis publiczny i testy CI zostały zaimplementowane w różnym zakresie; ich obecność w kodzie nie jest dowodem odbioru na docelowym wydaniu. Aktualny stan i wyjątki opisują taski.
+
+**Decyzja właściciela z 27.11.2026:** po wejściu bety do Google Play obecna baza zostanie jednorazowo wyczyszczona. Obecni dwaj testerzy godzą się na utratę kart i postępu; po resecie karty powstają od nowa. Nie wymagamy przeniesienia ich obecnych kart ani postępu. To decyzja o przyszłym resecie, nie polecenie czyszczenia teraz. Nie rozszerza się na dane nowych użytkowników bety: ich konta, karty i postęp należy chronić. Zakres techniczny i bezpieczne przejście, w tym niewysłane dane na urządzeniach, trzeba uzgodnić przed wykonaniem.
 
 ## Problem i cel biznesowy
 
@@ -66,7 +68,7 @@ Zamknięte decyzje konta/usuwania: natychmiastowa blokada, 7 dni na odstąpienie
 
 Zamknięte decyzje produktu [F-007](./features/F-007-prywatnosc-i-wsparcie/README.md): bez raw diagnostyki, logi 7 dni/metryki 30 dni, kopie do około 30 dni (zmiana 18.11.2026); obecne/planowane usługi poza EOG po wymaganej weryfikacji, dokumenty/pomoc PL/EN/ES, proste potwierdzenie 18+ i osobne warunki, cel odpowiedzi człowieka do 2 dni roboczych. Cztery projekty obejmują retencję/dostawców, raport bez LLM, akceptację/istniejące konta, lokalne alarmy i WWW.
 
-Zamknięte także bloki [F-008](./features/F-008-jakosc-i-operacje/README.md) i [F-002](./features/F-002-wydanie-play/README.md): CI/PG i urządzenia, izolowane środowiska, dodatkowa infrastruktura do 50 EUR/miesiąc, backup wyłącznie w Railway (PITR + dzienne, decyzja 18.11.2026)/RPO 1 h/RTO 24 h od wykrycia, dziennik konta w bazie ze śladem w logach i restore bez cofnięcia haseł/adresów, operator/e-mail, budżet AI WARN/HARD oraz aktualny release/Play/kraje. Nowy applicationId, brak planowego resetu po becie. Kwot AI nie wybrano celowo; konfiguracja obu progów jest obowiązkowa przed uruchomieniem.
+Zamknięte także bloki [F-008](./features/F-008-jakosc-i-operacje/README.md) i [F-002](./features/F-002-wydanie-play/README.md): CI/PG i urządzenia, izolowane środowiska, dodatkowa infrastruktura do 50 EUR/miesiąc, backup wyłącznie w Railway (PITR + dzienne, decyzja 18.11.2026)/RPO 1 h/RTO 24 h od wykrycia, dziennik konta w bazie ze śladem w logach i restore bez cofnięcia haseł/adresów, operator/e-mail, budżet AI WARN/HARD oraz aktualny release/Play/kraje. Nowy applicationId; jednorazowy reset obecnej bazy po wejściu bety opisano wyżej, bez planowego resetu danych nowych użytkowników po becie. Kwot AI nie wybrano celowo; konfiguracja obu progów jest obowiązkowa przed uruchomieniem.
 
 ### Historyczne bramki sprzed implementacji
 

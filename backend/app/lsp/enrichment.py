@@ -17,7 +17,7 @@ from app.core.text_repair import repair_strings
 from app.db.lifecycle import LifecycleBlocked
 from app.lsp.constants import CARD_SCHEMA_VERSION
 from app.lsp.lang_utils import articles_for
-from app.lsp.prompts import build_inflection_prompt_parts
+from app.lsp.prompts import build_inflection_gap_prompt_parts, build_inflection_prompt_parts
 from app.lsp.registry import get_manifest
 from app.lsp.validate import (
     apply_manifest_ui_labels,
@@ -25,6 +25,7 @@ from app.lsp.validate import (
     validate_inflection,
 )
 from app.models import LanguageProfile
+from app.services import inflection_check as icheck
 from app.services.enrichment import (
     MAX_MEANINGS,
     _merge_examples_into_meanings,
@@ -35,6 +36,8 @@ from app.services.enrichment import (
     filter_associations,
     strip_prepositional_construction_meanings,
 )
+from app.services.inflection_mapping import lookup_mapped_inflection
+from app.services.inflection_sources import SourceDataError, SourceUnavailableError
 from app.services.llm import LLMService
 from app.services.pos_normalize import normalize_pos_bucket
 from app.services.similar_words import fetch_similar_words
@@ -85,27 +88,64 @@ def has_required_inflection(
     content: dict, *, pos: str, lemma: str, learning_lang: str
 ) -> bool:
     """Odmiana, której LSP chce dla tego POS. Puste klucze to brak, nie sukces."""
-    if content.get("inflection_status") == "not_applicable":
-        return True
     key = inflect_pos_key(pos, lemma=lemma, learning_lang=learning_lang)
     if key is None:
         return True
     inf = content.get("inflection") if isinstance(content.get("inflection"), dict) else {}
-    if key == "noun":
-        nouns = inf.get("nouns") if isinstance(inf.get("nouns"), dict) else None
-        return bool(nouns)
-    if key == "adj":
-        adjs = inf.get("adjectives") if isinstance(inf.get("adjectives"), dict) else None
-        return bool(adjs)
+    if icheck.check_enabled(learning_lang):
+        check = inf.get("check")
+        return (
+            isinstance(check, dict)
+            and check.get("status") in icheck.READY_STATUSES
+            and check_identity_matches(check, learning_lang=learning_lang, lemma=lemma, pos=pos)
+        )
+    if (
+        content.get("inflection_status") == "not_applicable"
+        and _resolve_pos(pos) in {"phrase", "construction"}
+    ):
+        return True
     verbs = inf.get("verbs") if isinstance(inf, dict) else None
     has_forms = isinstance(verbs, dict) and (verbs.get("tenses") or verbs.get("non_finite"))
     return bool(has_forms or content.get("conjugation"))
 
 
+def _check_identity(learning_lang: str, lemma: str, pos: str | None) -> dict[str, str]:
+    return {
+        "language": (learning_lang or "").strip().lower(),
+        "lemma": canonical_lemma(lemma) or "",
+        "pos": _resolve_pos(pos) or "unknown",
+    }
+
+
+def check_identity_matches(
+    check: dict, *, learning_lang: str, lemma: str, pos: str | None
+) -> bool:
+    identity = _check_identity(learning_lang, lemma, pos)
+    return bool(identity["lemma"]) and all(check.get(k) == v for k, v in identity.items())
+
+
+def _skip_current_inflection(pos: str | None, learning_lang: str) -> bool:
+    bucket = _resolve_pos(pos)
+    return bucket in {"noun", "adj"} or (
+        bucket == "verb" and (learning_lang or "").strip().lower() in {"zh", "vi"}
+    )
+
+
+def normalize_inflection_status(
+    content: dict, *, pos: str | None, learning_lang: str
+) -> dict:
+    if _skip_current_inflection(pos, learning_lang):
+        return {**content, "inflection_status": "not_applicable"}
+    if _resolve_pos(pos) == "verb" and content.get("inflection_status") == "not_applicable":
+        content = dict(content)
+        content.pop("inflection_status")
+    return content
+
+
 def inflect_pos_key(pos: str | None, lemma: str = "", learning_lang: str = "") -> str | None:
     bucket = _resolve_pos(pos) or "unknown"
-    if bucket in {"noun", "adj"}:
-        return bucket
+    if _skip_current_inflection(pos, learning_lang):
+        return None
     if bucket == "verb":
         return "verb"
     if bucket == "construction":
@@ -124,6 +164,8 @@ def side_jobs_need_retry(
     lookup_pos: str | None,
     final_lemma: str,
     final_pos: str | None,
+    *,
+    learning_lang: str = "",
 ) -> tuple[bool, bool]:
     """Czy similar / odmiana odpalone na POS/lemat z lookupu są nieaktualne.
 
@@ -139,9 +181,9 @@ def side_jobs_need_retry(
         look_p != "unknown" and final_p == "unknown"
     )
     retry_similar = lemma_changed or pos_changed
-    retry_inflection = lemma_changed or (
-        inflect_pos_key(lookup_pos, lemma=lookup_lemma)
-        != inflect_pos_key(final_pos, lemma=final_lemma)
+    retry_inflection = lemma_changed or pos_changed or (
+        inflect_pos_key(lookup_pos, lemma=lookup_lemma, learning_lang=learning_lang)
+        != inflect_pos_key(final_pos, lemma=final_lemma, learning_lang=learning_lang)
     )
     return retry_similar, retry_inflection
 
@@ -246,10 +288,14 @@ async def fetch_lsp_inflection(
     profile: LanguageProfile,
     lemma: str,
     pos: str | None,
+    *,
+    previous: dict | None = None,
 ) -> dict:
     pos_final = inflect_pos_key(pos, lemma=lemma, learning_lang=profile.learning_lang)
     if pos_final is None:
         return {}
+    if icheck.check_enabled(profile.learning_lang):
+        return await _fetch_checked_inflection(llm, profile, lemma, pos, previous=previous)
     manifest = get_manifest(profile.learning_lang)
     app_lang = profile.app_lang
     static, dynamic = build_inflection_prompt_parts(
@@ -264,6 +310,232 @@ async def fetch_lsp_inflection(
         prompt_dynamic=dynamic or None,
     )
     return validate_inflection(raw, manifest, pos=pos_final)
+
+
+def _single_field_slots(fields: icheck.VerbFields) -> set[str]:
+    """Pola, którym forma slotu odpowiada jednoznacznie (ja/ko: osoby jednego slotu nie)."""
+    per_entry: dict[tuple[str, str], list[str]] = {}
+    for key, f in fields.fields.items():
+        per_entry.setdefault((f.slot, f.tense or f"nf:{f.nf}"), []).append(key)
+    return {keys[0] for keys in per_entry.values() if len(keys) == 1}
+
+
+def _previous_ai_answers(
+    previous: dict | None, fields: icheck.VerbFields, identity: dict[str, str]
+) -> tuple[dict[str, str], set[str], dict]:
+    if not isinstance(previous, dict):
+        return {}, set(), {}
+    check = previous.get("check")
+    if not isinstance(check, dict) or any(check.get(k) != v for k, v in identity.items()):
+        return {}, set(), {}
+    provenance = previous.get("provenance") if isinstance(previous.get("provenance"), dict) else {}
+
+    def from_ai(key: str) -> bool:
+        p = provenance.get(key)
+        return isinstance(p, dict) and p.get("source") == icheck.AI_SOURCE
+
+    values = icheck.values_from_verbs(fields, previous.get("verbs"))
+    forms = {
+        k: str(v).strip()
+        for k, v in values.items()
+        if k in fields.fields and from_ai(k) and icheck.is_real_form(v)
+    }
+    absent = {k for k in check.get("absent") or [] if k in fields.fields and from_ai(k)}
+    return forms, absent, previous
+
+
+async def _fetch_checked_inflection(
+    llm: LLMService,
+    profile: LanguageProfile,
+    lemma: str,
+    pos: str | None,
+    *,
+    previous: dict | None,
+) -> dict:
+    """E-006/F-005: źródło F-004 → kontrola F-002 → AI tylko dla brakujących pól."""
+    lang = profile.learning_lang
+    manifest = get_manifest(lang)
+    category = manifest.inflection_grids.categories["verb"]
+    fields = icheck.verb_fields(manifest)
+    identity = _check_identity(lang, lemma, pos)
+    bucket = identity["pos"]
+    slot_map = fields.slot_map()
+    values: dict[str, str] = {}
+    provenance: dict[str, dict] = {}
+    sources: dict[str, dict] = {}
+    absent: set[str] = set()
+
+    def result(
+        check: icheck.CheckResult,
+        status: str,
+        *,
+        stats: dict[str, int],
+        source_error: bool = False,
+        ai_error: bool = False,
+    ) -> dict:
+        return {
+            "verbs": icheck.verbs_from_values(fields, values),
+            "nouns": None,
+            "adjectives": None,
+            "periphrases": [],
+            "check": {
+                **identity,
+                "category": "verb",
+                "grid_version": manifest.inflection_grids.version,
+                "status": status,
+                "missing": list(check.missing),
+                "absent": list(check.absent),
+                "excluded": list(check.excluded),
+                "unknown": list(check.unknown),
+                "source_error": source_error,
+                "ai_error": ai_error,
+                **stats,
+            },
+            "provenance": {k: v for k, v in provenance.items() if k in values or k in absent},
+            "sources": sources,
+        }
+
+    index = icheck.source_index()
+    try:
+        if index is None:
+            raise SourceUnavailableError("inflection source index not configured")
+        mapped = await asyncio.to_thread(lookup_mapped_inflection, index, lang, lemma, "verb")
+    except (SourceDataError, SourceUnavailableError) as exc:
+        logger.warning("inflection_check source_error lang=%s pos=%s: %s", lang, bucket, type(exc).__name__)
+        prev_forms, prev_absent, prev = _previous_ai_answers(previous, fields, identity)
+        if prev:
+            values.update(
+                {
+                    k: str(v).strip()
+                    for k, v in icheck.values_from_verbs(fields, prev.get("verbs")).items()
+                    if k in fields.fields and icheck.is_real_form(v)
+                }
+            )
+            provenance.update(prev.get("provenance") or {})
+            sources.update(prev.get("sources") or {})
+            absent |= prev_absent
+        check = icheck.check_fields(category, slot_map, values, absent=absent)
+        icheck.log_outcome(
+            language=lang, pos=bucket, before=icheck.SOURCE_ERROR, after=icheck.SOURCE_ERROR,
+            source_forms=0, ai_forms=0, requested=0, rejected=0, ai_called=False,
+        )
+        return result(check, icheck.SOURCE_ERROR, stats={}, source_error=True)
+
+    unambiguous = _single_field_slots(fields)
+    for key, f in fields.fields.items():
+        form = mapped.forms.get(f.slot)
+        if form is None or key not in unambiguous or not icheck.is_real_form(form.text):
+            continue
+        values[key] = form.text.strip()
+        first = form.provenance[0]
+        provenance[key] = {"source": first.source, "entry": first.entry}
+        for p in form.provenance:
+            sources.setdefault(
+                p.source,
+                {
+                    "revision": p.revision,
+                    "sha256": p.sha256,
+                    "license": p.license,
+                    "license_url": p.license_url,
+                    "url": p.url,
+                    "attribution": p.attribution,
+                },
+            )
+    source_forms = len(values)
+    prev_forms, prev_absent, _ = _previous_ai_answers(previous, fields, identity)
+    for key, form in prev_forms.items():
+        if key not in values:
+            values[key] = form
+            provenance[key] = {"source": icheck.AI_SOURCE}
+    for key in prev_absent - values.keys():
+        absent.add(key)
+        provenance[key] = {"source": icheck.AI_SOURCE, "absent": True}
+
+    before = icheck.check_fields(category, slot_map, values, absent=absent)
+    stats = {"source_forms": source_forms, "ai_forms": len(values) - source_forms}
+    if not before.missing:
+        icheck.log_outcome(
+            language=lang, pos=bucket, before=before.status, after=before.status,
+            source_forms=source_forms, ai_forms=stats["ai_forms"], requested=0, rejected=0,
+            ai_called=False,
+        )
+        return result(before, _final_status(before, bucket, source_forms), stats=stats)
+
+    requested = list(before.missing)
+    labels = [
+        (k, " · ".join(x for x in (fields.fields[k].tense_label, fields.fields[k].person_label) if x))
+        for k in requested
+    ]
+    static, dynamic = build_inflection_gap_prompt_parts(
+        manifest,
+        lemma=lemma,
+        pos=inflect_pos_key(pos, lemma=lemma, learning_lang=lang) or "verb",
+        app_lang=profile.app_lang,
+        known=dict(values),
+        requested=labels,
+    )
+    ai_error = False
+    raw: object = None
+    try:
+        raw = await llm.generate_lsp_inflection_gaps(
+            prompt_static=static,
+            prompt_dynamic=dynamic,
+            cache_key=pair_cache_key("inflect_gaps", profile.app_lang, manifest.code),
+            requested=requested,
+        )
+    except asyncio.CancelledError:
+        raise
+    except Exception:
+        logger.exception("inflection_check ai_error lang=%s pos=%s", lang, bucket)
+        ai_error = True
+
+    wanted = set(requested)
+    rejected = 0
+    ai_forms = 0
+    answer = raw.get("forms") if isinstance(raw, dict) else None
+    if isinstance(answer, dict):
+        for key, form in answer.items():
+            if key not in wanted:
+                rejected += 1
+            elif form is None:
+                absent.add(key)
+                provenance[key] = {"source": icheck.AI_SOURCE, "absent": True}
+            elif icheck.is_real_form(form):
+                values[key] = str(form).strip()
+                provenance[key] = {"source": icheck.AI_SOURCE}
+                ai_forms += 1
+            else:
+                rejected += 1
+    elif raw is not None:
+        rejected += 1
+    after = icheck.check_fields(category, slot_map, values, absent=absent)
+    stats = {
+        "source_forms": source_forms,
+        "ai_forms": len(values) - source_forms,
+        "requested": len(requested),
+        "rejected": rejected,
+    }
+    status = _final_status(after, bucket, source_forms)
+    icheck.log_outcome(
+        language=lang, pos=bucket, before=before.status, after=status,
+        source_forms=source_forms, ai_forms=ai_forms, requested=len(requested),
+        rejected=rejected, ai_called=True,
+    )
+    return result(after, status, stats=stats, ai_error=ai_error)
+
+
+def _final_status(check: icheck.CheckResult, bucket: str, source_forms: int) -> str:
+    """Zwrot bez form, gdy AI jawnie zaprzeczyło wszystkim polom: odmiana nie dotyczy."""
+    if (
+        check.status == icheck.MISSING
+        and not check.missing
+        and not check.filled
+        and check.absent
+        and source_forms == 0
+        and bucket in {"phrase", "construction"}
+    ):
+        return icheck.NOT_APPLICABLE
+    return check.status
 
 
 def _resolve_lemma_pos(
@@ -568,6 +840,20 @@ def _with_inflection_outcome(
     pos: str,
     lemma: str,
 ) -> dict:
+    if _skip_current_inflection(pos, profile.learning_lang):
+        merged = merge_side_jobs(content, similar, {}, profile)
+        return normalize_inflection_status(
+            merged, pos=pos, learning_lang=profile.learning_lang
+        )
+    check = inflection.get("check") if isinstance(inflection, dict) else None
+    if isinstance(check, dict):
+        merged = merge_side_jobs(content, similar, inflection, profile)
+        if check.get("status") == icheck.NOT_APPLICABLE:
+            merged["conjugation"] = None
+            merged["inflection_status"] = "not_applicable"
+            return merged
+        merged.pop("inflection_status", None)
+        return merged
     if inflection is not None and inflection_not_applicable(
         content,
         inflection,
@@ -580,7 +866,8 @@ def _with_inflection_outcome(
         merged["conjugation"] = None
         merged["inflection_status"] = "not_applicable"
         return merged
-    return merge_side_jobs(content, similar, inflection or {}, profile)
+    merged = merge_side_jobs(content, similar, inflection or {}, profile)
+    return normalize_inflection_status(merged, pos=pos, learning_lang=profile.learning_lang)
 
 
 def _cancel_if_pending(task: asyncio.Task | None) -> None:
@@ -636,7 +923,19 @@ async def finish_side_jobs(
         else None
     )
     inflection_task = (
-        asyncio.create_task(fetch_lsp_inflection(llm, profile, lemma, pos))
+        asyncio.create_task(
+            fetch_lsp_inflection(
+                llm,
+                profile,
+                lemma,
+                pos,
+                **(
+                    {"previous": content.get("inflection")}
+                    if icheck.check_enabled(profile.learning_lang)
+                    else {}
+                ),
+            )
+        )
         if need_inflection
         else None
     )
@@ -658,12 +957,19 @@ async def finish_side_jobs(
         else (out.get("similar_words") or [])
     )
     if inflection_task is None:
+        if _skip_current_inflection(pos, profile.learning_lang):
+            return _with_inflection_outcome(
+                out, similar, None, profile, pos=pos, lemma=lemma
+            )
         existing = out.get("inflection")
-        return merge_side_jobs(
+        merged = merge_side_jobs(
             out,
             similar,
             existing if isinstance(existing, dict) else {},
             profile,
+        )
+        return normalize_inflection_status(
+            merged, pos=pos, learning_lang=profile.learning_lang
         )
     inflection = await _await_inflection(inflection_task)
     return _with_inflection_outcome(
@@ -731,6 +1037,18 @@ async def run_lemma_enrichment(
         if task is not None:
             pending.discard(task)
 
+    async def _restart_inflection() -> None:
+        nonlocal inflection, inflection_task
+        _cancel_if_pending(inflection_task)
+        if inflection_task is not None:
+            await _await_task(inflection_task, {})
+            _discard(inflection_task)
+        inflection = None
+        inflection_task = asyncio.create_task(
+            fetch_lsp_inflection(llm, profile, lemma_final, pos_final)
+        )
+        pending.add(inflection_task)
+
     async def _invoke_callback(callback: OnMeanings, payload: dict, name: str) -> None:
         try:
             await callback(payload)
@@ -786,7 +1104,8 @@ async def run_lemma_enrichment(
                 meanings_delivered = True
 
                 retry_similar, retry_inflection = side_jobs_need_retry(
-                    lemma, pos_lookup, lemma_final, pos_final
+                    lemma, pos_lookup, lemma_final, pos_final,
+                    learning_lang=profile.learning_lang,
                 )
                 retry_related = retry_similar
                 if retry_related and not related_done:
@@ -817,15 +1136,7 @@ async def run_lemma_enrichment(
                     )
                     pending.add(similar_task)
                 if retry_inflection:
-                    _cancel_if_pending(inflection_task)
-                    if inflection_task is not None:
-                        await _await_task(inflection_task, {})
-                        _discard(inflection_task)
-                    inflection = None
-                    inflection_task = asyncio.create_task(
-                        fetch_lsp_inflection(llm, profile, lemma_final, pos_final)
-                    )
-                    pending.add(inflection_task)
+                    await _restart_inflection()
 
                 locked = [
                     {"gloss_l1": str(m.get("gloss_l1") or "").strip()}
@@ -850,9 +1161,14 @@ async def run_lemma_enrichment(
                     _cancel_if_pending(similar_task)
                     _cancel_if_pending(inflection_task)
                     raise
+                previous_lemma, previous_pos = lemma_final, pos_final
                 card = assemble_study_card(profile, lemma, pos_lookup, finished)
                 lemma_final = card.get("lemma") or lemma_final
                 pos_final = card.get("pos") or pos_final
+                _, retry_inflection = side_jobs_need_retry(
+                    previous_lemma, previous_pos, lemma_final, pos_final,
+                    learning_lang=profile.learning_lang,
+                )
                 if related_part is not None:
                     card.update(related_part)
                     card.pop("related_pending", None)
@@ -861,6 +1177,8 @@ async def run_lemma_enrichment(
                 if on_study is not None:
                     await _invoke_callback(on_study, dict(card), "on_study")
                 study_delivered = True
+                if retry_inflection:
+                    await _restart_inflection()
                 continue
 
             if task is related_task:
