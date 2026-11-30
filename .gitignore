@@ -25,6 +25,7 @@ doc/
 __pycache__/
 *.py[cod]
 *.egg-info/
+backend/build/
 .venv/
 venv/
 .mypy_cache/
