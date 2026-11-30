@@ -13,6 +13,7 @@ import html
 import logging
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
@@ -29,6 +30,8 @@ CYCLE_INTERVAL_S = 15 * 60
 HEARTBEAT_KEY = "maintenance_heartbeat"
 HEARTBEAT_MAX_AGE = timedelta(minutes=30)
 REMIND_EVERY = timedelta(hours=6)
+SCHEDULED_REMINDER_KINDS = frozenset({"ai_unresolved", "reports_overdue"})
+REMINDER_TIMEZONE = ZoneInfo("Atlantic/Canary")
 MAIL_STUCK_AFTER = timedelta(minutes=10)
 PURGE_STUCK_AFTER = timedelta(hours=1)
 PURGE_DUE_SOON = timedelta(hours=24)
@@ -110,8 +113,18 @@ async def _deliver(kind: str, level: int, message: str, now: datetime) -> bool:
     return True
 
 
+def _reminder_due(kind: str, last_sent_at: datetime, now: datetime) -> bool:
+    if kind not in SCHEDULED_REMINDER_KINDS:
+        return now - last_sent_at >= REMIND_EVERY
+    local_now = now.astimezone(REMINDER_TIMEZONE)
+    if local_now.weekday() not in (1, 4):
+        return False
+    slot = local_now.replace(hour=14, minute=0, second=0, microsecond=0)
+    return local_now >= slot and last_sent_at.astimezone(UTC) < slot.astimezone(UTC)
+
+
 async def raise_alert(kind: str, level: int, message: str, now: datetime) -> bool:
-    """Send on first sight, on a worse level, on recovery, or as a reminder every 6 hours."""
+    """Send on first sight, escalation, recovery, or the alert's reminder schedule."""
     environment = get_settings().environment[:16]
     async with db_session.async_session_factory() as db:
         row = (
@@ -150,7 +163,7 @@ async def raise_alert(kind: str, level: int, message: str, now: datetime) -> boo
                 not row.active
                 or level > previous
                 or row.last_sent_at is None
-                or now - row.last_sent_at >= REMIND_EVERY
+                or _reminder_due(kind, row.last_sent_at, now)
             )
             if due:
                 if await _deliver(kind, level, message, now):
