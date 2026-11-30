@@ -1,6 +1,6 @@
 # E-006/F-004/T-003 · Indeks odmian na stagingu Railway
 
-**Status:** `in_progress` · zakres A wykonany, zakres B wykonany poza smoke testem B7 (czeka na klucz OpenAI stagingu) · **Priorytet:** przed weryfikacją środowiskową F-004 i F-005 · **Feature:** [E-006/F-004](../README.md).
+**Status:** `done` · zakres A i B wykonany, smoke test B7 przeszedł 30 XI 2026 · **Priorytet:** przed weryfikacją środowiskową F-004 i F-005 · **Feature:** [E-006/F-004](../README.md).
 
 ## Cel
 
@@ -189,7 +189,8 @@ Do czasu przebudowy readiness zgłasza `inflection source mismatch` (503). Dlate
 5. Kolejność z punktu B5.
    - W PowerShell wartość z przecinkami trzeba cytować: `railway variable set 'INFLECTION_CHECK_LANGS=es,fr,it,pl,de,en,ja'`. Bez cudzysłowu zapisuje się `es fr it …`. Walidacja słusznie zgłasza wtedy `inflection_check_langs` i blokuje start.
 6. Właściciel wpisuje prawdziwy `OPENAI_API_KEY` stagingu przed smoke testem B7. Zmiana zmiennej uruchamia nowy deploy, a indeks zostaje na wolumenie.
-7. Po oknie testowym zatrzymać backend: `railway down --environment staging --service vocabulario --yes`. Każdy push na gałąź stagingu automatycznie uruchamia go ponownie, więc po pushu poza oknem testowym trzeba powtórzyć `railway down`.
+7. Skrypty jednorazowe przez SSH uruchamiać z `HOME=/tmp` przed `setpriv`. Inaczej asyncpg próbuje czytać `/root/.postgresql` i budżet AI kończy się `ai_budget_unavailable`, jeszcze przed wywołaniem OpenAI.
+8. Po oknie testowym zatrzymać backend: `railway down --environment staging --service vocabulario --yes`. Każdy push na gałąź stagingu automatycznie uruchamia go ponownie, więc po pushu poza oknem testowym trzeba powtórzyć `railway down`.
 
 ## Dowody
 
@@ -238,7 +239,32 @@ Do czasu przebudowy readiness zgłasza `inflection source mismatch` (503). Dlate
   - wolumen z około 2 GB zajętości kosztuje około 0,3 USD miesięcznie przy stawce 0,15 USD/GB;
   - po oknie testowym backend jest zatrzymany przez `railway down`, a staging PostgreSQL pracuje bezczynnie za mniej niż 1–2 USD miesięcznie;
   - łącznie mieści się w zaakceptowanym szacunku i w limicie T-004.
-- **Otwarte:** smoke test B7 z syntetycznymi kartami, czyli formy ze źródła, `inflection_gaps` w `llm_usage` i koszt. Czeka na klucz OpenAI stagingu od właściciela.
+
+**Smoke test B7 (30 XI 2026, prawdziwy klucz OpenAI stagingu):**
+- **Metoda:**
+  - jednorazowy skrypt w kontenerze, spoza repozytorium, uruchomiony jako `10001`;
+  - pełne `run_lemma_enrichment` dla każdego słowa, osobny `operation_id` na słowo;
+  - po zakończeniu odczyt `llm_usage` dla tych operacji;
+  - do bazy nie trafiły żadne karty ani wpisy `lexical_entries`.
+- **Wynik:** każdy czasownik ma status `complete`. Formy ze źródła mają pochodzenie i licencję źródła. AI dostało jedno wywołanie `inflection_gaps` tylko o brakujące pola, bez pełnego `inflection`, i zwróciło 0 odrzuconych form.
+
+  | Słowo | Źródło | Ze źródła | Od AI | Koszt karty | W tym `inflection_gaps` |
+  |---|---|---|---|---|---|
+  | es `tener` | `unimorph-spa-seg1` | 45 | 39 | 0,0319 USD | 0,0136 USD |
+  | es `comer` | `unimorph-spa` | 45 | 39 | 0,0309 USD | 0,0139 USD |
+  | fr `manger` | `morphynet-fra` | 35 | 13 | 0,0209 USD | 0,0059 USD |
+  | it `mangiare` | `morphit-ud` | 26 | 15 | 0,0242 USD | 0,0060 USD |
+  | pl `pisać` | `polimorf` | 18 | 32 | 0,0344 USD | 0,0185 USD |
+  | de `gehen` | `morphynet-deu` | 8 | 33 | 0,0287 USD | 0,0092 USD |
+  | en `take` | `morphynet-eng` | 14 | 42 | 0,0322 USD | 0,0105 USD |
+  | ja `食べる` | `unimorph-jpn` | 7 | 7 | 0,0197 USD | 0,0032 USD |
+  | de `Haus` (noun) | — | — | — | 0,0175 USD | — |
+
+  - `Haus` ma `not_applicable`, bo kontrola obejmuje dziś tylko czasowniki. Rzeczowniki należą do [F-006](../../F-006-odmiany-wszystkich-czesci-mowy/README.md).
+  - Łącznie 44 wiersze `llm_usage` i 0,24 USD.
+  - Telemetria `inflection_check` dla każdego czasownika podaje `before=partial`, `after=complete` i `ai_called=True`.
+- **Wniosek do F-005:** AI nadal generuje 27–80% pól czasownika. Są to głównie formy złożone i analityczne, których źródła nie mają. `inflection_gaps` to 16–54% kosztu karty. Porównanie z pełnym `inflection` należy do weryfikacji F-005.
+- **Sprzątanie:** backend zatrzymany przez `railway down`, klucz SSH wyrejestrowany i usunięty z dysku.
 
 ## Kryteria akceptacji
 
