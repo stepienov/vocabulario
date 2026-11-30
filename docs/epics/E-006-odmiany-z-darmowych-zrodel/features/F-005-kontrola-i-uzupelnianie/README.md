@@ -52,4 +52,4 @@ Forma, która nie istnieje dla danego słowa, musi być odróżniona od brakują
 
 ## Dowody ukończenia
 
-Implementacja, testy i pomiar na pełnym indeksie F-004 są opisane w [E-006/F-005/T-001](./tasks/T-001-sprawdzanie-i-uzupelnianie.md#dowody-wykonania). Pełne `ci_check` z PostgreSQL przeszło. Feature czeka na weryfikację środowiskową: hosting indeksu F-004 i włączenie `INFLECTION_CHECK_LANGS` w środowisku testowym.
+Implementacja, testy i pomiar na pełnym indeksie F-004 są opisane w [E-006/F-005/T-001](./tasks/T-001-sprawdzanie-i-uzupelnianie.md#dowody-wykonania). Pełne `ci_check` z PostgreSQL przeszło. Feature czeka na weryfikację środowiskową: hosting indeksu F-004 i włączenie `INFLECTION_CHECK_LANGS` w środowisku testowym. Infrastrukturę przygotowuje [E-006/F-004/T-003](../F-004-mapowanie-form/tasks/T-003-indeks-na-stagingu-railway.md). Porównanie kosztu i przegląd próbek należą do tej weryfikacji.

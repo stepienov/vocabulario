@@ -32,6 +32,7 @@ Backend pobiera formy z wybranych źródeł i dopasowuje je do siatek [F-002](..
 |---|---|---|
 | E-006/F-004/T-001 | [Obsługa wybranych źródeł odmian](./tasks/T-001-obsluga-zrodel.md) | `done` — lokalnie, bez wdrożenia |
 | E-006/F-004/T-002 | [Formy ze źródeł dla wszystkich języków](./tasks/T-002-formy-wszystkich-jezykow.md) | `done` — osiem źródeł, mapowania i jawne luki; lokalnie |
+| E-006/F-004/T-003 | [Indeks odmian na stagingu Railway](./tasks/T-003-indeks-na-stagingu-railway.md) | `in_progress` — kod gotowy (CI zielone); staging zaakceptowany, w konfiguracji |
 
 [Wyniki F-003/T-001](../../sources/badanie-zrodel-2026-11-28.md), szersze poszukiwanie [F-003/T-002](../F-003-darmowe-zrodla/tasks/T-002-szerokie-wyszukanie-zrodel.md), próby [F-003/T-003](../F-003-darmowe-zrodla/tasks/T-003-testy-znalezionych-zrodel.md) i [kwalifikacja T-004](../F-003-darmowe-zrodla/tasks/T-004-wstepna-kwalifikacja-prawna.md) posłużyły wyborowi ośmiu konkretnych źródeł w T-002. UniMorph EN/PT nie są wybierane przez nowy mapper. Pierwszy zakres T-001 pozostaje ukończony; dostępny parser starego źródła nie jest zgodą na jego użycie w nowym przebiegu.
 
@@ -52,11 +53,11 @@ Backend pobiera formy z wybranych źródeł i dopasowuje je do siatek [F-002](..
 
 ## Otwarte decyzje
 
-- **Przechowywanie i infrastruktura:** sposób przechowywania oraz koszt wynikną z wyników F-003 i projektu wdrożenia; koszt akceptuje właściciel.
+- **Przechowywanie i infrastruktura:** wybrano plik SQLite na wolumenie Railway, uzasadnienie w [T-003](./tasks/T-003-indeks-na-stagingu-railway.md#decyzja-wykonawcza). Koszt zmierzony na stagingu akceptuje właściciel.
 - **Dobór źródeł:** na podstawie wyników F-003 w ramach tasków, bez zakładania pełnego pokrycia.
 
 ## Dowody ukończenia
 
 T-001 jest ukończony lokalnie: importer i indeks dla pierwszych pięciu źródeł. [T-002](./tasks/T-002-formy-wszystkich-jezykow.md) rozszerza importery o pięć źródeł i mapuje osiem wybranych artefaktów: 9 660 597 rekordów, jawne pokrycie 16 × 7, testy na pełnych danych oraz pochodzenie i konflikty dla każdego pola.
 
-Feature pozostaje `verification_required` wyłącznie w zakresie pomiarów i kosztu docelowego hostingu z AC4: zmierzono pełny indeks lokalnie, nie na Railway. Nie podłączono indeksu do wzbogacania kart ani nie wdrożono danych. Nie wymaga to ponownej implementacji T-001/T-002 ani blokowania lokalnych prac F-005; przed wdrożeniem trzeba porównać koszt infrastruktury i zaakceptować go z właścicielem.
+Feature pozostaje `verification_required` wyłącznie w zakresie pomiarów i kosztu docelowego hostingu z AC4: zmierzono pełny indeks lokalnie, nie na Railway. Nie podłączono indeksu do wzbogacania kart ani nie wdrożono danych. Nie wymaga to ponownej implementacji T-001/T-002 ani blokowania lokalnych prac F-005; przed wdrożeniem trzeba porównać koszt infrastruktury i zaakceptować go z właścicielem. Pomiar na Railway i przygotowanie stagingu obejmuje [T-003](./tasks/T-003-indeks-na-stagingu-railway.md).

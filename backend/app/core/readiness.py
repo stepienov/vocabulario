@@ -1,6 +1,7 @@
 """Readiness for /health/ready (E-001/F-008/T-002).
 
-Checks only cheap local state: settings, schema applied by this process and a DB ping.
+Checks only cheap local state: settings, schema applied by this process, the inflection source
+index when the E-006 check is enabled (metadata only) and a DB ping.
 Never calls AI, mail or Google. Failure reasons are logged by category, never values.
 """
 
@@ -40,6 +41,22 @@ async def _heartbeat_stale() -> bool:
     return beat is None or datetime.now(UTC) - beat > HEARTBEAT_MAX_AGE
 
 
+def _inflection_index_problem() -> str | None:
+    """E-006/F-004/T-003: an enabled inflection check needs a matching source index."""
+    settings = get_settings()
+    langs = frozenset(
+        c.strip().lower() for c in (settings.inflection_check_langs or "").split(",") if c.strip()
+    )
+    if not langs:
+        return None
+    from pathlib import Path
+
+    from app.services.inflection_index import readiness_problem
+
+    raw = (settings.inflection_source_index or "").strip()
+    return readiness_problem(langs, Path(raw) if raw else None)
+
+
 async def _failure() -> str | None:
     settings = get_settings()
     errors = settings.deployment_errors()
@@ -47,6 +64,12 @@ async def _failure() -> str | None:
         return "config: " + ", ".join(errors)
     if not _schema_ready:
         return "schema not applied"
+    try:
+        inflection_problem = await asyncio.to_thread(_inflection_index_problem)
+    except Exception as exc:  # noqa: BLE001 - an unexpected check error is not readiness
+        inflection_problem = f"inflection index check failed ({type(exc).__name__})"
+    if inflection_problem:
+        return inflection_problem
     try:
         await asyncio.wait_for(_ping_db(), DB_TIMEOUT_SECONDS)
         if settings.is_deployed and await asyncio.wait_for(_heartbeat_stale(), DB_TIMEOUT_SECONDS):

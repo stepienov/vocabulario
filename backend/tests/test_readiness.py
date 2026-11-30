@@ -46,6 +46,12 @@ def test_valid_deployed_settings_have_no_errors():
     assert _settings().deployment_errors() == []
 
 
+def test_only_staging_may_run_without_mail():
+    no_mail = {"mail_transport": "log", "resend_api_key": ""}
+    assert _settings(environment="staging", **no_mail).deployment_errors() == []
+    assert _settings(environment="production", **no_mail).deployment_errors() == ["mail_transport"]
+
+
 def test_enabled_version_gate_needs_this_apps_play_listing():
     url = "https://play.google.com/store/apps/details?id=io.vocabulario.app"
     assert _settings(min_app_version_code=5, app_update_url=url).deployment_errors() == []
@@ -80,6 +86,11 @@ def test_unknown_environment_is_an_error():
         ({"llm_mock": True}, "llm_mock"),
         ({"openai_api_key": " "}, "openai_api_key"),
         ({"llm_import_provider": " Anthropic "}, "anthropic_api_key"),
+        (
+            {"inflection_check_langs": "es,xx", "inflection_source_index": "/data/i.sqlite"},
+            "inflection_check_langs",
+        ),
+        ({"inflection_check_langs": "es"}, "inflection_source_index"),
         ({"public_app_origin": ""}, "public_app_origin"),
         ({"public_app_origin": "http://vocabulario.example"}, "public_app_origin"),
         ({"public_app_origin": "https://vocabulario.example/app"}, "public_app_origin"),

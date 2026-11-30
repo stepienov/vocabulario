@@ -236,6 +236,7 @@ class Settings(BaseSettings):
         import_provider = (self.llm_import_provider or "openai").strip().lower()
         if import_provider == "anthropic" and not self.anthropic_api_key.strip():
             errors.append("anthropic_api_key")
+        errors.extend(self._inflection_errors())
         if not self.operator_name.strip():
             errors.append("operator_name")
         if not is_mail_address(self.support_email):
@@ -250,6 +251,18 @@ class Settings(BaseSettings):
             errors.append("ai_monthly_budget")
         elif not self._models_priced():
             errors.append("llm_model_pricing")
+        return errors
+
+    def _inflection_errors(self) -> list[str]:
+        """E-006: every enabled L2 needs an LSP manifest, and an enabled check needs the index."""
+        from app.lsp.loader import manifest_path
+
+        codes = [c.strip().lower() for c in (self.inflection_check_langs or "").split(",") if c.strip()]
+        errors = []
+        if any(not manifest_path(code).is_file() for code in codes):
+            errors.append("inflection_check_langs")
+        if codes and not (self.inflection_source_index or "").strip():
+            errors.append("inflection_source_index")
         return errors
 
     def _update_url_valid(self) -> bool:
@@ -292,10 +305,12 @@ class Settings(BaseSettings):
         errors: list[str] = []
         if not _is_bare_public_origin(self.public_app_origin):
             errors.append("public_app_origin")
-        if self.mail_transport != "resend":
+        if self.mail_transport == "resend":
+            if not self.resend_api_key.strip():
+                errors.append("resend_api_key")
+        # Staging may run without mail: the log transport refuses to send in deployed envs.
+        elif not (self.environment == "staging" and self.mail_transport == "log"):
             errors.append("mail_transport")
-        elif not self.resend_api_key.strip():
-            errors.append("resend_api_key")
         if not is_mail_address(self.mail_from):
             errors.append("mail_from")
         if not is_mail_address(self.mail_reply_to):
