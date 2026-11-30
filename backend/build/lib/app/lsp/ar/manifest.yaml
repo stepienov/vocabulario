@@ -1,0 +1,4543 @@
+code: ar
+lsp_version: ar-1.0.0
+name_en: Arabic
+script: Arab
+rtl: true
+inflection_kind: root_pattern
+
+default_selected_tenses:
+  - perfect
+  - imperfect
+
+verbs:
+  tenses:
+    - { key: perfect, label_l2: الماضي, person_grid: ar_13 }
+    - { key: imperfect, label_l2: المضارع, person_grid: ar_13 }
+    - { key: imperative, label_l2: الأمر, person_grid: ar_imperative }
+  non_finite:
+    - { key: masdar, label_l2: المصدر }
+  person_grids:
+    ar_13:
+      keys: ["1sg", "2sg_m", "2sg_f", "3sg_m", "3sg_f", "2du", "3du", "1pl", "2pl_m", "2pl_f", "3pl_m", "3pl_f"]
+      labels: { "1sg": "أنا", "2sg_m": "أنتَ", "2sg_f": "أنتِ", "3sg_m": "هو", "3sg_f": "هي", "2du": "أنتما", "3du": "هما", "1pl": "نحن", "2pl_m": "أنتم", "2pl_f": "أنتن", "3pl_m": "هم", "3pl_f": "هن" }
+    ar_imperative:
+      keys: ["2sg_m", "2sg_f", "2pl_m", "2pl_f"]
+      labels: { "2sg_m": "أنتَ", "2sg_f": "أنتِ", "2pl_m": "أنتم", "2pl_f": "أنتن" }
+  paradigm_rules: |
+    ARABIC MSA (ar) for "{lemma}":
+    - Modern Standard Arabic only. Include vocalized forms where helpful.
+    - Root pattern in language_specific. Never use placeholders.
+
+nouns:
+  cases: [nominative, genitive, accusative]
+  numbers: [sg, pl, dual]
+  genders: [m, f]
+
+adjectives:
+  full_declension: true
+
+ui_labels:
+  ar:
+    perfect: الماضي
+    imperfect: المضارع
+    imperative: الأمر
+    masdar: المصدر
+  de:
+    perfect: Präteritum
+    imperfect: Präsens
+    imperative: Imperativ
+    masdar: Verbalnomen
+  en:
+    perfect: Past
+    imperfect: Present
+    imperative: Imperative
+    masdar: Verbal noun
+  es:
+    perfect: Pasado
+    imperfect: Presente
+    imperative: Imperativo
+    masdar: Nombre verbal
+  fr:
+    perfect: Passé
+    imperfect: Présent
+    imperative: Impératif
+    masdar: Nom verbal
+  hi:
+    perfect: भूत
+    imperfect: वर्तमान
+    imperative: आज्ञार्थ
+    masdar: क्रियावाचक संज्ञा
+  it:
+    perfect: Passato
+    imperfect: Presente
+    imperative: Imperativo
+    masdar: Nome verbale
+  ja:
+    perfect: 過去
+    imperfect: 現在
+    imperative: 命令形
+    masdar: 動名詞
+  ko:
+    perfect: 과거
+    imperfect: 현재
+    imperative: 명령
+    masdar: 동명사
+  pl:
+    perfect: Czas przeszły
+    imperfect: Czas teraźniejszy
+    imperative: Tryb rozkazujący
+    masdar: Rzeczownik odczasownikowy
+  pt-br:
+    perfect: Passado
+    imperfect: Presente
+    imperative: Imperativo
+    masdar: Nome verbal
+  pt-pt:
+    perfect: Passado
+    imperfect: Presente
+    imperative: Imperativo
+    masdar: Nome verbal
+  ru:
+    perfect: Прошедшее
+    imperfect: Настоящее
+    imperative: Повелительное
+    masdar: Отглагольное имя
+  tr:
+    perfect: Geçmiş zaman
+    imperfect: Şimdiki zaman
+    imperative: Emir kipi
+    masdar: Mastar ismi
+  vi:
+    perfect: Quá khứ
+    imperfect: Hiện tại
+    imperative: Mệnh lệnh
+    masdar: Danh động từ
+  zh:
+    perfect: 过去
+    imperfect: 现在
+    imperative: 祈使
+    masdar: 动名词
+
+inflection_grids:
+  version: 1
+  categories:
+    verb:
+      state: conditional
+      axes:
+        form:
+          label: صيغة
+          values:
+            present_1sg: مضارع
+            past_1sg: ماضٍ
+            future_1sg: مستقبل
+            imperative_2sg: أمر
+            infinitive: مصدر
+            participle: مشتق
+            perfect: الماضي
+            imperfect: المضارع
+            imperative: الأمر
+            masdar: المصدر
+            imperfect_subjunctive: المضارع المنصوب
+            imperfect_jussive: المضارع المجزوم
+            perfect_passive: الماضي المبني للمجهول
+            imperfect_passive: المضارع المبني للمجهول
+        person:
+          label: الشخص
+          values:
+            p_p_1sg: أنا
+            p_p_2sg_m: أنتَ
+            p_p_2sg_f: أنتِ
+            p_p_3sg_m: هو
+            p_p_3sg_f: هي
+            p_p_2du: أنتما
+            p_p_3du: هما
+            p_p_1pl: نحن
+            p_p_2pl_m: أنتم
+            p_p_2pl_f: أنتن
+            p_p_3pl_m: هم
+            p_p_3pl_f: هن
+            p_3du_m: هما (مذكر)
+            p_3du_f: هما (مؤنث)
+      features:
+        paradigm:
+          label: نمط الصرف
+          values:
+            inflecting: متصرف
+            invariant: غير متصرف
+        allows_perfect:
+          label: الماضي
+          values:
+            'yes': الماضي
+            'no': الماضي ∅
+        allows_imperfect:
+          label: المضارع
+          values:
+            'yes': المضارع
+            'no': المضارع ∅
+        allows_imperative:
+          label: الأمر
+          values:
+            'yes': الأمر
+            'no': الأمر ∅
+        allows_masdar:
+          label: المصدر
+          values:
+            'yes': المصدر
+            'no': المصدر ∅
+        allows_imperfect_subjunctive:
+          label: المضارع المنصوب
+          values:
+            'yes': المضارع المنصوب
+            'no': المضارع المنصوب ∅
+        allows_imperfect_jussive:
+          label: المضارع المجزوم
+          values:
+            'yes': المضارع المجزوم
+            'no': المضارع المجزوم ∅
+        allows_perfect_passive:
+          label: الماضي المبني للمجهول
+          values:
+            'yes': الماضي المبني للمجهول
+            'no': الماضي المبني للمجهول ∅
+        allows_imperfect_passive:
+          label: المضارع المبني للمجهول
+          values:
+            'yes': المضارع المبني للمجهول
+            'no': المضارع المبني للمجهول ∅
+        has_person_p_p_1sg:
+          label: حالة الكلمة · أنا
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_person_p_p_2sg_m:
+          label: حالة الكلمة · أنتَ
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_person_p_p_2sg_f:
+          label: حالة الكلمة · أنتِ
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_person_p_p_3sg_m:
+          label: حالة الكلمة · هو
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_person_p_p_3sg_f:
+          label: حالة الكلمة · هي
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_person_p_p_2du:
+          label: حالة الكلمة · أنتما
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_person_p_p_3du:
+          label: حالة الكلمة · هما
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_person_p_p_1pl:
+          label: حالة الكلمة · نحن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_person_p_p_2pl_m:
+          label: حالة الكلمة · أنتم
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_person_p_p_2pl_f:
+          label: حالة الكلمة · أنتن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_person_p_p_3pl_m:
+          label: حالة الكلمة · هم
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_person_p_p_3pl_f:
+          label: حالة الكلمة · هن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_person_p_3du_m:
+          label: حالة الكلمة · هما (مذكر)
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_person_p_3du_f:
+          label: حالة الكلمة · هما (مؤنث)
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_p_p_1sg:
+          label: حالة الكلمة · الماضي · أنا
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_p_p_2sg_m:
+          label: حالة الكلمة · الماضي · أنتَ
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_p_p_2sg_f:
+          label: حالة الكلمة · الماضي · أنتِ
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_p_p_3sg_m:
+          label: حالة الكلمة · الماضي · هو
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_p_p_3sg_f:
+          label: حالة الكلمة · الماضي · هي
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_p_p_2du:
+          label: حالة الكلمة · الماضي · أنتما
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_p_p_3du:
+          label: حالة الكلمة · الماضي · هما
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_p_p_1pl:
+          label: حالة الكلمة · الماضي · نحن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_p_p_2pl_m:
+          label: حالة الكلمة · الماضي · أنتم
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_p_p_2pl_f:
+          label: حالة الكلمة · الماضي · أنتن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_p_p_3pl_m:
+          label: حالة الكلمة · الماضي · هم
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_p_p_3pl_f:
+          label: حالة الكلمة · الماضي · هن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_p_p_1sg:
+          label: حالة الكلمة · المضارع · أنا
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_p_p_2sg_m:
+          label: حالة الكلمة · المضارع · أنتَ
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_p_p_2sg_f:
+          label: حالة الكلمة · المضارع · أنتِ
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_p_p_3sg_m:
+          label: حالة الكلمة · المضارع · هو
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_p_p_3sg_f:
+          label: حالة الكلمة · المضارع · هي
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_p_p_2du:
+          label: حالة الكلمة · المضارع · أنتما
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_p_p_3du:
+          label: حالة الكلمة · المضارع · هما
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_p_p_1pl:
+          label: حالة الكلمة · المضارع · نحن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_p_p_2pl_m:
+          label: حالة الكلمة · المضارع · أنتم
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_p_p_2pl_f:
+          label: حالة الكلمة · المضارع · أنتن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_p_p_3pl_m:
+          label: حالة الكلمة · المضارع · هم
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_p_p_3pl_f:
+          label: حالة الكلمة · المضارع · هن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperative_p_p_2sg_m:
+          label: حالة الكلمة · الأمر · أنتَ
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperative_p_p_2sg_f:
+          label: حالة الكلمة · الأمر · أنتِ
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperative_p_p_2du:
+          label: حالة الكلمة · الأمر · أنتما
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperative_p_p_2pl_m:
+          label: حالة الكلمة · الأمر · أنتم
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperative_p_p_2pl_f:
+          label: حالة الكلمة · الأمر · أنتن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_subjunctive_p_p_1sg:
+          label: حالة الكلمة · المضارع المنصوب · أنا
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_subjunctive_p_p_2sg_m:
+          label: حالة الكلمة · المضارع المنصوب · أنتَ
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_subjunctive_p_p_2sg_f:
+          label: حالة الكلمة · المضارع المنصوب · أنتِ
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_subjunctive_p_p_3sg_m:
+          label: حالة الكلمة · المضارع المنصوب · هو
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_subjunctive_p_p_3sg_f:
+          label: حالة الكلمة · المضارع المنصوب · هي
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_subjunctive_p_p_2du:
+          label: حالة الكلمة · المضارع المنصوب · أنتما
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_subjunctive_p_p_3du:
+          label: حالة الكلمة · المضارع المنصوب · هما
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_subjunctive_p_p_1pl:
+          label: حالة الكلمة · المضارع المنصوب · نحن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_subjunctive_p_p_2pl_m:
+          label: حالة الكلمة · المضارع المنصوب · أنتم
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_subjunctive_p_p_2pl_f:
+          label: حالة الكلمة · المضارع المنصوب · أنتن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_subjunctive_p_p_3pl_m:
+          label: حالة الكلمة · المضارع المنصوب · هم
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_subjunctive_p_p_3pl_f:
+          label: حالة الكلمة · المضارع المنصوب · هن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_jussive_p_p_1sg:
+          label: حالة الكلمة · المضارع المجزوم · أنا
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_jussive_p_p_2sg_m:
+          label: حالة الكلمة · المضارع المجزوم · أنتَ
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_jussive_p_p_2sg_f:
+          label: حالة الكلمة · المضارع المجزوم · أنتِ
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_jussive_p_p_3sg_m:
+          label: حالة الكلمة · المضارع المجزوم · هو
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_jussive_p_p_3sg_f:
+          label: حالة الكلمة · المضارع المجزوم · هي
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_jussive_p_p_2du:
+          label: حالة الكلمة · المضارع المجزوم · أنتما
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_jussive_p_p_3du:
+          label: حالة الكلمة · المضارع المجزوم · هما
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_jussive_p_p_1pl:
+          label: حالة الكلمة · المضارع المجزوم · نحن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_jussive_p_p_2pl_m:
+          label: حالة الكلمة · المضارع المجزوم · أنتم
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_jussive_p_p_2pl_f:
+          label: حالة الكلمة · المضارع المجزوم · أنتن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_jussive_p_p_3pl_m:
+          label: حالة الكلمة · المضارع المجزوم · هم
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_jussive_p_p_3pl_f:
+          label: حالة الكلمة · المضارع المجزوم · هن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_passive_p_p_1sg:
+          label: حالة الكلمة · الماضي المبني للمجهول · أنا
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_passive_p_p_2sg_m:
+          label: حالة الكلمة · الماضي المبني للمجهول · أنتَ
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_passive_p_p_2sg_f:
+          label: حالة الكلمة · الماضي المبني للمجهول · أنتِ
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_passive_p_p_3sg_m:
+          label: حالة الكلمة · الماضي المبني للمجهول · هو
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_passive_p_p_3sg_f:
+          label: حالة الكلمة · الماضي المبني للمجهول · هي
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_passive_p_p_2du:
+          label: حالة الكلمة · الماضي المبني للمجهول · أنتما
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_passive_p_p_3du:
+          label: حالة الكلمة · الماضي المبني للمجهول · هما
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_passive_p_p_1pl:
+          label: حالة الكلمة · الماضي المبني للمجهول · نحن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_passive_p_p_2pl_m:
+          label: حالة الكلمة · الماضي المبني للمجهول · أنتم
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_passive_p_p_2pl_f:
+          label: حالة الكلمة · الماضي المبني للمجهول · أنتن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_passive_p_p_3pl_m:
+          label: حالة الكلمة · الماضي المبني للمجهول · هم
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_passive_p_p_3pl_f:
+          label: حالة الكلمة · الماضي المبني للمجهول · هن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_passive_p_p_1sg:
+          label: حالة الكلمة · المضارع المبني للمجهول · أنا
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_passive_p_p_2sg_m:
+          label: حالة الكلمة · المضارع المبني للمجهول · أنتَ
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_passive_p_p_2sg_f:
+          label: حالة الكلمة · المضارع المبني للمجهول · أنتِ
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_passive_p_p_3sg_m:
+          label: حالة الكلمة · المضارع المبني للمجهول · هو
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_passive_p_p_3sg_f:
+          label: حالة الكلمة · المضارع المبني للمجهول · هي
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_passive_p_p_2du:
+          label: حالة الكلمة · المضارع المبني للمجهول · أنتما
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_passive_p_p_3du:
+          label: حالة الكلمة · المضارع المبني للمجهول · هما
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_passive_p_p_1pl:
+          label: حالة الكلمة · المضارع المبني للمجهول · نحن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_passive_p_p_2pl_m:
+          label: حالة الكلمة · المضارع المبني للمجهول · أنتم
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_passive_p_p_2pl_f:
+          label: حالة الكلمة · المضارع المبني للمجهول · أنتن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_passive_p_p_3pl_m:
+          label: حالة الكلمة · المضارع المبني للمجهول · هم
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_passive_p_p_3pl_f:
+          label: حالة الكلمة · المضارع المبني للمجهول · هن
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_p_3du_m:
+          label: حالة الكلمة · الماضي · هما (مذكر)
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_p_3du_f:
+          label: حالة الكلمة · الماضي · هما (مؤنث)
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_p_3du_m:
+          label: حالة الكلمة · المضارع · هما (مذكر)
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_p_3du_f:
+          label: حالة الكلمة · المضارع · هما (مؤنث)
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_subjunctive_p_3du_m:
+          label: حالة الكلمة · المضارع المنصوب · هما (مذكر)
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_subjunctive_p_3du_f:
+          label: حالة الكلمة · المضارع المنصوب · هما (مؤنث)
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_jussive_p_3du_m:
+          label: حالة الكلمة · المضارع المجزوم · هما (مذكر)
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_jussive_p_3du_f:
+          label: حالة الكلمة · المضارع المجزوم · هما (مؤنث)
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_passive_p_3du_m:
+          label: حالة الكلمة · الماضي المبني للمجهول · هما (مذكر)
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_perfect_passive_p_3du_f:
+          label: حالة الكلمة · الماضي المبني للمجهول · هما (مؤنث)
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_passive_p_3du_m:
+          label: حالة الكلمة · المضارع المبني للمجهول · هما (مذكر)
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_cell_catalog_imperfect_passive_p_3du_f:
+          label: حالة الكلمة · المضارع المبني للمجهول · هما (مؤنث)
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+      slots:
+      - key: catalog_perfect_p_p_1sg
+        label: الماضي · أنا
+        axes:
+          form: perfect
+          person: p_p_1sg
+        kind: synthetic
+        when:
+        - feature: allows_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_1sg
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_p_p_1sg
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_p_p_2sg_m
+        label: الماضي · أنتَ
+        axes:
+          form: perfect
+          person: p_p_2sg_m
+        kind: synthetic
+        when:
+        - feature: allows_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2sg_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_p_p_2sg_m
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_p_p_2sg_f
+        label: الماضي · أنتِ
+        axes:
+          form: perfect
+          person: p_p_2sg_f
+        kind: synthetic
+        when:
+        - feature: allows_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2sg_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_p_p_2sg_f
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_p_p_3sg_m
+        label: الماضي · هو
+        axes:
+          form: perfect
+          person: p_p_3sg_m
+        kind: synthetic
+        when:
+        - feature: allows_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3sg_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_p_p_3sg_m
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_p_p_3sg_f
+        label: الماضي · هي
+        axes:
+          form: perfect
+          person: p_p_3sg_f
+        kind: synthetic
+        when:
+        - feature: allows_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3sg_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_p_p_3sg_f
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_p_p_2du
+        label: الماضي · أنتما
+        axes:
+          form: perfect
+          person: p_p_2du
+        kind: synthetic
+        when:
+        - feature: allows_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2du
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_p_p_2du
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_p_p_3du
+        label: الماضي · هما
+        axes:
+          form: perfect
+          person: p_p_3du
+        kind: synthetic
+        when:
+        - feature: allows_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3du
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_p_p_3du
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_p_p_1pl
+        label: الماضي · نحن
+        axes:
+          form: perfect
+          person: p_p_1pl
+        kind: synthetic
+        when:
+        - feature: allows_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_1pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_p_p_1pl
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_p_p_2pl_m
+        label: الماضي · أنتم
+        axes:
+          form: perfect
+          person: p_p_2pl_m
+        kind: synthetic
+        when:
+        - feature: allows_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2pl_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_p_p_2pl_m
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_p_p_2pl_f
+        label: الماضي · أنتن
+        axes:
+          form: perfect
+          person: p_p_2pl_f
+        kind: synthetic
+        when:
+        - feature: allows_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2pl_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_p_p_2pl_f
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_p_p_3pl_m
+        label: الماضي · هم
+        axes:
+          form: perfect
+          person: p_p_3pl_m
+        kind: synthetic
+        when:
+        - feature: allows_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3pl_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_p_p_3pl_m
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_p_p_3pl_f
+        label: الماضي · هن
+        axes:
+          form: perfect
+          person: p_p_3pl_f
+        kind: synthetic
+        when:
+        - feature: allows_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3pl_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_p_p_3pl_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_p_p_1sg
+        label: المضارع · أنا
+        axes:
+          form: imperfect
+          person: p_p_1sg
+        kind: synthetic
+        when:
+        - feature: allows_imperfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_1sg
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_p_p_1sg
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_p_p_2sg_m
+        label: المضارع · أنتَ
+        axes:
+          form: imperfect
+          person: p_p_2sg_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2sg_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_p_p_2sg_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_p_p_2sg_f
+        label: المضارع · أنتِ
+        axes:
+          form: imperfect
+          person: p_p_2sg_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2sg_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_p_p_2sg_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_p_p_3sg_m
+        label: المضارع · هو
+        axes:
+          form: imperfect
+          person: p_p_3sg_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3sg_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_p_p_3sg_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_p_p_3sg_f
+        label: المضارع · هي
+        axes:
+          form: imperfect
+          person: p_p_3sg_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3sg_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_p_p_3sg_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_p_p_2du
+        label: المضارع · أنتما
+        axes:
+          form: imperfect
+          person: p_p_2du
+        kind: synthetic
+        when:
+        - feature: allows_imperfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2du
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_p_p_2du
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_p_p_3du
+        label: المضارع · هما
+        axes:
+          form: imperfect
+          person: p_p_3du
+        kind: synthetic
+        when:
+        - feature: allows_imperfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3du
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_p_p_3du
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_p_p_1pl
+        label: المضارع · نحن
+        axes:
+          form: imperfect
+          person: p_p_1pl
+        kind: synthetic
+        when:
+        - feature: allows_imperfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_1pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_p_p_1pl
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_p_p_2pl_m
+        label: المضارع · أنتم
+        axes:
+          form: imperfect
+          person: p_p_2pl_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2pl_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_p_p_2pl_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_p_p_2pl_f
+        label: المضارع · أنتن
+        axes:
+          form: imperfect
+          person: p_p_2pl_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2pl_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_p_p_2pl_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_p_p_3pl_m
+        label: المضارع · هم
+        axes:
+          form: imperfect
+          person: p_p_3pl_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3pl_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_p_p_3pl_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_p_p_3pl_f
+        label: المضارع · هن
+        axes:
+          form: imperfect
+          person: p_p_3pl_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3pl_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_p_p_3pl_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperative_p_p_2sg_m
+        label: الأمر · أنتَ
+        axes:
+          form: imperative
+          person: p_p_2sg_m
+        kind: synthetic
+        when:
+        - feature: allows_imperative
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2sg_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperative_p_p_2sg_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperative_p_p_2sg_f
+        label: الأمر · أنتِ
+        axes:
+          form: imperative
+          person: p_p_2sg_f
+        kind: synthetic
+        when:
+        - feature: allows_imperative
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2sg_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperative_p_p_2sg_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperative_p_p_2du
+        label: الأمر · أنتما
+        axes:
+          form: imperative
+          person: p_p_2du
+        kind: synthetic
+        when:
+        - feature: allows_imperative
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2du
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperative_p_p_2du
+          one_of:
+          - 'yes'
+      - key: catalog_imperative_p_p_2pl_m
+        label: الأمر · أنتم
+        axes:
+          form: imperative
+          person: p_p_2pl_m
+        kind: synthetic
+        when:
+        - feature: allows_imperative
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2pl_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperative_p_p_2pl_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperative_p_p_2pl_f
+        label: الأمر · أنتن
+        axes:
+          form: imperative
+          person: p_p_2pl_f
+        kind: synthetic
+        when:
+        - feature: allows_imperative
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2pl_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperative_p_p_2pl_f
+          one_of:
+          - 'yes'
+      - key: catalog_masdar
+        label: المصدر
+        axes:
+          form: masdar
+        kind: synthetic
+        when:
+        - feature: allows_masdar
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_subjunctive_p_p_1sg
+        label: المضارع المنصوب · أنا
+        axes:
+          form: imperfect_subjunctive
+          person: p_p_1sg
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_subjunctive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_1sg
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_subjunctive_p_p_1sg
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_subjunctive_p_p_2sg_m
+        label: المضارع المنصوب · أنتَ
+        axes:
+          form: imperfect_subjunctive
+          person: p_p_2sg_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_subjunctive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2sg_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_subjunctive_p_p_2sg_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_subjunctive_p_p_2sg_f
+        label: المضارع المنصوب · أنتِ
+        axes:
+          form: imperfect_subjunctive
+          person: p_p_2sg_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_subjunctive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2sg_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_subjunctive_p_p_2sg_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_subjunctive_p_p_3sg_m
+        label: المضارع المنصوب · هو
+        axes:
+          form: imperfect_subjunctive
+          person: p_p_3sg_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_subjunctive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3sg_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_subjunctive_p_p_3sg_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_subjunctive_p_p_3sg_f
+        label: المضارع المنصوب · هي
+        axes:
+          form: imperfect_subjunctive
+          person: p_p_3sg_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_subjunctive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3sg_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_subjunctive_p_p_3sg_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_subjunctive_p_p_2du
+        label: المضارع المنصوب · أنتما
+        axes:
+          form: imperfect_subjunctive
+          person: p_p_2du
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_subjunctive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2du
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_subjunctive_p_p_2du
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_subjunctive_p_p_3du
+        label: المضارع المنصوب · هما
+        axes:
+          form: imperfect_subjunctive
+          person: p_p_3du
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_subjunctive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3du
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_subjunctive_p_p_3du
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_subjunctive_p_p_1pl
+        label: المضارع المنصوب · نحن
+        axes:
+          form: imperfect_subjunctive
+          person: p_p_1pl
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_subjunctive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_1pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_subjunctive_p_p_1pl
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_subjunctive_p_p_2pl_m
+        label: المضارع المنصوب · أنتم
+        axes:
+          form: imperfect_subjunctive
+          person: p_p_2pl_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_subjunctive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2pl_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_subjunctive_p_p_2pl_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_subjunctive_p_p_2pl_f
+        label: المضارع المنصوب · أنتن
+        axes:
+          form: imperfect_subjunctive
+          person: p_p_2pl_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_subjunctive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2pl_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_subjunctive_p_p_2pl_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_subjunctive_p_p_3pl_m
+        label: المضارع المنصوب · هم
+        axes:
+          form: imperfect_subjunctive
+          person: p_p_3pl_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_subjunctive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3pl_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_subjunctive_p_p_3pl_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_subjunctive_p_p_3pl_f
+        label: المضارع المنصوب · هن
+        axes:
+          form: imperfect_subjunctive
+          person: p_p_3pl_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_subjunctive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3pl_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_subjunctive_p_p_3pl_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_jussive_p_p_1sg
+        label: المضارع المجزوم · أنا
+        axes:
+          form: imperfect_jussive
+          person: p_p_1sg
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_jussive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_1sg
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_jussive_p_p_1sg
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_jussive_p_p_2sg_m
+        label: المضارع المجزوم · أنتَ
+        axes:
+          form: imperfect_jussive
+          person: p_p_2sg_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_jussive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2sg_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_jussive_p_p_2sg_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_jussive_p_p_2sg_f
+        label: المضارع المجزوم · أنتِ
+        axes:
+          form: imperfect_jussive
+          person: p_p_2sg_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_jussive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2sg_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_jussive_p_p_2sg_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_jussive_p_p_3sg_m
+        label: المضارع المجزوم · هو
+        axes:
+          form: imperfect_jussive
+          person: p_p_3sg_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_jussive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3sg_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_jussive_p_p_3sg_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_jussive_p_p_3sg_f
+        label: المضارع المجزوم · هي
+        axes:
+          form: imperfect_jussive
+          person: p_p_3sg_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_jussive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3sg_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_jussive_p_p_3sg_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_jussive_p_p_2du
+        label: المضارع المجزوم · أنتما
+        axes:
+          form: imperfect_jussive
+          person: p_p_2du
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_jussive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2du
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_jussive_p_p_2du
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_jussive_p_p_3du
+        label: المضارع المجزوم · هما
+        axes:
+          form: imperfect_jussive
+          person: p_p_3du
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_jussive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3du
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_jussive_p_p_3du
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_jussive_p_p_1pl
+        label: المضارع المجزوم · نحن
+        axes:
+          form: imperfect_jussive
+          person: p_p_1pl
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_jussive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_1pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_jussive_p_p_1pl
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_jussive_p_p_2pl_m
+        label: المضارع المجزوم · أنتم
+        axes:
+          form: imperfect_jussive
+          person: p_p_2pl_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_jussive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2pl_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_jussive_p_p_2pl_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_jussive_p_p_2pl_f
+        label: المضارع المجزوم · أنتن
+        axes:
+          form: imperfect_jussive
+          person: p_p_2pl_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_jussive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2pl_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_jussive_p_p_2pl_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_jussive_p_p_3pl_m
+        label: المضارع المجزوم · هم
+        axes:
+          form: imperfect_jussive
+          person: p_p_3pl_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_jussive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3pl_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_jussive_p_p_3pl_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_jussive_p_p_3pl_f
+        label: المضارع المجزوم · هن
+        axes:
+          form: imperfect_jussive
+          person: p_p_3pl_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_jussive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3pl_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_jussive_p_p_3pl_f
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_passive_p_p_1sg
+        label: الماضي المبني للمجهول · أنا
+        axes:
+          form: perfect_passive
+          person: p_p_1sg
+        kind: synthetic
+        when:
+        - feature: allows_perfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_1sg
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_passive_p_p_1sg
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_passive_p_p_2sg_m
+        label: الماضي المبني للمجهول · أنتَ
+        axes:
+          form: perfect_passive
+          person: p_p_2sg_m
+        kind: synthetic
+        when:
+        - feature: allows_perfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2sg_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_passive_p_p_2sg_m
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_passive_p_p_2sg_f
+        label: الماضي المبني للمجهول · أنتِ
+        axes:
+          form: perfect_passive
+          person: p_p_2sg_f
+        kind: synthetic
+        when:
+        - feature: allows_perfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2sg_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_passive_p_p_2sg_f
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_passive_p_p_3sg_m
+        label: الماضي المبني للمجهول · هو
+        axes:
+          form: perfect_passive
+          person: p_p_3sg_m
+        kind: synthetic
+        when:
+        - feature: allows_perfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3sg_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_passive_p_p_3sg_m
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_passive_p_p_3sg_f
+        label: الماضي المبني للمجهول · هي
+        axes:
+          form: perfect_passive
+          person: p_p_3sg_f
+        kind: synthetic
+        when:
+        - feature: allows_perfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3sg_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_passive_p_p_3sg_f
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_passive_p_p_2du
+        label: الماضي المبني للمجهول · أنتما
+        axes:
+          form: perfect_passive
+          person: p_p_2du
+        kind: synthetic
+        when:
+        - feature: allows_perfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2du
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_passive_p_p_2du
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_passive_p_p_3du
+        label: الماضي المبني للمجهول · هما
+        axes:
+          form: perfect_passive
+          person: p_p_3du
+        kind: synthetic
+        when:
+        - feature: allows_perfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3du
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_passive_p_p_3du
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_passive_p_p_1pl
+        label: الماضي المبني للمجهول · نحن
+        axes:
+          form: perfect_passive
+          person: p_p_1pl
+        kind: synthetic
+        when:
+        - feature: allows_perfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_1pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_passive_p_p_1pl
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_passive_p_p_2pl_m
+        label: الماضي المبني للمجهول · أنتم
+        axes:
+          form: perfect_passive
+          person: p_p_2pl_m
+        kind: synthetic
+        when:
+        - feature: allows_perfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2pl_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_passive_p_p_2pl_m
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_passive_p_p_2pl_f
+        label: الماضي المبني للمجهول · أنتن
+        axes:
+          form: perfect_passive
+          person: p_p_2pl_f
+        kind: synthetic
+        when:
+        - feature: allows_perfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2pl_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_passive_p_p_2pl_f
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_passive_p_p_3pl_m
+        label: الماضي المبني للمجهول · هم
+        axes:
+          form: perfect_passive
+          person: p_p_3pl_m
+        kind: synthetic
+        when:
+        - feature: allows_perfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3pl_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_passive_p_p_3pl_m
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_passive_p_p_3pl_f
+        label: الماضي المبني للمجهول · هن
+        axes:
+          form: perfect_passive
+          person: p_p_3pl_f
+        kind: synthetic
+        when:
+        - feature: allows_perfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3pl_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_passive_p_p_3pl_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_passive_p_p_1sg
+        label: المضارع المبني للمجهول · أنا
+        axes:
+          form: imperfect_passive
+          person: p_p_1sg
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_1sg
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_passive_p_p_1sg
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_passive_p_p_2sg_m
+        label: المضارع المبني للمجهول · أنتَ
+        axes:
+          form: imperfect_passive
+          person: p_p_2sg_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2sg_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_passive_p_p_2sg_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_passive_p_p_2sg_f
+        label: المضارع المبني للمجهول · أنتِ
+        axes:
+          form: imperfect_passive
+          person: p_p_2sg_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2sg_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_passive_p_p_2sg_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_passive_p_p_3sg_m
+        label: المضارع المبني للمجهول · هو
+        axes:
+          form: imperfect_passive
+          person: p_p_3sg_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3sg_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_passive_p_p_3sg_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_passive_p_p_3sg_f
+        label: المضارع المبني للمجهول · هي
+        axes:
+          form: imperfect_passive
+          person: p_p_3sg_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3sg_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_passive_p_p_3sg_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_passive_p_p_2du
+        label: المضارع المبني للمجهول · أنتما
+        axes:
+          form: imperfect_passive
+          person: p_p_2du
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2du
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_passive_p_p_2du
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_passive_p_p_3du
+        label: المضارع المبني للمجهول · هما
+        axes:
+          form: imperfect_passive
+          person: p_p_3du
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3du
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_passive_p_p_3du
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_passive_p_p_1pl
+        label: المضارع المبني للمجهول · نحن
+        axes:
+          form: imperfect_passive
+          person: p_p_1pl
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_1pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_passive_p_p_1pl
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_passive_p_p_2pl_m
+        label: المضارع المبني للمجهول · أنتم
+        axes:
+          form: imperfect_passive
+          person: p_p_2pl_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2pl_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_passive_p_p_2pl_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_passive_p_p_2pl_f
+        label: المضارع المبني للمجهول · أنتن
+        axes:
+          form: imperfect_passive
+          person: p_p_2pl_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_2pl_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_passive_p_p_2pl_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_passive_p_p_3pl_m
+        label: المضارع المبني للمجهول · هم
+        axes:
+          form: imperfect_passive
+          person: p_p_3pl_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3pl_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_passive_p_p_3pl_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_passive_p_p_3pl_f
+        label: المضارع المبني للمجهول · هن
+        axes:
+          form: imperfect_passive
+          person: p_p_3pl_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_p_3pl_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_passive_p_p_3pl_f
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_p_3du_m
+        label: الماضي · هما (مذكر)
+        axes:
+          form: perfect
+          person: p_3du_m
+        kind: synthetic
+        when:
+        - feature: allows_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_3du_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_p_3du_m
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_p_3du_f
+        label: الماضي · هما (مؤنث)
+        axes:
+          form: perfect
+          person: p_3du_f
+        kind: synthetic
+        when:
+        - feature: allows_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_3du_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_p_3du_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_p_3du_m
+        label: المضارع · هما (مذكر)
+        axes:
+          form: imperfect
+          person: p_3du_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_3du_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_p_3du_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_p_3du_f
+        label: المضارع · هما (مؤنث)
+        axes:
+          form: imperfect
+          person: p_3du_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_3du_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_p_3du_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_subjunctive_p_3du_m
+        label: المضارع المنصوب · هما (مذكر)
+        axes:
+          form: imperfect_subjunctive
+          person: p_3du_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_subjunctive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_3du_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_subjunctive_p_3du_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_subjunctive_p_3du_f
+        label: المضارع المنصوب · هما (مؤنث)
+        axes:
+          form: imperfect_subjunctive
+          person: p_3du_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_subjunctive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_3du_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_subjunctive_p_3du_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_jussive_p_3du_m
+        label: المضارع المجزوم · هما (مذكر)
+        axes:
+          form: imperfect_jussive
+          person: p_3du_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_jussive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_3du_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_jussive_p_3du_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_jussive_p_3du_f
+        label: المضارع المجزوم · هما (مؤنث)
+        axes:
+          form: imperfect_jussive
+          person: p_3du_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_jussive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_3du_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_jussive_p_3du_f
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_passive_p_3du_m
+        label: الماضي المبني للمجهول · هما (مذكر)
+        axes:
+          form: perfect_passive
+          person: p_3du_m
+        kind: synthetic
+        when:
+        - feature: allows_perfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_3du_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_passive_p_3du_m
+          one_of:
+          - 'yes'
+      - key: catalog_perfect_passive_p_3du_f
+        label: الماضي المبني للمجهول · هما (مؤنث)
+        axes:
+          form: perfect_passive
+          person: p_3du_f
+        kind: synthetic
+        when:
+        - feature: allows_perfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_3du_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfect_passive_p_3du_f
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_passive_p_3du_m
+        label: المضارع المبني للمجهول · هما (مذكر)
+        axes:
+          form: imperfect_passive
+          person: p_3du_m
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_3du_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_passive_p_3du_m
+          one_of:
+          - 'yes'
+      - key: catalog_imperfect_passive_p_3du_f
+        label: المضارع المبني للمجهول · هما (مؤنث)
+        axes:
+          form: imperfect_passive
+          person: p_3du_f
+        kind: synthetic
+        when:
+        - feature: allows_imperfect_passive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_3du_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperfect_passive_p_3du_f
+          one_of:
+          - 'yes'
+    noun:
+      state: conditional
+      axes:
+        case:
+          label: حالة
+          values:
+            nom: رفع
+            gen: جر
+            acc: نصب
+        number:
+          label: عدد
+          values:
+            singular: مفرد
+            plural: جمع
+            dual: مثنى
+        gender:
+          label: جنس
+          values:
+            masculine: مذكر
+            feminine: مؤنث
+      features:
+        paradigm:
+          label: نمط الصرف
+          values:
+            inflecting: متصرف
+            invariant: غير متصرف
+        number_class:
+          label: عدد
+          values:
+            singular_plural: مفرد / جمع
+            singular_only: مفرد
+            plural_only: جمع
+        dual_class:
+          label: المثنى
+          values:
+            available: له مثنى
+            unavailable: بلا مثنى
+        gender:
+          label: الجنس
+          values:
+            masc: مذكر
+            fem: مؤنث
+      slots:
+      - key: nominative_singular
+        label: رفع · مفرد
+        axes:
+          case: nom
+          number: singular
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: nominative_plural
+        label: رفع · جمع
+        axes:
+          case: nom
+          number: plural
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: genitive_singular
+        label: جر · مفرد
+        axes:
+          case: gen
+          number: singular
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: nominative_dual
+        label: رفع · مثنى
+        axes:
+          case: nom
+          number: dual
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: dual_class
+          one_of:
+          - available
+      - key: genitive_dual
+        label: جر · مثنى
+        axes:
+          case: gen
+          number: dual
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: dual_class
+          one_of:
+          - available
+      - key: accusative_dual
+        label: نصب · مثنى
+        axes:
+          case: acc
+          number: dual
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: dual_class
+          one_of:
+          - available
+      - key: case_gen_plural
+        label: جر · جمع
+        axes:
+          case: gen
+          number: plural
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+      - key: case_acc_singular
+        label: نصب · مفرد
+        axes:
+          case: acc
+          number: singular
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+      - key: case_acc_plural
+        label: نصب · جمع
+        axes:
+          case: acc
+          number: plural
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+    adj:
+      state: conditional
+      axes:
+        degree:
+          label: درجة
+          values:
+            positive: عادي
+            comparative: مقارنة
+            superlative: تفضيل
+        case:
+          label: حالة
+          values:
+            nom: رفع
+            gen: جر
+            acc: نصب
+        number:
+          label: عدد
+          values:
+            singular: مفرد
+            plural: جمع
+        gender:
+          label: جنس
+          values:
+            masc: مذكر
+            fem: مؤنث
+        agreement:
+          label: جنس
+          values:
+            sg_masc: مفرد مذكر
+            sg_fem: مفرد مؤنث
+            dual_masc: مثنى مذكر
+            dual_fem: مثنى مؤنث
+            pl_masc: جمع مذكر
+            pl_fem: جمع مؤنث
+        state:
+          label: التعريف
+          values:
+            definite: معرّف
+            indefinite: نكرة
+      features:
+        paradigm:
+          label: نمط الصرف
+          values:
+            inflecting: متصرف
+            invariant: غير متصرف
+        gradation:
+          label: قابل للدرجة
+          values:
+            regular: منتظم
+            irregular: شاذ
+            non_gradable: غير قابل للمقارنة
+        comparison_style:
+          label: نوع الدرجة
+          values:
+            synthetic: صرفي
+            analytic: تركيب
+            both: كلاهما
+            none: لا يقبل المقارنة
+        has_agreement_sg_masc:
+          label: حالة الكلمة · مفرد مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_sg_fem:
+          label: حالة الكلمة · مفرد مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_dual_masc:
+          label: حالة الكلمة · مثنى مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_dual_fem:
+          label: حالة الكلمة · مثنى مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_pl_masc:
+          label: حالة الكلمة · جمع مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_pl_fem:
+          label: حالة الكلمة · جمع مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+      slots:
+      - key: positive
+        label: عادي
+        axes:
+          degree: positive
+        kind: synthetic
+        when: []
+      - key: agreement_nom_sg_masc_definite
+        label: رفع · مفرد مذكر · معرّف
+        axes:
+          agreement: sg_masc
+          case: nom
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_nom_sg_masc_indefinite
+        label: رفع · مفرد مذكر · نكرة
+        axes:
+          agreement: sg_masc
+          case: nom
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_nom_sg_fem_definite
+        label: رفع · مفرد مؤنث · معرّف
+        axes:
+          agreement: sg_fem
+          case: nom
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_nom_sg_fem_indefinite
+        label: رفع · مفرد مؤنث · نكرة
+        axes:
+          agreement: sg_fem
+          case: nom
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_nom_dual_masc_definite
+        label: رفع · مثنى مذكر · معرّف
+        axes:
+          agreement: dual_masc
+          case: nom
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_dual_masc
+          one_of:
+          - 'yes'
+      - key: agreement_nom_dual_masc_indefinite
+        label: رفع · مثنى مذكر · نكرة
+        axes:
+          agreement: dual_masc
+          case: nom
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_dual_masc
+          one_of:
+          - 'yes'
+      - key: agreement_nom_dual_fem_definite
+        label: رفع · مثنى مؤنث · معرّف
+        axes:
+          agreement: dual_fem
+          case: nom
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_dual_fem
+          one_of:
+          - 'yes'
+      - key: agreement_nom_dual_fem_indefinite
+        label: رفع · مثنى مؤنث · نكرة
+        axes:
+          agreement: dual_fem
+          case: nom
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_dual_fem
+          one_of:
+          - 'yes'
+      - key: agreement_nom_pl_masc_definite
+        label: رفع · جمع مذكر · معرّف
+        axes:
+          agreement: pl_masc
+          case: nom
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_nom_pl_masc_indefinite
+        label: رفع · جمع مذكر · نكرة
+        axes:
+          agreement: pl_masc
+          case: nom
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_nom_pl_fem_definite
+        label: رفع · جمع مؤنث · معرّف
+        axes:
+          agreement: pl_fem
+          case: nom
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'
+      - key: agreement_nom_pl_fem_indefinite
+        label: رفع · جمع مؤنث · نكرة
+        axes:
+          agreement: pl_fem
+          case: nom
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'
+      - key: agreement_gen_sg_masc_definite
+        label: جر · مفرد مذكر · معرّف
+        axes:
+          agreement: sg_masc
+          case: gen
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_gen_sg_masc_indefinite
+        label: جر · مفرد مذكر · نكرة
+        axes:
+          agreement: sg_masc
+          case: gen
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_gen_sg_fem_definite
+        label: جر · مفرد مؤنث · معرّف
+        axes:
+          agreement: sg_fem
+          case: gen
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_gen_sg_fem_indefinite
+        label: جر · مفرد مؤنث · نكرة
+        axes:
+          agreement: sg_fem
+          case: gen
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_gen_dual_masc_definite
+        label: جر · مثنى مذكر · معرّف
+        axes:
+          agreement: dual_masc
+          case: gen
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_dual_masc
+          one_of:
+          - 'yes'
+      - key: agreement_gen_dual_masc_indefinite
+        label: جر · مثنى مذكر · نكرة
+        axes:
+          agreement: dual_masc
+          case: gen
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_dual_masc
+          one_of:
+          - 'yes'
+      - key: agreement_gen_dual_fem_definite
+        label: جر · مثنى مؤنث · معرّف
+        axes:
+          agreement: dual_fem
+          case: gen
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_dual_fem
+          one_of:
+          - 'yes'
+      - key: agreement_gen_dual_fem_indefinite
+        label: جر · مثنى مؤنث · نكرة
+        axes:
+          agreement: dual_fem
+          case: gen
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_dual_fem
+          one_of:
+          - 'yes'
+      - key: agreement_gen_pl_masc_definite
+        label: جر · جمع مذكر · معرّف
+        axes:
+          agreement: pl_masc
+          case: gen
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_gen_pl_masc_indefinite
+        label: جر · جمع مذكر · نكرة
+        axes:
+          agreement: pl_masc
+          case: gen
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_gen_pl_fem_definite
+        label: جر · جمع مؤنث · معرّف
+        axes:
+          agreement: pl_fem
+          case: gen
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'
+      - key: agreement_gen_pl_fem_indefinite
+        label: جر · جمع مؤنث · نكرة
+        axes:
+          agreement: pl_fem
+          case: gen
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'
+      - key: agreement_acc_sg_masc_definite
+        label: نصب · مفرد مذكر · معرّف
+        axes:
+          agreement: sg_masc
+          case: acc
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_acc_sg_masc_indefinite
+        label: نصب · مفرد مذكر · نكرة
+        axes:
+          agreement: sg_masc
+          case: acc
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_acc_sg_fem_definite
+        label: نصب · مفرد مؤنث · معرّف
+        axes:
+          agreement: sg_fem
+          case: acc
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_acc_sg_fem_indefinite
+        label: نصب · مفرد مؤنث · نكرة
+        axes:
+          agreement: sg_fem
+          case: acc
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_acc_dual_masc_definite
+        label: نصب · مثنى مذكر · معرّف
+        axes:
+          agreement: dual_masc
+          case: acc
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_dual_masc
+          one_of:
+          - 'yes'
+      - key: agreement_acc_dual_masc_indefinite
+        label: نصب · مثنى مذكر · نكرة
+        axes:
+          agreement: dual_masc
+          case: acc
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_dual_masc
+          one_of:
+          - 'yes'
+      - key: agreement_acc_dual_fem_definite
+        label: نصب · مثنى مؤنث · معرّف
+        axes:
+          agreement: dual_fem
+          case: acc
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_dual_fem
+          one_of:
+          - 'yes'
+      - key: agreement_acc_dual_fem_indefinite
+        label: نصب · مثنى مؤنث · نكرة
+        axes:
+          agreement: dual_fem
+          case: acc
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_dual_fem
+          one_of:
+          - 'yes'
+      - key: agreement_acc_pl_masc_definite
+        label: نصب · جمع مذكر · معرّف
+        axes:
+          agreement: pl_masc
+          case: acc
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_acc_pl_masc_indefinite
+        label: نصب · جمع مذكر · نكرة
+        axes:
+          agreement: pl_masc
+          case: acc
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_acc_pl_fem_definite
+        label: نصب · جمع مؤنث · معرّف
+        axes:
+          agreement: pl_fem
+          case: acc
+          state: definite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'
+      - key: agreement_acc_pl_fem_indefinite
+        label: نصب · جمع مؤنث · نكرة
+        axes:
+          agreement: pl_fem
+          case: acc
+          state: indefinite
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'
+      - key: comparative_synthetic
+        label: مقارنة · صرفي
+        axes:
+          degree: comparative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: comparative_analytic
+        label: مقارنة · تركيب
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_synthetic
+        label: تفضيل · صرفي
+        axes:
+          degree: superlative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: superlative_analytic
+        label: تفضيل · تركيب
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    adv:
+      state: conditional
+      axes:
+        degree:
+          label: درجة
+          values:
+            positive: عادي
+            comparative: مقارنة
+            superlative: تفضيل
+      features:
+        gradation:
+          label: قابل للدرجة
+          values:
+            regular: منتظم
+            irregular: شاذ
+            non_gradable: غير قابل للمقارنة
+        comparison_style:
+          label: نوع الدرجة
+          values:
+            synthetic: صرفي
+            analytic: تركيب
+            both: كلاهما
+            none: لا يقبل المقارنة
+      slots:
+      - key: positive
+        label: عادي
+        axes:
+          degree: positive
+        kind: synthetic
+        when: []
+      - key: comparative_synthetic
+        label: مقارنة · صرفي
+        axes:
+          degree: comparative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: comparative_analytic
+        label: مقارنة · تركيب
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_synthetic
+        label: تفضيل · صرفي
+        axes:
+          degree: superlative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: superlative_analytic
+        label: تفضيل · تركيب
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    pron:
+      state: conditional
+      axes:
+        case:
+          label: رفع
+          values: &id003
+            nom: رفع
+            gen: جر
+            acc: نصب
+        number:
+          label: عدد
+          values:
+            singular: مفرد
+            plural: جمع
+        attachment:
+          label: نوع الضمير
+          values:
+            independent: منفصل
+            attached: متصل
+        agreement:
+          label: جنس
+          values:
+            sg_masc: مفرد مذكر
+            sg_fem: مفرد مؤنث
+            dual_masc: مثنى مذكر
+            dual_fem: مثنى مؤنث
+            pl_masc: جمع مذكر
+            pl_fem: جمع مؤنث
+      features:
+        lexical_class:
+          label: نوع الكلمة
+          values:
+            personal: شخصي
+            demonstrative: إشاري
+            interrogative: استفهامي
+            relative: موصول
+            possessive: ملكية
+            reflexive: انعكاسي
+            invariant: غير متصرف
+        has_case_nom:
+          label: حالة الكلمة · رفع
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_gen:
+          label: حالة الكلمة · جر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_acc:
+          label: حالة الكلمة · نصب
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_number_singular:
+          label: حالة الكلمة · مفرد
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_number_plural:
+          label: حالة الكلمة · جمع
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_independent_personal:
+          label: حالة الكلمة · ضمير منفصل
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_attached_object:
+          label: حالة الكلمة · ضمير مفعول متصل
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_attached_possessive:
+          label: حالة الكلمة · ضمير ملكية متصل
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_nom_sg_masc:
+          label: حالة الكلمة · رفع · مفرد مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_nom_sg_fem:
+          label: حالة الكلمة · رفع · مفرد مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_nom_dual_masc:
+          label: حالة الكلمة · رفع · مثنى مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_nom_dual_fem:
+          label: حالة الكلمة · رفع · مثنى مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_nom_pl_masc:
+          label: حالة الكلمة · رفع · جمع مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_nom_pl_fem:
+          label: حالة الكلمة · رفع · جمع مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_gen_sg_masc:
+          label: حالة الكلمة · جر · مفرد مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_gen_sg_fem:
+          label: حالة الكلمة · جر · مفرد مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_gen_dual_masc:
+          label: حالة الكلمة · جر · مثنى مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_gen_dual_fem:
+          label: حالة الكلمة · جر · مثنى مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_gen_pl_masc:
+          label: حالة الكلمة · جر · جمع مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_gen_pl_fem:
+          label: حالة الكلمة · جر · جمع مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_acc_sg_masc:
+          label: حالة الكلمة · نصب · مفرد مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_acc_sg_fem:
+          label: حالة الكلمة · نصب · مفرد مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_acc_dual_masc:
+          label: حالة الكلمة · نصب · مثنى مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_acc_dual_fem:
+          label: حالة الكلمة · نصب · مثنى مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_acc_pl_masc:
+          label: حالة الكلمة · نصب · جمع مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_case_acc_pl_fem:
+          label: حالة الكلمة · نصب · جمع مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+      slots:
+      - key: case_nom
+        label: رفع
+        axes:
+          case: nom
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: &id001
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_nom
+          one_of:
+          - 'yes'
+      - key: case_gen
+        label: جر
+        axes:
+          case: gen
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_case_gen
+          one_of:
+          - 'yes'
+      - key: case_acc
+        label: نصب
+        axes:
+          case: acc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_case_acc
+          one_of:
+          - 'yes'
+      - key: number_singular
+        label: مفرد
+        axes:
+          number: singular
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: &id002
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+          - invariant
+        - feature: has_number_singular
+          one_of:
+          - 'yes'
+      - key: number_plural
+        label: جمع
+        axes:
+          number: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id002
+        - feature: has_number_plural
+          one_of:
+          - 'yes'
+      - key: independent_personal
+        label: ضمير منفصل
+        axes:
+          attachment: independent
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+        - feature: has_independent_personal
+          one_of:
+          - 'yes'
+      - key: attached_object
+        label: ضمير مفعول متصل
+        axes:
+          attachment: attached
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - reflexive
+        - feature: has_attached_object
+          one_of:
+          - 'yes'
+      - key: attached_possessive
+        label: ضمير ملكية متصل
+        axes:
+          attachment: attached
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - possessive
+          - personal
+        - feature: has_attached_possessive
+          one_of:
+          - 'yes'
+      - key: case_nom_sg_masc
+        label: رفع · مفرد مذكر
+        axes:
+          case: nom
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_nom_sg_masc
+          one_of:
+          - 'yes'
+      - key: case_nom_sg_fem
+        label: رفع · مفرد مؤنث
+        axes:
+          case: nom
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_nom_sg_fem
+          one_of:
+          - 'yes'
+      - key: case_nom_dual_masc
+        label: رفع · مثنى مذكر
+        axes:
+          case: nom
+          agreement: dual_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_nom_dual_masc
+          one_of:
+          - 'yes'
+      - key: case_nom_dual_fem
+        label: رفع · مثنى مؤنث
+        axes:
+          case: nom
+          agreement: dual_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_nom_dual_fem
+          one_of:
+          - 'yes'
+      - key: case_nom_pl_masc
+        label: رفع · جمع مذكر
+        axes:
+          case: nom
+          agreement: pl_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_nom_pl_masc
+          one_of:
+          - 'yes'
+      - key: case_nom_pl_fem
+        label: رفع · جمع مؤنث
+        axes:
+          case: nom
+          agreement: pl_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_nom_pl_fem
+          one_of:
+          - 'yes'
+      - key: case_gen_sg_masc
+        label: جر · مفرد مذكر
+        axes:
+          case: gen
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_gen_sg_masc
+          one_of:
+          - 'yes'
+      - key: case_gen_sg_fem
+        label: جر · مفرد مؤنث
+        axes:
+          case: gen
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_gen_sg_fem
+          one_of:
+          - 'yes'
+      - key: case_gen_dual_masc
+        label: جر · مثنى مذكر
+        axes:
+          case: gen
+          agreement: dual_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_gen_dual_masc
+          one_of:
+          - 'yes'
+      - key: case_gen_dual_fem
+        label: جر · مثنى مؤنث
+        axes:
+          case: gen
+          agreement: dual_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_gen_dual_fem
+          one_of:
+          - 'yes'
+      - key: case_gen_pl_masc
+        label: جر · جمع مذكر
+        axes:
+          case: gen
+          agreement: pl_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_gen_pl_masc
+          one_of:
+          - 'yes'
+      - key: case_gen_pl_fem
+        label: جر · جمع مؤنث
+        axes:
+          case: gen
+          agreement: pl_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_gen_pl_fem
+          one_of:
+          - 'yes'
+      - key: case_acc_sg_masc
+        label: نصب · مفرد مذكر
+        axes:
+          case: acc
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_acc_sg_masc
+          one_of:
+          - 'yes'
+      - key: case_acc_sg_fem
+        label: نصب · مفرد مؤنث
+        axes:
+          case: acc
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_acc_sg_fem
+          one_of:
+          - 'yes'
+      - key: case_acc_dual_masc
+        label: نصب · مثنى مذكر
+        axes:
+          case: acc
+          agreement: dual_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_acc_dual_masc
+          one_of:
+          - 'yes'
+      - key: case_acc_dual_fem
+        label: نصب · مثنى مؤنث
+        axes:
+          case: acc
+          agreement: dual_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_acc_dual_fem
+          one_of:
+          - 'yes'
+      - key: case_acc_pl_masc
+        label: نصب · جمع مذكر
+        axes:
+          case: acc
+          agreement: pl_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_acc_pl_masc
+          one_of:
+          - 'yes'
+      - key: case_acc_pl_fem
+        label: نصب · جمع مؤنث
+        axes:
+          case: acc
+          agreement: pl_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_acc_pl_fem
+          one_of:
+          - 'yes'
+    det:
+      state: conditional
+      axes:
+        form:
+          label: صيغة
+          values:
+            base: أساسي
+            plural: جمع
+        agreement:
+          label: جنس
+          values: &id004
+            sg_masc: مفرد مذكر
+            sg_fem: مفرد مؤنث
+            dual_masc: مثنى مذكر
+            dual_fem: مثنى مؤنث
+            pl_masc: جمع مذكر
+            pl_fem: جمع مؤنث
+        case:
+          label: رفع
+          values: *id003
+      features:
+        lexical_class:
+          label: نوع الكلمة
+          values:
+            personal: شخصي
+            demonstrative: إشاري
+            interrogative: استفهامي
+            relative: موصول
+            possessive: ملكية
+            reflexive: انعكاسي
+            invariant: غير متصرف
+            article_definite: أداة التعريف
+            article_indefinite: نكرة
+        has_form_base:
+          label: حالة الكلمة · أساسي
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_form_plural:
+          label: حالة الكلمة · جمع
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_sg_masc_nom:
+          label: حالة الكلمة · رفع · مفرد مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_sg_masc_gen:
+          label: حالة الكلمة · جر · مفرد مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_sg_masc_acc:
+          label: حالة الكلمة · نصب · مفرد مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_sg_fem_nom:
+          label: حالة الكلمة · رفع · مفرد مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_sg_fem_gen:
+          label: حالة الكلمة · جر · مفرد مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_sg_fem_acc:
+          label: حالة الكلمة · نصب · مفرد مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_dual_masc_nom:
+          label: حالة الكلمة · رفع · مثنى مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_dual_masc_gen:
+          label: حالة الكلمة · جر · مثنى مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_dual_masc_acc:
+          label: حالة الكلمة · نصب · مثنى مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_dual_fem_nom:
+          label: حالة الكلمة · رفع · مثنى مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_dual_fem_gen:
+          label: حالة الكلمة · جر · مثنى مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_dual_fem_acc:
+          label: حالة الكلمة · نصب · مثنى مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_pl_masc_nom:
+          label: حالة الكلمة · رفع · جمع مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_pl_masc_gen:
+          label: حالة الكلمة · جر · جمع مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_pl_masc_acc:
+          label: حالة الكلمة · نصب · جمع مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_pl_fem_nom:
+          label: حالة الكلمة · رفع · جمع مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_pl_fem_gen:
+          label: حالة الكلمة · جر · جمع مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_pl_fem_acc:
+          label: حالة الكلمة · نصب · جمع مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+      slots:
+      - key: form_base
+        label: أساسي
+        axes:
+          form: base
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+          - article_definite
+          - article_indefinite
+        - feature: has_form_base
+          one_of:
+          - 'yes'
+      - key: form_plural
+        label: جمع
+        axes:
+          form: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+          - article_definite
+          - article_indefinite
+        - feature: has_form_plural
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_nom
+        label: رفع · مفرد مذكر
+        axes:
+          agreement: sg_masc
+          case: nom
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_sg_masc_nom
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_gen
+        label: جر · مفرد مذكر
+        axes:
+          agreement: sg_masc
+          case: gen
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_sg_masc_gen
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_acc
+        label: نصب · مفرد مذكر
+        axes:
+          agreement: sg_masc
+          case: acc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_sg_masc_acc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_nom
+        label: رفع · مفرد مؤنث
+        axes:
+          agreement: sg_fem
+          case: nom
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_sg_fem_nom
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_gen
+        label: جر · مفرد مؤنث
+        axes:
+          agreement: sg_fem
+          case: gen
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_sg_fem_gen
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_acc
+        label: نصب · مفرد مؤنث
+        axes:
+          agreement: sg_fem
+          case: acc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_sg_fem_acc
+          one_of:
+          - 'yes'
+      - key: agreement_dual_masc_nom
+        label: رفع · مثنى مذكر
+        axes:
+          agreement: dual_masc
+          case: nom
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_dual_masc_nom
+          one_of:
+          - 'yes'
+      - key: agreement_dual_masc_gen
+        label: جر · مثنى مذكر
+        axes:
+          agreement: dual_masc
+          case: gen
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_dual_masc_gen
+          one_of:
+          - 'yes'
+      - key: agreement_dual_masc_acc
+        label: نصب · مثنى مذكر
+        axes:
+          agreement: dual_masc
+          case: acc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_dual_masc_acc
+          one_of:
+          - 'yes'
+      - key: agreement_dual_fem_nom
+        label: رفع · مثنى مؤنث
+        axes:
+          agreement: dual_fem
+          case: nom
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_dual_fem_nom
+          one_of:
+          - 'yes'
+      - key: agreement_dual_fem_gen
+        label: جر · مثنى مؤنث
+        axes:
+          agreement: dual_fem
+          case: gen
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_dual_fem_gen
+          one_of:
+          - 'yes'
+      - key: agreement_dual_fem_acc
+        label: نصب · مثنى مؤنث
+        axes:
+          agreement: dual_fem
+          case: acc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_dual_fem_acc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc_nom
+        label: رفع · جمع مذكر
+        axes:
+          agreement: pl_masc
+          case: nom
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_pl_masc_nom
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc_gen
+        label: جر · جمع مذكر
+        axes:
+          agreement: pl_masc
+          case: gen
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_pl_masc_gen
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc_acc
+        label: نصب · جمع مذكر
+        axes:
+          agreement: pl_masc
+          case: acc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_pl_masc_acc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem_nom
+        label: رفع · جمع مؤنث
+        axes:
+          agreement: pl_fem
+          case: nom
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_pl_fem_nom
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem_gen
+        label: جر · جمع مؤنث
+        axes:
+          agreement: pl_fem
+          case: gen
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_pl_fem_gen
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem_acc
+        label: نصب · جمع مؤنث
+        axes:
+          agreement: pl_fem
+          case: acc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - article_definite
+          - article_indefinite
+        - feature: has_agreement_pl_fem_acc
+          one_of:
+          - 'yes'
+    num:
+      state: conditional
+      axes:
+        function:
+          label: وظيفة
+          values:
+            cardinal: أصلي
+            ordinal: ترتيبي
+        agreement:
+          label: حالة الكلمة
+          values: *id004
+        case:
+          label: رفع
+          values: *id003
+      features:
+        lexical_class:
+          label: نوع الكلمة
+          values:
+            personal: شخصي
+            demonstrative: إشاري
+            interrogative: استفهامي
+            relative: موصول
+            possessive: ملكية
+            reflexive: انعكاسي
+            invariant: غير متصرف
+        number_type:
+          label: نوع العدد
+          values:
+            cardinal: عدد أصلي
+            ordinal: عدد ترتيبي
+        has_cardinal:
+          label: حالة الكلمة · أصلي
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_ordinal:
+          label: حالة الكلمة · ترتيبي
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_sg_masc_nom:
+          label: حالة الكلمة · رفع · مفرد مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_sg_masc_gen:
+          label: حالة الكلمة · جر · مفرد مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_sg_masc_acc:
+          label: حالة الكلمة · نصب · مفرد مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_sg_fem_nom:
+          label: حالة الكلمة · رفع · مفرد مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_sg_fem_gen:
+          label: حالة الكلمة · جر · مفرد مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_sg_fem_acc:
+          label: حالة الكلمة · نصب · مفرد مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_dual_masc_nom:
+          label: حالة الكلمة · رفع · مثنى مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_dual_masc_gen:
+          label: حالة الكلمة · جر · مثنى مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_dual_masc_acc:
+          label: حالة الكلمة · نصب · مثنى مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_dual_fem_nom:
+          label: حالة الكلمة · رفع · مثنى مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_dual_fem_gen:
+          label: حالة الكلمة · جر · مثنى مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_dual_fem_acc:
+          label: حالة الكلمة · نصب · مثنى مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_pl_masc_nom:
+          label: حالة الكلمة · رفع · جمع مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_pl_masc_gen:
+          label: حالة الكلمة · جر · جمع مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_pl_masc_acc:
+          label: حالة الكلمة · نصب · جمع مذكر
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_pl_fem_nom:
+          label: حالة الكلمة · رفع · جمع مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_pl_fem_gen:
+          label: حالة الكلمة · جر · جمع مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+        has_agreement_pl_fem_acc:
+          label: حالة الكلمة · نصب · جمع مؤنث
+          values:
+            'yes': توجد صيغة
+            'no': لا توجد صيغة
+      slots:
+      - key: cardinal
+        label: أصلي
+        axes:
+          function: cardinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+        - feature: has_cardinal
+          one_of:
+          - 'yes'
+      - key: ordinal
+        label: ترتيبي
+        axes:
+          function: ordinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - ordinal
+        - feature: has_ordinal
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_nom
+        label: رفع · مفرد مذكر
+        axes:
+          agreement: sg_masc
+          case: nom
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc_nom
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_gen
+        label: جر · مفرد مذكر
+        axes:
+          agreement: sg_masc
+          case: gen
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc_gen
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_acc
+        label: نصب · مفرد مذكر
+        axes:
+          agreement: sg_masc
+          case: acc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc_acc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_nom
+        label: رفع · مفرد مؤنث
+        axes:
+          agreement: sg_fem
+          case: nom
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem_nom
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_gen
+        label: جر · مفرد مؤنث
+        axes:
+          agreement: sg_fem
+          case: gen
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem_gen
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_acc
+        label: نصب · مفرد مؤنث
+        axes:
+          agreement: sg_fem
+          case: acc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem_acc
+          one_of:
+          - 'yes'
+      - key: agreement_dual_masc_nom
+        label: رفع · مثنى مذكر
+        axes:
+          agreement: dual_masc
+          case: nom
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_dual_masc_nom
+          one_of:
+          - 'yes'
+      - key: agreement_dual_masc_gen
+        label: جر · مثنى مذكر
+        axes:
+          agreement: dual_masc
+          case: gen
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_dual_masc_gen
+          one_of:
+          - 'yes'
+      - key: agreement_dual_masc_acc
+        label: نصب · مثنى مذكر
+        axes:
+          agreement: dual_masc
+          case: acc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_dual_masc_acc
+          one_of:
+          - 'yes'
+      - key: agreement_dual_fem_nom
+        label: رفع · مثنى مؤنث
+        axes:
+          agreement: dual_fem
+          case: nom
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_dual_fem_nom
+          one_of:
+          - 'yes'
+      - key: agreement_dual_fem_gen
+        label: جر · مثنى مؤنث
+        axes:
+          agreement: dual_fem
+          case: gen
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_dual_fem_gen
+          one_of:
+          - 'yes'
+      - key: agreement_dual_fem_acc
+        label: نصب · مثنى مؤنث
+        axes:
+          agreement: dual_fem
+          case: acc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_dual_fem_acc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc_nom
+        label: رفع · جمع مذكر
+        axes:
+          agreement: pl_masc
+          case: nom
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_masc_nom
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc_gen
+        label: جر · جمع مذكر
+        axes:
+          agreement: pl_masc
+          case: gen
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_masc_gen
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc_acc
+        label: نصب · جمع مذكر
+        axes:
+          agreement: pl_masc
+          case: acc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_masc_acc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem_nom
+        label: رفع · جمع مؤنث
+        axes:
+          agreement: pl_fem
+          case: nom
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_fem_nom
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem_gen
+        label: جر · جمع مؤنث
+        axes:
+          agreement: pl_fem
+          case: gen
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_fem_gen
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem_acc
+        label: نصب · جمع مؤنث
+        axes:
+          agreement: pl_fem
+          case: acc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_fem_acc
+          one_of:
+          - 'yes'

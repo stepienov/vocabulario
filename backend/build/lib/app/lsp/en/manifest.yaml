@@ -1,0 +1,2775 @@
+code: en
+lsp_version: en-1.0.0
+name_en: English
+script: Latn
+rtl: false
+inflection_kind: person_tense
+
+default_selected_tenses:
+  - present_simple
+  - past_simple
+  - present_continuous
+
+verbs:
+  tenses:
+    - { key: present_simple, label_l2: Present simple, person_grid: en_3sg }
+    - { key: present_continuous, label_l2: Present continuous, person_grid: en_3sg }
+    - { key: present_perfect, label_l2: Present perfect, person_grid: en_3sg }
+    - { key: past_simple, label_l2: Past simple, person_grid: en_3sg }
+    - { key: past_continuous, label_l2: Past continuous, person_grid: en_3sg }
+    - { key: past_perfect, label_l2: Past perfect, person_grid: en_3sg }
+    - { key: future_will, label_l2: Future (will), person_grid: en_3sg }
+    - { key: going_to, label_l2: Going to, person_grid: en_3sg }
+    - { key: conditionals, label_l2: Conditionals, person_grid: en_3sg }
+  non_finite:
+    - { key: ing_form, label_l2: "-ing form" }
+    - { key: past_participle, label_l2: Past participle }
+  person_grids:
+    en_3sg:
+      keys: ["I", "you", "he_she_it", "we", "you_pl", "they"]
+      labels: { I: I, you: you, he_she_it: he/she/it, we: we, you_pl: you, they: they }
+  paradigm_rules: |
+    ENGLISH (en) for "{lemma}":
+    - Include irregular forms where applicable. Omit inapplicable tenses.
+    - Never use placeholders.
+
+nouns:
+  numbers: [sg, pl]
+  genders: []
+
+adjectives:
+  full_declension: true
+
+ui_labels:
+  ar:
+    present_simple: المضارع البسيط
+    present_continuous: المضارع المستمر
+    present_perfect: المضارع التام
+    past_simple: الماضي البسيط
+    past_continuous: الماضي المستمر
+    past_perfect: الماضي التام
+    future_will: المستقبل (will)
+    going_to: going to
+    conditionals: الجمل الشرطية
+    ing_form: صيغة -ing
+    past_participle: التصريف الثالث
+  de:
+    present_simple: Simple Present
+    present_continuous: Present Progressive
+    present_perfect: Present Perfect
+    past_simple: Simple Past
+    past_continuous: Past Progressive
+    past_perfect: Past Perfect
+    future_will: Zukunft (will)
+    going_to: Going to
+    conditionals: Konditionalsätze
+    ing_form: ing-Form
+    past_participle: Partizip Perfekt
+  en:
+    present_simple: Present simple
+    present_continuous: Present continuous
+    present_perfect: Present perfect
+    past_simple: Past simple
+    past_continuous: Past continuous
+    past_perfect: Past perfect
+    future_will: Future (will)
+    going_to: Going to
+    conditionals: Conditionals
+    ing_form: "-ing form"
+    past_participle: Past participle
+  es:
+    present_simple: Presente simple
+    present_continuous: Presente continuo
+    present_perfect: Presente perfecto
+    past_simple: Pasado simple
+    past_continuous: Pasado continuo
+    past_perfect: Pasado perfecto
+    future_will: Futuro (will)
+    going_to: Going to
+    conditionals: Condicionales
+    ing_form: Forma -ing
+    past_participle: Participio pasado
+  fr:
+    present_simple: Présent simple
+    present_continuous: Présent continu
+    present_perfect: Present perfect
+    past_simple: Prétérit
+    past_continuous: Passé continu
+    past_perfect: Plus-que-parfait
+    future_will: Futur (will)
+    going_to: Going to
+    conditionals: Conditionnels
+    ing_form: Forme -ing
+    past_participle: Participe passé
+  hi:
+    present_simple: सामान्य वर्तमान
+    present_continuous: वर्तमान सतत
+    present_perfect: पूर्ण वर्तमान
+    past_simple: सामान्य भूत
+    past_continuous: भूत सतत
+    past_perfect: पूर्ण भूत
+    future_will: भविष्य (will)
+    going_to: going to
+    conditionals: शर्त वाक्य
+    ing_form: "-ing रूप"
+    past_participle: भूतकालिक कृदंत
+  it:
+    present_simple: Presente semplice
+    present_continuous: Presente progressivo
+    present_perfect: Present perfect
+    past_simple: Passato semplice
+    past_continuous: Passato progressivo
+    past_perfect: Trapassato
+    future_will: Futuro (will)
+    going_to: Going to
+    conditionals: Periodi ipotetici
+    ing_form: Forma in -ing
+    past_participle: Participio passato
+  ja:
+    present_simple: 現在形
+    present_continuous: 現在進行形
+    present_perfect: 現在完了
+    past_simple: 過去形
+    past_continuous: 過去進行形
+    past_perfect: 過去完了
+    future_will: 未来形（will）
+    going_to: going to
+    conditionals: 条件文
+    ing_form: "-ing形"
+    past_participle: 過去分詞
+  ko:
+    present_simple: 현재 단순
+    present_continuous: 현재 진행
+    present_perfect: 현재 완료
+    past_simple: 과거 단순
+    past_continuous: 과거 진행
+    past_perfect: 과거 완료
+    future_will: 미래 (will)
+    going_to: going to
+    conditionals: 조건문
+    ing_form: "-ing형"
+    past_participle: 과거분사
+  pl:
+    present_simple: Czas teraźniejszy prosty
+    present_continuous: Czas teraźniejszy ciągły
+    present_perfect: Czas teraźniejszy dokonany
+    past_simple: Czas przeszły prosty
+    past_continuous: Czas przeszły ciągły
+    past_perfect: Czas zaprzeszły
+    future_will: Czas przyszły (will)
+    going_to: Konstrukcja going to
+    conditionals: Okresy warunkowe
+    ing_form: Forma -ing
+    past_participle: Imiesłów przeszły
+  pt-br:
+    present_simple: Presente simples
+    present_continuous: Presente contínuo
+    present_perfect: Presente perfeito
+    past_simple: Passado simples
+    past_continuous: Passado contínuo
+    past_perfect: Passado perfeito
+    future_will: Futuro (will)
+    going_to: Going to
+    conditionals: Condicionais
+    ing_form: Forma -ing
+    past_participle: Particípio passado
+  pt-pt:
+    present_simple: Presente simples
+    present_continuous: Presente contínuo
+    present_perfect: Presente perfeito
+    past_simple: Passado simples
+    past_continuous: Passado contínuo
+    past_perfect: Passado perfeito
+    future_will: Futuro (will)
+    going_to: Going to
+    conditionals: Condicionais
+    ing_form: Forma -ing
+    past_participle: Particípio passado
+  ru:
+    present_simple: Настоящее простое
+    present_continuous: Настоящее длительное
+    present_perfect: Настоящее совершенное
+    past_simple: Прошедшее простое
+    past_continuous: Прошедшее длительное
+    past_perfect: Предпрошедшее
+    future_will: Будущее (will)
+    going_to: Конструкция going to
+    conditionals: Условные предложения
+    ing_form: Форма -ing
+    past_participle: Причастие прошедшего
+  tr:
+    present_simple: Geniş zaman
+    present_continuous: Şimdiki zaman
+    present_perfect: Yakın geçmiş
+    past_simple: Geçmiş zaman
+    past_continuous: Şimdiki zamanın hikâyesi
+    past_perfect: Miş’li geçmiş
+    future_will: Gelecek (will)
+    going_to: going to
+    conditionals: Koşul cümleleri
+    ing_form: "-ing biçimi"
+    past_participle: Üçüncü hali
+  vi:
+    present_simple: Hiện tại đơn
+    present_continuous: Hiện tại tiếp diễn
+    present_perfect: Hiện tại hoàn thành
+    past_simple: Quá khứ đơn
+    past_continuous: Quá khứ tiếp diễn
+    past_perfect: Quá khứ hoàn thành
+    future_will: Tương lai (will)
+    going_to: going to
+    conditionals: Câu điều kiện
+    ing_form: Dạng -ing
+    past_participle: Quá khứ phân từ
+  zh:
+    present_simple: 一般现在时
+    present_continuous: 现在进行时
+    present_perfect: 现在完成时
+    past_simple: 一般过去时
+    past_continuous: 过去进行时
+    past_perfect: 过去完成时
+    future_will: 一般将来时（will）
+    going_to: be going to
+    conditionals: 条件句
+    ing_form: "-ing 形式"
+    past_participle: 过去分词
+
+inflection_grids:
+  version: 1
+  categories:
+    verb:
+      state: conditional
+      axes:
+        form:
+          label: Form
+          values:
+            base: Base form
+            present_3sg: Present
+            past_1sg: Past
+            participle: Participle
+            gerund: Gerund
+            imperative: Imperative
+            present_simple: Present simple
+            present_continuous: Present continuous
+            present_perfect: Present perfect
+            past_simple: Past simple
+            past_continuous: Past continuous
+            past_perfect: Past perfect
+            future_will: Future (will)
+            going_to: Going to
+            conditionals: Conditionals
+            ing_form: -ing form
+            past_participle: Past participle
+            present_perfect_continuous: Present perfect continuous
+            past_perfect_continuous: Past perfect continuous
+            future_continuous: Future continuous
+            future_perfect: Future perfect
+            future_perfect_continuous: Future perfect continuous
+            base_form: Base form
+        person:
+          label: Person
+          values:
+            p_i: I
+            p_you: you
+            p_he_she_it: he/she/it
+            p_we: we
+            p_you_pl: you
+            p_they: they
+      features:
+        paradigm:
+          label: Inflection class
+          values:
+            inflecting: Inflecting
+            invariant: Invariant
+        allows_present_simple:
+          label: Present simple
+          values:
+            'yes': Present simple
+            'no': Present simple ∅
+        allows_present_continuous:
+          label: Present continuous
+          values:
+            'yes': Present continuous
+            'no': Present continuous ∅
+        allows_present_perfect:
+          label: Present perfect
+          values:
+            'yes': Present perfect
+            'no': Present perfect ∅
+        allows_past_simple:
+          label: Past simple
+          values:
+            'yes': Past simple
+            'no': Past simple ∅
+        allows_past_continuous:
+          label: Past continuous
+          values:
+            'yes': Past continuous
+            'no': Past continuous ∅
+        allows_past_perfect:
+          label: Past perfect
+          values:
+            'yes': Past perfect
+            'no': Past perfect ∅
+        allows_future_will:
+          label: Future (will)
+          values:
+            'yes': Future (will)
+            'no': Future (will) ∅
+        allows_going_to:
+          label: Going to
+          values:
+            'yes': Going to
+            'no': Going to ∅
+        allows_conditionals:
+          label: Conditionals
+          values:
+            'yes': Conditionals
+            'no': Conditionals ∅
+        allows_ing_form:
+          label: -ing form
+          values:
+            'yes': -ing form
+            'no': -ing form ∅
+        allows_past_participle:
+          label: Past participle
+          values:
+            'yes': Past participle
+            'no': Past participle ∅
+        allows_present_perfect_continuous:
+          label: Present perfect continuous
+          values:
+            'yes': Present perfect continuous
+            'no': Present perfect continuous ∅
+        allows_past_perfect_continuous:
+          label: Past perfect continuous
+          values:
+            'yes': Past perfect continuous
+            'no': Past perfect continuous ∅
+        allows_future_continuous:
+          label: Future continuous
+          values:
+            'yes': Future continuous
+            'no': Future continuous ∅
+        allows_future_perfect:
+          label: Future perfect
+          values:
+            'yes': Future perfect
+            'no': Future perfect ∅
+        allows_future_perfect_continuous:
+          label: Future perfect continuous
+          values:
+            'yes': Future perfect continuous
+            'no': Future perfect continuous ∅
+        allows_base_form:
+          label: Base form
+          values:
+            'yes': Base form
+            'no': Base form ∅
+        allows_imperative:
+          label: Imperative
+          values:
+            'yes': Imperative
+            'no': Imperative ∅
+        has_person_p_i:
+          label: Lexical form · I
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_person_p_you:
+          label: Lexical form · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_person_p_he_she_it:
+          label: Lexical form · he/she/it
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_person_p_we:
+          label: Lexical form · we
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_person_p_you_pl:
+          label: Lexical form · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_person_p_they:
+          label: Lexical form · they
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_simple_p_i:
+          label: Lexical form · Present simple · I
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_simple_p_you:
+          label: Lexical form · Present simple · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_simple_p_he_she_it:
+          label: Lexical form · Present simple · he/she/it
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_simple_p_we:
+          label: Lexical form · Present simple · we
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_simple_p_you_pl:
+          label: Lexical form · Present simple · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_simple_p_they:
+          label: Lexical form · Present simple · they
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_continuous_p_i:
+          label: Lexical form · Present continuous · I
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_continuous_p_you:
+          label: Lexical form · Present continuous · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_continuous_p_he_she_it:
+          label: Lexical form · Present continuous · he/she/it
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_continuous_p_we:
+          label: Lexical form · Present continuous · we
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_continuous_p_you_pl:
+          label: Lexical form · Present continuous · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_continuous_p_they:
+          label: Lexical form · Present continuous · they
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_perfect_p_i:
+          label: Lexical form · Present perfect · I
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_perfect_p_you:
+          label: Lexical form · Present perfect · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_perfect_p_he_she_it:
+          label: Lexical form · Present perfect · he/she/it
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_perfect_p_we:
+          label: Lexical form · Present perfect · we
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_perfect_p_you_pl:
+          label: Lexical form · Present perfect · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_perfect_p_they:
+          label: Lexical form · Present perfect · they
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_simple_p_i:
+          label: Lexical form · Past simple · I
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_simple_p_you:
+          label: Lexical form · Past simple · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_simple_p_he_she_it:
+          label: Lexical form · Past simple · he/she/it
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_simple_p_we:
+          label: Lexical form · Past simple · we
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_simple_p_you_pl:
+          label: Lexical form · Past simple · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_simple_p_they:
+          label: Lexical form · Past simple · they
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_continuous_p_i:
+          label: Lexical form · Past continuous · I
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_continuous_p_you:
+          label: Lexical form · Past continuous · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_continuous_p_he_she_it:
+          label: Lexical form · Past continuous · he/she/it
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_continuous_p_we:
+          label: Lexical form · Past continuous · we
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_continuous_p_you_pl:
+          label: Lexical form · Past continuous · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_continuous_p_they:
+          label: Lexical form · Past continuous · they
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_perfect_p_i:
+          label: Lexical form · Past perfect · I
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_perfect_p_you:
+          label: Lexical form · Past perfect · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_perfect_p_he_she_it:
+          label: Lexical form · Past perfect · he/she/it
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_perfect_p_we:
+          label: Lexical form · Past perfect · we
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_perfect_p_you_pl:
+          label: Lexical form · Past perfect · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_perfect_p_they:
+          label: Lexical form · Past perfect · they
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_will_p_i:
+          label: Lexical form · Future (will) · I
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_will_p_you:
+          label: Lexical form · Future (will) · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_will_p_he_she_it:
+          label: Lexical form · Future (will) · he/she/it
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_will_p_we:
+          label: Lexical form · Future (will) · we
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_will_p_you_pl:
+          label: Lexical form · Future (will) · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_will_p_they:
+          label: Lexical form · Future (will) · they
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_going_to_p_i:
+          label: Lexical form · Going to · I
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_going_to_p_you:
+          label: Lexical form · Going to · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_going_to_p_he_she_it:
+          label: Lexical form · Going to · he/she/it
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_going_to_p_we:
+          label: Lexical form · Going to · we
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_going_to_p_you_pl:
+          label: Lexical form · Going to · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_going_to_p_they:
+          label: Lexical form · Going to · they
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_conditionals_p_i:
+          label: Lexical form · Conditionals · I
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_conditionals_p_you:
+          label: Lexical form · Conditionals · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_conditionals_p_he_she_it:
+          label: Lexical form · Conditionals · he/she/it
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_conditionals_p_we:
+          label: Lexical form · Conditionals · we
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_conditionals_p_you_pl:
+          label: Lexical form · Conditionals · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_conditionals_p_they:
+          label: Lexical form · Conditionals · they
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_perfect_continuous_p_i:
+          label: Lexical form · Present perfect continuous · I
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_perfect_continuous_p_you:
+          label: Lexical form · Present perfect continuous · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_perfect_continuous_p_he_she_it:
+          label: Lexical form · Present perfect continuous · he/she/it
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_perfect_continuous_p_we:
+          label: Lexical form · Present perfect continuous · we
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_perfect_continuous_p_you_pl:
+          label: Lexical form · Present perfect continuous · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_present_perfect_continuous_p_they:
+          label: Lexical form · Present perfect continuous · they
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_perfect_continuous_p_i:
+          label: Lexical form · Past perfect continuous · I
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_perfect_continuous_p_you:
+          label: Lexical form · Past perfect continuous · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_perfect_continuous_p_he_she_it:
+          label: Lexical form · Past perfect continuous · he/she/it
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_perfect_continuous_p_we:
+          label: Lexical form · Past perfect continuous · we
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_perfect_continuous_p_you_pl:
+          label: Lexical form · Past perfect continuous · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_past_perfect_continuous_p_they:
+          label: Lexical form · Past perfect continuous · they
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_continuous_p_i:
+          label: Lexical form · Future continuous · I
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_continuous_p_you:
+          label: Lexical form · Future continuous · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_continuous_p_he_she_it:
+          label: Lexical form · Future continuous · he/she/it
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_continuous_p_we:
+          label: Lexical form · Future continuous · we
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_continuous_p_you_pl:
+          label: Lexical form · Future continuous · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_continuous_p_they:
+          label: Lexical form · Future continuous · they
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_perfect_p_i:
+          label: Lexical form · Future perfect · I
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_perfect_p_you:
+          label: Lexical form · Future perfect · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_perfect_p_he_she_it:
+          label: Lexical form · Future perfect · he/she/it
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_perfect_p_we:
+          label: Lexical form · Future perfect · we
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_perfect_p_you_pl:
+          label: Lexical form · Future perfect · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_perfect_p_they:
+          label: Lexical form · Future perfect · they
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_perfect_continuous_p_i:
+          label: Lexical form · Future perfect continuous · I
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_perfect_continuous_p_you:
+          label: Lexical form · Future perfect continuous · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_perfect_continuous_p_he_she_it:
+          label: Lexical form · Future perfect continuous · he/she/it
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_perfect_continuous_p_we:
+          label: Lexical form · Future perfect continuous · we
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_perfect_continuous_p_you_pl:
+          label: Lexical form · Future perfect continuous · you
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_cell_catalog_future_perfect_continuous_p_they:
+          label: Lexical form · Future perfect continuous · they
+          values:
+            'yes': Form exists
+            'no': Form absent
+      slots:
+      - key: catalog_present_simple_p_i
+        label: Present simple · I
+        axes:
+          form: present_simple
+          person: p_i
+        kind: synthetic
+        when:
+        - feature: allows_present_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_i
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_simple_p_i
+          one_of:
+          - 'yes'
+      - key: catalog_present_simple_p_you
+        label: Present simple · you
+        axes:
+          form: present_simple
+          person: p_you
+        kind: synthetic
+        when:
+        - feature: allows_present_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_simple_p_you
+          one_of:
+          - 'yes'
+      - key: catalog_present_simple_p_he_she_it
+        label: Present simple · he/she/it
+        axes:
+          form: present_simple
+          person: p_he_she_it
+        kind: synthetic
+        when:
+        - feature: allows_present_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_he_she_it
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_simple_p_he_she_it
+          one_of:
+          - 'yes'
+      - key: catalog_present_simple_p_we
+        label: Present simple · we
+        axes:
+          form: present_simple
+          person: p_we
+        kind: synthetic
+        when:
+        - feature: allows_present_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_we
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_simple_p_we
+          one_of:
+          - 'yes'
+      - key: catalog_present_simple_p_you_pl
+        label: Present simple · you
+        axes:
+          form: present_simple
+          person: p_you_pl
+        kind: synthetic
+        when:
+        - feature: allows_present_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you_pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_simple_p_you_pl
+          one_of:
+          - 'yes'
+      - key: catalog_present_simple_p_they
+        label: Present simple · they
+        axes:
+          form: present_simple
+          person: p_they
+        kind: synthetic
+        when:
+        - feature: allows_present_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_they
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_simple_p_they
+          one_of:
+          - 'yes'
+      - key: catalog_present_continuous_p_i
+        label: Present continuous · I
+        axes:
+          form: present_continuous
+          person: p_i
+        kind: construction
+        when:
+        - feature: allows_present_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_i
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_continuous_p_i
+          one_of:
+          - 'yes'
+      - key: catalog_present_continuous_p_you
+        label: Present continuous · you
+        axes:
+          form: present_continuous
+          person: p_you
+        kind: construction
+        when:
+        - feature: allows_present_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_continuous_p_you
+          one_of:
+          - 'yes'
+      - key: catalog_present_continuous_p_he_she_it
+        label: Present continuous · he/she/it
+        axes:
+          form: present_continuous
+          person: p_he_she_it
+        kind: construction
+        when:
+        - feature: allows_present_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_he_she_it
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_continuous_p_he_she_it
+          one_of:
+          - 'yes'
+      - key: catalog_present_continuous_p_we
+        label: Present continuous · we
+        axes:
+          form: present_continuous
+          person: p_we
+        kind: construction
+        when:
+        - feature: allows_present_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_we
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_continuous_p_we
+          one_of:
+          - 'yes'
+      - key: catalog_present_continuous_p_you_pl
+        label: Present continuous · you
+        axes:
+          form: present_continuous
+          person: p_you_pl
+        kind: construction
+        when:
+        - feature: allows_present_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you_pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_continuous_p_you_pl
+          one_of:
+          - 'yes'
+      - key: catalog_present_continuous_p_they
+        label: Present continuous · they
+        axes:
+          form: present_continuous
+          person: p_they
+        kind: construction
+        when:
+        - feature: allows_present_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_they
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_continuous_p_they
+          one_of:
+          - 'yes'
+      - key: catalog_present_perfect_p_i
+        label: Present perfect · I
+        axes:
+          form: present_perfect
+          person: p_i
+        kind: construction
+        when:
+        - feature: allows_present_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_i
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_perfect_p_i
+          one_of:
+          - 'yes'
+      - key: catalog_present_perfect_p_you
+        label: Present perfect · you
+        axes:
+          form: present_perfect
+          person: p_you
+        kind: construction
+        when:
+        - feature: allows_present_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_perfect_p_you
+          one_of:
+          - 'yes'
+      - key: catalog_present_perfect_p_he_she_it
+        label: Present perfect · he/she/it
+        axes:
+          form: present_perfect
+          person: p_he_she_it
+        kind: construction
+        when:
+        - feature: allows_present_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_he_she_it
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_perfect_p_he_she_it
+          one_of:
+          - 'yes'
+      - key: catalog_present_perfect_p_we
+        label: Present perfect · we
+        axes:
+          form: present_perfect
+          person: p_we
+        kind: construction
+        when:
+        - feature: allows_present_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_we
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_perfect_p_we
+          one_of:
+          - 'yes'
+      - key: catalog_present_perfect_p_you_pl
+        label: Present perfect · you
+        axes:
+          form: present_perfect
+          person: p_you_pl
+        kind: construction
+        when:
+        - feature: allows_present_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you_pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_perfect_p_you_pl
+          one_of:
+          - 'yes'
+      - key: catalog_present_perfect_p_they
+        label: Present perfect · they
+        axes:
+          form: present_perfect
+          person: p_they
+        kind: construction
+        when:
+        - feature: allows_present_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_they
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_perfect_p_they
+          one_of:
+          - 'yes'
+      - key: catalog_past_simple_p_i
+        label: Past simple · I
+        axes:
+          form: past_simple
+          person: p_i
+        kind: synthetic
+        when:
+        - feature: allows_past_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_i
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_simple_p_i
+          one_of:
+          - 'yes'
+      - key: catalog_past_simple_p_you
+        label: Past simple · you
+        axes:
+          form: past_simple
+          person: p_you
+        kind: synthetic
+        when:
+        - feature: allows_past_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_simple_p_you
+          one_of:
+          - 'yes'
+      - key: catalog_past_simple_p_he_she_it
+        label: Past simple · he/she/it
+        axes:
+          form: past_simple
+          person: p_he_she_it
+        kind: synthetic
+        when:
+        - feature: allows_past_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_he_she_it
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_simple_p_he_she_it
+          one_of:
+          - 'yes'
+      - key: catalog_past_simple_p_we
+        label: Past simple · we
+        axes:
+          form: past_simple
+          person: p_we
+        kind: synthetic
+        when:
+        - feature: allows_past_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_we
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_simple_p_we
+          one_of:
+          - 'yes'
+      - key: catalog_past_simple_p_you_pl
+        label: Past simple · you
+        axes:
+          form: past_simple
+          person: p_you_pl
+        kind: synthetic
+        when:
+        - feature: allows_past_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you_pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_simple_p_you_pl
+          one_of:
+          - 'yes'
+      - key: catalog_past_simple_p_they
+        label: Past simple · they
+        axes:
+          form: past_simple
+          person: p_they
+        kind: synthetic
+        when:
+        - feature: allows_past_simple
+          one_of:
+          - 'yes'
+        - feature: has_person_p_they
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_simple_p_they
+          one_of:
+          - 'yes'
+      - key: catalog_past_continuous_p_i
+        label: Past continuous · I
+        axes:
+          form: past_continuous
+          person: p_i
+        kind: construction
+        when:
+        - feature: allows_past_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_i
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_continuous_p_i
+          one_of:
+          - 'yes'
+      - key: catalog_past_continuous_p_you
+        label: Past continuous · you
+        axes:
+          form: past_continuous
+          person: p_you
+        kind: construction
+        when:
+        - feature: allows_past_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_continuous_p_you
+          one_of:
+          - 'yes'
+      - key: catalog_past_continuous_p_he_she_it
+        label: Past continuous · he/she/it
+        axes:
+          form: past_continuous
+          person: p_he_she_it
+        kind: construction
+        when:
+        - feature: allows_past_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_he_she_it
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_continuous_p_he_she_it
+          one_of:
+          - 'yes'
+      - key: catalog_past_continuous_p_we
+        label: Past continuous · we
+        axes:
+          form: past_continuous
+          person: p_we
+        kind: construction
+        when:
+        - feature: allows_past_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_we
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_continuous_p_we
+          one_of:
+          - 'yes'
+      - key: catalog_past_continuous_p_you_pl
+        label: Past continuous · you
+        axes:
+          form: past_continuous
+          person: p_you_pl
+        kind: construction
+        when:
+        - feature: allows_past_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you_pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_continuous_p_you_pl
+          one_of:
+          - 'yes'
+      - key: catalog_past_continuous_p_they
+        label: Past continuous · they
+        axes:
+          form: past_continuous
+          person: p_they
+        kind: construction
+        when:
+        - feature: allows_past_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_they
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_continuous_p_they
+          one_of:
+          - 'yes'
+      - key: catalog_past_perfect_p_i
+        label: Past perfect · I
+        axes:
+          form: past_perfect
+          person: p_i
+        kind: construction
+        when:
+        - feature: allows_past_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_i
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_perfect_p_i
+          one_of:
+          - 'yes'
+      - key: catalog_past_perfect_p_you
+        label: Past perfect · you
+        axes:
+          form: past_perfect
+          person: p_you
+        kind: construction
+        when:
+        - feature: allows_past_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_perfect_p_you
+          one_of:
+          - 'yes'
+      - key: catalog_past_perfect_p_he_she_it
+        label: Past perfect · he/she/it
+        axes:
+          form: past_perfect
+          person: p_he_she_it
+        kind: construction
+        when:
+        - feature: allows_past_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_he_she_it
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_perfect_p_he_she_it
+          one_of:
+          - 'yes'
+      - key: catalog_past_perfect_p_we
+        label: Past perfect · we
+        axes:
+          form: past_perfect
+          person: p_we
+        kind: construction
+        when:
+        - feature: allows_past_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_we
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_perfect_p_we
+          one_of:
+          - 'yes'
+      - key: catalog_past_perfect_p_you_pl
+        label: Past perfect · you
+        axes:
+          form: past_perfect
+          person: p_you_pl
+        kind: construction
+        when:
+        - feature: allows_past_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you_pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_perfect_p_you_pl
+          one_of:
+          - 'yes'
+      - key: catalog_past_perfect_p_they
+        label: Past perfect · they
+        axes:
+          form: past_perfect
+          person: p_they
+        kind: construction
+        when:
+        - feature: allows_past_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_they
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_perfect_p_they
+          one_of:
+          - 'yes'
+      - key: catalog_future_will_p_i
+        label: Future (will) · I
+        axes:
+          form: future_will
+          person: p_i
+        kind: construction
+        when:
+        - feature: allows_future_will
+          one_of:
+          - 'yes'
+        - feature: has_person_p_i
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_will_p_i
+          one_of:
+          - 'yes'
+      - key: catalog_future_will_p_you
+        label: Future (will) · you
+        axes:
+          form: future_will
+          person: p_you
+        kind: construction
+        when:
+        - feature: allows_future_will
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_will_p_you
+          one_of:
+          - 'yes'
+      - key: catalog_future_will_p_he_she_it
+        label: Future (will) · he/she/it
+        axes:
+          form: future_will
+          person: p_he_she_it
+        kind: construction
+        when:
+        - feature: allows_future_will
+          one_of:
+          - 'yes'
+        - feature: has_person_p_he_she_it
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_will_p_he_she_it
+          one_of:
+          - 'yes'
+      - key: catalog_future_will_p_we
+        label: Future (will) · we
+        axes:
+          form: future_will
+          person: p_we
+        kind: construction
+        when:
+        - feature: allows_future_will
+          one_of:
+          - 'yes'
+        - feature: has_person_p_we
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_will_p_we
+          one_of:
+          - 'yes'
+      - key: catalog_future_will_p_you_pl
+        label: Future (will) · you
+        axes:
+          form: future_will
+          person: p_you_pl
+        kind: construction
+        when:
+        - feature: allows_future_will
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you_pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_will_p_you_pl
+          one_of:
+          - 'yes'
+      - key: catalog_future_will_p_they
+        label: Future (will) · they
+        axes:
+          form: future_will
+          person: p_they
+        kind: construction
+        when:
+        - feature: allows_future_will
+          one_of:
+          - 'yes'
+        - feature: has_person_p_they
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_will_p_they
+          one_of:
+          - 'yes'
+      - key: catalog_going_to_p_i
+        label: Going to · I
+        axes:
+          form: going_to
+          person: p_i
+        kind: construction
+        when:
+        - feature: allows_going_to
+          one_of:
+          - 'yes'
+        - feature: has_person_p_i
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_going_to_p_i
+          one_of:
+          - 'yes'
+      - key: catalog_going_to_p_you
+        label: Going to · you
+        axes:
+          form: going_to
+          person: p_you
+        kind: construction
+        when:
+        - feature: allows_going_to
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_going_to_p_you
+          one_of:
+          - 'yes'
+      - key: catalog_going_to_p_he_she_it
+        label: Going to · he/she/it
+        axes:
+          form: going_to
+          person: p_he_she_it
+        kind: construction
+        when:
+        - feature: allows_going_to
+          one_of:
+          - 'yes'
+        - feature: has_person_p_he_she_it
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_going_to_p_he_she_it
+          one_of:
+          - 'yes'
+      - key: catalog_going_to_p_we
+        label: Going to · we
+        axes:
+          form: going_to
+          person: p_we
+        kind: construction
+        when:
+        - feature: allows_going_to
+          one_of:
+          - 'yes'
+        - feature: has_person_p_we
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_going_to_p_we
+          one_of:
+          - 'yes'
+      - key: catalog_going_to_p_you_pl
+        label: Going to · you
+        axes:
+          form: going_to
+          person: p_you_pl
+        kind: construction
+        when:
+        - feature: allows_going_to
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you_pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_going_to_p_you_pl
+          one_of:
+          - 'yes'
+      - key: catalog_going_to_p_they
+        label: Going to · they
+        axes:
+          form: going_to
+          person: p_they
+        kind: construction
+        when:
+        - feature: allows_going_to
+          one_of:
+          - 'yes'
+        - feature: has_person_p_they
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_going_to_p_they
+          one_of:
+          - 'yes'
+      - key: catalog_conditionals_p_i
+        label: Conditionals · I
+        axes:
+          form: conditionals
+          person: p_i
+        kind: construction
+        when:
+        - feature: allows_conditionals
+          one_of:
+          - 'yes'
+        - feature: has_person_p_i
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionals_p_i
+          one_of:
+          - 'yes'
+      - key: catalog_conditionals_p_you
+        label: Conditionals · you
+        axes:
+          form: conditionals
+          person: p_you
+        kind: construction
+        when:
+        - feature: allows_conditionals
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionals_p_you
+          one_of:
+          - 'yes'
+      - key: catalog_conditionals_p_he_she_it
+        label: Conditionals · he/she/it
+        axes:
+          form: conditionals
+          person: p_he_she_it
+        kind: construction
+        when:
+        - feature: allows_conditionals
+          one_of:
+          - 'yes'
+        - feature: has_person_p_he_she_it
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionals_p_he_she_it
+          one_of:
+          - 'yes'
+      - key: catalog_conditionals_p_we
+        label: Conditionals · we
+        axes:
+          form: conditionals
+          person: p_we
+        kind: construction
+        when:
+        - feature: allows_conditionals
+          one_of:
+          - 'yes'
+        - feature: has_person_p_we
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionals_p_we
+          one_of:
+          - 'yes'
+      - key: catalog_conditionals_p_you_pl
+        label: Conditionals · you
+        axes:
+          form: conditionals
+          person: p_you_pl
+        kind: construction
+        when:
+        - feature: allows_conditionals
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you_pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionals_p_you_pl
+          one_of:
+          - 'yes'
+      - key: catalog_conditionals_p_they
+        label: Conditionals · they
+        axes:
+          form: conditionals
+          person: p_they
+        kind: construction
+        when:
+        - feature: allows_conditionals
+          one_of:
+          - 'yes'
+        - feature: has_person_p_they
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_conditionals_p_they
+          one_of:
+          - 'yes'
+      - key: catalog_ing_form
+        label: -ing form
+        axes:
+          form: ing_form
+        kind: synthetic
+        when:
+        - feature: allows_ing_form
+          one_of:
+          - 'yes'
+      - key: catalog_past_participle
+        label: Past participle
+        axes:
+          form: past_participle
+        kind: synthetic
+        when:
+        - feature: allows_past_participle
+          one_of:
+          - 'yes'
+      - key: catalog_present_perfect_continuous_p_i
+        label: Present perfect continuous · I
+        axes:
+          form: present_perfect_continuous
+          person: p_i
+        kind: construction
+        when:
+        - feature: allows_present_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_i
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_perfect_continuous_p_i
+          one_of:
+          - 'yes'
+      - key: catalog_present_perfect_continuous_p_you
+        label: Present perfect continuous · you
+        axes:
+          form: present_perfect_continuous
+          person: p_you
+        kind: construction
+        when:
+        - feature: allows_present_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_perfect_continuous_p_you
+          one_of:
+          - 'yes'
+      - key: catalog_present_perfect_continuous_p_he_she_it
+        label: Present perfect continuous · he/she/it
+        axes:
+          form: present_perfect_continuous
+          person: p_he_she_it
+        kind: construction
+        when:
+        - feature: allows_present_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_he_she_it
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_perfect_continuous_p_he_she_it
+          one_of:
+          - 'yes'
+      - key: catalog_present_perfect_continuous_p_we
+        label: Present perfect continuous · we
+        axes:
+          form: present_perfect_continuous
+          person: p_we
+        kind: construction
+        when:
+        - feature: allows_present_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_we
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_perfect_continuous_p_we
+          one_of:
+          - 'yes'
+      - key: catalog_present_perfect_continuous_p_you_pl
+        label: Present perfect continuous · you
+        axes:
+          form: present_perfect_continuous
+          person: p_you_pl
+        kind: construction
+        when:
+        - feature: allows_present_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you_pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_perfect_continuous_p_you_pl
+          one_of:
+          - 'yes'
+      - key: catalog_present_perfect_continuous_p_they
+        label: Present perfect continuous · they
+        axes:
+          form: present_perfect_continuous
+          person: p_they
+        kind: construction
+        when:
+        - feature: allows_present_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_they
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_perfect_continuous_p_they
+          one_of:
+          - 'yes'
+      - key: catalog_past_perfect_continuous_p_i
+        label: Past perfect continuous · I
+        axes:
+          form: past_perfect_continuous
+          person: p_i
+        kind: construction
+        when:
+        - feature: allows_past_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_i
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_perfect_continuous_p_i
+          one_of:
+          - 'yes'
+      - key: catalog_past_perfect_continuous_p_you
+        label: Past perfect continuous · you
+        axes:
+          form: past_perfect_continuous
+          person: p_you
+        kind: construction
+        when:
+        - feature: allows_past_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_perfect_continuous_p_you
+          one_of:
+          - 'yes'
+      - key: catalog_past_perfect_continuous_p_he_she_it
+        label: Past perfect continuous · he/she/it
+        axes:
+          form: past_perfect_continuous
+          person: p_he_she_it
+        kind: construction
+        when:
+        - feature: allows_past_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_he_she_it
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_perfect_continuous_p_he_she_it
+          one_of:
+          - 'yes'
+      - key: catalog_past_perfect_continuous_p_we
+        label: Past perfect continuous · we
+        axes:
+          form: past_perfect_continuous
+          person: p_we
+        kind: construction
+        when:
+        - feature: allows_past_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_we
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_perfect_continuous_p_we
+          one_of:
+          - 'yes'
+      - key: catalog_past_perfect_continuous_p_you_pl
+        label: Past perfect continuous · you
+        axes:
+          form: past_perfect_continuous
+          person: p_you_pl
+        kind: construction
+        when:
+        - feature: allows_past_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you_pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_perfect_continuous_p_you_pl
+          one_of:
+          - 'yes'
+      - key: catalog_past_perfect_continuous_p_they
+        label: Past perfect continuous · they
+        axes:
+          form: past_perfect_continuous
+          person: p_they
+        kind: construction
+        when:
+        - feature: allows_past_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_they
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_perfect_continuous_p_they
+          one_of:
+          - 'yes'
+      - key: catalog_future_continuous_p_i
+        label: Future continuous · I
+        axes:
+          form: future_continuous
+          person: p_i
+        kind: construction
+        when:
+        - feature: allows_future_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_i
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_continuous_p_i
+          one_of:
+          - 'yes'
+      - key: catalog_future_continuous_p_you
+        label: Future continuous · you
+        axes:
+          form: future_continuous
+          person: p_you
+        kind: construction
+        when:
+        - feature: allows_future_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_continuous_p_you
+          one_of:
+          - 'yes'
+      - key: catalog_future_continuous_p_he_she_it
+        label: Future continuous · he/she/it
+        axes:
+          form: future_continuous
+          person: p_he_she_it
+        kind: construction
+        when:
+        - feature: allows_future_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_he_she_it
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_continuous_p_he_she_it
+          one_of:
+          - 'yes'
+      - key: catalog_future_continuous_p_we
+        label: Future continuous · we
+        axes:
+          form: future_continuous
+          person: p_we
+        kind: construction
+        when:
+        - feature: allows_future_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_we
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_continuous_p_we
+          one_of:
+          - 'yes'
+      - key: catalog_future_continuous_p_you_pl
+        label: Future continuous · you
+        axes:
+          form: future_continuous
+          person: p_you_pl
+        kind: construction
+        when:
+        - feature: allows_future_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you_pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_continuous_p_you_pl
+          one_of:
+          - 'yes'
+      - key: catalog_future_continuous_p_they
+        label: Future continuous · they
+        axes:
+          form: future_continuous
+          person: p_they
+        kind: construction
+        when:
+        - feature: allows_future_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_they
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_continuous_p_they
+          one_of:
+          - 'yes'
+      - key: catalog_future_perfect_p_i
+        label: Future perfect · I
+        axes:
+          form: future_perfect
+          person: p_i
+        kind: construction
+        when:
+        - feature: allows_future_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_i
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_perfect_p_i
+          one_of:
+          - 'yes'
+      - key: catalog_future_perfect_p_you
+        label: Future perfect · you
+        axes:
+          form: future_perfect
+          person: p_you
+        kind: construction
+        when:
+        - feature: allows_future_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_perfect_p_you
+          one_of:
+          - 'yes'
+      - key: catalog_future_perfect_p_he_she_it
+        label: Future perfect · he/she/it
+        axes:
+          form: future_perfect
+          person: p_he_she_it
+        kind: construction
+        when:
+        - feature: allows_future_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_he_she_it
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_perfect_p_he_she_it
+          one_of:
+          - 'yes'
+      - key: catalog_future_perfect_p_we
+        label: Future perfect · we
+        axes:
+          form: future_perfect
+          person: p_we
+        kind: construction
+        when:
+        - feature: allows_future_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_we
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_perfect_p_we
+          one_of:
+          - 'yes'
+      - key: catalog_future_perfect_p_you_pl
+        label: Future perfect · you
+        axes:
+          form: future_perfect
+          person: p_you_pl
+        kind: construction
+        when:
+        - feature: allows_future_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you_pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_perfect_p_you_pl
+          one_of:
+          - 'yes'
+      - key: catalog_future_perfect_p_they
+        label: Future perfect · they
+        axes:
+          form: future_perfect
+          person: p_they
+        kind: construction
+        when:
+        - feature: allows_future_perfect
+          one_of:
+          - 'yes'
+        - feature: has_person_p_they
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_perfect_p_they
+          one_of:
+          - 'yes'
+      - key: catalog_future_perfect_continuous_p_i
+        label: Future perfect continuous · I
+        axes:
+          form: future_perfect_continuous
+          person: p_i
+        kind: construction
+        when:
+        - feature: allows_future_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_i
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_perfect_continuous_p_i
+          one_of:
+          - 'yes'
+      - key: catalog_future_perfect_continuous_p_you
+        label: Future perfect continuous · you
+        axes:
+          form: future_perfect_continuous
+          person: p_you
+        kind: construction
+        when:
+        - feature: allows_future_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_perfect_continuous_p_you
+          one_of:
+          - 'yes'
+      - key: catalog_future_perfect_continuous_p_he_she_it
+        label: Future perfect continuous · he/she/it
+        axes:
+          form: future_perfect_continuous
+          person: p_he_she_it
+        kind: construction
+        when:
+        - feature: allows_future_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_he_she_it
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_perfect_continuous_p_he_she_it
+          one_of:
+          - 'yes'
+      - key: catalog_future_perfect_continuous_p_we
+        label: Future perfect continuous · we
+        axes:
+          form: future_perfect_continuous
+          person: p_we
+        kind: construction
+        when:
+        - feature: allows_future_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_we
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_perfect_continuous_p_we
+          one_of:
+          - 'yes'
+      - key: catalog_future_perfect_continuous_p_you_pl
+        label: Future perfect continuous · you
+        axes:
+          form: future_perfect_continuous
+          person: p_you_pl
+        kind: construction
+        when:
+        - feature: allows_future_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_you_pl
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_perfect_continuous_p_you_pl
+          one_of:
+          - 'yes'
+      - key: catalog_future_perfect_continuous_p_they
+        label: Future perfect continuous · they
+        axes:
+          form: future_perfect_continuous
+          person: p_they
+        kind: construction
+        when:
+        - feature: allows_future_perfect_continuous
+          one_of:
+          - 'yes'
+        - feature: has_person_p_they
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_perfect_continuous_p_they
+          one_of:
+          - 'yes'
+      - key: catalog_base_form
+        label: Base form
+        axes:
+          form: base_form
+        kind: synthetic
+        when:
+        - feature: allows_base_form
+          one_of:
+          - 'yes'
+      - key: catalog_imperative
+        label: Imperative
+        axes:
+          form: imperative
+        kind: synthetic
+        when:
+        - feature: allows_imperative
+          one_of:
+          - 'yes'
+    noun:
+      state: conditional
+      axes:
+        case:
+          label: Case
+          values:
+            nom: Nominative
+        number:
+          label: Number
+          values:
+            singular: Singular
+            plural: Plural
+      features:
+        countability:
+          label: Countability
+          values:
+            countable: Count noun
+            uncountable: Mass noun
+            plural_only: Plural-only
+        plural_class:
+          label: Plural class
+          values:
+            regular: Regular plural
+            irregular: Irregular plural
+        number_class:
+          label: Number class
+          values:
+            singular_plural: Singular and plural
+            singular_only: Singular only
+            plural_only: Plural only
+      slots:
+      - key: singular
+        label: Nominative · Singular
+        axes:
+          case: nom
+          number: singular
+        kind: synthetic
+        when:
+        - feature: countability
+          one_of:
+          - countable
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+      - key: plural
+        label: Nominative · Plural
+        axes:
+          case: nom
+          number: plural
+        kind: synthetic
+        when:
+        - feature: countability
+          one_of:
+          - countable
+          - plural_only
+        - feature: plural_class
+          one_of:
+          - regular
+          - irregular
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+    adj:
+      state: conditional
+      axes:
+        degree:
+          label: Degree
+          values:
+            positive: Positive
+            comparative: Comparative
+            superlative: Superlative
+      features:
+        paradigm:
+          label: Inflection class
+          values:
+            inflecting: Inflecting
+            invariant: Invariant
+        gradation:
+          label: Gradability
+          values:
+            regular: Regular
+            irregular: Irregular
+            non_gradable: Non-gradable
+        comparison_style:
+          label: Comparison type
+          values:
+            synthetic: Synthetic
+            analytic: Analytic
+            both: Both
+            none: Not gradable
+      slots:
+      - key: positive
+        label: Positive
+        axes:
+          degree: positive
+        kind: synthetic
+        when: []
+      - key: comparative_synthetic
+        label: Comparative · Synthetic
+        axes:
+          degree: comparative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: comparative_analytic
+        label: Comparative · Analytic
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_synthetic
+        label: Superlative · Synthetic
+        axes:
+          degree: superlative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: superlative_analytic
+        label: Superlative · Analytic
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    adv:
+      state: conditional
+      axes:
+        degree:
+          label: Degree
+          values:
+            positive: Positive
+            comparative: Comparative
+            superlative: Superlative
+      features:
+        gradation:
+          label: Gradability
+          values:
+            regular: Regular
+            irregular: Irregular
+            non_gradable: Non-gradable
+        comparison_style:
+          label: Comparison type
+          values:
+            synthetic: Synthetic
+            analytic: Analytic
+            both: Both
+            none: Not gradable
+      slots:
+      - key: positive
+        label: Positive
+        axes:
+          degree: positive
+        kind: synthetic
+        when: []
+      - key: comparative_synthetic
+        label: Comparative · Synthetic
+        axes:
+          degree: comparative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: comparative_analytic
+        label: Comparative · Analytic
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_synthetic
+        label: Superlative · Synthetic
+        axes:
+          degree: superlative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: superlative_analytic
+        label: Superlative · Analytic
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    pron:
+      state: conditional
+      axes:
+        function:
+          label: Function
+          values:
+            subject: Subject
+            object: Object
+            possessive: Possessive
+        number:
+          label: Number
+          values:
+            singular: Singular
+            plural: Plural
+        possessive_use:
+          label: Possessive use
+          values:
+            possessive_independent: Independent possessive
+      features:
+        lexical_class:
+          label: Lexical class
+          values:
+            personal: Personal
+            demonstrative: Demonstrative
+            interrogative: Interrogative
+            relative: Relative
+            possessive: Possessive
+            reflexive: Reflexive
+            invariant: Invariant
+        has_function_subject:
+          label: Lexical form · Subject
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_function_object:
+          label: Lexical form · Object
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_function_possessive:
+          label: Lexical form · Possessive
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_number_singular:
+          label: Lexical form · Singular
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_number_plural:
+          label: Lexical form · Plural
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_possessive_independent:
+          label: Lexical form · Independent possessive
+          values:
+            'yes': Form exists
+            'no': Form absent
+      slots:
+      - key: function_subject
+        label: Subject
+        axes:
+          function: subject
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - possessive
+          - reflexive
+          - demonstrative
+          - interrogative
+          - relative
+          - invariant
+        - feature: has_function_subject
+          one_of:
+          - 'yes'
+      - key: function_object
+        label: Object
+        axes:
+          function: object
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: &id001
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+          - invariant
+        - feature: has_function_object
+          one_of:
+          - 'yes'
+      - key: function_possessive
+        label: Possessive
+        axes:
+          function: possessive
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_function_possessive
+          one_of:
+          - 'yes'
+      - key: number_singular
+        label: Singular
+        axes:
+          number: singular
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_number_singular
+          one_of:
+          - 'yes'
+      - key: number_plural
+        label: Plural
+        axes:
+          number: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_number_plural
+          one_of:
+          - 'yes'
+      - key: possessive_independent
+        label: Independent possessive
+        axes:
+          possessive_use: possessive_independent
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - possessive
+          - personal
+        - feature: has_possessive_independent
+          one_of:
+          - 'yes'
+    det:
+      state: conditional
+      axes:
+        form:
+          label: Form
+          values:
+            base: Base form
+            plural: Plural
+        context:
+          label: Lexical form
+          values:
+            before_vowel: Before vowel sound
+            before_consonant: Before consonant sound
+        possessive_use:
+          label: Possessive use
+          values:
+            possessive_before_noun: Possessive determiner
+      features:
+        lexical_class:
+          label: Lexical class
+          values:
+            personal: Personal
+            demonstrative: Demonstrative
+            interrogative: Interrogative
+            relative: Relative
+            possessive: Possessive
+            reflexive: Reflexive
+            invariant: Invariant
+            article_definite: Definite article
+            article_indefinite: Indefinite article
+        has_form_base:
+          label: Lexical form · Base form
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_form_plural:
+          label: Lexical form · Plural
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_article_before_vowel:
+          label: Lexical form · Before vowel sound
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_article_before_consonant:
+          label: Lexical form · Before consonant sound
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_possessive_before_noun:
+          label: Lexical form · Possessive determiner
+          values:
+            'yes': Form exists
+            'no': Form absent
+      slots:
+      - key: form_base
+        label: Base form
+        axes:
+          form: base
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+          - article_definite
+          - article_indefinite
+        - feature: has_form_base
+          one_of:
+          - 'yes'
+      - key: form_plural
+        label: Plural
+        axes:
+          form: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+          - article_definite
+          - article_indefinite
+        - feature: has_form_plural
+          one_of:
+          - 'yes'
+      - key: article_before_vowel
+        label: Before vowel sound
+        axes:
+          context: before_vowel
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - article_definite
+          - article_indefinite
+        - feature: has_article_before_vowel
+          one_of:
+          - 'yes'
+      - key: article_before_consonant
+        label: Before consonant sound
+        axes:
+          context: before_consonant
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - article_definite
+          - article_indefinite
+        - feature: has_article_before_consonant
+          one_of:
+          - 'yes'
+      - key: possessive_before_noun
+        label: Possessive determiner
+        axes:
+          possessive_use: possessive_before_noun
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - possessive
+          - personal
+        - feature: has_possessive_before_noun
+          one_of:
+          - 'yes'
+    num:
+      state: conditional
+      axes:
+        function:
+          label: Function
+          values:
+            cardinal: Cardinal
+            ordinal: Ordinal
+      features:
+        lexical_class:
+          label: Lexical class
+          values:
+            personal: Personal
+            demonstrative: Demonstrative
+            interrogative: Interrogative
+            relative: Relative
+            possessive: Possessive
+            reflexive: Reflexive
+            invariant: Invariant
+        number_type:
+          label: Numeral type
+          values:
+            cardinal: Cardinal
+            ordinal: Ordinal
+        has_cardinal:
+          label: Lexical form · Cardinal
+          values:
+            'yes': Form exists
+            'no': Form absent
+        has_ordinal:
+          label: Lexical form · Ordinal
+          values:
+            'yes': Form exists
+            'no': Form absent
+      slots:
+      - key: cardinal
+        label: Cardinal
+        axes:
+          function: cardinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+        - feature: has_cardinal
+          one_of:
+          - 'yes'
+      - key: ordinal
+        label: Ordinal
+        axes:
+          function: ordinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - ordinal
+        - feature: has_ordinal
+          one_of:
+          - 'yes'

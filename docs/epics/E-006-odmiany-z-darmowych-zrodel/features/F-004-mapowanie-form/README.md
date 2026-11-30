@@ -32,7 +32,7 @@ Backend pobiera formy z wybranych źródeł i dopasowuje je do siatek [F-002](..
 |---|---|---|
 | E-006/F-004/T-001 | [Obsługa wybranych źródeł odmian](./tasks/T-001-obsluga-zrodel.md) | `done` — lokalnie, bez wdrożenia |
 | E-006/F-004/T-002 | [Formy ze źródeł dla wszystkich języków](./tasks/T-002-formy-wszystkich-jezykow.md) | `done` — osiem źródeł, mapowania i jawne luki; lokalnie |
-| E-006/F-004/T-003 | [Indeks odmian na stagingu Railway](./tasks/T-003-indeks-na-stagingu-railway.md) | `in_progress` — kod gotowy (CI zielone); staging zaakceptowany, w konfiguracji |
+| E-006/F-004/T-003 | [Indeks odmian na stagingu Railway](./tasks/T-003-indeks-na-stagingu-railway.md) | `in_progress` — kod i staging gotowe, pomiary zrobione; czeka smoke test z kluczem OpenAI stagingu |
 
 [Wyniki F-003/T-001](../../sources/badanie-zrodel-2026-11-28.md), szersze poszukiwanie [F-003/T-002](../F-003-darmowe-zrodla/tasks/T-002-szerokie-wyszukanie-zrodel.md), próby [F-003/T-003](../F-003-darmowe-zrodla/tasks/T-003-testy-znalezionych-zrodel.md) i [kwalifikacja T-004](../F-003-darmowe-zrodla/tasks/T-004-wstepna-kwalifikacja-prawna.md) posłużyły wyborowi ośmiu konkretnych źródeł w T-002. UniMorph EN/PT nie są wybierane przez nowy mapper. Pierwszy zakres T-001 pozostaje ukończony; dostępny parser starego źródła nie jest zgodą na jego użycie w nowym przebiegu.
 
@@ -60,4 +60,11 @@ Backend pobiera formy z wybranych źródeł i dopasowuje je do siatek [F-002](..
 
 T-001 jest ukończony lokalnie: importer i indeks dla pierwszych pięciu źródeł. [T-002](./tasks/T-002-formy-wszystkich-jezykow.md) rozszerza importery o pięć źródeł i mapuje osiem wybranych artefaktów: 9 660 597 rekordów, jawne pokrycie 16 × 7, testy na pełnych danych oraz pochodzenie i konflikty dla każdego pola.
 
-Feature pozostaje `verification_required` wyłącznie w zakresie pomiarów i kosztu docelowego hostingu z AC4: zmierzono pełny indeks lokalnie, nie na Railway. Nie podłączono indeksu do wzbogacania kart ani nie wdrożono danych. Nie wymaga to ponownej implementacji T-001/T-002 ani blokowania lokalnych prac F-005; przed wdrożeniem trzeba porównać koszt infrastruktury i zaakceptować go z właścicielem. Pomiar na Railway i przygotowanie stagingu obejmuje [T-003](./tasks/T-003-indeks-na-stagingu-railway.md).
+Pomiar AC4 na Railway `staging` (30 XI 2026, [dowody T-003](./tasks/T-003-indeks-na-stagingu-railway.md#dowody)):
+- budowa: 114,5 s, indeks 1,82 GiB;
+- `verify`: 2,1 s;
+- odczyt: pierwszy do 220 ms, kolejne 0,5–9 ms;
+- pamięć backendu: bez zmian;
+- koszt: wolumen około 0,3 USD miesięcznie, w ramach zaakceptowanego budżetu.
+
+Feature pozostaje `verification_required` do czasu smoke testu T-003/B7 z prawdziwym kluczem stagingu oraz weryfikacji F-005. Indeks nie jest włączony na becie ani produkcji. Nie wymaga to ponownej implementacji T-001/T-002.

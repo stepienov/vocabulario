@@ -1,0 +1,5135 @@
+code: pl
+lsp_version: pl-1.0.0
+name_en: Polish
+script: Latn
+rtl: false
+inflection_kind: person_tense
+
+default_selected_tenses:
+  - czas_terazniejszy
+  - czas_przeszly
+
+verbs:
+  tenses:
+    - key: czas_terazniejszy
+      label_l2: Czas teraźniejszy
+      person_grid: present
+    - key: czas_przeszly
+      label_l2: Czas przeszły
+      person_grid: past
+    - key: czas_przyszly
+      label_l2: Czas przyszły
+      person_grid: future
+    - key: tryb_rozkazujacy
+      label_l2: Tryb rozkazujący
+      person_grid: imperative
+    - key: tryb_przypuszczajacy
+      label_l2: Tryb przypuszczający
+      person_grid: conditional
+  non_finite:
+    - key: bezokolicznik
+      label_l2: Bezokolicznik
+    - key: imieslow_przeszly
+      label_l2: Imiesłów przysłówkowy uprzedni
+    - key: imieslow_przyszly
+      label_l2: Imiesłów przysłówkowy współczesny
+  person_grids:
+    present:
+      keys: ["ja", "ty", "on", "ona", "ono", "my", "wy", "oni", "one"]
+      labels:
+        ja: ja
+        ty: ty
+        "on": "on"
+        ona: ona
+        ono: ono
+        my: my
+        wy: wy
+        oni: oni
+        one: one
+    past:
+      keys: ["ja_m", "ja_f", "ty_m", "ty_f", "on", "ona", "ono", "my_mv", "my_fv", "wy_mv", "wy_fv", "oni", "one"]
+      labels:
+        ja_m: ja (m)
+        ja_f: ja (ż)
+        ty_m: ty (m)
+        ty_f: ty (ż)
+        "on": "on"
+        ona: ona
+        ono: ono
+        my_mv: my (m)
+        my_fv: my (ż)
+        wy_mv: wy (m)
+        wy_fv: wy (ż)
+        oni: oni
+        one: one
+    future:
+      keys: ["ja", "ty", "on", "ona", "ono", "my", "wy", "oni", "one"]
+      labels:
+        ja: ja
+        ty: ty
+        "on": "on"
+        ona: ona
+        ono: ono
+        my: my
+        wy: wy
+        oni: oni
+        one: one
+    imperative:
+      keys: [ty, my, wy]
+      labels:
+        ty: ty
+        my: my
+        wy: wy
+    conditional:
+      keys: ["ja_m", "ja_f", "ty_m", "ty_f", "on", "ona", "ono", "my_mv", "my_fv", "wy_mv", "wy_fv", "oni", "one"]
+      labels:
+        ja_m: ja (m)
+        ja_f: ja (ż)
+        ty_m: ty (m)
+        ty_f: ty (ż)
+        "on": "on"
+        ona: ona
+        ono: ono
+        my_mv: my (m)
+        my_fv: my (ż)
+        wy_mv: wy (m)
+        wy_fv: wy (ż)
+        oni: oni
+        one: one
+  paradigm_rules: |
+    POLISH (pl) — MANDATORY:
+    1. Determine aspect of "{lemma}" (perfective vs imperfective).
+    2. czas_terazniejszy — ONLY for IMPERFECTIVE verbs.
+       - person_grid: present (ja, ty, on, ona, ono, my, wy, oni, one)
+       - NO gender split in present. For PERFECTIVE: OMIT czas_terazniejszy entirely.
+    3. czas_przeszly — both aspects; use person_grid: past (gendered).
+    4. czas_przyszly — imperfective: compound (będę + l-participle); perfective: simple future.
+    5. tryb_rozkazujacy — ty, my, wy.
+    6. tryb_przypuszczajacy — gendered like past.
+    7. non_finite: bezokolicznik, imieslow_przeszly, imieslow_przyszly when attested.
+    8. NEVER use placeholders (—, -, n/a). Omit entire tense if grammatically impossible.
+
+nouns:
+  cases:
+    - mianownik
+    - dopełniacz
+    - celownik
+    - biernik
+    - narzędnik
+    - miejscownik
+    - wołacz
+  numbers: [sg, pl]
+  genders: [m_personal, m_animate, m_inanimate, f, n]
+
+adjectives:
+  full_declension: true
+
+ui_labels:
+  ar:
+    czas_terazniejszy: المضارع
+    czas_przeszly: الماضي
+    czas_przyszly: المستقبل
+    tryb_rozkazujacy: الأمر
+    tryb_przypuszczajacy: الشرط
+    bezokolicznik: المصدر
+    imieslow_przeszly: اسم المفعول
+    imieslow_przyszly: اسم الفاعل المستقبلي
+  de:
+    czas_terazniejszy: Präsens
+    czas_przeszly: Präteritum
+    czas_przyszly: Futur
+    tryb_rozkazujacy: Imperativ
+    tryb_przypuszczajacy: Konditional
+    bezokolicznik: Infinitiv
+    imieslow_przeszly: Adverbialpartizip (Vorzeitigkeit)
+    imieslow_przyszly: Adverbialpartizip (Gleichzeitigkeit)
+  en:
+    czas_terazniejszy: Present tense
+    czas_przeszly: Past tense
+    czas_przyszly: Future tense
+    tryb_rozkazujacy: Imperative
+    tryb_przypuszczajacy: Conditional
+    bezokolicznik: Infinitive
+    imieslow_przeszly: Anterior adverbial participle
+    imieslow_przyszly: Contemporary adverbial participle
+  es:
+    czas_terazniejszy: Presente
+    czas_przeszly: Pasado
+    czas_przyszly: Futuro
+    tryb_rozkazujacy: Imperativo
+    tryb_przypuszczajacy: Condicional
+    bezokolicznik: Infinitivo
+    imieslow_przeszly: Participio adverbial anterior
+    imieslow_przyszly: Participio adverbial contemporáneo
+  fr:
+    czas_terazniejszy: Présent
+    czas_przeszly: Passé
+    czas_przyszly: Futur
+    tryb_rozkazujacy: Impératif
+    tryb_przypuszczajacy: Conditionnel
+    bezokolicznik: Infinitif
+    imieslow_przeszly: Gérondif antérieur
+    imieslow_przyszly: Gérondif contemporain
+  hi:
+    czas_terazniejszy: वर्तमान
+    czas_przeszly: भूत
+    czas_przyszly: भविष्य
+    tryb_rozkazujacy: आज्ञार्थ
+    tryb_przypuszczajacy: संभाव्य
+    bezokolicznik: मूलधातु
+    imieslow_przeszly: भूतकालिक कृदंत
+    imieslow_przyszly: भविष्यकालिक कृदंत
+  it:
+    czas_terazniejszy: Presente
+    czas_przeszly: Passato
+    czas_przyszly: Futuro
+    tryb_rozkazujacy: Imperativo
+    tryb_przypuszczajacy: Condizionale
+    bezokolicznik: Infinito
+    imieslow_przeszly: Participio passato
+    imieslow_przyszly: Participio futuro
+  ja:
+    czas_terazniejszy: 現在
+    czas_przeszly: 過去
+    czas_przyszly: 未来
+    tryb_rozkazujacy: 命令形
+    tryb_przypuszczajacy: 仮定法
+    bezokolicznik: 不定詞
+    imieslow_przeszly: 過去分詞
+    imieslow_przyszly: 未来分詞
+  ko:
+    czas_terazniejszy: 현재
+    czas_przeszly: 과거
+    czas_przyszly: 미래
+    tryb_rozkazujacy: 명령
+    tryb_przypuszczajacy: 가정법
+    bezokolicznik: 부정사
+    imieslow_przeszly: 과거분사
+    imieslow_przyszly: 미래분사
+  pl:
+    czas_terazniejszy: Czas teraźniejszy
+    czas_przeszly: Czas przeszły
+    czas_przyszly: Czas przyszły
+    tryb_rozkazujacy: Tryb rozkazujący
+    tryb_przypuszczajacy: Tryb przypuszczający
+    bezokolicznik: Bezokolicznik
+    imieslow_przeszly: Imiesłów przysłówkowy uprzedni
+    imieslow_przyszly: Imiesłów przysłówkowy współczesny
+  pt-br:
+    czas_terazniejszy: Presente
+    czas_przeszly: Passado
+    czas_przyszly: Futuro
+    tryb_rozkazujacy: Imperativo
+    tryb_przypuszczajacy: Condicional
+    bezokolicznik: Infinitivo
+    imieslow_przeszly: Particípio passado
+    imieslow_przyszly: Particípio futuro
+  pt-pt:
+    czas_terazniejszy: Presente
+    czas_przeszly: Passado
+    czas_przyszly: Futuro
+    tryb_rozkazujacy: Imperativo
+    tryb_przypuszczajacy: Condicional
+    bezokolicznik: Infinitivo
+    imieslow_przeszly: Particípio passado
+    imieslow_przyszly: Particípio futuro
+  ru:
+    czas_terazniejszy: Настоящее
+    czas_przeszly: Прошедшее
+    czas_przyszly: Будущее
+    tryb_rozkazujacy: Повелительное
+    tryb_przypuszczajacy: Сослагательное
+    bezokolicznik: Инфинитив
+    imieslow_przeszly: Причастие прошедшего
+    imieslow_przyszly: Причастие будущего
+  tr:
+    czas_terazniejszy: Şimdiki zaman
+    czas_przeszly: Geçmiş zaman
+    czas_przyszly: Gelecek zaman
+    tryb_rozkazujacy: Emir kipi
+    tryb_przypuszczajacy: Dilek-şart
+    bezokolicznik: Mastar
+    imieslow_przeszly: Geçmiş zaman ortacı
+    imieslow_przyszly: Gelecek zaman ortacı
+  vi:
+    czas_terazniejszy: Hiện tại
+    czas_przeszly: Quá khứ
+    czas_przyszly: Tương lai
+    tryb_rozkazujacy: Mệnh lệnh
+    tryb_przypuszczajacy: Điều kiện
+    bezokolicznik: Nguyên mẫu
+    imieslow_przeszly: Quá khứ phân từ
+    imieslow_przyszly: Tương lai phân từ
+  zh:
+    czas_terazniejszy: 现在
+    czas_przeszly: 过去
+    czas_przyszly: 将来
+    tryb_rozkazujacy: 祈使
+    tryb_przypuszczajacy: 条件式
+    bezokolicznik: 不定式
+    imieslow_przeszly: 过去分词
+    imieslow_przyszly: 将来分词
+
+inflection_grids:
+  version: 1
+  categories:
+    verb:
+      state: conditional
+      axes:
+        form:
+          label: Forma
+          values:
+            present_1sg: Teraźniejszy
+            present_3sg: Teraźniejszy
+            past_1sg_m: Przeszły
+            past_1sg_f: Przeszły
+            future_1sg: Przyszły
+            imperative_2sg: Rozkazujący
+            infinitive: Bezokolicznik
+            participle: Imiesłów
+            conditional: Tryb przypuszczający
+            czas_terazniejszy: Czas teraźniejszy
+            czas_przeszly: Czas przeszły
+            czas_przyszly: Czas przyszły
+            tryb_rozkazujacy: Tryb rozkazujący
+            tryb_przypuszczajacy: Tryb przypuszczający
+            bezokolicznik: Bezokolicznik
+            imieslow_przeszly: Imiesłów przysłówkowy uprzedni
+            imieslow_przyszly: Imiesłów przysłówkowy współczesny
+            future_analytic: Przyszły złożony
+        person:
+          label: Osoba
+          values:
+            p_ja: ja
+            p_ty: ty
+            p_on: 'on'
+            p_ona: ona
+            p_ono: ono
+            p_my: my
+            p_wy: wy
+            p_oni: oni
+            p_one: one
+            p_ja_m: ja (m)
+            p_ja_f: ja (ż)
+            p_ty_m: ty (m)
+            p_ty_f: ty (ż)
+            p_my_mv: my (m)
+            p_my_fv: my (ż)
+            p_wy_mv: wy (m)
+            p_wy_fv: wy (ż)
+      features:
+        paradigm:
+          label: Klasa odmiany
+          values:
+            inflecting: Odmienny
+            invariant: Nieodmienny
+        aspect:
+          label: Aspekt
+          values:
+            imperfective: niedokonany
+            perfective: dokonany
+        allows_czas_terazniejszy:
+          label: Czas teraźniejszy
+          values:
+            'yes': Czas teraźniejszy
+            'no': Czas teraźniejszy ∅
+        allows_czas_przeszly:
+          label: Czas przeszły
+          values:
+            'yes': Czas przeszły
+            'no': Czas przeszły ∅
+        allows_czas_przyszly:
+          label: Czas przyszły
+          values:
+            'yes': Czas przyszły
+            'no': Czas przyszły ∅
+        allows_tryb_rozkazujacy:
+          label: Tryb rozkazujący
+          values:
+            'yes': Tryb rozkazujący
+            'no': Tryb rozkazujący ∅
+        allows_tryb_przypuszczajacy:
+          label: Tryb przypuszczający
+          values:
+            'yes': Tryb przypuszczający
+            'no': Tryb przypuszczający ∅
+        allows_bezokolicznik:
+          label: Bezokolicznik
+          values:
+            'yes': Bezokolicznik
+            'no': Bezokolicznik ∅
+        allows_imieslow_przeszly:
+          label: Imiesłów przysłówkowy uprzedni
+          values:
+            'yes': Imiesłów przysłówkowy uprzedni
+            'no': Imiesłów przysłówkowy uprzedni ∅
+        allows_imieslow_przyszly:
+          label: Imiesłów przysłówkowy współczesny
+          values:
+            'yes': Imiesłów przysłówkowy współczesny
+            'no': Imiesłów przysłówkowy współczesny ∅
+        has_person_p_ja:
+          label: Forma leksemu · ja
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_person_p_ty:
+          label: Forma leksemu · ty
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_person_p_on:
+          label: Forma leksemu · on
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_person_p_ona:
+          label: Forma leksemu · ona
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_person_p_ono:
+          label: Forma leksemu · ono
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_person_p_my:
+          label: Forma leksemu · my
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_person_p_wy:
+          label: Forma leksemu · wy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_person_p_oni:
+          label: Forma leksemu · oni
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_person_p_one:
+          label: Forma leksemu · one
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_person_p_ja_m:
+          label: Forma leksemu · ja (m)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_person_p_ja_f:
+          label: Forma leksemu · ja (ż)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_person_p_ty_m:
+          label: Forma leksemu · ty (m)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_person_p_ty_f:
+          label: Forma leksemu · ty (ż)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_person_p_my_mv:
+          label: Forma leksemu · my (m)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_person_p_my_fv:
+          label: Forma leksemu · my (ż)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_person_p_wy_mv:
+          label: Forma leksemu · wy (m)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_person_p_wy_fv:
+          label: Forma leksemu · wy (ż)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_terazniejszy_p_ja:
+          label: Forma leksemu · Czas teraźniejszy · ja
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_terazniejszy_p_ty:
+          label: Forma leksemu · Czas teraźniejszy · ty
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_terazniejszy_p_on:
+          label: Forma leksemu · Czas teraźniejszy · on
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_terazniejszy_p_ona:
+          label: Forma leksemu · Czas teraźniejszy · ona
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_terazniejszy_p_ono:
+          label: Forma leksemu · Czas teraźniejszy · ono
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_terazniejszy_p_my:
+          label: Forma leksemu · Czas teraźniejszy · my
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_terazniejszy_p_wy:
+          label: Forma leksemu · Czas teraźniejszy · wy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_terazniejszy_p_oni:
+          label: Forma leksemu · Czas teraźniejszy · oni
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_terazniejszy_p_one:
+          label: Forma leksemu · Czas teraźniejszy · one
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przeszly_p_ja_m:
+          label: Forma leksemu · Czas przeszły · ja (m)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przeszly_p_ja_f:
+          label: Forma leksemu · Czas przeszły · ja (ż)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przeszly_p_ty_m:
+          label: Forma leksemu · Czas przeszły · ty (m)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przeszly_p_ty_f:
+          label: Forma leksemu · Czas przeszły · ty (ż)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przeszly_p_on:
+          label: Forma leksemu · Czas przeszły · on
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przeszly_p_ona:
+          label: Forma leksemu · Czas przeszły · ona
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przeszly_p_ono:
+          label: Forma leksemu · Czas przeszły · ono
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przeszly_p_my_mv:
+          label: Forma leksemu · Czas przeszły · my (m)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przeszly_p_my_fv:
+          label: Forma leksemu · Czas przeszły · my (ż)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przeszly_p_wy_mv:
+          label: Forma leksemu · Czas przeszły · wy (m)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przeszly_p_wy_fv:
+          label: Forma leksemu · Czas przeszły · wy (ż)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przeszly_p_oni:
+          label: Forma leksemu · Czas przeszły · oni
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przeszly_p_one:
+          label: Forma leksemu · Czas przeszły · one
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przyszly_p_ja:
+          label: Forma leksemu · Czas przyszły · ja
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przyszly_p_ty:
+          label: Forma leksemu · Czas przyszły · ty
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przyszly_p_on:
+          label: Forma leksemu · Czas przyszły · on
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przyszly_p_ona:
+          label: Forma leksemu · Czas przyszły · ona
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przyszly_p_ono:
+          label: Forma leksemu · Czas przyszły · ono
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przyszly_p_my:
+          label: Forma leksemu · Czas przyszły · my
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przyszly_p_wy:
+          label: Forma leksemu · Czas przyszły · wy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przyszly_p_oni:
+          label: Forma leksemu · Czas przyszły · oni
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_czas_przyszly_p_one:
+          label: Forma leksemu · Czas przyszły · one
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_tryb_rozkazujacy_p_ty:
+          label: Forma leksemu · Tryb rozkazujący · ty
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_tryb_rozkazujacy_p_my:
+          label: Forma leksemu · Tryb rozkazujący · my
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_tryb_rozkazujacy_p_wy:
+          label: Forma leksemu · Tryb rozkazujący · wy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_tryb_przypuszczajacy_p_ja_m:
+          label: Forma leksemu · Tryb przypuszczający · ja (m)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_tryb_przypuszczajacy_p_ja_f:
+          label: Forma leksemu · Tryb przypuszczający · ja (ż)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_tryb_przypuszczajacy_p_ty_m:
+          label: Forma leksemu · Tryb przypuszczający · ty (m)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_tryb_przypuszczajacy_p_ty_f:
+          label: Forma leksemu · Tryb przypuszczający · ty (ż)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_tryb_przypuszczajacy_p_on:
+          label: Forma leksemu · Tryb przypuszczający · on
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_tryb_przypuszczajacy_p_ona:
+          label: Forma leksemu · Tryb przypuszczający · ona
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_tryb_przypuszczajacy_p_ono:
+          label: Forma leksemu · Tryb przypuszczający · ono
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_tryb_przypuszczajacy_p_my_mv:
+          label: Forma leksemu · Tryb przypuszczający · my (m)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_tryb_przypuszczajacy_p_my_fv:
+          label: Forma leksemu · Tryb przypuszczający · my (ż)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_tryb_przypuszczajacy_p_wy_mv:
+          label: Forma leksemu · Tryb przypuszczający · wy (m)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_tryb_przypuszczajacy_p_wy_fv:
+          label: Forma leksemu · Tryb przypuszczający · wy (ż)
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_tryb_przypuszczajacy_p_oni:
+          label: Forma leksemu · Tryb przypuszczający · oni
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_catalog_tryb_przypuszczajacy_p_one:
+          label: Forma leksemu · Tryb przypuszczający · one
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_future_analytic_p_ja:
+          label: Forma leksemu · Przyszły złożony · ja
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_future_analytic_p_ty:
+          label: Forma leksemu · Przyszły złożony · ty
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_future_analytic_p_on:
+          label: Forma leksemu · Przyszły złożony · on
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_future_analytic_p_ona:
+          label: Forma leksemu · Przyszły złożony · ona
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_future_analytic_p_ono:
+          label: Forma leksemu · Przyszły złożony · ono
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_future_analytic_p_my:
+          label: Forma leksemu · Przyszły złożony · my
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_future_analytic_p_wy:
+          label: Forma leksemu · Przyszły złożony · wy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_future_analytic_p_oni:
+          label: Forma leksemu · Przyszły złożony · oni
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_cell_future_analytic_p_one:
+          label: Forma leksemu · Przyszły złożony · one
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+      slots:
+      - key: catalog_czas_terazniejszy_p_ja
+        label: Czas teraźniejszy · ja
+        axes:
+          form: czas_terazniejszy
+          person: p_ja
+        kind: synthetic
+        when:
+        - feature: allows_czas_terazniejszy
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_ja
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_terazniejszy_p_ja
+          one_of:
+          - 'yes'
+      - key: catalog_czas_terazniejszy_p_ty
+        label: Czas teraźniejszy · ty
+        axes:
+          form: czas_terazniejszy
+          person: p_ty
+        kind: synthetic
+        when:
+        - feature: allows_czas_terazniejszy
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_ty
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_terazniejszy_p_ty
+          one_of:
+          - 'yes'
+      - key: catalog_czas_terazniejszy_p_on
+        label: Czas teraźniejszy · on
+        axes:
+          form: czas_terazniejszy
+          person: p_on
+        kind: synthetic
+        when:
+        - feature: allows_czas_terazniejszy
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_on
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_terazniejszy_p_on
+          one_of:
+          - 'yes'
+      - key: catalog_czas_terazniejszy_p_ona
+        label: Czas teraźniejszy · ona
+        axes:
+          form: czas_terazniejszy
+          person: p_ona
+        kind: synthetic
+        when:
+        - feature: allows_czas_terazniejszy
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_ona
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_terazniejszy_p_ona
+          one_of:
+          - 'yes'
+      - key: catalog_czas_terazniejszy_p_ono
+        label: Czas teraźniejszy · ono
+        axes:
+          form: czas_terazniejszy
+          person: p_ono
+        kind: synthetic
+        when:
+        - feature: allows_czas_terazniejszy
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_ono
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_terazniejszy_p_ono
+          one_of:
+          - 'yes'
+      - key: catalog_czas_terazniejszy_p_my
+        label: Czas teraźniejszy · my
+        axes:
+          form: czas_terazniejszy
+          person: p_my
+        kind: synthetic
+        when:
+        - feature: allows_czas_terazniejszy
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_my
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_terazniejszy_p_my
+          one_of:
+          - 'yes'
+      - key: catalog_czas_terazniejszy_p_wy
+        label: Czas teraźniejszy · wy
+        axes:
+          form: czas_terazniejszy
+          person: p_wy
+        kind: synthetic
+        when:
+        - feature: allows_czas_terazniejszy
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_wy
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_terazniejszy_p_wy
+          one_of:
+          - 'yes'
+      - key: catalog_czas_terazniejszy_p_oni
+        label: Czas teraźniejszy · oni
+        axes:
+          form: czas_terazniejszy
+          person: p_oni
+        kind: synthetic
+        when:
+        - feature: allows_czas_terazniejszy
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_oni
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_terazniejszy_p_oni
+          one_of:
+          - 'yes'
+      - key: catalog_czas_terazniejszy_p_one
+        label: Czas teraźniejszy · one
+        axes:
+          form: czas_terazniejszy
+          person: p_one
+        kind: synthetic
+        when:
+        - feature: allows_czas_terazniejszy
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_one
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_terazniejszy_p_one
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przeszly_p_ja_m
+        label: Czas przeszły · ja (m)
+        axes:
+          form: czas_przeszly
+          person: p_ja_m
+        kind: synthetic
+        when:
+        - feature: allows_czas_przeszly
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ja_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przeszly_p_ja_m
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przeszly_p_ja_f
+        label: Czas przeszły · ja (ż)
+        axes:
+          form: czas_przeszly
+          person: p_ja_f
+        kind: synthetic
+        when:
+        - feature: allows_czas_przeszly
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ja_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przeszly_p_ja_f
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przeszly_p_ty_m
+        label: Czas przeszły · ty (m)
+        axes:
+          form: czas_przeszly
+          person: p_ty_m
+        kind: synthetic
+        when:
+        - feature: allows_czas_przeszly
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ty_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przeszly_p_ty_m
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przeszly_p_ty_f
+        label: Czas przeszły · ty (ż)
+        axes:
+          form: czas_przeszly
+          person: p_ty_f
+        kind: synthetic
+        when:
+        - feature: allows_czas_przeszly
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ty_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przeszly_p_ty_f
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przeszly_p_on
+        label: Czas przeszły · on
+        axes:
+          form: czas_przeszly
+          person: p_on
+        kind: synthetic
+        when:
+        - feature: allows_czas_przeszly
+          one_of:
+          - 'yes'
+        - feature: has_person_p_on
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przeszly_p_on
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przeszly_p_ona
+        label: Czas przeszły · ona
+        axes:
+          form: czas_przeszly
+          person: p_ona
+        kind: synthetic
+        when:
+        - feature: allows_czas_przeszly
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ona
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przeszly_p_ona
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przeszly_p_ono
+        label: Czas przeszły · ono
+        axes:
+          form: czas_przeszly
+          person: p_ono
+        kind: synthetic
+        when:
+        - feature: allows_czas_przeszly
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ono
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przeszly_p_ono
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przeszly_p_my_mv
+        label: Czas przeszły · my (m)
+        axes:
+          form: czas_przeszly
+          person: p_my_mv
+        kind: synthetic
+        when:
+        - feature: allows_czas_przeszly
+          one_of:
+          - 'yes'
+        - feature: has_person_p_my_mv
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przeszly_p_my_mv
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przeszly_p_my_fv
+        label: Czas przeszły · my (ż)
+        axes:
+          form: czas_przeszly
+          person: p_my_fv
+        kind: synthetic
+        when:
+        - feature: allows_czas_przeszly
+          one_of:
+          - 'yes'
+        - feature: has_person_p_my_fv
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przeszly_p_my_fv
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przeszly_p_wy_mv
+        label: Czas przeszły · wy (m)
+        axes:
+          form: czas_przeszly
+          person: p_wy_mv
+        kind: synthetic
+        when:
+        - feature: allows_czas_przeszly
+          one_of:
+          - 'yes'
+        - feature: has_person_p_wy_mv
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przeszly_p_wy_mv
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przeszly_p_wy_fv
+        label: Czas przeszły · wy (ż)
+        axes:
+          form: czas_przeszly
+          person: p_wy_fv
+        kind: synthetic
+        when:
+        - feature: allows_czas_przeszly
+          one_of:
+          - 'yes'
+        - feature: has_person_p_wy_fv
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przeszly_p_wy_fv
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przeszly_p_oni
+        label: Czas przeszły · oni
+        axes:
+          form: czas_przeszly
+          person: p_oni
+        kind: synthetic
+        when:
+        - feature: allows_czas_przeszly
+          one_of:
+          - 'yes'
+        - feature: has_person_p_oni
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przeszly_p_oni
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przeszly_p_one
+        label: Czas przeszły · one
+        axes:
+          form: czas_przeszly
+          person: p_one
+        kind: synthetic
+        when:
+        - feature: allows_czas_przeszly
+          one_of:
+          - 'yes'
+        - feature: has_person_p_one
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przeszly_p_one
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przyszly_p_ja
+        label: Czas przyszły · ja
+        axes:
+          form: czas_przyszly
+          person: p_ja
+        kind: synthetic
+        when:
+        - feature: allows_czas_przyszly
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - perfective
+        - feature: has_person_p_ja
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przyszly_p_ja
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przyszly_p_ty
+        label: Czas przyszły · ty
+        axes:
+          form: czas_przyszly
+          person: p_ty
+        kind: synthetic
+        when:
+        - feature: allows_czas_przyszly
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - perfective
+        - feature: has_person_p_ty
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przyszly_p_ty
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przyszly_p_on
+        label: Czas przyszły · on
+        axes:
+          form: czas_przyszly
+          person: p_on
+        kind: synthetic
+        when:
+        - feature: allows_czas_przyszly
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - perfective
+        - feature: has_person_p_on
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przyszly_p_on
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przyszly_p_ona
+        label: Czas przyszły · ona
+        axes:
+          form: czas_przyszly
+          person: p_ona
+        kind: synthetic
+        when:
+        - feature: allows_czas_przyszly
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - perfective
+        - feature: has_person_p_ona
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przyszly_p_ona
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przyszly_p_ono
+        label: Czas przyszły · ono
+        axes:
+          form: czas_przyszly
+          person: p_ono
+        kind: synthetic
+        when:
+        - feature: allows_czas_przyszly
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - perfective
+        - feature: has_person_p_ono
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przyszly_p_ono
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przyszly_p_my
+        label: Czas przyszły · my
+        axes:
+          form: czas_przyszly
+          person: p_my
+        kind: synthetic
+        when:
+        - feature: allows_czas_przyszly
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - perfective
+        - feature: has_person_p_my
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przyszly_p_my
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przyszly_p_wy
+        label: Czas przyszły · wy
+        axes:
+          form: czas_przyszly
+          person: p_wy
+        kind: synthetic
+        when:
+        - feature: allows_czas_przyszly
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - perfective
+        - feature: has_person_p_wy
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przyszly_p_wy
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przyszly_p_oni
+        label: Czas przyszły · oni
+        axes:
+          form: czas_przyszly
+          person: p_oni
+        kind: synthetic
+        when:
+        - feature: allows_czas_przyszly
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - perfective
+        - feature: has_person_p_oni
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przyszly_p_oni
+          one_of:
+          - 'yes'
+      - key: catalog_czas_przyszly_p_one
+        label: Czas przyszły · one
+        axes:
+          form: czas_przyszly
+          person: p_one
+        kind: synthetic
+        when:
+        - feature: allows_czas_przyszly
+          one_of:
+          - 'yes'
+        - feature: aspect
+          one_of:
+          - perfective
+        - feature: has_person_p_one
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_czas_przyszly_p_one
+          one_of:
+          - 'yes'
+      - key: catalog_tryb_rozkazujacy_p_ty
+        label: Tryb rozkazujący · ty
+        axes:
+          form: tryb_rozkazujacy
+          person: p_ty
+        kind: synthetic
+        when:
+        - feature: allows_tryb_rozkazujacy
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ty
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_tryb_rozkazujacy_p_ty
+          one_of:
+          - 'yes'
+      - key: catalog_tryb_rozkazujacy_p_my
+        label: Tryb rozkazujący · my
+        axes:
+          form: tryb_rozkazujacy
+          person: p_my
+        kind: synthetic
+        when:
+        - feature: allows_tryb_rozkazujacy
+          one_of:
+          - 'yes'
+        - feature: has_person_p_my
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_tryb_rozkazujacy_p_my
+          one_of:
+          - 'yes'
+      - key: catalog_tryb_rozkazujacy_p_wy
+        label: Tryb rozkazujący · wy
+        axes:
+          form: tryb_rozkazujacy
+          person: p_wy
+        kind: synthetic
+        when:
+        - feature: allows_tryb_rozkazujacy
+          one_of:
+          - 'yes'
+        - feature: has_person_p_wy
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_tryb_rozkazujacy_p_wy
+          one_of:
+          - 'yes'
+      - key: catalog_tryb_przypuszczajacy_p_ja_m
+        label: Tryb przypuszczający · ja (m)
+        axes:
+          form: tryb_przypuszczajacy
+          person: p_ja_m
+        kind: synthetic
+        when:
+        - feature: allows_tryb_przypuszczajacy
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ja_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_tryb_przypuszczajacy_p_ja_m
+          one_of:
+          - 'yes'
+      - key: catalog_tryb_przypuszczajacy_p_ja_f
+        label: Tryb przypuszczający · ja (ż)
+        axes:
+          form: tryb_przypuszczajacy
+          person: p_ja_f
+        kind: synthetic
+        when:
+        - feature: allows_tryb_przypuszczajacy
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ja_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_tryb_przypuszczajacy_p_ja_f
+          one_of:
+          - 'yes'
+      - key: catalog_tryb_przypuszczajacy_p_ty_m
+        label: Tryb przypuszczający · ty (m)
+        axes:
+          form: tryb_przypuszczajacy
+          person: p_ty_m
+        kind: synthetic
+        when:
+        - feature: allows_tryb_przypuszczajacy
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ty_m
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_tryb_przypuszczajacy_p_ty_m
+          one_of:
+          - 'yes'
+      - key: catalog_tryb_przypuszczajacy_p_ty_f
+        label: Tryb przypuszczający · ty (ż)
+        axes:
+          form: tryb_przypuszczajacy
+          person: p_ty_f
+        kind: synthetic
+        when:
+        - feature: allows_tryb_przypuszczajacy
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ty_f
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_tryb_przypuszczajacy_p_ty_f
+          one_of:
+          - 'yes'
+      - key: catalog_tryb_przypuszczajacy_p_on
+        label: Tryb przypuszczający · on
+        axes:
+          form: tryb_przypuszczajacy
+          person: p_on
+        kind: synthetic
+        when:
+        - feature: allows_tryb_przypuszczajacy
+          one_of:
+          - 'yes'
+        - feature: has_person_p_on
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_tryb_przypuszczajacy_p_on
+          one_of:
+          - 'yes'
+      - key: catalog_tryb_przypuszczajacy_p_ona
+        label: Tryb przypuszczający · ona
+        axes:
+          form: tryb_przypuszczajacy
+          person: p_ona
+        kind: synthetic
+        when:
+        - feature: allows_tryb_przypuszczajacy
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ona
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_tryb_przypuszczajacy_p_ona
+          one_of:
+          - 'yes'
+      - key: catalog_tryb_przypuszczajacy_p_ono
+        label: Tryb przypuszczający · ono
+        axes:
+          form: tryb_przypuszczajacy
+          person: p_ono
+        kind: synthetic
+        when:
+        - feature: allows_tryb_przypuszczajacy
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ono
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_tryb_przypuszczajacy_p_ono
+          one_of:
+          - 'yes'
+      - key: catalog_tryb_przypuszczajacy_p_my_mv
+        label: Tryb przypuszczający · my (m)
+        axes:
+          form: tryb_przypuszczajacy
+          person: p_my_mv
+        kind: synthetic
+        when:
+        - feature: allows_tryb_przypuszczajacy
+          one_of:
+          - 'yes'
+        - feature: has_person_p_my_mv
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_tryb_przypuszczajacy_p_my_mv
+          one_of:
+          - 'yes'
+      - key: catalog_tryb_przypuszczajacy_p_my_fv
+        label: Tryb przypuszczający · my (ż)
+        axes:
+          form: tryb_przypuszczajacy
+          person: p_my_fv
+        kind: synthetic
+        when:
+        - feature: allows_tryb_przypuszczajacy
+          one_of:
+          - 'yes'
+        - feature: has_person_p_my_fv
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_tryb_przypuszczajacy_p_my_fv
+          one_of:
+          - 'yes'
+      - key: catalog_tryb_przypuszczajacy_p_wy_mv
+        label: Tryb przypuszczający · wy (m)
+        axes:
+          form: tryb_przypuszczajacy
+          person: p_wy_mv
+        kind: synthetic
+        when:
+        - feature: allows_tryb_przypuszczajacy
+          one_of:
+          - 'yes'
+        - feature: has_person_p_wy_mv
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_tryb_przypuszczajacy_p_wy_mv
+          one_of:
+          - 'yes'
+      - key: catalog_tryb_przypuszczajacy_p_wy_fv
+        label: Tryb przypuszczający · wy (ż)
+        axes:
+          form: tryb_przypuszczajacy
+          person: p_wy_fv
+        kind: synthetic
+        when:
+        - feature: allows_tryb_przypuszczajacy
+          one_of:
+          - 'yes'
+        - feature: has_person_p_wy_fv
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_tryb_przypuszczajacy_p_wy_fv
+          one_of:
+          - 'yes'
+      - key: catalog_tryb_przypuszczajacy_p_oni
+        label: Tryb przypuszczający · oni
+        axes:
+          form: tryb_przypuszczajacy
+          person: p_oni
+        kind: synthetic
+        when:
+        - feature: allows_tryb_przypuszczajacy
+          one_of:
+          - 'yes'
+        - feature: has_person_p_oni
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_tryb_przypuszczajacy_p_oni
+          one_of:
+          - 'yes'
+      - key: catalog_tryb_przypuszczajacy_p_one
+        label: Tryb przypuszczający · one
+        axes:
+          form: tryb_przypuszczajacy
+          person: p_one
+        kind: synthetic
+        when:
+        - feature: allows_tryb_przypuszczajacy
+          one_of:
+          - 'yes'
+        - feature: has_person_p_one
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_tryb_przypuszczajacy_p_one
+          one_of:
+          - 'yes'
+      - key: catalog_bezokolicznik
+        label: Bezokolicznik
+        axes:
+          form: bezokolicznik
+        kind: synthetic
+        when:
+        - feature: allows_bezokolicznik
+          one_of:
+          - 'yes'
+      - key: catalog_imieslow_przeszly
+        label: Imiesłów przysłówkowy uprzedni
+        axes:
+          form: imieslow_przeszly
+        kind: synthetic
+        when:
+        - feature: allows_imieslow_przeszly
+          one_of:
+          - 'yes'
+      - key: catalog_imieslow_przyszly
+        label: Imiesłów przysłówkowy współczesny
+        axes:
+          form: imieslow_przyszly
+        kind: synthetic
+        when:
+        - feature: allows_imieslow_przyszly
+          one_of:
+          - 'yes'
+      - key: future_analytic_p_ja
+        label: Przyszły złożony · ja
+        axes:
+          form: future_analytic
+          person: p_ja
+        kind: construction
+        when:
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_ja
+          one_of:
+          - 'yes'
+        - feature: has_cell_future_analytic_p_ja
+          one_of:
+          - 'yes'
+      - key: future_analytic_p_ty
+        label: Przyszły złożony · ty
+        axes:
+          form: future_analytic
+          person: p_ty
+        kind: construction
+        when:
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_ty
+          one_of:
+          - 'yes'
+        - feature: has_cell_future_analytic_p_ty
+          one_of:
+          - 'yes'
+      - key: future_analytic_p_on
+        label: Przyszły złożony · on
+        axes:
+          form: future_analytic
+          person: p_on
+        kind: construction
+        when:
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_on
+          one_of:
+          - 'yes'
+        - feature: has_cell_future_analytic_p_on
+          one_of:
+          - 'yes'
+      - key: future_analytic_p_ona
+        label: Przyszły złożony · ona
+        axes:
+          form: future_analytic
+          person: p_ona
+        kind: construction
+        when:
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_ona
+          one_of:
+          - 'yes'
+        - feature: has_cell_future_analytic_p_ona
+          one_of:
+          - 'yes'
+      - key: future_analytic_p_ono
+        label: Przyszły złożony · ono
+        axes:
+          form: future_analytic
+          person: p_ono
+        kind: construction
+        when:
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_ono
+          one_of:
+          - 'yes'
+        - feature: has_cell_future_analytic_p_ono
+          one_of:
+          - 'yes'
+      - key: future_analytic_p_my
+        label: Przyszły złożony · my
+        axes:
+          form: future_analytic
+          person: p_my
+        kind: construction
+        when:
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_my
+          one_of:
+          - 'yes'
+        - feature: has_cell_future_analytic_p_my
+          one_of:
+          - 'yes'
+      - key: future_analytic_p_wy
+        label: Przyszły złożony · wy
+        axes:
+          form: future_analytic
+          person: p_wy
+        kind: construction
+        when:
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_wy
+          one_of:
+          - 'yes'
+        - feature: has_cell_future_analytic_p_wy
+          one_of:
+          - 'yes'
+      - key: future_analytic_p_oni
+        label: Przyszły złożony · oni
+        axes:
+          form: future_analytic
+          person: p_oni
+        kind: construction
+        when:
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_oni
+          one_of:
+          - 'yes'
+        - feature: has_cell_future_analytic_p_oni
+          one_of:
+          - 'yes'
+      - key: future_analytic_p_one
+        label: Przyszły złożony · one
+        axes:
+          form: future_analytic
+          person: p_one
+        kind: construction
+        when:
+        - feature: aspect
+          one_of:
+          - imperfective
+        - feature: has_person_p_one
+          one_of:
+          - 'yes'
+        - feature: has_cell_future_analytic_p_one
+          one_of:
+          - 'yes'
+    noun:
+      state: conditional
+      axes:
+        case:
+          label: Przypadek
+          values:
+            nom: Mianownik
+            gen: Dopełniacz
+            dat: Celownik
+            acc: Biernik
+            ins: Narzędnik
+            loc: Miejscownik
+            voc: Wołacz
+        number:
+          label: Liczba
+          values:
+            singular: Liczba pojedyncza
+            plural: Liczba mnoga
+      features:
+        paradigm:
+          label: Klasa odmiany
+          values:
+            inflecting: Odmienny
+            invariant: Nieodmienny
+        number_class:
+          label: Liczba
+          values:
+            singular_plural: Liczba pojedyncza / Liczba mnoga
+            singular_only: Liczba pojedyncza
+            plural_only: Liczba mnoga
+        gender:
+          label: Rodzaj
+          values:
+            masc_personal: Męskoosobowy
+            masc_animate: Męskożywotny
+            masc_inanimate: Męskonieżywotny
+            fem: Żeński
+            neut: Nijaki
+      slots:
+      - key: nominative_singular
+        label: Mianownik · Liczba pojedyncza
+        axes:
+          case: nom
+          number: singular
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: nominative_plural
+        label: Mianownik · Liczba mnoga
+        axes:
+          case: nom
+          number: plural
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: genitive_singular
+        label: Dopełniacz · Liczba pojedyncza
+        axes:
+          case: gen
+          number: singular
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: dative_singular
+        label: Celownik · Liczba pojedyncza
+        axes:
+          case: dat
+          number: singular
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: accusative_singular
+        label: Biernik · Liczba pojedyncza
+        axes:
+          case: acc
+          number: singular
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: instrumental_singular
+        label: Narzędnik · Liczba pojedyncza
+        axes:
+          case: ins
+          number: singular
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: locative_singular
+        label: Miejscownik · Liczba pojedyncza
+        axes:
+          case: loc
+          number: singular
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: vocative_singular
+        label: Wołacz · Liczba pojedyncza
+        axes:
+          case: voc
+          number: singular
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: genitive_plural
+        label: Dopełniacz · Liczba mnoga
+        axes:
+          case: gen
+          number: plural
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: instrumental_plural
+        label: Narzędnik · Liczba mnoga
+        axes:
+          case: ins
+          number: plural
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: dative_plural
+        label: Celownik · Liczba mnoga
+        axes:
+          case: dat
+          number: plural
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: accusative_plural
+        label: Biernik · Liczba mnoga
+        axes:
+          case: acc
+          number: plural
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: locative_plural
+        label: Miejscownik · Liczba mnoga
+        axes:
+          case: loc
+          number: plural
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: vocative_plural
+        label: Wołacz · Liczba mnoga
+        axes:
+          case: voc
+          number: plural
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+    adj:
+      state: conditional
+      axes:
+        degree:
+          label: Stopień
+          values:
+            positive: Równy
+            comparative: Wyższy
+            superlative: Najwyższy
+        case:
+          label: Przypadek
+          values:
+            nom: Mianownik
+            gen: Dopełniacz
+            dat: Celownik
+            acc: Biernik
+            ins: Narzędnik
+            loc: Miejscownik
+            voc: Wołacz
+        number:
+          label: Liczba
+          values:
+            singular: Liczba pojedyncza
+            plural: Liczba mnoga
+        gender:
+          label: Rodzaj
+          values:
+            masc: Męski
+            fem: Żeński
+            neut: Nijaki
+        agreement:
+          label: Rodzaj
+          values:
+            sg_masc: l. poj. męski
+            sg_fem: l. poj. żeński
+            sg_neut: l. poj. nijaki
+            pl_personal: l. mn. męskoosobowy
+            pl_nonpersonal: l. mn. niemęskoosobowy
+      features:
+        paradigm:
+          label: Klasa odmiany
+          values:
+            inflecting: Odmienny
+            invariant: Nieodmienny
+        gradation:
+          label: Stopniowalność
+          values:
+            regular: Regularny
+            irregular: Nieregularny
+            non_gradable: Niestopniowalny
+        comparison_style:
+          label: Sposób stopniowania
+          values:
+            synthetic: Syntetyczny
+            analytic: Opisowy
+            both: Oba
+            none: Niestopniowalny
+        has_agreement_sg_masc:
+          label: Forma leksemu · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_fem:
+          label: Forma leksemu · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_neut:
+          label: Forma leksemu · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_personal:
+          label: Forma leksemu · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_nonpersonal:
+          label: Forma leksemu · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+      slots:
+      - key: positive
+        label: Równy
+        axes:
+          degree: positive
+        kind: synthetic
+        when: []
+      - key: agreement_nom_sg_masc
+        label: Mianownik · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: nom
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_nom_sg_fem
+        label: Mianownik · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: nom
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_nom_sg_neut
+        label: Mianownik · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: nom
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_neut
+          one_of:
+          - 'yes'
+      - key: agreement_nom_pl_personal
+        label: Mianownik · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: nom
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_personal
+          one_of:
+          - 'yes'
+      - key: agreement_nom_pl_nonpersonal
+        label: Mianownik · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: nom
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_nonpersonal
+          one_of:
+          - 'yes'
+      - key: agreement_gen_sg_masc
+        label: Dopełniacz · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: gen
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_gen_sg_fem
+        label: Dopełniacz · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: gen
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_gen_sg_neut
+        label: Dopełniacz · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: gen
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_neut
+          one_of:
+          - 'yes'
+      - key: agreement_gen_pl_personal
+        label: Dopełniacz · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: gen
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_personal
+          one_of:
+          - 'yes'
+      - key: agreement_gen_pl_nonpersonal
+        label: Dopełniacz · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: gen
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_nonpersonal
+          one_of:
+          - 'yes'
+      - key: agreement_dat_sg_masc
+        label: Celownik · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: dat
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_dat_sg_fem
+        label: Celownik · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: dat
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_dat_sg_neut
+        label: Celownik · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: dat
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_neut
+          one_of:
+          - 'yes'
+      - key: agreement_dat_pl_personal
+        label: Celownik · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: dat
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_personal
+          one_of:
+          - 'yes'
+      - key: agreement_dat_pl_nonpersonal
+        label: Celownik · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: dat
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_nonpersonal
+          one_of:
+          - 'yes'
+      - key: agreement_acc_sg_masc
+        label: Biernik · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: acc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_acc_sg_fem
+        label: Biernik · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: acc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_acc_sg_neut
+        label: Biernik · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: acc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_neut
+          one_of:
+          - 'yes'
+      - key: agreement_acc_pl_personal
+        label: Biernik · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: acc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_personal
+          one_of:
+          - 'yes'
+      - key: agreement_acc_pl_nonpersonal
+        label: Biernik · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: acc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_nonpersonal
+          one_of:
+          - 'yes'
+      - key: agreement_ins_sg_masc
+        label: Narzędnik · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: ins
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_ins_sg_fem
+        label: Narzędnik · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: ins
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_ins_sg_neut
+        label: Narzędnik · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: ins
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_neut
+          one_of:
+          - 'yes'
+      - key: agreement_ins_pl_personal
+        label: Narzędnik · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: ins
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_personal
+          one_of:
+          - 'yes'
+      - key: agreement_ins_pl_nonpersonal
+        label: Narzędnik · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: ins
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_nonpersonal
+          one_of:
+          - 'yes'
+      - key: agreement_loc_sg_masc
+        label: Miejscownik · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: loc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_loc_sg_fem
+        label: Miejscownik · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: loc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_loc_sg_neut
+        label: Miejscownik · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: loc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_neut
+          one_of:
+          - 'yes'
+      - key: agreement_loc_pl_personal
+        label: Miejscownik · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: loc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_personal
+          one_of:
+          - 'yes'
+      - key: agreement_loc_pl_nonpersonal
+        label: Miejscownik · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: loc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_nonpersonal
+          one_of:
+          - 'yes'
+      - key: agreement_voc_sg_masc
+        label: Wołacz · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: voc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_voc_sg_fem
+        label: Wołacz · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: voc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_voc_sg_neut
+        label: Wołacz · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: voc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_neut
+          one_of:
+          - 'yes'
+      - key: agreement_voc_pl_personal
+        label: Wołacz · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: voc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_personal
+          one_of:
+          - 'yes'
+      - key: agreement_voc_pl_nonpersonal
+        label: Wołacz · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: voc
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_nonpersonal
+          one_of:
+          - 'yes'
+      - key: comparative_synthetic
+        label: Wyższy · Syntetyczny
+        axes:
+          degree: comparative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: comparative_analytic
+        label: Wyższy · Opisowy
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_synthetic
+        label: Najwyższy · Syntetyczny
+        axes:
+          degree: superlative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: superlative_analytic
+        label: Najwyższy · Opisowy
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    adv:
+      state: conditional
+      axes:
+        degree:
+          label: Stopień
+          values:
+            positive: Równy
+            comparative: Wyższy
+            superlative: Najwyższy
+      features:
+        gradation:
+          label: Stopniowalność
+          values:
+            regular: Regularny
+            irregular: Nieregularny
+            non_gradable: Niestopniowalny
+        comparison_style:
+          label: Sposób stopniowania
+          values:
+            synthetic: Syntetyczny
+            analytic: Opisowy
+            both: Oba
+            none: Niestopniowalny
+      slots:
+      - key: positive
+        label: Równy
+        axes:
+          degree: positive
+        kind: synthetic
+        when: []
+      - key: comparative_synthetic
+        label: Wyższy · Syntetyczny
+        axes:
+          degree: comparative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: comparative_analytic
+        label: Wyższy · Opisowy
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_synthetic
+        label: Najwyższy · Syntetyczny
+        axes:
+          degree: superlative
+        kind: synthetic
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - synthetic
+          - both
+      - key: superlative_analytic
+        label: Najwyższy · Opisowy
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    pron:
+      state: conditional
+      axes:
+        case:
+          label: Mianownik
+          values: &id003
+            nom: Mianownik
+            gen: Dopełniacz
+            dat: Celownik
+            acc: Biernik
+            ins: Narzędnik
+            loc: Miejscownik
+            voc: Wołacz
+        number:
+          label: Liczba
+          values:
+            singular: Liczba pojedyncza
+            plural: Liczba mnoga
+        agreement:
+          label: Rodzaj
+          values:
+            sg_masc: l. poj. męski
+            sg_fem: l. poj. żeński
+            sg_neut: l. poj. nijaki
+            pl_personal: l. mn. męskoosobowy
+            pl_nonpersonal: l. mn. niemęskoosobowy
+      features:
+        lexical_class:
+          label: Klasa leksemu
+          values:
+            personal: Osobowy
+            demonstrative: Wskazujący
+            interrogative: Pytający
+            relative: Względny
+            possessive: Dzierżawczy
+            reflexive: Zwrotny
+            invariant: Nieodmienny
+        has_case_nom:
+          label: Forma leksemu · Mianownik
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_gen:
+          label: Forma leksemu · Dopełniacz
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_dat:
+          label: Forma leksemu · Celownik
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_acc:
+          label: Forma leksemu · Biernik
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_ins:
+          label: Forma leksemu · Narzędnik
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_loc:
+          label: Forma leksemu · Miejscownik
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_voc:
+          label: Forma leksemu · Wołacz
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_number_singular:
+          label: Forma leksemu · Liczba pojedyncza
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_number_plural:
+          label: Forma leksemu · Liczba mnoga
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_nom_sg_masc:
+          label: Forma leksemu · Mianownik · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_nom_sg_fem:
+          label: Forma leksemu · Mianownik · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_nom_sg_neut:
+          label: Forma leksemu · Mianownik · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_nom_pl_personal:
+          label: Forma leksemu · Mianownik · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_nom_pl_nonpersonal:
+          label: Forma leksemu · Mianownik · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_gen_sg_masc:
+          label: Forma leksemu · Dopełniacz · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_gen_sg_fem:
+          label: Forma leksemu · Dopełniacz · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_gen_sg_neut:
+          label: Forma leksemu · Dopełniacz · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_gen_pl_personal:
+          label: Forma leksemu · Dopełniacz · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_gen_pl_nonpersonal:
+          label: Forma leksemu · Dopełniacz · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_dat_sg_masc:
+          label: Forma leksemu · Celownik · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_dat_sg_fem:
+          label: Forma leksemu · Celownik · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_dat_sg_neut:
+          label: Forma leksemu · Celownik · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_dat_pl_personal:
+          label: Forma leksemu · Celownik · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_dat_pl_nonpersonal:
+          label: Forma leksemu · Celownik · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_acc_sg_masc:
+          label: Forma leksemu · Biernik · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_acc_sg_fem:
+          label: Forma leksemu · Biernik · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_acc_sg_neut:
+          label: Forma leksemu · Biernik · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_acc_pl_personal:
+          label: Forma leksemu · Biernik · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_acc_pl_nonpersonal:
+          label: Forma leksemu · Biernik · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_ins_sg_masc:
+          label: Forma leksemu · Narzędnik · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_ins_sg_fem:
+          label: Forma leksemu · Narzędnik · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_ins_sg_neut:
+          label: Forma leksemu · Narzędnik · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_ins_pl_personal:
+          label: Forma leksemu · Narzędnik · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_ins_pl_nonpersonal:
+          label: Forma leksemu · Narzędnik · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_loc_sg_masc:
+          label: Forma leksemu · Miejscownik · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_loc_sg_fem:
+          label: Forma leksemu · Miejscownik · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_loc_sg_neut:
+          label: Forma leksemu · Miejscownik · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_loc_pl_personal:
+          label: Forma leksemu · Miejscownik · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_loc_pl_nonpersonal:
+          label: Forma leksemu · Miejscownik · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_voc_sg_masc:
+          label: Forma leksemu · Wołacz · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_voc_sg_fem:
+          label: Forma leksemu · Wołacz · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_voc_sg_neut:
+          label: Forma leksemu · Wołacz · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_voc_pl_personal:
+          label: Forma leksemu · Wołacz · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_case_voc_pl_nonpersonal:
+          label: Forma leksemu · Wołacz · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+      slots:
+      - key: case_nom
+        label: Mianownik
+        axes:
+          case: nom
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: &id001
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_nom
+          one_of:
+          - 'yes'
+      - key: case_gen
+        label: Dopełniacz
+        axes:
+          case: gen
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_case_gen
+          one_of:
+          - 'yes'
+      - key: case_dat
+        label: Celownik
+        axes:
+          case: dat
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_case_dat
+          one_of:
+          - 'yes'
+      - key: case_acc
+        label: Biernik
+        axes:
+          case: acc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_case_acc
+          one_of:
+          - 'yes'
+      - key: case_ins
+        label: Narzędnik
+        axes:
+          case: ins
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_case_ins
+          one_of:
+          - 'yes'
+      - key: case_loc
+        label: Miejscownik
+        axes:
+          case: loc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_case_loc
+          one_of:
+          - 'yes'
+      - key: case_voc
+        label: Wołacz
+        axes:
+          case: voc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_case_voc
+          one_of:
+          - 'yes'
+      - key: number_singular
+        label: Liczba pojedyncza
+        axes:
+          number: singular
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: &id002
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+          - invariant
+        - feature: has_number_singular
+          one_of:
+          - 'yes'
+      - key: number_plural
+        label: Liczba mnoga
+        axes:
+          number: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id002
+        - feature: has_number_plural
+          one_of:
+          - 'yes'
+      - key: case_nom_sg_masc
+        label: Mianownik · l. poj. męski
+        axes:
+          case: nom
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_nom_sg_masc
+          one_of:
+          - 'yes'
+      - key: case_nom_sg_fem
+        label: Mianownik · l. poj. żeński
+        axes:
+          case: nom
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_nom_sg_fem
+          one_of:
+          - 'yes'
+      - key: case_nom_sg_neut
+        label: Mianownik · l. poj. nijaki
+        axes:
+          case: nom
+          agreement: sg_neut
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_nom_sg_neut
+          one_of:
+          - 'yes'
+      - key: case_nom_pl_personal
+        label: Mianownik · l. mn. męskoosobowy
+        axes:
+          case: nom
+          agreement: pl_personal
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_nom_pl_personal
+          one_of:
+          - 'yes'
+      - key: case_nom_pl_nonpersonal
+        label: Mianownik · l. mn. niemęskoosobowy
+        axes:
+          case: nom
+          agreement: pl_nonpersonal
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_nom_pl_nonpersonal
+          one_of:
+          - 'yes'
+      - key: case_gen_sg_masc
+        label: Dopełniacz · l. poj. męski
+        axes:
+          case: gen
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_gen_sg_masc
+          one_of:
+          - 'yes'
+      - key: case_gen_sg_fem
+        label: Dopełniacz · l. poj. żeński
+        axes:
+          case: gen
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_gen_sg_fem
+          one_of:
+          - 'yes'
+      - key: case_gen_sg_neut
+        label: Dopełniacz · l. poj. nijaki
+        axes:
+          case: gen
+          agreement: sg_neut
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_gen_sg_neut
+          one_of:
+          - 'yes'
+      - key: case_gen_pl_personal
+        label: Dopełniacz · l. mn. męskoosobowy
+        axes:
+          case: gen
+          agreement: pl_personal
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_gen_pl_personal
+          one_of:
+          - 'yes'
+      - key: case_gen_pl_nonpersonal
+        label: Dopełniacz · l. mn. niemęskoosobowy
+        axes:
+          case: gen
+          agreement: pl_nonpersonal
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_gen_pl_nonpersonal
+          one_of:
+          - 'yes'
+      - key: case_dat_sg_masc
+        label: Celownik · l. poj. męski
+        axes:
+          case: dat
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_dat_sg_masc
+          one_of:
+          - 'yes'
+      - key: case_dat_sg_fem
+        label: Celownik · l. poj. żeński
+        axes:
+          case: dat
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_dat_sg_fem
+          one_of:
+          - 'yes'
+      - key: case_dat_sg_neut
+        label: Celownik · l. poj. nijaki
+        axes:
+          case: dat
+          agreement: sg_neut
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_dat_sg_neut
+          one_of:
+          - 'yes'
+      - key: case_dat_pl_personal
+        label: Celownik · l. mn. męskoosobowy
+        axes:
+          case: dat
+          agreement: pl_personal
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_dat_pl_personal
+          one_of:
+          - 'yes'
+      - key: case_dat_pl_nonpersonal
+        label: Celownik · l. mn. niemęskoosobowy
+        axes:
+          case: dat
+          agreement: pl_nonpersonal
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_dat_pl_nonpersonal
+          one_of:
+          - 'yes'
+      - key: case_acc_sg_masc
+        label: Biernik · l. poj. męski
+        axes:
+          case: acc
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_acc_sg_masc
+          one_of:
+          - 'yes'
+      - key: case_acc_sg_fem
+        label: Biernik · l. poj. żeński
+        axes:
+          case: acc
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_acc_sg_fem
+          one_of:
+          - 'yes'
+      - key: case_acc_sg_neut
+        label: Biernik · l. poj. nijaki
+        axes:
+          case: acc
+          agreement: sg_neut
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_acc_sg_neut
+          one_of:
+          - 'yes'
+      - key: case_acc_pl_personal
+        label: Biernik · l. mn. męskoosobowy
+        axes:
+          case: acc
+          agreement: pl_personal
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_acc_pl_personal
+          one_of:
+          - 'yes'
+      - key: case_acc_pl_nonpersonal
+        label: Biernik · l. mn. niemęskoosobowy
+        axes:
+          case: acc
+          agreement: pl_nonpersonal
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_acc_pl_nonpersonal
+          one_of:
+          - 'yes'
+      - key: case_ins_sg_masc
+        label: Narzędnik · l. poj. męski
+        axes:
+          case: ins
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_ins_sg_masc
+          one_of:
+          - 'yes'
+      - key: case_ins_sg_fem
+        label: Narzędnik · l. poj. żeński
+        axes:
+          case: ins
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_ins_sg_fem
+          one_of:
+          - 'yes'
+      - key: case_ins_sg_neut
+        label: Narzędnik · l. poj. nijaki
+        axes:
+          case: ins
+          agreement: sg_neut
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_ins_sg_neut
+          one_of:
+          - 'yes'
+      - key: case_ins_pl_personal
+        label: Narzędnik · l. mn. męskoosobowy
+        axes:
+          case: ins
+          agreement: pl_personal
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_ins_pl_personal
+          one_of:
+          - 'yes'
+      - key: case_ins_pl_nonpersonal
+        label: Narzędnik · l. mn. niemęskoosobowy
+        axes:
+          case: ins
+          agreement: pl_nonpersonal
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_ins_pl_nonpersonal
+          one_of:
+          - 'yes'
+      - key: case_loc_sg_masc
+        label: Miejscownik · l. poj. męski
+        axes:
+          case: loc
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_loc_sg_masc
+          one_of:
+          - 'yes'
+      - key: case_loc_sg_fem
+        label: Miejscownik · l. poj. żeński
+        axes:
+          case: loc
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_loc_sg_fem
+          one_of:
+          - 'yes'
+      - key: case_loc_sg_neut
+        label: Miejscownik · l. poj. nijaki
+        axes:
+          case: loc
+          agreement: sg_neut
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_loc_sg_neut
+          one_of:
+          - 'yes'
+      - key: case_loc_pl_personal
+        label: Miejscownik · l. mn. męskoosobowy
+        axes:
+          case: loc
+          agreement: pl_personal
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_loc_pl_personal
+          one_of:
+          - 'yes'
+      - key: case_loc_pl_nonpersonal
+        label: Miejscownik · l. mn. niemęskoosobowy
+        axes:
+          case: loc
+          agreement: pl_nonpersonal
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_loc_pl_nonpersonal
+          one_of:
+          - 'yes'
+      - key: case_voc_sg_masc
+        label: Wołacz · l. poj. męski
+        axes:
+          case: voc
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_voc_sg_masc
+          one_of:
+          - 'yes'
+      - key: case_voc_sg_fem
+        label: Wołacz · l. poj. żeński
+        axes:
+          case: voc
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_voc_sg_fem
+          one_of:
+          - 'yes'
+      - key: case_voc_sg_neut
+        label: Wołacz · l. poj. nijaki
+        axes:
+          case: voc
+          agreement: sg_neut
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_voc_sg_neut
+          one_of:
+          - 'yes'
+      - key: case_voc_pl_personal
+        label: Wołacz · l. mn. męskoosobowy
+        axes:
+          case: voc
+          agreement: pl_personal
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_voc_pl_personal
+          one_of:
+          - 'yes'
+      - key: case_voc_pl_nonpersonal
+        label: Wołacz · l. mn. niemęskoosobowy
+        axes:
+          case: voc
+          agreement: pl_nonpersonal
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_voc_pl_nonpersonal
+          one_of:
+          - 'yes'
+    det:
+      state: conditional
+      axes:
+        form:
+          label: Forma
+          values:
+            base: Forma podstawowa
+            plural: Liczba mnoga
+        agreement:
+          label: Rodzaj
+          values: &id004
+            sg_masc: l. poj. męski
+            sg_fem: l. poj. żeński
+            sg_neut: l. poj. nijaki
+            pl_personal: l. mn. męskoosobowy
+            pl_nonpersonal: l. mn. niemęskoosobowy
+        case:
+          label: Mianownik
+          values: *id003
+      features:
+        lexical_class:
+          label: Klasa leksemu
+          values:
+            personal: Osobowy
+            demonstrative: Wskazujący
+            interrogative: Pytający
+            relative: Względny
+            possessive: Dzierżawczy
+            reflexive: Zwrotny
+            invariant: Nieodmienny
+        has_form_base:
+          label: Forma leksemu · Forma podstawowa
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_form_plural:
+          label: Forma leksemu · Liczba mnoga
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_masc_nom:
+          label: Forma leksemu · Mianownik · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_masc_gen:
+          label: Forma leksemu · Dopełniacz · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_masc_dat:
+          label: Forma leksemu · Celownik · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_masc_acc:
+          label: Forma leksemu · Biernik · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_masc_ins:
+          label: Forma leksemu · Narzędnik · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_masc_loc:
+          label: Forma leksemu · Miejscownik · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_masc_voc:
+          label: Forma leksemu · Wołacz · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_fem_nom:
+          label: Forma leksemu · Mianownik · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_fem_gen:
+          label: Forma leksemu · Dopełniacz · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_fem_dat:
+          label: Forma leksemu · Celownik · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_fem_acc:
+          label: Forma leksemu · Biernik · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_fem_ins:
+          label: Forma leksemu · Narzędnik · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_fem_loc:
+          label: Forma leksemu · Miejscownik · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_fem_voc:
+          label: Forma leksemu · Wołacz · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_neut_nom:
+          label: Forma leksemu · Mianownik · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_neut_gen:
+          label: Forma leksemu · Dopełniacz · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_neut_dat:
+          label: Forma leksemu · Celownik · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_neut_acc:
+          label: Forma leksemu · Biernik · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_neut_ins:
+          label: Forma leksemu · Narzędnik · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_neut_loc:
+          label: Forma leksemu · Miejscownik · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_neut_voc:
+          label: Forma leksemu · Wołacz · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_personal_nom:
+          label: Forma leksemu · Mianownik · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_personal_gen:
+          label: Forma leksemu · Dopełniacz · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_personal_dat:
+          label: Forma leksemu · Celownik · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_personal_acc:
+          label: Forma leksemu · Biernik · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_personal_ins:
+          label: Forma leksemu · Narzędnik · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_personal_loc:
+          label: Forma leksemu · Miejscownik · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_personal_voc:
+          label: Forma leksemu · Wołacz · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_nonpersonal_nom:
+          label: Forma leksemu · Mianownik · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_nonpersonal_gen:
+          label: Forma leksemu · Dopełniacz · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_nonpersonal_dat:
+          label: Forma leksemu · Celownik · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_nonpersonal_acc:
+          label: Forma leksemu · Biernik · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_nonpersonal_ins:
+          label: Forma leksemu · Narzędnik · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_nonpersonal_loc:
+          label: Forma leksemu · Miejscownik · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_nonpersonal_voc:
+          label: Forma leksemu · Wołacz · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+      slots:
+      - key: form_base
+        label: Forma podstawowa
+        axes:
+          form: base
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+        - feature: has_form_base
+          one_of:
+          - 'yes'
+      - key: form_plural
+        label: Liczba mnoga
+        axes:
+          form: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+        - feature: has_form_plural
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_nom
+        label: Mianownik · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: nom
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_masc_nom
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_gen
+        label: Dopełniacz · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: gen
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_masc_gen
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_dat
+        label: Celownik · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: dat
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_masc_dat
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_acc
+        label: Biernik · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: acc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_masc_acc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_ins
+        label: Narzędnik · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: ins
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_masc_ins
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_loc
+        label: Miejscownik · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: loc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_masc_loc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_voc
+        label: Wołacz · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: voc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_masc_voc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_nom
+        label: Mianownik · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: nom
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_fem_nom
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_gen
+        label: Dopełniacz · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: gen
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_fem_gen
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_dat
+        label: Celownik · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: dat
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_fem_dat
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_acc
+        label: Biernik · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: acc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_fem_acc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_ins
+        label: Narzędnik · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: ins
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_fem_ins
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_loc
+        label: Miejscownik · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: loc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_fem_loc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_voc
+        label: Wołacz · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: voc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_fem_voc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_neut_nom
+        label: Mianownik · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: nom
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_neut_nom
+          one_of:
+          - 'yes'
+      - key: agreement_sg_neut_gen
+        label: Dopełniacz · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: gen
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_neut_gen
+          one_of:
+          - 'yes'
+      - key: agreement_sg_neut_dat
+        label: Celownik · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: dat
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_neut_dat
+          one_of:
+          - 'yes'
+      - key: agreement_sg_neut_acc
+        label: Biernik · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: acc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_neut_acc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_neut_ins
+        label: Narzędnik · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: ins
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_neut_ins
+          one_of:
+          - 'yes'
+      - key: agreement_sg_neut_loc
+        label: Miejscownik · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: loc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_neut_loc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_neut_voc
+        label: Wołacz · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: voc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_neut_voc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_personal_nom
+        label: Mianownik · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: nom
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_personal_nom
+          one_of:
+          - 'yes'
+      - key: agreement_pl_personal_gen
+        label: Dopełniacz · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: gen
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_personal_gen
+          one_of:
+          - 'yes'
+      - key: agreement_pl_personal_dat
+        label: Celownik · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: dat
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_personal_dat
+          one_of:
+          - 'yes'
+      - key: agreement_pl_personal_acc
+        label: Biernik · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: acc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_personal_acc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_personal_ins
+        label: Narzędnik · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: ins
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_personal_ins
+          one_of:
+          - 'yes'
+      - key: agreement_pl_personal_loc
+        label: Miejscownik · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: loc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_personal_loc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_personal_voc
+        label: Wołacz · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: voc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_personal_voc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_nonpersonal_nom
+        label: Mianownik · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: nom
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_nonpersonal_nom
+          one_of:
+          - 'yes'
+      - key: agreement_pl_nonpersonal_gen
+        label: Dopełniacz · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: gen
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_nonpersonal_gen
+          one_of:
+          - 'yes'
+      - key: agreement_pl_nonpersonal_dat
+        label: Celownik · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: dat
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_nonpersonal_dat
+          one_of:
+          - 'yes'
+      - key: agreement_pl_nonpersonal_acc
+        label: Biernik · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: acc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_nonpersonal_acc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_nonpersonal_ins
+        label: Narzędnik · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: ins
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_nonpersonal_ins
+          one_of:
+          - 'yes'
+      - key: agreement_pl_nonpersonal_loc
+        label: Miejscownik · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: loc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_nonpersonal_loc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_nonpersonal_voc
+        label: Wołacz · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: voc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_nonpersonal_voc
+          one_of:
+          - 'yes'
+    num:
+      state: conditional
+      axes:
+        function:
+          label: Funkcja
+          values:
+            cardinal: Główny
+            ordinal: Porządkowy
+        agreement:
+          label: Forma leksemu
+          values: *id004
+        case:
+          label: Mianownik
+          values: *id003
+      features:
+        lexical_class:
+          label: Klasa leksemu
+          values:
+            personal: Osobowy
+            demonstrative: Wskazujący
+            interrogative: Pytający
+            relative: Względny
+            possessive: Dzierżawczy
+            reflexive: Zwrotny
+            invariant: Nieodmienny
+        number_type:
+          label: Typ liczebnika
+          values:
+            cardinal: Główny
+            ordinal: Porządkowy
+        has_cardinal:
+          label: Forma leksemu · Główny
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_ordinal:
+          label: Forma leksemu · Porządkowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_masc_nom:
+          label: Forma leksemu · Mianownik · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_masc_gen:
+          label: Forma leksemu · Dopełniacz · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_masc_dat:
+          label: Forma leksemu · Celownik · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_masc_acc:
+          label: Forma leksemu · Biernik · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_masc_ins:
+          label: Forma leksemu · Narzędnik · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_masc_loc:
+          label: Forma leksemu · Miejscownik · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_masc_voc:
+          label: Forma leksemu · Wołacz · l. poj. męski
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_fem_nom:
+          label: Forma leksemu · Mianownik · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_fem_gen:
+          label: Forma leksemu · Dopełniacz · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_fem_dat:
+          label: Forma leksemu · Celownik · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_fem_acc:
+          label: Forma leksemu · Biernik · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_fem_ins:
+          label: Forma leksemu · Narzędnik · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_fem_loc:
+          label: Forma leksemu · Miejscownik · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_fem_voc:
+          label: Forma leksemu · Wołacz · l. poj. żeński
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_neut_nom:
+          label: Forma leksemu · Mianownik · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_neut_gen:
+          label: Forma leksemu · Dopełniacz · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_neut_dat:
+          label: Forma leksemu · Celownik · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_neut_acc:
+          label: Forma leksemu · Biernik · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_neut_ins:
+          label: Forma leksemu · Narzędnik · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_neut_loc:
+          label: Forma leksemu · Miejscownik · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_sg_neut_voc:
+          label: Forma leksemu · Wołacz · l. poj. nijaki
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_personal_nom:
+          label: Forma leksemu · Mianownik · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_personal_gen:
+          label: Forma leksemu · Dopełniacz · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_personal_dat:
+          label: Forma leksemu · Celownik · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_personal_acc:
+          label: Forma leksemu · Biernik · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_personal_ins:
+          label: Forma leksemu · Narzędnik · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_personal_loc:
+          label: Forma leksemu · Miejscownik · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_personal_voc:
+          label: Forma leksemu · Wołacz · l. mn. męskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_nonpersonal_nom:
+          label: Forma leksemu · Mianownik · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_nonpersonal_gen:
+          label: Forma leksemu · Dopełniacz · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_nonpersonal_dat:
+          label: Forma leksemu · Celownik · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_nonpersonal_acc:
+          label: Forma leksemu · Biernik · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_nonpersonal_ins:
+          label: Forma leksemu · Narzędnik · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_nonpersonal_loc:
+          label: Forma leksemu · Miejscownik · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+        has_agreement_pl_nonpersonal_voc:
+          label: Forma leksemu · Wołacz · l. mn. niemęskoosobowy
+          values:
+            'yes': Forma istnieje
+            'no': Forma nie istnieje
+      slots:
+      - key: cardinal
+        label: Główny
+        axes:
+          function: cardinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+        - feature: has_cardinal
+          one_of:
+          - 'yes'
+      - key: ordinal
+        label: Porządkowy
+        axes:
+          function: ordinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - ordinal
+        - feature: has_ordinal
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_nom
+        label: Mianownik · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: nom
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc_nom
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_gen
+        label: Dopełniacz · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: gen
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc_gen
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_dat
+        label: Celownik · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: dat
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc_dat
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_acc
+        label: Biernik · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: acc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc_acc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_ins
+        label: Narzędnik · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: ins
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc_ins
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_loc
+        label: Miejscownik · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: loc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc_loc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_voc
+        label: Wołacz · l. poj. męski
+        axes:
+          agreement: sg_masc
+          case: voc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc_voc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_nom
+        label: Mianownik · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: nom
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem_nom
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_gen
+        label: Dopełniacz · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: gen
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem_gen
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_dat
+        label: Celownik · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: dat
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem_dat
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_acc
+        label: Biernik · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: acc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem_acc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_ins
+        label: Narzędnik · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: ins
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem_ins
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_loc
+        label: Miejscownik · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: loc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem_loc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_voc
+        label: Wołacz · l. poj. żeński
+        axes:
+          agreement: sg_fem
+          case: voc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem_voc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_neut_nom
+        label: Mianownik · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: nom
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_neut_nom
+          one_of:
+          - 'yes'
+      - key: agreement_sg_neut_gen
+        label: Dopełniacz · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: gen
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_neut_gen
+          one_of:
+          - 'yes'
+      - key: agreement_sg_neut_dat
+        label: Celownik · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: dat
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_neut_dat
+          one_of:
+          - 'yes'
+      - key: agreement_sg_neut_acc
+        label: Biernik · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: acc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_neut_acc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_neut_ins
+        label: Narzędnik · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: ins
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_neut_ins
+          one_of:
+          - 'yes'
+      - key: agreement_sg_neut_loc
+        label: Miejscownik · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: loc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_neut_loc
+          one_of:
+          - 'yes'
+      - key: agreement_sg_neut_voc
+        label: Wołacz · l. poj. nijaki
+        axes:
+          agreement: sg_neut
+          case: voc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_neut_voc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_personal_nom
+        label: Mianownik · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: nom
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_personal_nom
+          one_of:
+          - 'yes'
+      - key: agreement_pl_personal_gen
+        label: Dopełniacz · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: gen
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_personal_gen
+          one_of:
+          - 'yes'
+      - key: agreement_pl_personal_dat
+        label: Celownik · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: dat
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_personal_dat
+          one_of:
+          - 'yes'
+      - key: agreement_pl_personal_acc
+        label: Biernik · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: acc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_personal_acc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_personal_ins
+        label: Narzędnik · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: ins
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_personal_ins
+          one_of:
+          - 'yes'
+      - key: agreement_pl_personal_loc
+        label: Miejscownik · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: loc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_personal_loc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_personal_voc
+        label: Wołacz · l. mn. męskoosobowy
+        axes:
+          agreement: pl_personal
+          case: voc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_personal_voc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_nonpersonal_nom
+        label: Mianownik · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: nom
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_nonpersonal_nom
+          one_of:
+          - 'yes'
+      - key: agreement_pl_nonpersonal_gen
+        label: Dopełniacz · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: gen
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_nonpersonal_gen
+          one_of:
+          - 'yes'
+      - key: agreement_pl_nonpersonal_dat
+        label: Celownik · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: dat
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_nonpersonal_dat
+          one_of:
+          - 'yes'
+      - key: agreement_pl_nonpersonal_acc
+        label: Biernik · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: acc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_nonpersonal_acc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_nonpersonal_ins
+        label: Narzędnik · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: ins
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_nonpersonal_ins
+          one_of:
+          - 'yes'
+      - key: agreement_pl_nonpersonal_loc
+        label: Miejscownik · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: loc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_nonpersonal_loc
+          one_of:
+          - 'yes'
+      - key: agreement_pl_nonpersonal_voc
+        label: Wołacz · l. mn. niemęskoosobowy
+        axes:
+          agreement: pl_nonpersonal
+          case: voc
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_nonpersonal_voc
+          one_of:
+          - 'yes'

@@ -1,0 +1,466 @@
+code: vi
+lsp_version: vi-1.0.0
+name_en: Vietnamese
+script: Latn
+rtl: false
+inflection_kind: analytic
+
+default_selected_tenses:
+  - present
+  - past
+  - future
+
+verbs:
+  tenses:
+    - { key: present, label_l2: Hiện tại, person_grid: vi_6 }
+    - { key: past, label_l2: Quá khứ, person_grid: vi_6 }
+    - { key: future, label_l2: Tương lai, person_grid: vi_6 }
+    - { key: imperative, label_l2: Mệnh lệnh, person_grid: vi_imperative }
+  non_finite:
+    - { key: infinitive, label_l2: Nguyên mẫu }
+  person_grids:
+    vi_6:
+      keys: ["toi", "ban", "no", "chung_toi", "cac_ban", "ho"]
+      labels: { "toi": "tôi", "ban": "bạn", "no": "nó", "chung_toi": "chúng tôi", "cac_ban": "các bạn", "ho": "họ" }
+    vi_imperative:
+      keys: ["ban", "cac_ban"]
+      labels: { "ban": "bạn", "cac_ban": "các bạn" }
+  paradigm_rules: |
+    VIETNAMESE (vi) for "{lemma}":
+    - Northern standard. Tone marks required. language_specific.tones for tone info.
+
+nouns:
+  numbers: [sg, pl]
+  genders: []
+
+adjectives:
+  full_declension: false
+
+ui_labels:
+  ar:
+    present: المضارع
+    past: الماضي
+    future: المستقبل
+    imperative: الأمر
+    infinitive: المصدر
+  de:
+    present: Präsens
+    past: Präteritum
+    future: Futur
+    imperative: Imperativ
+    infinitive: Infinitiv
+  en:
+    present: Present
+    past: Past
+    future: Future
+    imperative: Imperative
+    infinitive: Infinitive
+  es:
+    present: Presente
+    past: Pasado
+    future: Futuro
+    imperative: Imperativo
+    infinitive: Infinitivo
+  fr:
+    present: Présent
+    past: Passé
+    future: Futur
+    imperative: Impératif
+    infinitive: Infinitif
+  hi:
+    present: वर्तमान
+    past: भूत
+    future: भविष्य
+    imperative: आज्ञार्थ
+    infinitive: मूलधातु
+  it:
+    present: Presente
+    past: Passato
+    future: Futuro
+    imperative: Imperativo
+    infinitive: Infinito
+  ja:
+    present: 現在
+    past: 過去
+    future: 未来
+    imperative: 命令形
+    infinitive: 不定詞
+  ko:
+    present: 현재
+    past: 과거
+    future: 미래
+    imperative: 명령
+    infinitive: 부정사
+  pl:
+    present: Czas teraźniejszy
+    past: Czas przeszły
+    future: Czas przyszły
+    imperative: Tryb rozkazujący
+    infinitive: Bezokolicznik
+  pt-br:
+    present: Presente
+    past: Passado
+    future: Futuro
+    imperative: Imperativo
+    infinitive: Infinitivo
+  pt-pt:
+    present: Presente
+    past: Passado
+    future: Futuro
+    imperative: Imperativo
+    infinitive: Infinitivo
+  ru:
+    present: Настоящее
+    past: Прошедшее
+    future: Будущее
+    imperative: Повелительное
+    infinitive: Инфинитив
+  tr:
+    present: Şimdiki zaman
+    past: Geçmiş zaman
+    future: Gelecek zaman
+    imperative: Emir kipi
+    infinitive: Mastar
+  vi:
+    present: Hiện tại
+    past: Quá khứ
+    future: Tương lai
+    imperative: Mệnh lệnh
+    infinitive: Nguyên mẫu
+  zh:
+    present: 现在
+    past: 过去
+    future: 将来
+    imperative: 祈使
+    infinitive: 不定式
+
+inflection_grids:
+  version: 1
+  categories:
+    verb:
+      state: invariant
+    noun:
+      state: invariant
+    adj:
+      state: conditional
+      axes:
+        degree:
+          label: Mức độ
+          values:
+            positive: Nguyên cấp
+            comparative: So sánh hơn
+            superlative: Cao nhất
+      features:
+        paradigm:
+          label: Kiểu biến đổi
+          values:
+            inflecting: Biến đổi
+            invariant: Không biến đổi
+        gradation:
+          label: Khả năng so sánh
+          values:
+            regular: Có quy tắc
+            irregular: Bất quy tắc
+            non_gradable: Không so sánh
+        comparison_style:
+          label: Kiểu so sánh
+          values:
+            synthetic: Biến tố
+            analytic: Cụm từ
+            both: Cả hai
+            none: Không so sánh
+      slots:
+      - key: positive
+        label: Nguyên cấp
+        axes:
+          degree: positive
+        kind: construction
+        when: []
+      - key: comparative_analytic
+        label: So sánh hơn · Cụm từ
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_analytic
+        label: Cao nhất · Cụm từ
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    adv:
+      state: conditional
+      axes:
+        degree:
+          label: Mức độ
+          values:
+            positive: Nguyên cấp
+            comparative: So sánh hơn
+            superlative: Cao nhất
+      features:
+        gradation:
+          label: Khả năng so sánh
+          values:
+            regular: Có quy tắc
+            irregular: Bất quy tắc
+            non_gradable: Không so sánh
+        comparison_style:
+          label: Kiểu so sánh
+          values:
+            synthetic: Biến tố
+            analytic: Cụm từ
+            both: Cả hai
+            none: Không so sánh
+      slots:
+      - key: positive
+        label: Nguyên cấp
+        axes:
+          degree: positive
+        kind: construction
+        when: []
+      - key: comparative_analytic
+        label: So sánh hơn · Cụm từ
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_analytic
+        label: Cao nhất · Cụm từ
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    pron:
+      state: conditional
+      axes:
+        function:
+          label: Chức năng
+          values:
+            subject: Chủ ngữ
+            object: Tân ngữ
+            possessive: Sở hữu
+      features:
+        lexical_class:
+          label: Loại từ
+          values:
+            personal: Nhân xưng
+            demonstrative: Chỉ định
+            interrogative: Nghi vấn
+            relative: Quan hệ
+            possessive: Sở hữu
+            reflexive: Phản thân
+            invariant: Bất biến
+        has_function_subject:
+          label: Dạng từ · Chủ ngữ
+          values:
+            'yes': Có dạng
+            'no': Không có dạng
+        has_function_object:
+          label: Dạng từ · Tân ngữ
+          values:
+            'yes': Có dạng
+            'no': Không có dạng
+        has_function_possessive:
+          label: Dạng từ · Sở hữu
+          values:
+            'yes': Có dạng
+            'no': Không có dạng
+      slots:
+      - key: function_subject
+        label: Chủ ngữ
+        axes:
+          function: subject
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - possessive
+          - reflexive
+          - demonstrative
+          - interrogative
+          - relative
+          - invariant
+        - feature: has_function_subject
+          one_of:
+          - 'yes'
+      - key: function_object
+        label: Tân ngữ
+        axes:
+          function: object
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: &id001
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+          - invariant
+        - feature: has_function_object
+          one_of:
+          - 'yes'
+      - key: function_possessive
+        label: Sở hữu
+        axes:
+          function: possessive
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_function_possessive
+          one_of:
+          - 'yes'
+    det:
+      state: conditional
+      axes:
+        form:
+          label: Dạng
+          values:
+            base: Dạng cơ bản
+            plural: Số nhiều
+      features:
+        lexical_class:
+          label: Loại từ
+          values:
+            personal: Nhân xưng
+            demonstrative: Chỉ định
+            interrogative: Nghi vấn
+            relative: Quan hệ
+            possessive: Sở hữu
+            reflexive: Phản thân
+            invariant: Bất biến
+        has_form_base:
+          label: Dạng từ · Dạng cơ bản
+          values:
+            'yes': Có dạng
+            'no': Không có dạng
+        has_form_plural:
+          label: Dạng từ · Số nhiều
+          values:
+            'yes': Có dạng
+            'no': Không có dạng
+      slots:
+      - key: form_base
+        label: Dạng cơ bản
+        axes:
+          form: base
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+        - feature: has_form_base
+          one_of:
+          - 'yes'
+      - key: form_plural
+        label: Số nhiều
+        axes:
+          form: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+        - feature: has_form_plural
+          one_of:
+          - 'yes'
+    num:
+      state: conditional
+      axes:
+        function:
+          label: Chức năng
+          values:
+            cardinal: Số từ
+            ordinal: Thứ tự
+      features:
+        lexical_class:
+          label: Loại từ
+          values:
+            personal: Nhân xưng
+            demonstrative: Chỉ định
+            interrogative: Nghi vấn
+            relative: Quan hệ
+            possessive: Sở hữu
+            reflexive: Phản thân
+            invariant: Bất biến
+        number_type:
+          label: Loại số từ
+          values:
+            cardinal: Số từ chính
+            ordinal: Số thứ tự
+        has_cardinal:
+          label: Dạng từ · Số từ
+          values:
+            'yes': Có dạng
+            'no': Không có dạng
+        has_ordinal:
+          label: Dạng từ · Thứ tự
+          values:
+            'yes': Có dạng
+            'no': Không có dạng
+      slots:
+      - key: cardinal
+        label: Số từ
+        axes:
+          function: cardinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+        - feature: has_cardinal
+          one_of:
+          - 'yes'
+      - key: ordinal
+        label: Thứ tự
+        axes:
+          function: ordinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - ordinal
+        - feature: has_ordinal
+          one_of:
+          - 'yes'

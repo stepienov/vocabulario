@@ -1,6 +1,6 @@
 # E-006/F-004/T-003 · Indeks odmian na stagingu Railway
 
-**Status:** `in_progress` · zakres A wykonany, zakres B w toku · **Priorytet:** przed weryfikacją środowiskową F-004 i F-005 · **Feature:** [E-006/F-004](../README.md).
+**Status:** `in_progress` · zakres A wykonany, zakres B wykonany poza smoke testem B7 (czeka na klucz OpenAI stagingu) · **Priorytet:** przed weryfikacją środowiskową F-004 i F-005 · **Feature:** [E-006/F-004](../README.md).
 
 ## Cel
 
@@ -169,13 +169,27 @@ Do czasu przebudowy readiness zgłasza `inflection source mismatch` (503). Dlate
 - `INFLECTION_CHECK_LANGS=""` i restart wyłączają kontrolę. Karty powstają wtedy jak przed E-006, a readiness nie dotyka indeksu.
 - Uszkodzony indeks odbudowuje się poleceniem `build`, bo stary plik pozostaje do chwili udanej podmiany.
 
-**Pierwsze uruchomienie stagingu:**
-1. Utworzyć `staging` jako duplikat produkcji z nadpisanymi sekretami. Nadpisania podaje się już przy tworzeniu, więc staging nigdy nie startuje z sekretami produkcji.
-2. Ustawić gałąź testową.
-3. Podpiąć wolumen `/data` i ustawić originy na domenę `*.up.railway.app`.
-4. Tymczasowo ustawić `RAILWAY_RUN_UID=0` i wykonać `chown 10001:10001 /data`. Potem usunąć `RAILWAY_RUN_UID`.
-5. Właściciel wpisuje `OPENAI_API_KEY` stagingu. Bez niego `deployment_errors()` blokuje start.
-6. Kolejność z punktu B5.
+**Pierwsze uruchomienie stagingu** (wykonane 30 XI 2026):
+1. `railway environment new staging --duplicate production --service-config vocabulario variables.<KEY>.value <wartość> …`.
+   - Wszystkie sekrety podaje się jako nadpisania już przy tworzeniu, więc staging nigdy nie startuje z sekretami produkcji:
+     - nowe losowe `JWT_SECRET`, `AUTH_RATE_LIMIT_KEY`, `ACCOUNT_ERASURE_KEY` i dane admina;
+     - nowe klucze Fernet `AUTH_REFRESH_RETRY_KEY` i `MAIL_OUTBOX_KEY`;
+     - `POSTGRES_PASSWORD` w usłudze `Postgres`;
+     - placeholdery `OPENAI_API_KEY` i `RESEND_API_KEY`.
+   - Pozostałe nadpisania: `ENVIRONMENT=staging`, `MAIL_TRANSPORT=log`, progi AI 15/20 USD, `source.branch` = gałąź testowa, `INFLECTION_SOURCE_INDEX` i `RAILWAY_RUN_UID=0`.
+   - Duplikat dostaje własne instancje wolumenów, puste. CLI pokazuje ten sam ID wolumenu Postgresa, bo ID jest projektowy. Domeny własnej nie kopiuje; generuje `vocabulario-staging.up.railway.app`.
+2. Wolumen: `railway volume --environment <ENV_ID> --service <SERVICE_ID> add --mount-path /data`. Z nazwami usługi i środowiska CLI 5.71 kończy się błędem `panic`, a z ID działa.
+3. `ALLOWED_ORIGINS` i `PUBLIC_APP_ORIGIN` ustawić na `https://vocabulario-staging.up.railway.app`.
+4. Uprawnienia wolumenu:
+   - `railway ssh` wymaga klucza SSH zarejestrowanego na koncie Railway; po teście klucz należy wyrejestrować (`railway ssh keys remove`) i usunąć z dysku;
+   - wykonać `chown 10001:10001 /data`;
+   - usunąć `RAILWAY_RUN_UID` i wymusić `railway redeploy`, bo samo usunięcie zmiennej nie uruchamia deployu.
+   - Sesja SSH zawsze działa jako root, więc polecenia na indeksie uruchamia się jako aplikacja: `setpriv --reuid=10001 --regid=10001 --clear-groups /app/.venv/bin/python -m app.services.inflection_index …`.
+   - Długą budowę uruchamiać w tle przez `nohup`, z logiem na wolumenie.
+5. Kolejność z punktu B5.
+   - W PowerShell wartość z przecinkami trzeba cytować: `railway variable set 'INFLECTION_CHECK_LANGS=es,fr,it,pl,de,en,ja'`. Bez cudzysłowu zapisuje się `es fr it …`. Walidacja słusznie zgłasza wtedy `inflection_check_langs` i blokuje start.
+6. Właściciel wpisuje prawdziwy `OPENAI_API_KEY` stagingu przed smoke testem B7. Zmiana zmiennej uruchamia nowy deploy, a indeks zostaje na wolumenie.
+7. Po oknie testowym zatrzymać backend: `railway down --environment staging --service vocabulario --yes`.
 
 ## Dowody
 
@@ -189,6 +203,42 @@ Do czasu przebudowy readiness zgłasza `inflection source mismatch` (503). Dlate
   - [`test_readiness.py`](../../../../../../backend/tests/test_readiness.py): nowe błędy konfiguracji i poczta `log` tylko na stagingu.
 - **`verify` na pełnym lokalnym indeksie:** OK, 10 źródeł, 46,0 s.
 - **CI:** pełne `python scripts\ci_check.py` z PostgreSQL i `REQUIRE_PG_TESTS=1`: 1366 passed, wszystkie kontrole OK.
+
+**Zakres B, Railway `staging` (30 XI 2026, region EU West):**
+- **Środowisko:**
+  - backend z gałęzi `docs/e-006-specyfikacja`, osobny pusty PostgreSQL i osobne sekrety;
+  - poczta `log`, limit AI 15/20 USD;
+  - wolumen `vocabulario-volume` pod `/data`, 46 GB pojemności;
+  - produkcja bez zmian.
+- **Budowa na wolumenie:** 114,5 s z pobraniem wszystkich 10 artefaktów. Indeks ma 1 957 982 208 B, czyli 1,82 GiB, a zajętość wolumenu po budowie to 1,9 GB. Szczytowa pamięć procesu budowy wynosi 46,8 MB. Katalog artefaktów i plik `.building` zostały usunięte.
+- **`verify`** (pełny): OK, 10 źródeł, 2,1 s.
+- **Odczyt `lookup_mapped_inflection`** (pierwszy / kolejny):
+
+  | Słowo | Pierwszy | Kolejny | Form |
+  |---|---|---|---|
+  | es `tener` | 144 ms | 6,2 ms | 46 |
+  | es `comer` | 9,7 ms | 9,4 ms | 46 |
+  | pl `pisać` | 220 ms | 3,2 ms | 18 |
+  | pl `dom` | 0,8 ms | 0,5 ms | 14 |
+  | de `Haus` | 165 ms | 0,6 ms | 7 |
+  | de `gehen` | 2,4 ms | 2,3 ms | 15 |
+  | fr `avoir` | 120 ms | 3,5 ms | 36 |
+  | it `essere` | 152 ms | 8,1 ms | 31 |
+  | en `go` | 113 ms | 3,4 ms | 15 |
+  | ja `食べる` | 37 ms | 1,8 ms | 7 |
+
+  Proces pomiarowy ma 46,6 MB maxrss.
+- **Pamięć uvicorn:** 141 MB RSS przed włączeniem flagi i 142 MB po (VmHWM). Indeks nie jest ładowany do pamięci.
+- **Readiness z `INFLECTION_CHECK_LANGS=es,fr,it,pl,de,en,ja`:**
+  - poprawny indeks: 200; zmiana nazwy pliku: 503; przywrócenie: 200;
+  - kontrola indeksu trwa 0,5 ms przy pierwszym wywołaniu i około 0 ms z cache;
+  - całe `/health/ready` na localhost trwa 0,9–1,2 s. Ten czas dają wcześniejsze kontrole bazy i stanu, nie indeks. To blisko budżetu 2 s z E-001/F-008/T-002, do obserwacji poza tym taskiem.
+- **Koszt:**
+  - budowa jest jednorazowa i trwa około 2 min compute;
+  - wolumen z około 2 GB zajętości kosztuje około 0,3 USD miesięcznie przy stawce 0,15 USD/GB;
+  - po oknie testowym backend jest zatrzymany przez `railway down`, a staging PostgreSQL pracuje bezczynnie za mniej niż 1–2 USD miesięcznie;
+  - łącznie mieści się w zaakceptowanym szacunku i w limicie T-004.
+- **Otwarte:** smoke test B7 z syntetycznymi kartami, czyli formy ze źródła, `inflection_gaps` w `llm_usage` i koszt. Czeka na klucz OpenAI stagingu od właściciela.
 
 ## Kryteria akceptacji
 

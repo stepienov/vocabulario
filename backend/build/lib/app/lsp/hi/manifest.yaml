@@ -1,0 +1,2897 @@
+code: hi
+lsp_version: hi-1.0.0
+name_en: Hindi
+script: Deva
+rtl: false
+inflection_kind: person_tense
+
+default_selected_tenses:
+  - present
+  - past
+
+verbs:
+  tenses:
+    - { key: present, label_l2: वर्तमान, person_grid: hi_6 }
+    - { key: past, label_l2: भूत, person_grid: hi_6 }
+    - { key: future, label_l2: भविष्य, person_grid: hi_6 }
+    - { key: imperative, label_l2: आज्ञार्थ, person_grid: hi_imperative }
+  non_finite:
+    - { key: infinitive, label_l2: ना रूप }
+  person_grids:
+    hi_6:
+      keys: ["main", "tu", "yeh", "hum", "aap", "ve"]
+      labels: { "main": "मैं", "tu": "तू", "yeh": "यह", "hum": "हम", "aap": "आप", "ve": "वे" }
+    hi_imperative:
+      keys: ["tu", "aap"]
+      labels: { "tu": "तू", "aap": "आप" }
+  paradigm_rules: |
+    HINDI (hi) for "{lemma}":
+    - Devanagari forms + IAST romanization in language_specific.romanization.
+    - Never use placeholders.
+
+nouns:
+  numbers: [sg, pl]
+  genders: [m, f]
+
+adjectives:
+  full_declension: true
+
+ui_labels:
+  ar:
+    present: المضارع
+    past: الماضي
+    future: المستقبل
+    imperative: الأمر
+    infinitive: المصدر
+  de:
+    present: Präsens
+    past: Präteritum
+    future: Futur
+    imperative: Imperativ
+    infinitive: Infinitiv
+  en:
+    present: Present
+    past: Past
+    future: Future
+    imperative: Imperative
+    infinitive: Infinitive
+  es:
+    present: Presente
+    past: Pasado
+    future: Futuro
+    imperative: Imperativo
+    infinitive: Infinitivo
+  fr:
+    present: Présent
+    past: Passé
+    future: Futur
+    imperative: Impératif
+    infinitive: Infinitif
+  hi:
+    present: वर्तमान
+    past: भूत
+    future: भविष्य
+    imperative: आज्ञार्थ
+    infinitive: ना रूप
+  it:
+    present: Presente
+    past: Passato
+    future: Futuro
+    imperative: Imperativo
+    infinitive: Infinito
+  ja:
+    present: 現在
+    past: 過去
+    future: 未来
+    imperative: 命令形
+    infinitive: 不定詞
+  ko:
+    present: 현재
+    past: 과거
+    future: 미래
+    imperative: 명령
+    infinitive: 부정사
+  pl:
+    present: Czas teraźniejszy
+    past: Czas przeszły
+    future: Czas przyszły
+    imperative: Tryb rozkazujący
+    infinitive: Bezokolicznik
+  pt-br:
+    present: Presente
+    past: Passado
+    future: Futuro
+    imperative: Imperativo
+    infinitive: Infinitivo
+  pt-pt:
+    present: Presente
+    past: Passado
+    future: Futuro
+    imperative: Imperativo
+    infinitive: Infinitivo
+  ru:
+    present: Настоящее
+    past: Прошедшее
+    future: Будущее
+    imperative: Повелительное
+    infinitive: Инфинитив
+  tr:
+    present: Şimdiki zaman
+    past: Geçmiş zaman
+    future: Gelecek zaman
+    imperative: Emir kipi
+    infinitive: Mastar
+  vi:
+    present: Hiện tại
+    past: Quá khứ
+    future: Tương lai
+    imperative: Mệnh lệnh
+    infinitive: Nguyên mẫu
+  zh:
+    present: 现在
+    past: 过去
+    future: 将来
+    imperative: 祈使
+    infinitive: 不定式
+
+inflection_grids:
+  version: 1
+  categories:
+    verb:
+      state: conditional
+      axes:
+        form:
+          label: रूप
+          values:
+            present_3sg: वर्तमान
+            past_3sg: भूत
+            future_3sg: भविष्य
+            imperative_2sg: आज्ञार्थ
+            infinitive: ना रूप
+            participle: कृदंत
+            present: वर्तमान
+            past: भूत
+            future: भविष्य
+            imperative: आज्ञार्थ
+            habitual: सामान्य पक्ष
+            perfective: पूर्ण पक्ष
+            progressive: अपूर्ण पक्ष
+        person:
+          label: पुरुष
+          values:
+            p_main: मैं
+            p_tu: तू
+            p_yeh: यह
+            p_hum: हम
+            p_aap: आप
+            p_ve: वे
+        aspect:
+          label: पक्ष
+          values:
+            habitual: सामान्य
+            perfective: पूर्ण
+            progressive: अपूर्ण
+        agreement:
+          label: सहमति
+          values:
+            sg_masc: एकवचन पुल्लिंग
+            sg_fem: एकवचन स्त्रीलिंग
+            pl_masc: बहुवचन पुल्लिंग
+            pl_fem: बहुवचन स्त्रीलिंग
+      features:
+        paradigm:
+          label: रूप-वर्ग
+          values:
+            inflecting: विकारी
+            invariant: अविकारी
+        allows_present:
+          label: वर्तमान
+          values:
+            'yes': वर्तमान
+            'no': वर्तमान ∅
+        allows_past:
+          label: भूत
+          values:
+            'yes': भूत
+            'no': भूत ∅
+        allows_future:
+          label: भविष्य
+          values:
+            'yes': भविष्य
+            'no': भविष्य ∅
+        allows_imperative:
+          label: आज्ञार्थ
+          values:
+            'yes': आज्ञार्थ
+            'no': आज्ञार्थ ∅
+        allows_infinitive:
+          label: ना रूप
+          values:
+            'yes': ना रूप
+            'no': ना रूप ∅
+        allows_habitual:
+          label: सामान्य पक्ष
+          values:
+            'yes': सामान्य पक्ष
+            'no': सामान्य पक्ष ∅
+        allows_perfective:
+          label: पूर्ण पक्ष
+          values:
+            'yes': पूर्ण पक्ष
+            'no': पूर्ण पक्ष ∅
+        allows_progressive:
+          label: अपूर्ण पक्ष
+          values:
+            'yes': अपूर्ण पक्ष
+            'no': अपूर्ण पक्ष ∅
+        has_aspect_habitual_sg_masc:
+          label: शब्द-रूप · सामान्य · एकवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_aspect_habitual_sg_fem:
+          label: शब्द-रूप · सामान्य · एकवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_aspect_habitual_pl_masc:
+          label: शब्द-रूप · सामान्य · बहुवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_aspect_habitual_pl_fem:
+          label: शब्द-रूप · सामान्य · बहुवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_aspect_perfective_sg_masc:
+          label: शब्द-रूप · पूर्ण · एकवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_aspect_perfective_sg_fem:
+          label: शब्द-रूप · पूर्ण · एकवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_aspect_perfective_pl_masc:
+          label: शब्द-रूप · पूर्ण · बहुवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_aspect_perfective_pl_fem:
+          label: शब्द-रूप · पूर्ण · बहुवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_aspect_progressive_sg_masc:
+          label: शब्द-रूप · अपूर्ण · एकवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_aspect_progressive_sg_fem:
+          label: शब्द-रूप · अपूर्ण · एकवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_aspect_progressive_pl_masc:
+          label: शब्द-रूप · अपूर्ण · बहुवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_aspect_progressive_pl_fem:
+          label: शब्द-रूप · अपूर्ण · बहुवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_person_p_main:
+          label: शब्द-रूप · मैं
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_person_p_tu:
+          label: शब्द-रूप · तू
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_person_p_yeh:
+          label: शब्द-रूप · यह
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_person_p_hum:
+          label: शब्द-रूप · हम
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_person_p_aap:
+          label: शब्द-रूप · आप
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_person_p_ve:
+          label: शब्द-रूप · वे
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_present_p_main:
+          label: शब्द-रूप · वर्तमान · मैं
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_present_p_tu:
+          label: शब्द-रूप · वर्तमान · तू
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_present_p_yeh:
+          label: शब्द-रूप · वर्तमान · यह
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_present_p_hum:
+          label: शब्द-रूप · वर्तमान · हम
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_present_p_aap:
+          label: शब्द-रूप · वर्तमान · आप
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_present_p_ve:
+          label: शब्द-रूप · वर्तमान · वे
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_past_p_main:
+          label: शब्द-रूप · भूत · मैं
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_past_p_tu:
+          label: शब्द-रूप · भूत · तू
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_past_p_yeh:
+          label: शब्द-रूप · भूत · यह
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_past_p_hum:
+          label: शब्द-रूप · भूत · हम
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_past_p_aap:
+          label: शब्द-रूप · भूत · आप
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_past_p_ve:
+          label: शब्द-रूप · भूत · वे
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_future_p_main:
+          label: शब्द-रूप · भविष्य · मैं
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_future_p_tu:
+          label: शब्द-रूप · भविष्य · तू
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_future_p_yeh:
+          label: शब्द-रूप · भविष्य · यह
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_future_p_hum:
+          label: शब्द-रूप · भविष्य · हम
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_future_p_aap:
+          label: शब्द-रूप · भविष्य · आप
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_future_p_ve:
+          label: शब्द-रूप · भविष्य · वे
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_imperative_p_tu:
+          label: शब्द-रूप · आज्ञार्थ · तू
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_imperative_p_aap:
+          label: शब्द-रूप · आज्ञार्थ · आप
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_habitual_p_main:
+          label: शब्द-रूप · सामान्य पक्ष · मैं
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_habitual_p_tu:
+          label: शब्द-रूप · सामान्य पक्ष · तू
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_habitual_p_yeh:
+          label: शब्द-रूप · सामान्य पक्ष · यह
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_habitual_p_hum:
+          label: शब्द-रूप · सामान्य पक्ष · हम
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_habitual_p_aap:
+          label: शब्द-रूप · सामान्य पक्ष · आप
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_habitual_p_ve:
+          label: शब्द-रूप · सामान्य पक्ष · वे
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_perfective_p_main:
+          label: शब्द-रूप · पूर्ण पक्ष · मैं
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_perfective_p_tu:
+          label: शब्द-रूप · पूर्ण पक्ष · तू
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_perfective_p_yeh:
+          label: शब्द-रूप · पूर्ण पक्ष · यह
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_perfective_p_hum:
+          label: शब्द-रूप · पूर्ण पक्ष · हम
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_perfective_p_aap:
+          label: शब्द-रूप · पूर्ण पक्ष · आप
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_perfective_p_ve:
+          label: शब्द-रूप · पूर्ण पक्ष · वे
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_progressive_p_main:
+          label: शब्द-रूप · अपूर्ण पक्ष · मैं
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_progressive_p_tu:
+          label: शब्द-रूप · अपूर्ण पक्ष · तू
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_progressive_p_yeh:
+          label: शब्द-रूप · अपूर्ण पक्ष · यह
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_progressive_p_hum:
+          label: शब्द-रूप · अपूर्ण पक्ष · हम
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_progressive_p_aap:
+          label: शब्द-रूप · अपूर्ण पक्ष · आप
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_cell_catalog_progressive_p_ve:
+          label: शब्द-रूप · अपूर्ण पक्ष · वे
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+      slots:
+      - key: catalog_present_p_main
+        label: वर्तमान · मैं
+        axes:
+          form: present
+          person: p_main
+        kind: construction
+        when:
+        - feature: allows_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_main
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_p_main
+          one_of:
+          - 'yes'
+      - key: catalog_present_p_tu
+        label: वर्तमान · तू
+        axes:
+          form: present
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_present_p_yeh
+        label: वर्तमान · यह
+        axes:
+          form: present
+          person: p_yeh
+        kind: construction
+        when:
+        - feature: allows_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_yeh
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_p_yeh
+          one_of:
+          - 'yes'
+      - key: catalog_present_p_hum
+        label: वर्तमान · हम
+        axes:
+          form: present
+          person: p_hum
+        kind: construction
+        when:
+        - feature: allows_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_hum
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_p_hum
+          one_of:
+          - 'yes'
+      - key: catalog_present_p_aap
+        label: वर्तमान · आप
+        axes:
+          form: present
+          person: p_aap
+        kind: construction
+        when:
+        - feature: allows_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_aap
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_p_aap
+          one_of:
+          - 'yes'
+      - key: catalog_present_p_ve
+        label: वर्तमान · वे
+        axes:
+          form: present
+          person: p_ve
+        kind: construction
+        when:
+        - feature: allows_present
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ve
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_present_p_ve
+          one_of:
+          - 'yes'
+      - key: catalog_past_p_main
+        label: भूत · मैं
+        axes:
+          form: past
+          person: p_main
+        kind: construction
+        when:
+        - feature: allows_past
+          one_of:
+          - 'yes'
+        - feature: has_person_p_main
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_p_main
+          one_of:
+          - 'yes'
+      - key: catalog_past_p_tu
+        label: भूत · तू
+        axes:
+          form: past
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_past
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_past_p_yeh
+        label: भूत · यह
+        axes:
+          form: past
+          person: p_yeh
+        kind: construction
+        when:
+        - feature: allows_past
+          one_of:
+          - 'yes'
+        - feature: has_person_p_yeh
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_p_yeh
+          one_of:
+          - 'yes'
+      - key: catalog_past_p_hum
+        label: भूत · हम
+        axes:
+          form: past
+          person: p_hum
+        kind: construction
+        when:
+        - feature: allows_past
+          one_of:
+          - 'yes'
+        - feature: has_person_p_hum
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_p_hum
+          one_of:
+          - 'yes'
+      - key: catalog_past_p_aap
+        label: भूत · आप
+        axes:
+          form: past
+          person: p_aap
+        kind: construction
+        when:
+        - feature: allows_past
+          one_of:
+          - 'yes'
+        - feature: has_person_p_aap
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_p_aap
+          one_of:
+          - 'yes'
+      - key: catalog_past_p_ve
+        label: भूत · वे
+        axes:
+          form: past
+          person: p_ve
+        kind: construction
+        when:
+        - feature: allows_past
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ve
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_past_p_ve
+          one_of:
+          - 'yes'
+      - key: catalog_future_p_main
+        label: भविष्य · मैं
+        axes:
+          form: future
+          person: p_main
+        kind: synthetic
+        when:
+        - feature: allows_future
+          one_of:
+          - 'yes'
+        - feature: has_person_p_main
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_p_main
+          one_of:
+          - 'yes'
+      - key: catalog_future_p_tu
+        label: भविष्य · तू
+        axes:
+          form: future
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_future
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_future_p_yeh
+        label: भविष्य · यह
+        axes:
+          form: future
+          person: p_yeh
+        kind: synthetic
+        when:
+        - feature: allows_future
+          one_of:
+          - 'yes'
+        - feature: has_person_p_yeh
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_p_yeh
+          one_of:
+          - 'yes'
+      - key: catalog_future_p_hum
+        label: भविष्य · हम
+        axes:
+          form: future
+          person: p_hum
+        kind: synthetic
+        when:
+        - feature: allows_future
+          one_of:
+          - 'yes'
+        - feature: has_person_p_hum
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_p_hum
+          one_of:
+          - 'yes'
+      - key: catalog_future_p_aap
+        label: भविष्य · आप
+        axes:
+          form: future
+          person: p_aap
+        kind: synthetic
+        when:
+        - feature: allows_future
+          one_of:
+          - 'yes'
+        - feature: has_person_p_aap
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_p_aap
+          one_of:
+          - 'yes'
+      - key: catalog_future_p_ve
+        label: भविष्य · वे
+        axes:
+          form: future
+          person: p_ve
+        kind: synthetic
+        when:
+        - feature: allows_future
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ve
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_future_p_ve
+          one_of:
+          - 'yes'
+      - key: catalog_imperative_p_tu
+        label: आज्ञार्थ · तू
+        axes:
+          form: imperative
+          person: p_tu
+        kind: synthetic
+        when:
+        - feature: allows_imperative
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperative_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_imperative_p_aap
+        label: आज्ञार्थ · आप
+        axes:
+          form: imperative
+          person: p_aap
+        kind: synthetic
+        when:
+        - feature: allows_imperative
+          one_of:
+          - 'yes'
+        - feature: has_person_p_aap
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_imperative_p_aap
+          one_of:
+          - 'yes'
+      - key: catalog_infinitive
+        label: ना रूप
+        axes:
+          form: infinitive
+        kind: synthetic
+        when:
+        - feature: allows_infinitive
+          one_of:
+          - 'yes'
+      - key: catalog_habitual_p_main
+        label: सामान्य पक्ष · मैं
+        axes:
+          form: habitual
+          person: p_main
+        kind: construction
+        when:
+        - feature: allows_habitual
+          one_of:
+          - 'yes'
+        - feature: has_person_p_main
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_habitual_p_main
+          one_of:
+          - 'yes'
+      - key: catalog_habitual_p_tu
+        label: सामान्य पक्ष · तू
+        axes:
+          form: habitual
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_habitual
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_habitual_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_habitual_p_yeh
+        label: सामान्य पक्ष · यह
+        axes:
+          form: habitual
+          person: p_yeh
+        kind: construction
+        when:
+        - feature: allows_habitual
+          one_of:
+          - 'yes'
+        - feature: has_person_p_yeh
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_habitual_p_yeh
+          one_of:
+          - 'yes'
+      - key: catalog_habitual_p_hum
+        label: सामान्य पक्ष · हम
+        axes:
+          form: habitual
+          person: p_hum
+        kind: construction
+        when:
+        - feature: allows_habitual
+          one_of:
+          - 'yes'
+        - feature: has_person_p_hum
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_habitual_p_hum
+          one_of:
+          - 'yes'
+      - key: catalog_habitual_p_aap
+        label: सामान्य पक्ष · आप
+        axes:
+          form: habitual
+          person: p_aap
+        kind: construction
+        when:
+        - feature: allows_habitual
+          one_of:
+          - 'yes'
+        - feature: has_person_p_aap
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_habitual_p_aap
+          one_of:
+          - 'yes'
+      - key: catalog_habitual_p_ve
+        label: सामान्य पक्ष · वे
+        axes:
+          form: habitual
+          person: p_ve
+        kind: construction
+        when:
+        - feature: allows_habitual
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ve
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_habitual_p_ve
+          one_of:
+          - 'yes'
+      - key: catalog_perfective_p_main
+        label: पूर्ण पक्ष · मैं
+        axes:
+          form: perfective
+          person: p_main
+        kind: construction
+        when:
+        - feature: allows_perfective
+          one_of:
+          - 'yes'
+        - feature: has_person_p_main
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfective_p_main
+          one_of:
+          - 'yes'
+      - key: catalog_perfective_p_tu
+        label: पूर्ण पक्ष · तू
+        axes:
+          form: perfective
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_perfective
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfective_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_perfective_p_yeh
+        label: पूर्ण पक्ष · यह
+        axes:
+          form: perfective
+          person: p_yeh
+        kind: construction
+        when:
+        - feature: allows_perfective
+          one_of:
+          - 'yes'
+        - feature: has_person_p_yeh
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfective_p_yeh
+          one_of:
+          - 'yes'
+      - key: catalog_perfective_p_hum
+        label: पूर्ण पक्ष · हम
+        axes:
+          form: perfective
+          person: p_hum
+        kind: construction
+        when:
+        - feature: allows_perfective
+          one_of:
+          - 'yes'
+        - feature: has_person_p_hum
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfective_p_hum
+          one_of:
+          - 'yes'
+      - key: catalog_perfective_p_aap
+        label: पूर्ण पक्ष · आप
+        axes:
+          form: perfective
+          person: p_aap
+        kind: construction
+        when:
+        - feature: allows_perfective
+          one_of:
+          - 'yes'
+        - feature: has_person_p_aap
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfective_p_aap
+          one_of:
+          - 'yes'
+      - key: catalog_perfective_p_ve
+        label: पूर्ण पक्ष · वे
+        axes:
+          form: perfective
+          person: p_ve
+        kind: construction
+        when:
+        - feature: allows_perfective
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ve
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_perfective_p_ve
+          one_of:
+          - 'yes'
+      - key: catalog_progressive_p_main
+        label: अपूर्ण पक्ष · मैं
+        axes:
+          form: progressive
+          person: p_main
+        kind: construction
+        when:
+        - feature: allows_progressive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_main
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_progressive_p_main
+          one_of:
+          - 'yes'
+      - key: catalog_progressive_p_tu
+        label: अपूर्ण पक्ष · तू
+        axes:
+          form: progressive
+          person: p_tu
+        kind: construction
+        when:
+        - feature: allows_progressive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_tu
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_progressive_p_tu
+          one_of:
+          - 'yes'
+      - key: catalog_progressive_p_yeh
+        label: अपूर्ण पक्ष · यह
+        axes:
+          form: progressive
+          person: p_yeh
+        kind: construction
+        when:
+        - feature: allows_progressive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_yeh
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_progressive_p_yeh
+          one_of:
+          - 'yes'
+      - key: catalog_progressive_p_hum
+        label: अपूर्ण पक्ष · हम
+        axes:
+          form: progressive
+          person: p_hum
+        kind: construction
+        when:
+        - feature: allows_progressive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_hum
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_progressive_p_hum
+          one_of:
+          - 'yes'
+      - key: catalog_progressive_p_aap
+        label: अपूर्ण पक्ष · आप
+        axes:
+          form: progressive
+          person: p_aap
+        kind: construction
+        when:
+        - feature: allows_progressive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_aap
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_progressive_p_aap
+          one_of:
+          - 'yes'
+      - key: catalog_progressive_p_ve
+        label: अपूर्ण पक्ष · वे
+        axes:
+          form: progressive
+          person: p_ve
+        kind: construction
+        when:
+        - feature: allows_progressive
+          one_of:
+          - 'yes'
+        - feature: has_person_p_ve
+          one_of:
+          - 'yes'
+        - feature: has_cell_catalog_progressive_p_ve
+          one_of:
+          - 'yes'
+      - key: aspect_habitual_sg_masc
+        label: सामान्य · एकवचन पुल्लिंग
+        axes:
+          aspect: habitual
+          agreement: sg_masc
+        kind: construction
+        when:
+        - feature: has_aspect_habitual_sg_masc
+          one_of:
+          - 'yes'
+      - key: aspect_habitual_sg_fem
+        label: सामान्य · एकवचन स्त्रीलिंग
+        axes:
+          aspect: habitual
+          agreement: sg_fem
+        kind: construction
+        when:
+        - feature: has_aspect_habitual_sg_fem
+          one_of:
+          - 'yes'
+      - key: aspect_habitual_pl_masc
+        label: सामान्य · बहुवचन पुल्लिंग
+        axes:
+          aspect: habitual
+          agreement: pl_masc
+        kind: construction
+        when:
+        - feature: has_aspect_habitual_pl_masc
+          one_of:
+          - 'yes'
+      - key: aspect_habitual_pl_fem
+        label: सामान्य · बहुवचन स्त्रीलिंग
+        axes:
+          aspect: habitual
+          agreement: pl_fem
+        kind: construction
+        when:
+        - feature: has_aspect_habitual_pl_fem
+          one_of:
+          - 'yes'
+      - key: aspect_perfective_sg_masc
+        label: पूर्ण · एकवचन पुल्लिंग
+        axes:
+          aspect: perfective
+          agreement: sg_masc
+        kind: construction
+        when:
+        - feature: has_aspect_perfective_sg_masc
+          one_of:
+          - 'yes'
+      - key: aspect_perfective_sg_fem
+        label: पूर्ण · एकवचन स्त्रीलिंग
+        axes:
+          aspect: perfective
+          agreement: sg_fem
+        kind: construction
+        when:
+        - feature: has_aspect_perfective_sg_fem
+          one_of:
+          - 'yes'
+      - key: aspect_perfective_pl_masc
+        label: पूर्ण · बहुवचन पुल्लिंग
+        axes:
+          aspect: perfective
+          agreement: pl_masc
+        kind: construction
+        when:
+        - feature: has_aspect_perfective_pl_masc
+          one_of:
+          - 'yes'
+      - key: aspect_perfective_pl_fem
+        label: पूर्ण · बहुवचन स्त्रीलिंग
+        axes:
+          aspect: perfective
+          agreement: pl_fem
+        kind: construction
+        when:
+        - feature: has_aspect_perfective_pl_fem
+          one_of:
+          - 'yes'
+      - key: aspect_progressive_sg_masc
+        label: अपूर्ण · एकवचन पुल्लिंग
+        axes:
+          aspect: progressive
+          agreement: sg_masc
+        kind: construction
+        when:
+        - feature: has_aspect_progressive_sg_masc
+          one_of:
+          - 'yes'
+      - key: aspect_progressive_sg_fem
+        label: अपूर्ण · एकवचन स्त्रीलिंग
+        axes:
+          aspect: progressive
+          agreement: sg_fem
+        kind: construction
+        when:
+        - feature: has_aspect_progressive_sg_fem
+          one_of:
+          - 'yes'
+      - key: aspect_progressive_pl_masc
+        label: अपूर्ण · बहुवचन पुल्लिंग
+        axes:
+          aspect: progressive
+          agreement: pl_masc
+        kind: construction
+        when:
+        - feature: has_aspect_progressive_pl_masc
+          one_of:
+          - 'yes'
+      - key: aspect_progressive_pl_fem
+        label: अपूर्ण · बहुवचन स्त्रीलिंग
+        axes:
+          aspect: progressive
+          agreement: pl_fem
+        kind: construction
+        when:
+        - feature: has_aspect_progressive_pl_fem
+          one_of:
+          - 'yes'
+    noun:
+      state: conditional
+      axes:
+        case:
+          label: कारक
+          values:
+            direct: सीधा
+            oblique: तिरछा
+            vocative: संबोधन
+        number:
+          label: वचन
+          values:
+            singular: एकवचन
+            plural: बहुवचन
+      features:
+        paradigm:
+          label: रूप-वर्ग
+          values:
+            inflecting: विकारी
+            invariant: अविकारी
+        number_class:
+          label: वचन
+          values:
+            singular_plural: एकवचन / बहुवचन
+            singular_only: एकवचन
+            plural_only: बहुवचन
+        gender:
+          label: लिंग
+          values:
+            masc: पुल्लिंग
+            fem: स्त्रीलिंग
+      slots:
+      - key: nominative_singular
+        label: सीधा · एकवचन
+        axes:
+          case: direct
+          number: singular
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: nominative_plural
+        label: सीधा · बहुवचन
+        axes:
+          case: direct
+          number: plural
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: oblique_singular
+        label: तिरछा · एकवचन
+        axes:
+          case: oblique
+          number: singular
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: oblique_plural
+        label: तिरछा · बहुवचन
+        axes:
+          case: oblique
+          number: plural
+        kind: synthetic
+        when:
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+        - feature: paradigm
+          one_of:
+          - inflecting
+      - key: case_vocative_singular
+        label: संबोधन · एकवचन
+        axes:
+          case: vocative
+          number: singular
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - singular_only
+      - key: case_vocative_plural
+        label: संबोधन · बहुवचन
+        axes:
+          case: vocative
+          number: plural
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: number_class
+          one_of:
+          - singular_plural
+          - plural_only
+    adj:
+      state: conditional
+      axes:
+        degree:
+          label: स्तर
+          values:
+            positive: सामान्य
+            comparative: तुलनात्मक
+            superlative: श्रेष्ठतम
+        number:
+          label: वचन
+          values:
+            singular: एकवचन
+            plural: बहुवचन
+        gender:
+          label: लिंग
+          values:
+            masc: पुल्लिंग
+            fem: स्त्रीलिंग
+        case:
+          label: कारक
+          values:
+            direct: सीधा
+            oblique: तिरछा
+        agreement:
+          label: लिंग
+          values:
+            sg_masc: एकवचन पुल्लिंग
+            sg_fem: एकवचन स्त्रीलिंग
+            pl_masc: बहुवचन पुल्लिंग
+            pl_fem: बहुवचन स्त्रीलिंग
+      features:
+        paradigm:
+          label: रूप-वर्ग
+          values:
+            inflecting: विकारी
+            invariant: अविकारी
+        gradation:
+          label: तुलना-योग्यता
+          values:
+            regular: नियमित
+            irregular: अनियमित
+            non_gradable: अतुलनीय
+        comparison_style:
+          label: तुलना का प्रकार
+          values:
+            synthetic: संश्लिष्ट
+            analytic: विश्लेषणात्मक
+            both: दोनों
+            none: अतुलनीय
+        has_agreement_sg_masc:
+          label: शब्द-रूप · एकवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_fem:
+          label: शब्द-रूप · एकवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_masc:
+          label: शब्द-रूप · बहुवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_fem:
+          label: शब्द-रूप · बहुवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+      slots:
+      - key: positive
+        label: सामान्य
+        axes:
+          degree: positive
+        kind: synthetic
+        when: []
+      - key: agreement_direct_sg_masc
+        label: सीधा · एकवचन पुल्लिंग
+        axes:
+          agreement: sg_masc
+          case: direct
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_direct_sg_fem
+        label: सीधा · एकवचन स्त्रीलिंग
+        axes:
+          agreement: sg_fem
+          case: direct
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_direct_pl_masc
+        label: सीधा · बहुवचन पुल्लिंग
+        axes:
+          agreement: pl_masc
+          case: direct
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_direct_pl_fem
+        label: सीधा · बहुवचन स्त्रीलिंग
+        axes:
+          agreement: pl_fem
+          case: direct
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'
+      - key: agreement_oblique_sg_masc
+        label: तिरछा · एकवचन पुल्लिंग
+        axes:
+          agreement: sg_masc
+          case: oblique
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_masc
+          one_of:
+          - 'yes'
+      - key: agreement_oblique_sg_fem
+        label: तिरछा · एकवचन स्त्रीलिंग
+        axes:
+          agreement: sg_fem
+          case: oblique
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_sg_fem
+          one_of:
+          - 'yes'
+      - key: agreement_oblique_pl_masc
+        label: तिरछा · बहुवचन पुल्लिंग
+        axes:
+          agreement: pl_masc
+          case: oblique
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_masc
+          one_of:
+          - 'yes'
+      - key: agreement_oblique_pl_fem
+        label: तिरछा · बहुवचन स्त्रीलिंग
+        axes:
+          agreement: pl_fem
+          case: oblique
+        kind: synthetic
+        when:
+        - feature: paradigm
+          one_of:
+          - inflecting
+        - feature: has_agreement_pl_fem
+          one_of:
+          - 'yes'
+      - key: comparative_analytic
+        label: तुलनात्मक · विश्लेषणात्मक
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_analytic
+        label: श्रेष्ठतम · विश्लेषणात्मक
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    adv:
+      state: conditional
+      axes:
+        degree:
+          label: स्तर
+          values:
+            positive: सामान्य
+            comparative: तुलनात्मक
+            superlative: श्रेष्ठतम
+      features:
+        gradation:
+          label: तुलना-योग्यता
+          values:
+            regular: नियमित
+            irregular: अनियमित
+            non_gradable: अतुलनीय
+        comparison_style:
+          label: तुलना का प्रकार
+          values:
+            synthetic: संश्लिष्ट
+            analytic: विश्लेषणात्मक
+            both: दोनों
+            none: अतुलनीय
+      slots:
+      - key: positive
+        label: सामान्य
+        axes:
+          degree: positive
+        kind: construction
+        when: []
+      - key: comparative_analytic
+        label: तुलनात्मक · विश्लेषणात्मक
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_analytic
+        label: श्रेष्ठतम · विश्लेषणात्मक
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    pron:
+      state: conditional
+      axes:
+        case:
+          label: सीधा
+          values: &id003
+            direct: सीधा
+            oblique: तिरछा
+            object: कर्म
+            possessive: संबंधसूचक
+        number:
+          label: वचन
+          values:
+            singular: एकवचन
+            plural: बहुवचन
+        agreement:
+          label: लिंग
+          values:
+            sg_masc: एकवचन पुल्लिंग
+            sg_fem: एकवचन स्त्रीलिंग
+            pl_masc: बहुवचन पुल्लिंग
+            pl_fem: बहुवचन स्त्रीलिंग
+      features:
+        lexical_class:
+          label: शब्द वर्ग
+          values:
+            personal: पुरुषवाचक
+            demonstrative: संकेतवाचक
+            interrogative: प्रश्नवाचक
+            relative: संबंधवाचक
+            possessive: संबंधसूचक
+            reflexive: निजवाचक
+            invariant: अविकारी
+        has_case_direct:
+          label: शब्द-रूप · सीधा
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_oblique:
+          label: शब्द-रूप · तिरछा
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_object:
+          label: शब्द-रूप · कर्म
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_possessive:
+          label: शब्द-रूप · संबंधसूचक
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_number_singular:
+          label: शब्द-रूप · एकवचन
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_number_plural:
+          label: शब्द-रूप · बहुवचन
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_direct_sg_masc:
+          label: शब्द-रूप · सीधा · एकवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_direct_sg_fem:
+          label: शब्द-रूप · सीधा · एकवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_direct_pl_masc:
+          label: शब्द-रूप · सीधा · बहुवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_direct_pl_fem:
+          label: शब्द-रूप · सीधा · बहुवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_oblique_sg_masc:
+          label: शब्द-रूप · तिरछा · एकवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_oblique_sg_fem:
+          label: शब्द-रूप · तिरछा · एकवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_oblique_pl_masc:
+          label: शब्द-रूप · तिरछा · बहुवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_oblique_pl_fem:
+          label: शब्द-रूप · तिरछा · बहुवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_object_sg_masc:
+          label: शब्द-रूप · कर्म · एकवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_object_sg_fem:
+          label: शब्द-रूप · कर्म · एकवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_object_pl_masc:
+          label: शब्द-रूप · कर्म · बहुवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_object_pl_fem:
+          label: शब्द-रूप · कर्म · बहुवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_possessive_sg_masc:
+          label: शब्द-रूप · संबंधसूचक · एकवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_possessive_sg_fem:
+          label: शब्द-रूप · संबंधसूचक · एकवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_possessive_pl_masc:
+          label: शब्द-रूप · संबंधसूचक · बहुवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_case_possessive_pl_fem:
+          label: शब्द-रूप · संबंधसूचक · बहुवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+      slots:
+      - key: case_direct
+        label: सीधा
+        axes:
+          case: direct
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: &id001
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_direct
+          one_of:
+          - 'yes'
+      - key: case_oblique
+        label: तिरछा
+        axes:
+          case: oblique
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_case_oblique
+          one_of:
+          - 'yes'
+      - key: case_object
+        label: कर्म
+        axes:
+          case: object
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_case_object
+          one_of:
+          - 'yes'
+      - key: case_possessive
+        label: संबंधसूचक
+        axes:
+          case: possessive
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_case_possessive
+          one_of:
+          - 'yes'
+      - key: number_singular
+        label: एकवचन
+        axes:
+          number: singular
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: &id002
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+          - invariant
+        - feature: has_number_singular
+          one_of:
+          - 'yes'
+      - key: number_plural
+        label: बहुवचन
+        axes:
+          number: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of: *id002
+        - feature: has_number_plural
+          one_of:
+          - 'yes'
+      - key: case_direct_sg_masc
+        label: सीधा · एकवचन पुल्लिंग
+        axes:
+          case: direct
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_direct_sg_masc
+          one_of:
+          - 'yes'
+      - key: case_direct_sg_fem
+        label: सीधा · एकवचन स्त्रीलिंग
+        axes:
+          case: direct
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_direct_sg_fem
+          one_of:
+          - 'yes'
+      - key: case_direct_pl_masc
+        label: सीधा · बहुवचन पुल्लिंग
+        axes:
+          case: direct
+          agreement: pl_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_direct_pl_masc
+          one_of:
+          - 'yes'
+      - key: case_direct_pl_fem
+        label: सीधा · बहुवचन स्त्रीलिंग
+        axes:
+          case: direct
+          agreement: pl_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_direct_pl_fem
+          one_of:
+          - 'yes'
+      - key: case_oblique_sg_masc
+        label: तिरछा · एकवचन पुल्लिंग
+        axes:
+          case: oblique
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_oblique_sg_masc
+          one_of:
+          - 'yes'
+      - key: case_oblique_sg_fem
+        label: तिरछा · एकवचन स्त्रीलिंग
+        axes:
+          case: oblique
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_oblique_sg_fem
+          one_of:
+          - 'yes'
+      - key: case_oblique_pl_masc
+        label: तिरछा · बहुवचन पुल्लिंग
+        axes:
+          case: oblique
+          agreement: pl_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_oblique_pl_masc
+          one_of:
+          - 'yes'
+      - key: case_oblique_pl_fem
+        label: तिरछा · बहुवचन स्त्रीलिंग
+        axes:
+          case: oblique
+          agreement: pl_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_oblique_pl_fem
+          one_of:
+          - 'yes'
+      - key: case_object_sg_masc
+        label: कर्म · एकवचन पुल्लिंग
+        axes:
+          case: object
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_object_sg_masc
+          one_of:
+          - 'yes'
+      - key: case_object_sg_fem
+        label: कर्म · एकवचन स्त्रीलिंग
+        axes:
+          case: object
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_object_sg_fem
+          one_of:
+          - 'yes'
+      - key: case_object_pl_masc
+        label: कर्म · बहुवचन पुल्लिंग
+        axes:
+          case: object
+          agreement: pl_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_object_pl_masc
+          one_of:
+          - 'yes'
+      - key: case_object_pl_fem
+        label: कर्म · बहुवचन स्त्रीलिंग
+        axes:
+          case: object
+          agreement: pl_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_object_pl_fem
+          one_of:
+          - 'yes'
+      - key: case_possessive_sg_masc
+        label: संबंधसूचक · एकवचन पुल्लिंग
+        axes:
+          case: possessive
+          agreement: sg_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_possessive_sg_masc
+          one_of:
+          - 'yes'
+      - key: case_possessive_sg_fem
+        label: संबंधसूचक · एकवचन स्त्रीलिंग
+        axes:
+          case: possessive
+          agreement: sg_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_possessive_sg_fem
+          one_of:
+          - 'yes'
+      - key: case_possessive_pl_masc
+        label: संबंधसूचक · बहुवचन पुल्लिंग
+        axes:
+          case: possessive
+          agreement: pl_masc
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_possessive_pl_masc
+          one_of:
+          - 'yes'
+      - key: case_possessive_pl_fem
+        label: संबंधसूचक · बहुवचन स्त्रीलिंग
+        axes:
+          case: possessive
+          agreement: pl_fem
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+        - feature: has_case_possessive_pl_fem
+          one_of:
+          - 'yes'
+    det:
+      state: conditional
+      axes:
+        form:
+          label: रूप
+          values:
+            base: मूल रूप
+            plural: बहुवचन
+        agreement:
+          label: लिंग
+          values: &id004
+            sg_masc: एकवचन पुल्लिंग
+            sg_fem: एकवचन स्त्रीलिंग
+            pl_masc: बहुवचन पुल्लिंग
+            pl_fem: बहुवचन स्त्रीलिंग
+        case:
+          label: सीधा
+          values: *id003
+      features:
+        lexical_class:
+          label: शब्द वर्ग
+          values:
+            personal: पुरुषवाचक
+            demonstrative: संकेतवाचक
+            interrogative: प्रश्नवाचक
+            relative: संबंधवाचक
+            possessive: संबंधसूचक
+            reflexive: निजवाचक
+            invariant: अविकारी
+        has_form_base:
+          label: शब्द-रूप · मूल रूप
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_form_plural:
+          label: शब्द-रूप · बहुवचन
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_masc_direct:
+          label: शब्द-रूप · सीधा · एकवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_masc_oblique:
+          label: शब्द-रूप · तिरछा · एकवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_masc_object:
+          label: शब्द-रूप · कर्म · एकवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_masc_possessive:
+          label: शब्द-रूप · संबंधसूचक · एकवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_fem_direct:
+          label: शब्द-रूप · सीधा · एकवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_fem_oblique:
+          label: शब्द-रूप · तिरछा · एकवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_fem_object:
+          label: शब्द-रूप · कर्म · एकवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_fem_possessive:
+          label: शब्द-रूप · संबंधसूचक · एकवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_masc_direct:
+          label: शब्द-रूप · सीधा · बहुवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_masc_oblique:
+          label: शब्द-रूप · तिरछा · बहुवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_masc_object:
+          label: शब्द-रूप · कर्म · बहुवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_masc_possessive:
+          label: शब्द-रूप · संबंधसूचक · बहुवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_fem_direct:
+          label: शब्द-रूप · सीधा · बहुवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_fem_oblique:
+          label: शब्द-रूप · तिरछा · बहुवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_fem_object:
+          label: शब्द-रूप · कर्म · बहुवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_fem_possessive:
+          label: शब्द-रूप · संबंधसूचक · बहुवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+      slots:
+      - key: form_base
+        label: मूल रूप
+        axes:
+          form: base
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+        - feature: has_form_base
+          one_of:
+          - 'yes'
+      - key: form_plural
+        label: बहुवचन
+        axes:
+          form: plural
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+          - invariant
+        - feature: has_form_plural
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_direct
+        label: सीधा · एकवचन पुल्लिंग
+        axes:
+          agreement: sg_masc
+          case: direct
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_masc_direct
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_oblique
+        label: तिरछा · एकवचन पुल्लिंग
+        axes:
+          agreement: sg_masc
+          case: oblique
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_masc_oblique
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_object
+        label: कर्म · एकवचन पुल्लिंग
+        axes:
+          agreement: sg_masc
+          case: object
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_masc_object
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_possessive
+        label: संबंधसूचक · एकवचन पुल्लिंग
+        axes:
+          agreement: sg_masc
+          case: possessive
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_masc_possessive
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_direct
+        label: सीधा · एकवचन स्त्रीलिंग
+        axes:
+          agreement: sg_fem
+          case: direct
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_fem_direct
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_oblique
+        label: तिरछा · एकवचन स्त्रीलिंग
+        axes:
+          agreement: sg_fem
+          case: oblique
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_fem_oblique
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_object
+        label: कर्म · एकवचन स्त्रीलिंग
+        axes:
+          agreement: sg_fem
+          case: object
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_fem_object
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_possessive
+        label: संबंधसूचक · एकवचन स्त्रीलिंग
+        axes:
+          agreement: sg_fem
+          case: possessive
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_sg_fem_possessive
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc_direct
+        label: सीधा · बहुवचन पुल्लिंग
+        axes:
+          agreement: pl_masc
+          case: direct
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_masc_direct
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc_oblique
+        label: तिरछा · बहुवचन पुल्लिंग
+        axes:
+          agreement: pl_masc
+          case: oblique
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_masc_oblique
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc_object
+        label: कर्म · बहुवचन पुल्लिंग
+        axes:
+          agreement: pl_masc
+          case: object
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_masc_object
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc_possessive
+        label: संबंधसूचक · बहुवचन पुल्लिंग
+        axes:
+          agreement: pl_masc
+          case: possessive
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_masc_possessive
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem_direct
+        label: सीधा · बहुवचन स्त्रीलिंग
+        axes:
+          agreement: pl_fem
+          case: direct
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_fem_direct
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem_oblique
+        label: तिरछा · बहुवचन स्त्रीलिंग
+        axes:
+          agreement: pl_fem
+          case: oblique
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_fem_oblique
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem_object
+        label: कर्म · बहुवचन स्त्रीलिंग
+        axes:
+          agreement: pl_fem
+          case: object
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_fem_object
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem_possessive
+        label: संबंधसूचक · बहुवचन स्त्रीलिंग
+        axes:
+          agreement: pl_fem
+          case: possessive
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - possessive
+        - feature: has_agreement_pl_fem_possessive
+          one_of:
+          - 'yes'
+    num:
+      state: conditional
+      axes:
+        function:
+          label: कार्य
+          values:
+            cardinal: मूल संख्या
+            ordinal: क्रमवाचक
+        agreement:
+          label: शब्द-रूप
+          values: *id004
+        case:
+          label: सीधा
+          values: *id003
+      features:
+        lexical_class:
+          label: शब्द वर्ग
+          values:
+            personal: पुरुषवाचक
+            demonstrative: संकेतवाचक
+            interrogative: प्रश्नवाचक
+            relative: संबंधवाचक
+            possessive: संबंधसूचक
+            reflexive: निजवाचक
+            invariant: अविकारी
+        number_type:
+          label: अंक का प्रकार
+          values:
+            cardinal: मूल संख्या
+            ordinal: क्रमवाचक
+        has_cardinal:
+          label: शब्द-रूप · मूल संख्या
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_ordinal:
+          label: शब्द-रूप · क्रमवाचक
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_masc_direct:
+          label: शब्द-रूप · सीधा · एकवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_masc_oblique:
+          label: शब्द-रूप · तिरछा · एकवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_masc_object:
+          label: शब्द-रूप · कर्म · एकवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_masc_possessive:
+          label: शब्द-रूप · संबंधसूचक · एकवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_fem_direct:
+          label: शब्द-रूप · सीधा · एकवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_fem_oblique:
+          label: शब्द-रूप · तिरछा · एकवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_fem_object:
+          label: शब्द-रूप · कर्म · एकवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_sg_fem_possessive:
+          label: शब्द-रूप · संबंधसूचक · एकवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_masc_direct:
+          label: शब्द-रूप · सीधा · बहुवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_masc_oblique:
+          label: शब्द-रूप · तिरछा · बहुवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_masc_object:
+          label: शब्द-रूप · कर्म · बहुवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_masc_possessive:
+          label: शब्द-रूप · संबंधसूचक · बहुवचन पुल्लिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_fem_direct:
+          label: शब्द-रूप · सीधा · बहुवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_fem_oblique:
+          label: शब्द-रूप · तिरछा · बहुवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_fem_object:
+          label: शब्द-रूप · कर्म · बहुवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+        has_agreement_pl_fem_possessive:
+          label: शब्द-रूप · संबंधसूचक · बहुवचन स्त्रीलिंग
+          values:
+            'yes': रूप उपलब्ध
+            'no': रूप अनुपलब्ध
+      slots:
+      - key: cardinal
+        label: मूल संख्या
+        axes:
+          function: cardinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+        - feature: has_cardinal
+          one_of:
+          - 'yes'
+      - key: ordinal
+        label: क्रमवाचक
+        axes:
+          function: ordinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - ordinal
+        - feature: has_ordinal
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_direct
+        label: सीधा · एकवचन पुल्लिंग
+        axes:
+          agreement: sg_masc
+          case: direct
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc_direct
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_oblique
+        label: तिरछा · एकवचन पुल्लिंग
+        axes:
+          agreement: sg_masc
+          case: oblique
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc_oblique
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_object
+        label: कर्म · एकवचन पुल्लिंग
+        axes:
+          agreement: sg_masc
+          case: object
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc_object
+          one_of:
+          - 'yes'
+      - key: agreement_sg_masc_possessive
+        label: संबंधसूचक · एकवचन पुल्लिंग
+        axes:
+          agreement: sg_masc
+          case: possessive
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_masc_possessive
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_direct
+        label: सीधा · एकवचन स्त्रीलिंग
+        axes:
+          agreement: sg_fem
+          case: direct
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem_direct
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_oblique
+        label: तिरछा · एकवचन स्त्रीलिंग
+        axes:
+          agreement: sg_fem
+          case: oblique
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem_oblique
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_object
+        label: कर्म · एकवचन स्त्रीलिंग
+        axes:
+          agreement: sg_fem
+          case: object
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem_object
+          one_of:
+          - 'yes'
+      - key: agreement_sg_fem_possessive
+        label: संबंधसूचक · एकवचन स्त्रीलिंग
+        axes:
+          agreement: sg_fem
+          case: possessive
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_sg_fem_possessive
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc_direct
+        label: सीधा · बहुवचन पुल्लिंग
+        axes:
+          agreement: pl_masc
+          case: direct
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_masc_direct
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc_oblique
+        label: तिरछा · बहुवचन पुल्लिंग
+        axes:
+          agreement: pl_masc
+          case: oblique
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_masc_oblique
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc_object
+        label: कर्म · बहुवचन पुल्लिंग
+        axes:
+          agreement: pl_masc
+          case: object
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_masc_object
+          one_of:
+          - 'yes'
+      - key: agreement_pl_masc_possessive
+        label: संबंधसूचक · बहुवचन पुल्लिंग
+        axes:
+          agreement: pl_masc
+          case: possessive
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_masc_possessive
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem_direct
+        label: सीधा · बहुवचन स्त्रीलिंग
+        axes:
+          agreement: pl_fem
+          case: direct
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_fem_direct
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem_oblique
+        label: तिरछा · बहुवचन स्त्रीलिंग
+        axes:
+          agreement: pl_fem
+          case: oblique
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_fem_oblique
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem_object
+        label: कर्म · बहुवचन स्त्रीलिंग
+        axes:
+          agreement: pl_fem
+          case: object
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_fem_object
+          one_of:
+          - 'yes'
+      - key: agreement_pl_fem_possessive
+        label: संबंधसूचक · बहुवचन स्त्रीलिंग
+        axes:
+          agreement: pl_fem
+          case: possessive
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+          - ordinal
+        - feature: has_agreement_pl_fem_possessive
+          one_of:
+          - 'yes'
