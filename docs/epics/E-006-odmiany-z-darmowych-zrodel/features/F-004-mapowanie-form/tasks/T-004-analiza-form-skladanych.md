@@ -1,6 +1,6 @@
 # E-006/F-004/T-004 · Analiza form składanych regułą
 
-**Status:** `ready` · **Priorytet:** przed weryfikacją kosztów F-005 · **Feature:** [E-006/F-004](../README.md).
+**Status:** `verification_required` — analiza gotowa ([raport](../../../sources/formy-skladane-2026-11-30.md)); kryteria 1–4 spełnione, kryterium 5 czeka na zatwierdzenie zakresu T-005 przez właściciela · **Priorytet:** przed weryfikacją kosztów F-005 · **Feature:** [E-006/F-004](../README.md).
 
 ## Cel
 

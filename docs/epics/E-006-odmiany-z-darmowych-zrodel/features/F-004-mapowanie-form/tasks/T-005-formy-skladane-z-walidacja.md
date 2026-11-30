@@ -1,6 +1,6 @@
 # E-006/F-004/T-005 · Formy składane regułą z walidacją i awaryjnym AI
 
-**Status:** `blocked` — czeka na wynik i zatwierdzony zakres [T-004](./T-004-analiza-form-skladanych.md) · **Priorytet:** przed weryfikacją kosztów F-005 · **Feature:** [E-006/F-004](../README.md).
+**Status:** `blocked` — zakres zaproponowany przez [T-004](./T-004-analiza-form-skladanych.md); czeka na zatwierdzenie właściciela i decyzje 1–5 · **Priorytet:** przed weryfikacją kosztów F-005 · **Feature:** [E-006/F-004](../README.md).
 
 ## Cel
 
@@ -8,7 +8,48 @@ Backend sam tworzy brakujące formy, które T-004 zakwalifikował do klas A–D.
 
 ## Zakres zatwierdzony po T-004
 
-_Uzupełnia T-004: lista identyfikatorów reguł, języków i kolejność wdrożenia. Bez tej listy taska nie zaczynamy._
+**Status zakresu:** propozycja z [analizy T-004](../../../sources/formy-skladane-2026-11-30.md) z 30 XI 2026. Taska nie zaczynamy, dopóki właściciel nie zatwierdzi zakresu i nie podejmie decyzji 1–5 z raportu. Specyfikacje reguł, przykłady i odsetki odmów są w raporcie.
+
+**Etap 1 — naprawy mappera (klasa D).** Wchodzą w `backend/app/services/inflection_mapping.py` i wybór wartości w `_fetch_checked_inflection`, a nie w moduł reguł. Formy pochodzą ze źródła, więc `provenance` zostaje źródłowe.
+
+| Id | Język | Zmiana |
+|---|---|---|
+| `es.map_imperfecto_subjuntivo` | es | Mapuje `SBJV;PST;LGSPEC1` (forma *-ra*) na `imperfecto_subjuntivo`; decyzja 1. |
+| `es.map_futuro_subjuntivo` | es | Mapuje `SBJV;FUT` na `futuro_subjuntivo`. |
+| `es.voseo_filter` | es | W polu tú odrzuca wariant *vos* według wzoru z raportu. Porównanie akcentów nie może usuwać tyldy z *ñ*. |
+| `en.constructions` | en | Konstrukcje dla pól, o które pyta kontrola braków. Stosowalność wynika z pól karty, a nie z cech, których `_fetch_checked_inflection` nie przekazuje. *be* odmawia. |
+| `pl.map_praet_agl` | pl | Tagi `praet…:agl` / `:nagl` (*mógł*/*mogł-*). |
+| `pl.map_pant`, `pl.map_pcon` | pl | `imieslow_przeszly` = `pant`, `imieslow_przyszly` = `pcon`. |
+| `pl.aspect_absent` | pl | Pola nieobecne według aspektu; zob. punkt 12 kontraktu. |
+| `de.imperativ_du_variant` | de | Para *X*/*Xe* → forma krótka; decyzja 4. Pozostałe warianty odmawiają. |
+| `it.variant_filter` | it | Odrzuca apokopy (*-o*, *-no*) i enklityki; participio presente nie trafia do gerundio. |
+| `ja.masu_persons` | ja | Slot `masu` kopiowany do 6 pól osobowych. |
+
+**Etap 1 — reguły A/B** (moduł reguł, `provenance.source = "rule"`):
+
+| Id | Język | Wynik |
+|---|---|---|
+| `es.haber_compound` | es | 24 pola złożone |
+| `en.conditional_would` | en | `conditionals`; decyzja 2 |
+| `pl.past_person` | pl | 8 pól czasu przeszłego 1./2. os. |
+| `pl.conditional` | pl | 13 pól trybu przypuszczającego |
+| `pl.future_imperfective` | pl | 9 pól; decyzja 3 i zmiana `paradigm_rules` pl pkt 4 |
+| `de.futur_i` | de | 6 pól |
+| `fr.gerondif` | fr | 1 pole |
+| `ja.imperative` | ja | 1 pole |
+
+**Etap 2 — klasa C:** `fr.compound_aux` z zamkniętą, przejrzaną listą *être* i decyzją 5. Wchodzi po etapie 1 i własnej walidacji wsadowej z punktu 10.
+
+**Nie wchodzi do T-005:**
+- DE i IT czasy złożone zostają przy AI, bez wąskiego pytania o posiłkowy. Punkt 5 kontraktu dotyczy tylko ewentualnego osobnego taska.
+- Źródła dla JA, EN, DE i FR (czasowniki bez paradygmatu, czasowniki mocne, nieregularne participe passé) wymagają osobnych tasków kwalifikacji.
+- Formy analityczne przymiotników należą do F-006.
+
+**Kolejność:**
+1. Naprawy D wraz z testami.
+2. Reguły A/B język po języku: es, pl, en, fr, de, ja; każda po walidacji wsadowej.
+3. `fr.compound_aux`.
+4. Staging według kryterium 6.
 
 ## Kontrakt
 
@@ -32,7 +73,7 @@ _Uzupełnia T-004: lista identyfikatorów reguł, języków i kolejność wdroż
    - przypisany tylko do slotów, do których reguła się stosuje według `slot_applicability`.
 
    Wynik niezgodny z tymi warunkami jest odrzucany jako odmowa reguły, nie jako forma.
-5. **Klasa C — posiłkowy zależny od leksemu:**
+5. **Klasa C — posiłkowy zależny od leksemu.** Zatwierdzony zakres używa tylko listy *être*. Pytanie do AI opisane niżej obowiązuje tylko wtedy, gdy wróci jako osobny task:
    - posiłkowy z danych zakwalifikowanych w T-004, jeśli istnieją;
    - w przeciwnym razie jedno wąskie pytanie do AI o posiłkowy, z dozwolonym zbiorem odpowiedzi, np. `avoir|être|both`;
    - odpowiedź spoza zbioru, `both`, błąd albo brak odpowiedzi oznacza, że wszystkie zależne sloty wracają do zwykłego `inflection_gaps`;
@@ -58,6 +99,12 @@ _Uzupełnia T-004: lista identyfikatorów reguł, języków i kolejność wdroż
     - `learnable` ≠ `ready`;
     - `content_is_complete`, zapis `lexical_entries` i gotowość karty działają jak dotąd;
     - przy pustym `INFLECTION_CHECK_LANGS` przebieg jest identyczny jak przed taskiem.
+12. **Pola nieobecne z reguły.**
+    - Reguła może oznaczyć pole jako nieobecne dla leksemu, np. pl czas teraźniejszy czasownika dokonanego, tylko przy jednoznacznym aspekcie ze źródła.
+    - Takie pole nie trafia do `inflection_gaps` i ma `provenance` reguły.
+    - Jeśli źródło ma formę dla pola oznaczonego jako nieobecne, reguła odmawia.
+13. **Stałe tablice posiłkowych** (*haber*, *werden*, *być*, *avoir/être*) mają test porównujący je z paradygmatem posiłkowego w indeksie. Znane rozjazdy są opisane w teście, np. *ha*/*hay*.
+14. **Reguły bez formy referencyjnej w źródle** (pl 1./2. os., es i en złożone) przechodzą próg zgodności z punktu 10 na polach, które źródło ma. Pozostałe pola sprawdza przegląd właściciela; opcjonalnie porównanie z wcześniejszymi odpowiedziami AI z kart.
 
 **Poza zakresem:**
 - nowe źródła bez kwalifikacji T-004;

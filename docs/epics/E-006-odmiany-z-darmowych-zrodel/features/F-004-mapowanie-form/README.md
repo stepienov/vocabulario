@@ -33,8 +33,8 @@ Backend pobiera formy z wybranych źródeł i dopasowuje je do siatek [F-002](..
 | E-006/F-004/T-001 | [Obsługa wybranych źródeł odmian](./tasks/T-001-obsluga-zrodel.md) | `done` — lokalnie, bez wdrożenia |
 | E-006/F-004/T-002 | [Formy ze źródeł dla wszystkich języków](./tasks/T-002-formy-wszystkich-jezykow.md) | `done` — osiem źródeł, mapowania i jawne luki; lokalnie |
 | E-006/F-004/T-003 | [Indeks odmian na stagingu Railway](./tasks/T-003-indeks-na-stagingu-railway.md) | `done` — indeks na wolumenie stagingu, pomiary i smoke test B7 |
-| E-006/F-004/T-004 | [Analiza form składanych regułą](./tasks/T-004-analiza-form-skladanych.md) | `ready` — które języki i pola backend utworzy sam, klasy A–E, reguły i szacunek zysku |
-| E-006/F-004/T-005 | [Formy składane regułą z walidacją i awaryjnym AI](./tasks/T-005-formy-skladane-z-walidacja.md) | `blocked` — czeka na zakres z T-004 |
+| E-006/F-004/T-004 | [Analiza form składanych regułą](./tasks/T-004-analiza-form-skladanych.md) | `verification_required` — [raport](../../sources/formy-skladane-2026-11-30.md) gotowy; zakres T-005 czeka na zatwierdzenie właściciela |
+| E-006/F-004/T-005 | [Formy składane regułą z walidacją i awaryjnym AI](./tasks/T-005-formy-skladane-z-walidacja.md) | `blocked` — zakres zaproponowany; czeka na zatwierdzenie i decyzje 1–5 z raportu T-004 |
 
 [Wyniki F-003/T-001](../../sources/badanie-zrodel-2026-11-28.md), szersze poszukiwanie [F-003/T-002](../F-003-darmowe-zrodla/tasks/T-002-szerokie-wyszukanie-zrodel.md), próby [F-003/T-003](../F-003-darmowe-zrodla/tasks/T-003-testy-znalezionych-zrodel.md) i [kwalifikacja T-004](../F-003-darmowe-zrodla/tasks/T-004-wstepna-kwalifikacja-prawna.md) posłużyły wyborowi ośmiu konkretnych źródeł w T-002. UniMorph EN/PT nie są wybierane przez nowy mapper. Pierwszy zakres T-001 pozostaje ukończony; dostępny parser starego źródła nie jest zgodą na jego użycie w nowym przebiegu.
 
