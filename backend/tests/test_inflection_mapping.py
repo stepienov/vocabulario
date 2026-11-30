@@ -358,7 +358,9 @@ def test_unknown_tags_lost_ud_clitics_and_source_metadata_do_not_become_forms(tm
         "andando\tandare\tVERB\tVerbForm=Ger\nandandoci\tandare\tVERB\tVerbForm=Ger\n",
     )
     result = lookup_mapped_inflection(index, "it", "andare", "verb")
-    assert "catalog_gerundio" not in result.forms and "catalog_gerundio" in result.conflicts
+    gerund = result.forms["catalog_gerundio"]
+    assert gerund.text == "andando" and gerund.provenance[0].rule == "it_variant_filter"
+    assert "catalog_gerundio" not in result.conflicts
 
 
 @pytest.mark.parametrize("language", sorted(SUPPORTED_L2_LANGS))
@@ -548,3 +550,93 @@ def test_english_known_but_incompatible_tags_cannot_fill_positive_or_bare_forms(
     index = load(tmp_path, "morphynet-eng", record)
     result = lookup_mapped_inflection(index, "en", "walk", "verb")
     assert not result.forms and result.issues and result.unavailable_slots
+
+
+@pytest.mark.parametrize(
+    ("lemma", "content", "slot", "expected"),
+    [
+        # Decision 1: -ra (LGSPEC1) is the card form; -se (LGSPEC2) is never a second candidate.
+        (
+            "hacer",
+            "hacer\thiciera\tV;SBJV;PST;LGSPEC1;1;SG\nhacer\thiciese\tV;SBJV;PST;LGSPEC2;1;SG\n",
+            "catalog_imperfecto_subjuntivo_p_yo",
+            "hiciera",
+        ),
+        ("hacer", "hacer\thiciere\tV;SBJV;FUT;1;SG\n", "catalog_futuro_subjuntivo_p_yo", "hiciere"),
+        (
+            "tener",
+            "tener\ttienes\tV;IND;PRS;2;SG\ntener\ttenés\tV;IND;PRS;2;SG\n",
+            "catalog_presente_p_tu",
+            "tienes",
+        ),
+        (
+            "hablar",
+            "hablar\thabla\tV;IMP;2;SG\nhablar\thablá\tV;IMP;2;SG\n",
+            "catalog_imperativo_afirmativo_p_tu",
+            "habla",
+        ),
+    ],
+)
+def test_spanish_subjunctive_specs_and_voseo_variants_resolve_to_card_form(
+    tmp_path, lemma, content, slot, expected
+):
+    index = load(tmp_path, "unimorph-spa", content)
+    result = lookup_mapped_inflection(index, "es", lemma, "verb", source_ids=["unimorph-spa"])
+    assert result.forms[slot].text == expected and slot not in result.conflicts
+    assert "hiciese" not in {f.text for f in result.forms.values()}
+
+
+def test_spanish_unknown_tu_variant_pair_stays_a_conflict(tmp_path):
+    content = "tener\ttienes\tV;IND;PRS;2;SG\ntener\ttenes\tV;IND;PRS;2;SG\n"
+    index = load(tmp_path, "unimorph-spa", content)
+    result = lookup_mapped_inflection(index, "es", "tener", "verb", source_ids=["unimorph-spa"])
+    assert "catalog_presente_p_tu" in result.conflicts
+
+
+def test_italian_variants_drop_clitics_apocope_and_present_participle(tmp_path):
+    index = load(
+        tmp_path,
+        "morphit-ud",
+        "vengono\tvenire\tVERB\tMood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin\n"
+        "vengon\tvenire\tVERB\tMood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin\n"
+        "veniente\tvenire\tVERB\tNumber=Sing|Tense=Pres|VerbForm=Part\n"
+        "venendo\tvenire\tVERB\tVerbForm=Ger\n",
+    )
+    result = lookup_mapped_inflection(index, "it", "venire", "verb")
+    assert result.forms["catalog_presente_p_loro"].text == "vengono"
+    assert result.forms["catalog_gerundio"].text == "venendo"
+    assert "catalog_gerundio" not in result.conflicts
+
+
+@pytest.mark.parametrize(
+    ("pair", "expected"), [(("mach", "mache"), "mache"), (("rechne", "rechn"), "rechne")]
+)
+def test_german_du_imperative_prefers_long_form_only_for_e_pair(tmp_path, pair, expected):
+    content = "".join(f"machen\t{p}\tV;IMP;2;SG\t-\n" for p in pair)
+    result = lookup_mapped_inflection(load(tmp_path, "morphynet-deu", content), "de", "machen", "verb")
+    assert result.forms["catalog_imperativ_p_du"].text == expected
+    assert result.forms["catalog_imperativ_p_du"].provenance[0].rule == "de_imperativ_du_long"
+    other = "machen\tmach\tV;IMP;2;SG\t-\nmachen\tmachet\tV;IMP;2;SG\t-\n"
+    result = lookup_mapped_inflection(load(tmp_path, "morphynet-deu", other), "de", "machen", "verb")
+    assert "catalog_imperativ_p_du" in result.conflicts
+
+
+def test_polish_agl_stem_participles_and_aspect_are_rule_inputs(tmp_path):
+    index = load(
+        tmp_path,
+        "polimorf",
+        "mógł\tmóc\tpraet:sg:m1.m2.m3:imperf:nagl\tpospolita\n"
+        "mogł\tmóc\tpraet:sg:m1.m2.m3:imperf:agl\tpospolita\n"
+        "mogąc\tmóc\tpcon:imperf\tpospolita\n"
+        "zrobiwszy\tzrobić\tpant:perf\tpospolita\n"
+        "zrobił\tzrobić\tpraet:sg:m1.m2.m3:perf\tpospolita\n",
+    )
+    moc = lookup_mapped_inflection(index, "pl", "móc", "verb")
+    assert moc.forms["catalog_czas_przeszly_p_on"].text == "mógł"
+    assert "catalog_czas_przeszly_p_on" not in moc.conflicts
+    assert [f.text for f in moc.inputs["pl_praet_agl"]] == ["mogł"]
+    assert {f.text for f in moc.inputs["pl_aspect"]} == {"imperf"}
+    assert moc.forms["catalog_imieslow_przyszly"].text == "mogąc"
+    zrobic = lookup_mapped_inflection(index, "pl", "zrobić", "verb")
+    assert zrobic.forms["catalog_imieslow_przeszly"].text == "zrobiwszy"
+    assert {f.text for f in zrobic.inputs["pl_aspect"]} == {"perf"}

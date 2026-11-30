@@ -103,7 +103,7 @@ verbs:
        - person_grid: present (ja, ty, on, ona, ono, my, wy, oni, one)
        - NO gender split in present. For PERFECTIVE: OMIT czas_terazniejszy entirely.
     3. czas_przeszly — both aspects; use person_grid: past (gendered).
-    4. czas_przyszly — imperfective: compound (będę + l-participle); perfective: simple future.
+    4. czas_przyszly — imperfective: compound "będę + infinitive" for every person (będę pisać, będą pisać); perfective: simple future.
     5. tryb_rozkazujacy — ty, my, wy.
     6. tryb_przypuszczajacy — gendered like past.
     7. non_finite: bezokolicznik, imieslow_przeszly, imieslow_przyszly when attested.

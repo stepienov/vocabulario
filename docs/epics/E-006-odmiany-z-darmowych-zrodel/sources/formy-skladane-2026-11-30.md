@@ -102,7 +102,7 @@ Wszystkie odmawiają w regułach aspektu.
 | Pole | Typ | Źródło | Klasa | Przykład |
 |---|---|---|---|---|
 | futur_i (6) | construction | 0% | **A** `de.futur_i` | *schwimmen* → *werde schwimmen*, *wird schwimmen* |
-| imperativ du | synthetic | 36%, 21% konfliktów | **D** `de.imperativ_du_variant`, wymaga decyzji | *machen*: *mach*/*mache* |
+| imperativ du | synthetic | 36%, 21% konfliktów | **D** `de.imperativ_du_variant`, forma długa (decyzja 4) | *machen*: *mach*/*mache* → *mache* |
 | perfekt, plusquamperfekt (12) | construction | 0% | **C → E** | posiłkowy *haben*/*sein* i Partizip II |
 | präteritum, partizip_ii, konjunktiv_ii, część präsens | synthetic | 54–89% częste | **E** (luka źródła) | *gehen*: brak *ging*, *gegangen* |
 
@@ -176,7 +176,7 @@ Wszystkie odmawiają.
 | `pl.aspect_absent` | aspekt jednoznaczny | **pola nieobecne**: perf → czas_terazniejszy, imieslow_przyszly; imperf → imieslow_przeszly | jw.; źródło ma formę, którą reguła oznaczałaby jako nieobecną | *zrobić* (brak teraźniejszego) · *przyjść* · *wyrobić* · *eksplodować* | 8/253 |
 | `pl.map_pant`, `pl.map_pcon` | tagi `pant`, `pcon` | imieslow_przeszly, imieslow_przyszly | 0 albo więcej niż 1 forma | *zrobić* → *zrobiwszy* · *znaleźć* → *znalazłszy* · *moczyć* → *mocząc* · *pomóc* (warianty) | brak zgodny z aspektem |
 | `de.futur_i` | lemat = bezokolicznik + tablica *werden* | 6 pól | lematu nie ma jako czasownika w indeksie | *machen* → *werde machen* · *können* → *wird können* · *sticheln* → *werdet sticheln* · *demolieren* (brak bezokolicznika; dopuszczalne wejście z lematu) | 3/256 |
-| `de.imperativ_du_variant` | 2 kandydaci *X* i *Xe* | imperativ du | inne warianty (*-ern*/*-eln*) | *machen* → *mach* · *haben* → *hab* · *verkneifen* → *verkneif* · *ändern* (3 warianty) | 18/159 |
+| `de.imperativ_du_variant` | 2 kandydaci *X* i *Xe* | imperativ du = *Xe* (decyzja 4) | inne warianty (*-ern*/*-eln*) | *machen* → *mache* · *haben* → *habe* · *verkneifen* → *verkneife* · *ändern* (3 warianty) | 18/159 |
 | `fr.gerondif` | participe présent (1 forma) | gerondif | 0 albo więcej niż 1 forma | *confiner* → *en confinant* · *faire* → *en faisant* · *clore* → *en closant* · *faillir* | 2/256 |
 | `fr.compound_aux` | participe passé (1) + przejrzana lista *être* (zamknięta) + tablice *avoir/être* (présent, imparfait) | 12 pól | lista dwóch posiłkowych, lemat *se …*, brak participe | *voir* → *j'ai vu* · *naître* → *je suis né*, *nous sommes nés* · *baffer* → *ils ont baffé* · *passer* | 30/256 (24 to brak participe w źródle) |
 | `it.variant_filter` | kandydaci slotu | jeden kandydat | po odrzuceniu apokopy (*-o*, *-no*), enklityk i participio presente w gerundio nie zostaje 1 | *corredano* (−*corredan*) · *essendo* (z 11) · *nacquero* · *cocemmo*/*cuocemmo* | do ponownego pomiaru w T-005 (prototyp nie obsługiwał *-no*) |
@@ -229,11 +229,14 @@ Szacunek sprawdzi powtórzony smoke test w T-005 (kryterium 6) i porównanie kos
 3. **en i fr:** czasowniki bez paradygmatu w MorphyNet (*want*, *run*, *find*; FR participe passé *faire*, *dire*, *prendre*). Sprawdzić drugie wybrane źródło albo kwalifikację nowego.
 4. **Wdrożenie indeksu na produkcję:** nadal nie ma taska (luka odnotowana przy liście zadań E-006).
 
-## Decyzje właściciela potrzebne do T-005
+## Decyzje właściciela (zatwierdzone 30 XI 2026)
 
-1. es `imperfecto_subjuntivo` = forma *-ra* (*hiciera*), nie *-se*.
-2. en `conditionals` = *would* + base (*would take*). Dziś manifest nie definiuje tego pola, a forma zależy od AI.
+1. es `imperfecto_subjuntivo` = forma *-ra* (*hiciera*), nie *-se*. Obie formy są poprawne, ale *-ra* jest częstsza.
+2. en `conditionals` = *would* + base (*would take*). Dziś manifest nie definiuje tego pola, więc definicja trafia do manifestu.
 3. pl przyszły niedokonany = *będę* + bezokolicznik (*będę pisać*) dla wszystkich osób. Prompt `paradigm_rules` pl pkt 4 zostaje zmieniony tak samo, żeby AI i reguła były spójne.
-4. de imperativ du = forma krótka (*mach*, *geh*, *komm*), gdy źródło ma obie.
-5. fr lista *être* (do przejrzenia w T-005) i zgoda imiesłowu w rodzaju męskim.
-6. Kolejność i zakres T-005 według [T-005 — zakres](../features/F-004-mapowanie-form/tasks/T-005-formy-skladane-z-walidacja.md#zakres-zatwierdzony-po-t-004).
+4. de imperativ du = **forma długa** (*mache*, *gehe*), gdy źródło ma obie.
+   - To zmiana wobec propozycji.
+   - Krótka forma bywa błędna przy rdzeniach na *-d/-t* oraz na spółgłoskę + *m/n* (*arbeite*, *atme*, *öffne*).
+   - Długa forma jest poprawna zawsze, gdy źródło ma obie.
+5. fr reguła *être* (etap 2) działa na jawnej liście słowo po słowie, nie według wzoru. Pochodne *venir* bywają z *avoir*: *prévenir*, *subvenir*, *contrevenir*. Właściciel przegląda listę przed włączeniem. Zgoda imiesłowu w rodzaju męskim.
+6. Zakres i kolejność T-005 według [T-005 — zakres](../features/F-004-mapowanie-form/tasks/T-005-formy-skladane-z-walidacja.md#zakres-zatwierdzony-po-t-004).

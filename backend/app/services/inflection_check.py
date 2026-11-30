@@ -233,10 +233,12 @@ def log_outcome(
     requested: int,
     rejected: int,
     ai_called: bool,
+    rule_forms: int = 0,
+    rule_refusals: int = 0,
 ) -> None:
     logger.info(
         "inflection_check lang=%s pos=%s before=%s after=%s source_forms=%d ai_forms=%d "
-        "requested=%d rejected=%d ai_called=%s",
+        "requested=%d rejected=%d ai_called=%s rule_forms=%d rule_refusals=%d",
         language,
         pos,
         before,
@@ -246,4 +248,6 @@ def log_outcome(
         requested,
         rejected,
         ai_called,
+        rule_forms,
+        rule_refusals,
     )

@@ -37,6 +37,7 @@ from app.services.enrichment import (
     strip_prepositional_construction_meanings,
 )
 from app.services.inflection_mapping import lookup_mapped_inflection
+from app.services.inflection_rules import RuleResult, apply_rules
 from app.services.inflection_sources import SourceDataError, SourceUnavailableError
 from app.services.llm import LLMService
 from app.services.pos_normalize import normalize_pos_bucket
@@ -421,7 +422,7 @@ async def _fetch_checked_inflection(
         )
         return result(check, icheck.SOURCE_ERROR, stats={}, source_error=True)
 
-    unambiguous = _single_field_slots(fields)
+    unambiguous = _single_field_slots(fields) | _person_invariant_fields(lang, fields)
     for key, f in fields.fields.items():
         form = mapped.forms.get(f.slot)
         if form is None or key not in unambiguous or not icheck.is_real_form(form.text):
@@ -429,37 +430,55 @@ async def _fetch_checked_inflection(
         values[key] = form.text.strip()
         first = form.provenance[0]
         provenance[key] = {"source": first.source, "entry": first.entry}
-        for p in form.provenance:
-            sources.setdefault(
-                p.source,
-                {
-                    "revision": p.revision,
-                    "sha256": p.sha256,
-                    "license": p.license,
-                    "license_url": p.license_url,
-                    "url": p.url,
-                    "attribution": p.attribution,
-                },
-            )
+        _add_sources(sources, form.provenance)
     source_forms = len(values)
+    try:
+        rules = apply_rules(mapped)
+    except Exception:
+        logger.exception("inflection_rule error lang=%s pos=%s", lang, bucket)
+        rules = RuleResult()
+    for key, f in fields.fields.items():
+        if key in values or key not in unambiguous:
+            continue
+        rule_form = rules.forms.get(f.slot)
+        if rule_form is not None:
+            values[key] = rule_form.text
+            provenance[key] = {
+                "source": "rule",
+                "rule": rule_form.rule,
+                "inputs": list(rule_form.inputs),
+                "input_sources": [
+                    {"source": p.source, "entry": p.entry} for p in rule_form.provenance[:8]
+                ],
+            }
+            _add_sources(sources, rule_form.provenance)
+        elif f.slot in rules.absent:
+            absent.add(key)
+            provenance[key] = {"source": "rule", "rule": rules.absent[f.slot], "absent": True}
+    rule_forms = len(values) - source_forms
     prev_forms, prev_absent, _ = _previous_ai_answers(previous, fields, identity)
     for key, form in prev_forms.items():
-        if key not in values:
+        if key not in values and key not in absent:
             values[key] = form
             provenance[key] = {"source": icheck.AI_SOURCE}
-    for key in prev_absent - values.keys():
+    for key in prev_absent - values.keys() - absent:
         absent.add(key)
         provenance[key] = {"source": icheck.AI_SOURCE, "absent": True}
 
     before = icheck.check_fields(category, slot_map, values, absent=absent)
-    stats = {"source_forms": source_forms, "ai_forms": len(values) - source_forms}
+    rule_stats = {"rule_forms": rule_forms, "rule_refusals": len(rules.refusals)}
+    stats = {
+        "source_forms": source_forms,
+        "ai_forms": len(values) - source_forms - rule_forms,
+        **rule_stats,
+    }
     if not before.missing:
         icheck.log_outcome(
             language=lang, pos=bucket, before=before.status, after=before.status,
             source_forms=source_forms, ai_forms=stats["ai_forms"], requested=0, rejected=0,
-            ai_called=False,
+            ai_called=False, **rule_stats,
         )
-        return result(before, _final_status(before, bucket, source_forms), stats=stats)
+        return result(before, _final_status(before, bucket, source_forms + rule_forms), stats=stats)
 
     requested = list(before.missing)
     labels = [
@@ -511,17 +530,40 @@ async def _fetch_checked_inflection(
     after = icheck.check_fields(category, slot_map, values, absent=absent)
     stats = {
         "source_forms": source_forms,
-        "ai_forms": len(values) - source_forms,
+        "ai_forms": len(values) - source_forms - rule_forms,
+        **rule_stats,
         "requested": len(requested),
         "rejected": rejected,
     }
-    status = _final_status(after, bucket, source_forms)
+    status = _final_status(after, bucket, source_forms + rule_forms)
     icheck.log_outcome(
         language=lang, pos=bucket, before=before.status, after=status,
         source_forms=source_forms, ai_forms=ai_forms, requested=len(requested),
-        rejected=rejected, ai_called=True,
+        rejected=rejected, ai_called=True, **rule_stats,
     )
     return result(after, status, stats=stats, ai_error=ai_error)
+
+
+def _add_sources(sources: dict[str, dict], provenance) -> None:
+    for p in provenance:
+        sources.setdefault(
+            p.source,
+            {
+                "revision": p.revision,
+                "sha256": p.sha256,
+                "license": p.license,
+                "license_url": p.license_url,
+                "url": p.url,
+                "attribution": p.attribution,
+            },
+        )
+
+
+def _person_invariant_fields(lang: str, fields: icheck.VerbFields) -> set[str]:
+    """ja masu: jedna forma dla wszystkich osób (T-005, ja.masu_persons)."""
+    if lang != "ja":
+        return set()
+    return {key for key, f in fields.fields.items() if f.slot == "catalog_masu"}
 
 
 def _final_status(check: icheck.CheckResult, bucket: str, source_forms: int) -> str:

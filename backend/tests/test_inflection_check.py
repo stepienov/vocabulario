@@ -21,6 +21,7 @@ from app.lsp.registry import get_manifest
 from app.services import inflection_check as icheck
 from app.services.card_jobs import content_is_complete, content_is_learnable
 from app.services.inflection_mapping import MappedForm, MappedInflection, Provenance
+from app.services.inflection_rules import HABER
 from app.services.inflection_sources import SourceUnavailableError
 from tests.test_enrichment_pipeline import (
     _fake_related,
@@ -363,3 +364,87 @@ async def test_disabled_language_keeps_old_full_prompt(monkeypatch, enabled):
     assert has_required_inflection(
         {"inflection": inf}, pos="verb", lemma="gehen", learning_lang="de"
     )
+
+
+# --- E-006/F-004/T-005: reguły przed AI ----------------------------------------------------
+
+COMPOUND = {
+    f.slot
+    for f in _fields().fields.values()
+    if any(f.slot.startswith(f"catalog_{tense}_p_") for tense in HABER)
+}
+
+
+def _with_inputs(forms: dict[str, str], inputs: dict[str, list[str]], *, code: str):
+    def lookup(index, language, lemma, pos, **kwargs):
+        result = _source(forms, code=code)(index, language, lemma, pos)
+        result.inputs = {k: [MappedForm(v, [PROV], None) for v in vs] for k, vs in inputs.items()}
+        return result
+
+    return lookup
+
+
+@pytest.mark.asyncio
+async def test_rule_forms_fill_fields_without_ai_and_keep_input_provenance(
+    monkeypatch, enabled, caplog
+):
+    forms = {**_all_slots(skip=COMPOUND), "catalog_participio": "hablado"}
+    monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", _source(forms))
+    llm = _llm()
+    with caplog.at_level(logging.INFO, logger="app.services.inflection_check"):
+        inf = await fetch_lsp_inflection(llm, _profile(), "hablar", "verb")
+    llm.generate_lsp_inflection_gaps.assert_not_awaited()
+    assert inf["check"]["status"] == icheck.COMPLETE
+    assert inf["check"]["rule_forms"] == len(COMPOUND) == 24
+    assert inf["check"]["ai_forms"] == 0
+    assert inf["verbs"]["tenses"]["preterito_perfecto"]["yo"] == "he hablado"
+    assert inf["provenance"]["tenses/futuro_perfecto/tú"] == {
+        "source": "rule",
+        "rule": "es.haber_compound",
+        "inputs": ["catalog_participio"],
+        "input_sources": [{"source": "unimorph-spa", "entry": "1"}],
+    }
+    line = next(r.getMessage() for r in caplog.records if "inflection_check" in r.getMessage())
+    assert "rule_forms=24" in line and "ai_called=False" in line
+
+
+@pytest.mark.asyncio
+async def test_rule_refusal_leaves_compound_fields_to_ai(monkeypatch, enabled):
+    forms = {**_all_slots(skip=COMPOUND), "catalog_participio": "hablando"}
+    monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", _source(forms))
+    llm = _llm({"forms": {}})
+    inf = await fetch_lsp_inflection(llm, _profile(), "hablar", "verb")
+    assert {_fields().fields[k].slot for k in _requested(llm)} == COMPOUND
+    assert inf["check"]["rule_refusals"] == 1 and inf["check"]["rule_forms"] == 0
+
+
+@pytest.mark.asyncio
+async def test_rule_absent_fields_are_not_requested_from_ai(monkeypatch, enabled):
+    lookup = _with_inputs({"catalog_bezokolicznik": "napisać"}, {"pl_aspect": ["perf"]}, code="pl")
+    monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", lookup)
+    llm = _llm({"forms": {}})
+    inf = await fetch_lsp_inflection(llm, _profile("pl"), "napisać", "verb")
+    requested = set(_requested(llm))
+    assert "tenses/czas_terazniejszy/ja" not in requested
+    assert "non_finite/imieslow_przyszly" not in requested
+    assert "tenses/czas_przyszly/ja" in requested
+    assert "tenses/czas_terazniejszy/ja" in inf["check"]["absent"]
+    assert inf["provenance"]["non_finite/imieslow_przyszly"] == {
+        "source": "rule",
+        "rule": "pl.aspect_absent",
+        "absent": True,
+    }
+
+
+@pytest.mark.asyncio
+async def test_japanese_masu_form_fills_every_person_field(monkeypatch, enabled):
+    monkeypatch.setattr(enabled, "inflection_check_langs", "ja")
+    lookup = _source({"catalog_masu": "食べます", "catalog_potential": "食べられる"}, code="ja")
+    monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", lookup)
+    llm = _llm({"forms": {}})
+    inf = await fetch_lsp_inflection(llm, _profile("ja"), "食べる", "verb")
+    requested = set(_requested(llm))
+    assert not {k for k in requested if k.startswith("tenses/masu/")}
+    assert "tenses/imperative/form" not in requested
+    assert inf["verbs"]["tenses"]["masu"]["karera"] == "食べます"
+    assert inf["verbs"]["tenses"]["imperative"]["form"] == "食べろ"

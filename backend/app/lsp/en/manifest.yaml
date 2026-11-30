@@ -31,6 +31,7 @@ verbs:
   paradigm_rules: |
     ENGLISH (en) for "{lemma}":
     - Include irregular forms where applicable. Omit inapplicable tenses.
+    - conditionals: "would" + base form for every person (would take).
     - Never use placeholders.
 
 nouns:

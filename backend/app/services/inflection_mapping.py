@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import logging
+import unicodedata
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import TypedDict
 
@@ -88,6 +89,8 @@ class MappedInflection:
     issues: list[MappingIssue] = field(default_factory=list)
     unavailable_slots: list[str] = field(default_factory=list)
     source_ids: tuple[str, ...] = ()
+    # Source evidence that is not a card slot but feeds T-005 rules (e.g. pl agl stem, aspect).
+    inputs: dict[str, list[MappedForm]] = field(default_factory=dict)
 
 
 class CoverageInfo(TypedDict):
@@ -260,6 +263,8 @@ _KNOWN_TAGS = frozenset(
         "MIXED",
         "CARD",
         "ORD",
+        "LGSPEC1",
+        "LGSPEC2",
     }
 )
 _PERSONS = {
@@ -290,6 +295,8 @@ _VERB_FORMS = {
         "future": "futuro_simple",
         "conditional": "condicional_simple",
         "subjunctive": "presente_subjuntivo",
+        "imperfect_subjunctive": "imperfecto_subjuntivo",
+        "future_subjunctive": "futuro_subjuntivo",
         "infinitive": "infinitivo",
         "participle": "participio",
         "gerund": "gerundio",
@@ -362,6 +369,18 @@ def _verb_axes(language: str, tags: set[str]) -> list[dict[str, str]]:
     kind = _verb_kind(tags)
     if "PRF" in tags or ("NEG" in tags and kind != "negative_imperative"):
         return []
+    if language == "es" and "SBJV" in tags and "PRS" not in tags:
+        # E-006/F-004/T-005 decyzja 1: imperfecto_subjuntivo = -ra (LGSPEC1); -se (LGSPEC2) pomijamy.
+        if {"PST", "LGSPEC1"} <= tags:
+            kind = "imperfect_subjunctive"
+        elif "FUT" in tags and not {"LGSPEC1", "LGSPEC2"} & tags:
+            kind = "future_subjunctive"
+        else:
+            return []
+    elif {"LGSPEC1", "LGSPEC2"} & tags:
+        return []
+    if language == "it" and "V.PTCP" in tags and "PST" not in tags:
+        return []  # participio presente (mangiante) nie jest gerundio
     if language == "de" and "SBJV" in tags and "PST" in tags:
         kind = "conditional"
     if language == "de" and "IND" in tags and "PST" in tags:
@@ -574,7 +593,16 @@ def _polish_axes(data: dict[str, str]) -> tuple[list[dict[str, str]], str | None
         if person == "3":
             persons = ["p_on", "p_ona", "p_ono"] if number == "singular" else ["p_oni", "p_one"]
         return [{"form": form, "person": p} for p in persons], None
-    if head == "praet" and len(parts) == 4 and number and parts[3] in {"perf", "imperf"}:
+    if head in {"pcon", "pant"} and len(parts) == 2 and parts[1] in {"perf", "imperf"}:
+        # Manifest pl: imieslow_przeszly = uprzedni (pant), imieslow_przyszly = współczesny (pcon).
+        return [{"form": "imieslow_przyszly" if head == "pcon" else "imieslow_przeszly"}], None
+    if (
+        head == "praet"
+        and len(parts) in {4, 5}
+        and number
+        and parts[3] in {"perf", "imperf"}
+        and (len(parts) == 4 or parts[4] == "nagl")
+    ):
         genders = parts[2].split(".")
         persons = set()
         for gender in genders:
@@ -631,6 +659,16 @@ def lookup_mapped_inflection(
 
     def issue(snapshot: SourceLookup, entry: SourceEntry, reason: str, detail: str) -> None:
         result.issues.append(MappingIssue(snapshot["source"], entry["id"], reason, detail))
+
+    def evidence(snapshot: SourceLookup, entry: SourceEntry, name: str, text: str) -> None:
+        forms = result.inputs.setdefault(name, [])
+        value = next((f for f in forms if f.text == text), None)
+        if value is None:
+            value = MappedForm(text, [], None)
+            forms.append(value)
+        provenance = _evidence(snapshot, entry, "rule_input")
+        if provenance not in value.provenance:
+            value.provenance.append(provenance)
 
     def add(
         snapshot: SourceLookup,
@@ -816,13 +854,23 @@ def lookup_mapped_inflection(
                     continue
                 if source.format == "polimorf":
                     parts = data.get("tags", "").split(":")
-                    aspect = {"perf": "perfective", "imperf": "imperfective"}.get(parts[-1])
+                    aspect_tag = next(
+                        (p for p in parts[1:] if p in {"perf", "imperf", "imperf.perf"}), None
+                    )
+                    aspect = {"perf": "perfective", "imperf": "imperfective"}.get(aspect_tag or "")
                     if (
                         pos == "verb"
                         and "aspect" in word_features
                         and aspect
                         and word_features["aspect"] != aspect
                     ):
+                        continue
+                    if pos == "verb" and aspect_tag:
+                        evidence(snapshot, entry, "pl_aspect", aspect_tag)
+                    if pos == "verb" and parts[0] == "praet" and parts[-1] == "agl":
+                        text = data.get("form", "").strip()
+                        if text:
+                            evidence(snapshot, entry, "pl_praet_agl", text)
                         continue
                     if pos == "noun" and len(parts) > 3 and "gender" in word_features:
                         expected = {
@@ -884,8 +932,12 @@ def lookup_mapped_inflection(
     for key, values in candidates.items():
         if len(values) == 1:
             result.forms[key] = next(iter(values.values()))
-        else:
+            continue
+        resolved = _resolve_variant(language, lemma, key, list(values.values())) if pos == "verb" else None
+        if resolved is None:
             result.conflicts[key] = list(values.values())
+        else:
+            result.forms[key] = resolved
     if language == "en" and pos == "verb" and word_features.get("paradigm") == "inflecting":
         _english_constructions(category, word_features, result)
     result.unavailable_slots = [
@@ -903,6 +955,64 @@ def lookup_mapped_inflection(
             sorted(result.conflicts),
         )
     return result
+
+
+_ES_VOS = {
+    # T-004: wariant vos w polu tú; rdzeń = bezokolicznik bez -ar/-er/-ir.
+    "catalog_presente_p_tu": {"ar": "ás", "er": "és", "ir": "ís"},
+    "catalog_imperativo_afirmativo_p_tu": {"ar": "á", "er": "é", "ir": "í"},
+    "catalog_presente_subjuntivo_p_tu": {"ar": "és", "er": "ás", "ir": "ás"},
+}
+_IT_CLITICS = frozenset(
+    "mi ti ci vi si lo la li le ne gli glie melo mela meli mele mene telo tela teli tele tene "
+    "selo sela seli sele sene celo cela celi cele cene velo vela veli vele vene glielo gliela "
+    "glieli gliele gliene".split()
+)
+
+
+def _strip_acute(text: str) -> str:
+    """Usuwa tylko akcent ostry; tylda w ñ zostaje."""
+    decomposed = unicodedata.normalize("NFD", text)
+    return unicodedata.normalize("NFC", decomposed.replace("\u0301", ""))
+
+
+def _choose(value: MappedForm, rule: str) -> MappedForm:
+    return MappedForm(value.text, [replace(p, rule=rule) for p in value.provenance], value.applicability)
+
+
+def _resolve_variant(
+    language: str, lemma: str, slot: str, values: list[MappedForm]
+) -> MappedForm | None:
+    """E-006/F-004/T-005 (klasa D): znane warianty źródła; w razie wątpliwości None = konflikt."""
+    texts = [v.text for v in values]
+    keep: list[str] = []
+    rule = ""
+    if language == "es" and slot in _ES_VOS and len(texts) == 2:
+        ending = {"ír": "ir"}.get(lemma[-2:], lemma[-2:])
+        endings = _ES_VOS[slot]
+        if ending not in endings:
+            return None
+        vos = {lemma[:-2] + endings[ending]}
+        vos |= {a for a in texts for b in texts if a != b and _strip_acute(a) == b}
+        keep, rule = [t for t in texts if t not in vos], "es_voseo_filter"
+    elif language == "it":
+        candidates = texts
+        if slot == "catalog_gerundio":
+            candidates = [t for t in texts if t.endswith("ndo")]
+        keep = [
+            t
+            for t in candidates
+            if not any(o != t and t.startswith(o) and t[len(o) :] in _IT_CLITICS for o in texts)
+            and not any(o in {t + "no", *(t + v for v in "aeio")} for o in texts)
+        ]
+        rule = "it_variant_filter"
+    elif language == "de" and slot == "catalog_imperativ_p_du" and len(texts) == 2:
+        short, long = sorted(texts, key=len)
+        # Decyzja 4: forma długa (mache) jest poprawna zawsze, gdy źródło ma obie.
+        keep, rule = ([long] if long == short + "e" else []), "de_imperativ_du_long"
+    if len(keep) != 1:
+        return None
+    return _choose(next(v for v in values if v.text == keep[0]), rule)
 
 
 def _english_constructions(
