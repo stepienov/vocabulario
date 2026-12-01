@@ -1,6 +1,6 @@
 # E-006/F-004/T-005 · Formy składane regułą z walidacją i awaryjnym AI
 
-**Status:** `verification_required` — właściciel zaakceptował próbki i poprawione listy francuskie 1 XII 2026; walidacja FR oraz pełne CI z PostgreSQL przeszły. Pozostaje smoke test stagingu (kryterium 6) · **Priorytet:** przed weryfikacją kosztów F-005 · **Feature:** [E-006/F-004](../README.md).
+**Status:** `done` — właściciel zaakceptował próbki i listy francuskie; walidacja wsadowa, pełne CI z PostgreSQL i smoke test stagingu przeszły 1 XII 2026 · **Priorytet:** przed weryfikacją kosztów F-005 · **Feature:** [E-006/F-004](../README.md).
 
 ## Cel
 
@@ -210,10 +210,47 @@ Backend sam tworzy brakujące formy, które T-004 zakwalifikował do klas A–D.
 - Dodatkowo wykryto błędne formy osobowe dla czasowników nieosobowych, np. *ai fallu*. Nowa kontrola braków osób kieruje te przypadki do AI; testy obejmują *falloir, neiger, advenir, échoir* oraz działanie na danych z testowego indeksu.
 - W pełnym indeksie sprawdzono warianty *naitre, renaitre*: reguła używa *être*; warianty *paraitre, disparaitre, reparaitre, apparaitre* odmawiają z powodu dwóch posiłkowych.
 
-**Do zamknięcia taska:**
-1. Staging według kryterium 6.
-
 **Weryfikacja korekty (1 XII 2026):** w katalogu `backend` wykonano `.venv\Scripts\python.exe -m pytest -q tests\test_inflection_mapping.py tests\test_inflection_rules.py tests\test_inflection_check.py tests\test_background.py` — 271 passed, 3 testy PostgreSQL pominięte w tym przebiegu.
+
+## Smoke test stagingu (1 XII 2026)
+
+Na Railway `staging`, kod `9ca6ca5`, powtórzono pełny `run_lemma_enrichment` dla ośmiu czasowników B7 i 12 dodatkowych. Jedenaście dodatkowych pochodzi z próbki T-004; *ressusciter* dodano po przeglądzie listy. Wszystkie 20 wyników ma `complete`, 0 odrzuconych form i brak błędów źródła lub AI. Dla każdego słowa zapisano formy i ich pochodzenie, odmowy oraz koszty według `llm_usage` w lokalnym raporcie `.local/e006-f4-t5/staging-smoke-t5-20261201.txt`. Nie było pełnego wywołania `inflection`; gdy pola wymagały AI, było jedno `inflection_gaps`.
+
+**Porównanie z T-003/B7** — wcześniejsza liczba pól źródła i AI → nowa; koszty w USD:
+
+| Słowo | Źródło | Reguła | AI | Koszt karty | Koszt `inflection_gaps` |
+|---|---:|---:|---:|---:|---:|
+| es *tener* | 45 → 60 | 24 | 39 → 0 | 0,0319 → 0,01777 | 0,0136 → 0 |
+| es *comer* | 45 → 60 | 24 | 39 → 0 | 0,0309 → 0,01714 | 0,0139 → 0 |
+| fr *manger* | 35 → 35 | 13 | 13 → 0 | 0,0209 → 0,01499 | 0,0059 → 0 |
+| it *mangiare* | 26 → 35 | 0 | 15 → 6 | 0,0242 → 0,01997 | 0,0060 → 0,00452 |
+| pl *pisać* | 18 → 19 | 30 | 32 → 0 | 0,0344 → 0,01876 | 0,0185 → 0 |
+| de *gehen* | 8 → 9 | 6 | 33 → 26 | 0,0287 → 0,02682 | 0,0092 → 0,00756 |
+| en *take* | 14 → 14 | 42 | 42 → 0 | 0,0322 → 0,02105 | 0,0105 → 0 |
+| ja *食べる* | 7 → 13 | 1 | 7 → 0 | 0,0197 → 0,01544 | 0,0032 → 0 |
+
+W ośmiu porównanych kartach koszt spadł z około 0,2229 do 0,15193 USD (31,8%), a `inflection_gaps` z 0,0808 do 0,01208 USD (85,1%). To pojedynczy pomiar szacowanych kosztów, obejmujący także naprawy mappera, a nie statystyczna gwarancja oszczędności. Dla *pisać* jedno pole oznaczono jako nieobecne zgodnie z aspektem.
+
+**Dodatkowe czasowniki** — liczba pól ze źródła / reguły / AI, odmowa i koszt w USD:
+
+| Słowo | Źródło / reguła / AI | Odmowa | Karta / `inflection_gaps` |
+|---|---:|---|---:|
+| es *imprimir* | 59 / 0 / 25 | `es.haber_compound`: `input_conflict` | 0,03146 / 0,01303 |
+| es *freír* | 59 / 0 / 25 | `es.haber_compound`: `input_conflict` | 0,02551 / 0,01148 |
+| en *smite* | 14 / 42 / 0 | — | 0,01494 / 0 |
+| en *strive* | 14 / 42 / 0 | — | 0,01267 / 0 |
+| pl *móc* | 19 / 30 / 0 | — | 0,01518 / 0 |
+| de *erlöschen* | 21 / 0 / 20 | `de.futur_i`: `input_missing` | 0,03488 / 0,01543 |
+| fr *naître* | 35 / 13 / 0 | — | 0,01831 / 0 |
+| fr *falloir* | 6 / 1 / 3 | `fr.compound_aux`: `person_paradigm_incomplete` | 0,02449 / 0,01076 |
+| fr *passer* | 35 / 1 / 12 | `fr.compound_aux`: `dual_auxiliary` | 0,02710 / 0,00675 |
+| it *cuocere* | 12 / 0 / 29 | — | 0,02894 / 0,00990 |
+| ja *来る* | 13 / 0 / 1 | `ja.imperative`: `irregular_or_honorific` | 0,02072 / 0,00212 |
+| fr *ressusciter* | 35 / 1 / 12 | `fr.compound_aux`: `dual_auxiliary` | 0,02499 / 0,00706 |
+
+Przykłady: źródło dało *tengo* i *mogę*; reguły dały *he tenido*, *mogłem*, *suis né* i *sommes nés*; po odmowie AI podało m.in. *he impreso*, *a fallu* i *来い*. Dla *falloir* AI oznaczyło 38 pól jako nieobecne, zamiast wymyślać osoby. Dla *passer* i *ressusciter* 12 pól złożonych pochodzi od AI, nie z reguły.
+
+Łączny szacowany koszt 20 prób wyniósł 0,43113 USD, w tym 0,08860 USD za `inflection_gaps`. Po teście backend stagingowy zatrzymano (`railway down`), a tymczasowy klucz SSH wyrejestrowano i usunięto.
 
 **Znane ryzyka:**
 - Kompletność listy `EN_STATIVE`. Formy ciągłe innych czasowników statycznych powstaną mechanicznie, np. *am adoring*.
