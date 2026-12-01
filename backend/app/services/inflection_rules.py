@@ -25,6 +25,7 @@ APPROVED_RULES = frozenset(
         "pl.aspect_absent",
         "de.futur_i",
         "fr.gerondif",
+        "fr.compound_aux",
         "ja.imperative",
     }
 )
@@ -277,17 +278,29 @@ def _fr_gerondif(c: _Ctx) -> None:
     c.emit("catalog_gerondif", f"en {participle}", "catalog_participe_present")
 
 
-# Etap 2 (decyzja 5): zamknięta lista słowo po słowie; włączenie dopiero po przeglądzie właściciela.
+# Etap 2 (decyzja 5): zamknięta lista słowo po słowie, zaakceptowana przez właściciela.
 FR_ETRE = frozenset(
     "advenir aller arriver décéder devenir échoir intervenir mourir naître partir parvenir "
     "provenir redevenir renaître rester retomber revenir survenir tomber venir".split()
 )
 # Dwa posiłkowe zależnie od znaczenia/przechodniości: karta nie może zgadywać, decyduje AI.
 FR_DUAL = frozenset(
-    "accourir apparaître convenir demeurer descendre entrer monter passer redescendre remonter "
-    "rentrer repartir repasser ressortir retourner sortir".split()
+    "accourir apparaître choir convenir déchoir demeurer descendre disparaître éclore entrer "
+    "monter paraître passer réapparaître redescendre remonter rentrer reparaître repartir "
+    "repasser ressortir ressusciter retourner sortir".split()
 )
+
+
+def _fr_auxiliary_key(lemma: str) -> str:
+    return unicodedata.normalize("NFC", lemma).casefold().replace("î", "i").replace("û", "u")
+
+
+_FR_ETRE_KEYS = frozenset(_fr_auxiliary_key(lemma) for lemma in FR_ETRE)
+_FR_DUAL_KEYS = frozenset(_fr_auxiliary_key(lemma) for lemma in FR_DUAL)
 _FR_PERSONS = ("je", "tu", "il", "nous", "vous", "ils")
+_FR_FINITE_FORMS = (
+    "present", "imparfait", "futur_simple", "conditionnel", "passe_simple", "subjonctif_present",
+)
 FR_AUX = {
     "avoir": {
         "passe_compose": ("ai", "as", "a", "avons", "avez", "ont"),
@@ -300,22 +313,45 @@ FR_AUX = {
 }
 
 
+def _fr_person_inputs(c: _Ctx) -> tuple[str, ...]:
+    inputs = []
+    for person in _FR_PERSONS:
+        for tense in _FR_FINITE_FORMS:
+            slot = f"catalog_{tense}_p_{person}"
+            form = c.mapped.forms.get(slot)
+            if form is None or form.applicability is False or slot in c.mapped.conflicts:
+                continue
+            try:
+                c.form(slot)
+            except Refusal:
+                continue
+            inputs.append(slot)
+            break
+        else:
+            raise Refusal("person_paradigm_incomplete")
+    return tuple(inputs)
+
+
 def _fr_compound_aux(c: _Ctx) -> None:
-    lemma = c.mapped.lemma
+    lemma = _fr_auxiliary_key(c.mapped.lemma)
     if lemma.startswith(("se ", "s'", "s’")):
         raise Refusal("pronominal")
-    if lemma in FR_DUAL:
+    if lemma in _FR_DUAL_KEYS:
         raise Refusal("dual_auxiliary")
     participle = c.form("catalog_participe_passe")
     if not participle.endswith(("é", "i", "u", "û", "is", "it", "t", "s")):
         raise Refusal("input_shape")
-    aux = "être" if lemma in FR_ETRE else "avoir"
+    person_inputs = _fr_person_inputs(c)
+    aux = "être" if lemma in _FR_ETRE_KEYS else "avoir"
     for tense, forms in FR_AUX[aux].items():
         for person, a in zip(_FR_PERSONS, forms, strict=True):
             # Zgoda z podmiotem tylko przy être; rodzaj męski (decyzja 5), vous jak liczba mnoga.
             agree = aux == "être" and person in {"nous", "vous", "ils"}
             text = participle + "s" if agree and not participle.endswith(("s", "x")) else participle
-            c.emit(f"catalog_{tense}_p_{person}", f"{a} {text}", "catalog_participe_passe")
+            c.emit(
+                f"catalog_{tense}_p_{person}", f"{a} {text}",
+                "catalog_participe_passe", *person_inputs,
+            )
 
 
 _JA_REFUSED = frozenset(

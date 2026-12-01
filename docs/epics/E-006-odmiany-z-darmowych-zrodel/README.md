@@ -61,7 +61,7 @@ Podstawa językowa: opisy [Universal Dependencies](https://universaldependencies
 | E-006/F-001 | [Koniec płatnych zapytań o odmianę bez wyniku](./features/F-001-bez-platnych-pustych-odmian/README.md) | `done` — lokalnie, bez deployu |
 | E-006/F-002 | [Siatki odmian dla odmiennych części mowy w każdym języku](./features/F-002-siatki-odmian/README.md) | `done` — lokalnie, pełne CI przeszło |
 | E-006/F-003 | [Wyszukanie i testy darmowych źródeł odmian](./features/F-003-darmowe-zrodla/README.md) | `done` — T-001–T-004: katalog, 236/236 ocen i kwalifikacja przed implementacją |
-| E-006/F-004 | [Podłączenie źródeł i dopasowanie odmian](./features/F-004-mapowanie-form/README.md) | `in_progress` — T-001–T-003 ukończone, indeks i smoke test na stagingu Railway; T-004 (analiza form składanych) `done`; T-005 (reguły z walidacją) `verification_required` — kod i walidacja wsadowa gotowe, czeka na przegląd właściciela i staging |
+| E-006/F-004 | [Podłączenie źródeł i dopasowanie odmian](./features/F-004-mapowanie-form/README.md) | `in_progress` — T-001–T-003 ukończone, indeks i smoke test na stagingu Railway; T-004 (analiza form składanych) `done`; T-005 (reguły z walidacją) `verification_required` — przegląd właściciela, walidacja FR i CI z PostgreSQL gotowe, pozostaje staging |
 | E-006/F-005 | [Wykrywanie i uzupełnianie braków w odmianie](./features/F-005-kontrola-i-uzupelnianie/README.md) | `verification_required` |
 | E-006/F-006 | [Odmiany wszystkich części mowy z siatek](./features/F-006-odmiany-wszystkich-czesci-mowy/README.md) | `ready` |
 | E-006/F-007 | [Wyświetlanie odmian wszystkich części mowy w Androidzie](./features/F-007-odmiany-w-androidzie/README.md) | `ready` |

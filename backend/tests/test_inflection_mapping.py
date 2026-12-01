@@ -12,6 +12,7 @@ from app.services.inflection_mapping import (
     lookup_mapped_inflection,
     mapping_coverage,
 )
+from app.services.inflection_rules import apply_rules
 from app.services.inflection_sources import (
     SourceDataError,
     SourceUnavailableError,
@@ -640,3 +641,29 @@ def test_polish_agl_stem_participles_and_aspect_are_rule_inputs(tmp_path):
     zrobic = lookup_mapped_inflection(index, "pl", "zrobić", "verb")
     assert zrobic.forms["catalog_imieslow_przeszly"].text == "zrobiwszy"
     assert {f.text for f in zrobic.inputs["pl_aspect"]} == {"perf"}
+
+
+def test_french_compound_rule_requires_person_evidence_from_index(tmp_path):
+    index = load(
+        tmp_path,
+        "morphynet-fra",
+        "falloir\tfallu\tV|V.PTCP;PST\t-\n"
+        "falloir\tfallait\tV|IND;PST;IPFV;3;SG\t-\n"
+        "naître\tné\tV|V.PTCP;PST\t-\n"
+        "naître\tnais\tV|IND;PRS;1;SG\t-\n"
+        "naître\tnais\tV|IND;PRS;2;SG\t-\n"
+        "naître\tnaît\tV|IND;PRS;3;SG\t-\n"
+        "naître\tnaissons\tV|IND;PRS;1;PL\t-\n"
+        "naître\tnaissez\tV|IND;PRS;2;PL\t-\n"
+        "naître\tnaissent\tV|IND;PRS;3;PL\t-\n",
+    )
+    falloir = lookup_mapped_inflection(index, "fr", "falloir", "verb")
+    refused = apply_rules(falloir, approved={"fr.compound_aux"})
+    assert not refused.forms
+    assert refused.refusals["fr.compound_aux"] == "person_paradigm_incomplete"
+
+    naitre = lookup_mapped_inflection(index, "fr", "naître", "verb")
+    result = apply_rules(naitre, approved={"fr.compound_aux"})
+    assert result.forms["catalog_passe_compose_p_je"].text == "suis né"
+    assert result.forms["catalog_passe_compose_p_nous"].text == "sommes nés"
+    assert len(result.forms["catalog_passe_compose_p_je"].inputs) == 7

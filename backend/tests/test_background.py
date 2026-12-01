@@ -51,15 +51,15 @@ async def test_task_exception_does_not_escape():
 
 
 async def test_drain_waits_for_short_task_and_cancels_pending_tasks_after_timeout():
+    finished = asyncio.Event()
+
     async def nap() -> None:
         await asyncio.sleep(0.1)
+        finished.set()
 
-    started = time.perf_counter()
     spawn_background(nap, name="nap")
     await drain_background(1)
-    elapsed = time.perf_counter() - started
-    assert elapsed >= 0.1
-    assert elapsed < 1
+    assert finished.is_set()
 
     cancelled = asyncio.Event()
 

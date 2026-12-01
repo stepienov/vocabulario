@@ -448,3 +448,90 @@ async def test_japanese_masu_form_fills_every_person_field(monkeypatch, enabled)
     assert "tenses/imperative/form" not in requested
     assert inf["verbs"]["tenses"]["masu"]["karera"] == "食べます"
     assert inf["verbs"]["tenses"]["imperative"]["form"] == "食べろ"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("lemma", "participle", "present"),
+    [
+        ("paraître", "paru", ("parais", "parais", "paraît", "paraissons", "paraissez", "paraissent")),
+        ("paraitre", "paru", ("parais", "parais", "parait", "paraissons", "paraissez", "paraissent")),
+        (
+            "ressusciter", "ressuscité",
+            ("ressuscite", "ressuscites", "ressuscite", "ressuscitons", "ressuscitez", "ressuscitent"),
+        ),
+    ],
+)
+async def test_french_dual_auxiliary_keeps_compound_fields_for_ai(
+    monkeypatch, enabled, lemma, participle, present
+):
+    monkeypatch.setattr(enabled, "inflection_check_langs", "fr")
+    forms = {
+        "catalog_participe_passe": participle,
+        **{
+            f"catalog_present_p_{person}": form
+            for person, form in zip(("je", "tu", "il", "nous", "vous", "ils"), present, strict=True)
+        },
+    }
+    monkeypatch.setattr(
+        enrich_mod, "lookup_mapped_inflection",
+        _source(forms, code="fr"),
+    )
+    llm = _llm({"forms": {}})
+    inf = await fetch_lsp_inflection(llm, _profile("fr"), lemma, "verb")
+    compound_fields = {
+        key for key in _fields("fr").fields
+        if key.startswith(("tenses/passe_compose/", "tenses/plus_que_parfait/"))
+    }
+    assert len(compound_fields) == 12
+    assert compound_fields <= set(_requested(llm))
+    assert not compound_fields.intersection(inf["provenance"])
+    assert inf["check"]["rule_forms"] == 0
+
+
+@pytest.mark.asyncio
+async def test_french_defective_verb_keeps_compound_fields_for_ai(monkeypatch, enabled):
+    monkeypatch.setattr(enabled, "inflection_check_langs", "fr")
+    monkeypatch.setattr(
+        enrich_mod, "lookup_mapped_inflection",
+        _source({"catalog_participe_passe": "fallu", "catalog_imparfait_p_il": "fallait"}, code="fr"),
+    )
+    llm = _llm({"forms": {}})
+    inf = await fetch_lsp_inflection(llm, _profile("fr"), "falloir", "verb")
+    compound_fields = {
+        key for key in _fields("fr").fields
+        if key.startswith(("tenses/passe_compose/", "tenses/plus_que_parfait/"))
+    }
+    assert len(compound_fields) == 12
+    assert compound_fields <= set(_requested(llm))
+    assert not compound_fields.intersection(inf["provenance"])
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("lemma", ["naître", "naitre"])
+async def test_french_compounds_are_filled_before_ai(monkeypatch, enabled, lemma):
+    monkeypatch.setattr(enabled, "inflection_check_langs", "fr")
+    forms = {
+        "catalog_participe_passe": "né",
+        "catalog_present_p_je": "nais",
+        "catalog_present_p_tu": "nais",
+        "catalog_present_p_il": "naît" if lemma == "naître" else "nait",
+        "catalog_present_p_nous": "naissons",
+        "catalog_present_p_vous": "naissez",
+        "catalog_present_p_ils": "naissent",
+    }
+    monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", _source(forms, code="fr"))
+    llm = _llm({"forms": {}})
+    inf = await fetch_lsp_inflection(llm, _profile("fr"), lemma, "verb")
+    compound_fields = {
+        key for key in _fields("fr").fields
+        if key.startswith(("tenses/passe_compose/", "tenses/plus_que_parfait/"))
+    }
+    assert len(compound_fields) == 12
+    assert not compound_fields.intersection(_requested(llm))
+    assert inf["check"]["rule_forms"] == 12
+    assert inf["verbs"]["tenses"]["passe_compose"]["je"] == "suis né"
+    assert inf["verbs"]["tenses"]["passe_compose"]["nous"] == "sommes nés"
+    provenance = inf["provenance"]["tenses/passe_compose/je"]
+    assert provenance["source"] == "rule" and provenance["rule"] == "fr.compound_aux"
+    assert set(provenance["inputs"]) == set(forms)

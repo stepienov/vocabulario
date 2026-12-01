@@ -1,6 +1,6 @@
 # E-006/F-004/T-005 · Formy składane regułą z walidacją i awaryjnym AI
 
-**Status:** `verification_required` — kod etapów 1–2 gotowy i przetestowany lokalnie (30 XI 2026); czeka na przegląd próbek przez właściciela, przegląd listy *être*, pełne CI z PostgreSQL i staging (kryteria 4–6) · **Priorytet:** przed weryfikacją kosztów F-005 · **Feature:** [E-006/F-004](../README.md).
+**Status:** `verification_required` — właściciel zaakceptował próbki i poprawione listy francuskie 1 XII 2026; walidacja FR oraz pełne CI z PostgreSQL przeszły. Pozostaje smoke test stagingu (kryterium 6) · **Priorytet:** przed weryfikacją kosztów F-005 · **Feature:** [E-006/F-004](../README.md).
 
 ## Cel
 
@@ -104,7 +104,7 @@ Backend sam tworzy brakujące formy, które T-004 zakwalifikował do klas A–D.
     - Takie pole nie trafia do `inflection_gaps` i ma `provenance` reguły.
     - Jeśli źródło ma formę dla pola oznaczonego jako nieobecne, reguła odmawia.
 13. **Stałe tablice posiłkowych** (*haber*, *werden*, *być*, *avoir/être*) mają test porównujący je z paradygmatem posiłkowego w indeksie. Znane rozjazdy są opisane w teście, np. *ha*/*hay*.
-14. **Reguły bez formy referencyjnej w źródle** (pl 1./2. os., es i en złożone) przechodzą próg zgodności z punktu 10 na polach, które źródło ma. Pozostałe pola sprawdza przegląd właściciela; opcjonalnie porównanie z wcześniejszymi odpowiedziami AI z kart.
+14. **Reguły bez formy referencyjnej w źródle** (pl 1./2. os., es, en i fr złożone) przechodzą próg zgodności z punktu 10 na polach, które źródło ma. Pozostałe pola sprawdza przegląd właściciela; opcjonalnie porównanie z wcześniejszymi odpowiedziami AI z kart.
 
 **Poza zakresem:**
 - nowe źródła bez kwalifikacji T-004;
@@ -140,7 +140,9 @@ Backend sam tworzy brakujące formy, które T-004 zakwalifikował do klas A–D.
 - Naprawy klasy D są w `backend/app/services/inflection_mapping.py`:
   - nowe pole `MappedInflection.inputs` przechowuje dowody, które nie są slotem karty: temat `pl_praet_agl` i aspekt `pl_aspect`;
   - `_resolve_variant` rozstrzyga warianty es vos, it oraz de *du* przed oznaczeniem konfliktu.
-- Reguły A/B oraz `fr.compound_aux` są w nowym module `backend/app/services/inflection_rules.py`. Lista `APPROVED_RULES` zawiera reguły etapu 1, bez `fr.compound_aux`.
+- Reguły A/B oraz `fr.compound_aux` są w `backend/app/services/inflection_rules.py`. Po akceptacji list i ponownej walidacji FR `APPROVED_RULES` zawiera też `fr.compound_aux`; reguły działają tylko dla języków w `INFLECTION_CHECK_LANGS`.
+- `fr.compound_aux` wymaga poświadczonej, bezkonfliktowej formy osobowej dla każdej z sześciu osób w jednym z czasów prostych. Jeśli źródło ich nie potwierdza, brakujące pola złożone pozostają dla AI — niezależnie od tego, czy chodzi o czasownik nieosobowy, czy o lukę źródła. Te sześć form jest zapisanych jako wejścia reguły.
+- Przy wyborze posiłkowego lista rozpoznaje warianty pisowni bez daszka nad *i* lub *u*, np. *naitre* jak *naître* oraz *paraitre* jak *paraître*. Normalizacja nie zmienia form wyświetlanych użytkownikowi ani pozostałych akcentów.
 - Przebieg w `_fetch_checked_inflection` (`backend/app/lsp/enrichment.py`): źródło → reguły → poprzednie AI → kontrola → `inflection_gaps`.
   - Wyjątek w regułach jest logowany i daje pusty wynik, a nie błąd karty.
   - `ja.masu_persons` kopiuje jedną formę do 6 pól osobowych. Wyjątek obejmuje tylko ja, a nie ko.
@@ -159,7 +161,7 @@ Backend sam tworzy brakujące formy, które T-004 zakwalifikował do klas A–D.
 - Punkty 5–7 dotyczące pytania o posiłkowy (`aux_source`, `inflection_aux`) oraz kryterium 3 nie mają zastosowania. Zatwierdzony zakres nie zawiera pytania AI o posiłkowy.
 
 **Testy (kryteria 1–2):**
-- `backend/tests/test_inflection_rules.py` (nowy): każda reguła, przypadek regularny i nieregularny, każda odmowa, pierwszeństwo źródła z `rule_mismatch`, pismo wyniku, lista zatwierdzonych, *être* i dwa posiłkowe.
+- `backend/tests/test_inflection_rules.py`: przykłady reguł i odmów, pierwszeństwo źródła z `rule_mismatch`, pismo wyniku, lista zatwierdzonych, *être*, dwa posiłkowe i niepełny paradygmat osobowy.
 - `backend/tests/test_inflection_mapping.py`: es LGSPEC1/FUT i vos, it apokopy i enklityki, de *du*, pl agl/nagl, pant/pcon i aspekt.
 - `backend/tests/test_inflection_check.py`:
   - pola z reguły nie trafiają do AI;
@@ -167,10 +169,10 @@ Backend sam tworzy brakujące formy, które T-004 zakwalifikował do klas A–D.
   - pola nieobecne nie trafiają do AI;
   - ja masu wypełnia 6 osób;
   - pusta flaga daje dotychczasowy przebieg (istniejący test).
-- Lokalne `python scripts\ci_check.py`: 1158 passed, 247 skipped. Testy PostgreSQL zostały pominięte, bo brak bazy. Kryterium 5 pozostaje otwarte.
+- Pełne lokalne `python scripts\ci_check.py` z PostgreSQL i `REQUIRE_PG_TESTS=1`: **1434 passed**, wszystkie kontrole przeszły. W pierwszej próbie istniejący test `test_drain_waits_for_short_task_and_cancels_pending_tasks_after_timeout` zmierzył 0,0989 s wobec wymaganego minimum 0,1 s. Za zgodą właściciela poprawiono go, by sprawdzał zakończenie zadania zamiast dokładności zegara; ponowione pełne CI przeszło.
 
 **Walidacja wsadowa (punkt 10):**
-- Skrypt `.local/e006-f4-t5/batch.py` działa na pełnym lokalnym indeksie. Wyniki są w `batch-*.json`, a próbki do przeglądu w `review-*.txt`.
+- Skrypt `.local/e006-f4-t5/batch.py` korzysta z pełnego lokalnego indeksu. Wyniki są w `batch-*.json`, a próbki do przeglądu w `review-*.txt`. Końcowy wynik FR po poprawkach z 1 XII 2026: `batch-fr-final-ressusciter-20261201.json`; przejrzany `review-fr.txt` zachowano bez zmian. Błędów odczytu indeksu było 0.
 - Próbka: lematy z T-004 plus 2000 losowych czasowników na język (seed 6005). Dla ja indeks ma tylko 110 lematów.
 - Źródła nie mają żadnego slotu docelowego tych reguł, więc zgodności nie da się zmierzyć: n = 0, przypadek z punktu 14. Ocena opiera się na próbkach dla właściciela i na tablicach posiłkowych.
 
@@ -185,7 +187,7 @@ Backend sam tworzy brakujące formy, które T-004 zakwalifikował do klas A–D.
 | `pl.aspect_absent` | 2242 | 2206 (pola nieobecne) | aspect_ambiguous: 36; **source_has_form: 0** | — |
 | `de.futur_i` | 2255 | 2243 | input_missing: 12 | 13 458 |
 | `fr.gerondif` | 2255 | 2253 | input_conflict: 1, input_missing: 1 | 2 253 |
-| `fr.compound_aux` (etap 2, wyłączona) | 2255 | 2183 | input_missing: 63, dual_auxiliary: 8, pronominal: 1 | 26 196 |
+| `fr.compound_aux` (etap 2, wynik po poprawkach) | 2255 | 2167 | input_missing: 63, dual_auxiliary: 11, person_paradigm_incomplete: 13, pronominal: 1 | 26 004 |
 | `ja.imperative` | 107 | 82 | class_ambiguous: 23, irregular_or_honorific: 2 | 82 |
 
 **Tablice posiłkowych (punkt 13), porównanie z indeksem:**
@@ -194,20 +196,26 @@ Backend sam tworzy brakujące formy, które T-004 zakwalifikował do klas A–D.
 - *werden* (Präsens): *wirst*, *werden*, *werdet* i *werden* są zgodne. Dla *ich* źródło ma konflikt *werde*/*werd*, a *werde* jest wśród kandydatów. *wird* nie ma w MorphyNet (luka źródła, nie rozjazd).
 - *avoir* i *être* (présent i imparfait): zgodne wszystkie komórki, które źródło ma. Brakujące komórki (np. *ai*, *a*, *ont*, *est*) to luki MorphyNet.
 
-**Lista *être* (`FR_ETRE`) do przeglądu właściciela:**
+**Listy *être* i dwóch posiłkowych zaakceptowane przez właściciela:**
 - *advenir, aller, arriver, décéder, devenir, échoir, intervenir, mourir, naître, partir, parvenir, provenir, redevenir, renaître, rester, retomber, revenir, survenir, tomber, venir.*
-- Odmowa z powodu dwóch posiłkowych (`FR_DUAL`): *accourir, apparaître, convenir, demeurer, descendre, entrer, monter, passer, redescendre, remonter, rentrer, repartir, repasser, ressortir, retourner, sortir.*
+- Odmowa z powodu dwóch posiłkowych (`FR_DUAL`): *accourir, apparaître, choir, convenir, déchoir, demeurer, descendre, disparaître, éclore, entrer, monter, paraître, passer, réapparaître, redescendre, remonter, rentrer, reparaître, repartir, repasser, ressortir, ressusciter, retourner, sortir.*
 - Lematy zwrotne (*se …*) odmawiają.
 - Pozostałe czasowniki dostają *avoir*, np. *prévenir* → *a prévenu*.
 - Przy *être* imiesłów zgadza się w liczbie mnogiej, w rodzaju męskim, także dla *vous* (*étiez nés*).
 
+**Przegląd właściciela (1 XII 2026):**
+- Wszystkie próbki w `review.txt` i `review-fr.txt` zaakceptowane; *wskrzesłabyś* potwierdzone jako wariant, nie błąd. `pl.aspect_absent` nie miała próbek form zgodnie z opisem.
+- Właściciel zaakceptował `FR_ETRE`, uzgodnienie imiesłowu w rodzaju męskim i poprawioną `FR_DUAL`. Zgłoszone brakujące czasowniki: *paraître, disparaître, reparaître, réapparaître, éclore, choir, déchoir* zostały dodane; testy sprawdzają odmowę dla każdego z nich i przekazanie 12 pól złożonych do AI dla *paraître*. Źródła wskazane w przeglądzie: [OQLF](https://vitrinelinguistique.oqlf.gouv.qc.ca/24584/la-grammaire/le-verbe/auxiliaires/tableau-synthese-de-lemploi-des-auxiliaires-avoir-et-etre), Larousse: [paraître](https://www.larousse.fr/conjugaison/francais/para%C3%AEtre/6545), [disparaître](https://www.larousse.fr/conjugaison/francais/dispara%C3%AEtre/3380), [éclore](https://www.larousse.fr/conjugaison/francais/%C3%A9clore/3595), [choir](https://www.larousse.fr/conjugaison/francais/choir/1530), [déchoir](https://www.larousse.fr/conjugaison/francais/d%C3%A9choir/10419).
+- Ponowne porównanie z analizą T-004 wykazało pominięte *ressusciter*: [Larousse](https://www.larousse.com/fr/conjugaison/francais/ressusciter/10861) podaje oba posiłkowe z różnicą znaczenia. Właściciel zaakceptował dopisanie go do `FR_DUAL`; testy potwierdzają odmowę i przekazanie 12 pól do AI.
+- Dodatkowo wykryto błędne formy osobowe dla czasowników nieosobowych, np. *ai fallu*. Nowa kontrola braków osób kieruje te przypadki do AI; testy obejmują *falloir, neiger, advenir, échoir* oraz działanie na danych z testowego indeksu.
+- W pełnym indeksie sprawdzono warianty *naitre, renaitre*: reguła używa *être*; warianty *paraitre, disparaitre, reparaitre, apparaitre* odmawiają z powodu dwóch posiłkowych.
+
 **Do zamknięcia taska:**
-1. Właściciel przegląda po 30 form na regułę (`review-*.txt`). Reguła z błędem schodzi z `APPROVED_RULES`.
-2. Właściciel przegląda listy `FR_ETRE` i `FR_DUAL`. Po akceptacji dopisujemy `fr.compound_aux` do `APPROVED_RULES`.
-3. Pełne CI z PostgreSQL i `REQUIRE_PG_TESTS=1` (kryterium 5).
-4. Staging według kryterium 6.
+1. Staging według kryterium 6.
+
+**Weryfikacja korekty (1 XII 2026):** w katalogu `backend` wykonano `.venv\Scripts\python.exe -m pytest -q tests\test_inflection_mapping.py tests\test_inflection_rules.py tests\test_inflection_check.py tests\test_background.py` — 271 passed, 3 testy PostgreSQL pominięte w tym przebiegu.
 
 **Znane ryzyka:**
 - Kompletność listy `EN_STATIVE`. Formy ciągłe innych czasowników statycznych powstaną mechanicznie, np. *am adoring*.
 - Heurystyka apokop it (+samogłoska / +no).
-- *advenir* i *échoir* są nieosobowe, więc formy 1./2. os. są gramatyczne tylko formalnie. To dotyczy stosowalności osób, a nie posiłkowego.
+- Źródło może nie potwierdzać pełnego paradygmatu poprawnego czasownika; wtedy reguła zachowawczo przekazuje jego pola do AI.
