@@ -8,6 +8,8 @@ Gdy darmowe źródła nie potrafią ustalić formy (brak danych, sprzeczne źró
 
 Zmienia to wcześniejszą zasadę z [T-002](./T-002-weryfikacja-jakosci-form.md): „konflikt źródeł nie jest wysyłany do AI i pozostaje nierozstrzygnięty”.
 
+Przykład, dlaczego opinia poradni nie jest blokadą: [Poradnia PWN, „potrafię”](https://sjp.pwn.pl/poradnia/haslo/%3B11101.html) (M. Bańko, 2010) nie uznaje `potrafiąc` ani `potrafiwszy` za błędne. Traktuje `potrafić` jako czasownik w praktyce dwuaspektowy. Pisze, że `potrafiąc` „razi nieporadnością”, a `potrafiwszy` „nie ma w użyciu”, choć obie formy są systemowo poprawne. WSJP podaje aspekt „dokonany lub niedokonany” oraz oba czasy przyszłe: `potrafię` i `będę potrafił`. To uwagi o stylu i frekwencji, nie o poprawności.
+
 ## Problem
 
 Obecnie pole z `unresolved` w `inflection.check` blokuje `ready`:
