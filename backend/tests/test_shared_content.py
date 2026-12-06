@@ -138,6 +138,50 @@ async def test_new_shared_card_removes_its_working_content(pg, path):
 
 
 @pytest.mark.pg
+@pytest.mark.parametrize(
+    ("language", "lemma", "gloss", "tense", "person", "form"),
+    [
+        ("fr", "clore", "zamykać", "imparfait", "je", "closais"),
+        ("en", "lie", "kłamać", "past_simple", "I", "lay"),
+    ],
+)
+@pytest.mark.parametrize("pinned", [False, True])
+async def test_old_unsafe_verb_without_language_is_not_hydrated(
+    pg, monkeypatch, language, lemma, gloss, tense, person, form, pinned
+):
+    from app.core.config import get_settings
+    from app.services.card_jobs import apply_lexical_keys, hydrate_from_lexical_cache
+    from tests.pg_factories import create_card, create_profile, create_user
+
+    monkeypatch.setattr(get_settings(), "inflection_check_langs", "")
+    content = _complete_content(gloss)
+    for key in ("language", "lemma", "pos"):
+        content.pop(key)
+    content["conjugation"] = {"tenses": {tense: {person: form}}}
+    content["inflection"] = {
+        "verbs": content["conjugation"],
+        "check": {
+            "language": language, "lemma": lemma, "pos": "verb",
+            "status": "complete", "missing": [], "unresolved": [],
+        },
+    }
+    entry = LexicalEntry(lang_pair=f"pl>{language}", lemma_l2=lemma, pos="verb", content=content)
+    apply_lexical_keys(entry)
+    async with pg() as db:
+        user = await create_user(db)
+        profile = await create_profile(db, user, "pl", language)
+        db.add(entry)
+        await db.flush()
+        card = await create_card(db, profile, lemma, "verb")
+        if pinned:
+            card.lexical_entry_id = entry.id
+            await db.flush()
+        assert not await hydrate_from_lexical_cache(db, card, profile)
+        assert card.lexical_entry_id is None
+        assert card.enrichment_status == "pending"
+
+
+@pytest.mark.pg
 async def test_new_noun_without_inflection_is_reused_by_another_user(pg):
     from app.services.card_jobs import _persist_enrichment_result, hydrate_from_lexical_cache
     from tests.pg_factories import create_card, create_profile, create_user

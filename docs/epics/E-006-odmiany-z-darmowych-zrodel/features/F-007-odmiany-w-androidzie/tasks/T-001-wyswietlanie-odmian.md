@@ -17,6 +17,7 @@ Pokazać formy z siatek F-002 w sekcji **ODMIANA** na dole karty i na odwrocie f
 - Etykiety osi i form mają odpowiadać językowi i części mowy. Obsłużyć teksty we wszystkich 17 lokalizacjach, kierunek pisma i długie wartości. Nieregularność wyróżnić, gdy wynika z wiarygodnych danych; nie oznaczać nieznanej nieregularności jako regularnej.
 - Podczas przygotowania zachować aktualne stany oczekiwania; gdy wynik jest częściowy, nie przedstawiać go jako kompletnego ani nie pokazywać brakujących form jako rzeczywistych. Błąd odczytu nie może być po cichu przedstawiony jako brak odmiany.
 - Ekran i fiszka pozostają czytelne na małym ekranie i przy powiększeniu tekstu; elementy rozwijania i etykiety są dostępne dla czytnika ekranu. Nie zmieniać sposobu nauki ani dodawać ćwiczeń.
+- Arabski: zgodnie z kontraktem F-006 pokazać odrębne formy 3. osoby liczby podwójnej rodzaju męskiego i żeńskiego, gdy się różnią; dotychczasowy pojedynczy klucz `3du` nie wystarcza do przedstawienia obu.
 
 Przed implementacją wykonawca zapisuje kontrakt danych i projekt rozmieszczenia, stanów, przewijania i dostępności dla różnych siatek. Szczegóły układu są częścią tego taska; nie wolno pomijać form dlatego, że tabela duża.
 

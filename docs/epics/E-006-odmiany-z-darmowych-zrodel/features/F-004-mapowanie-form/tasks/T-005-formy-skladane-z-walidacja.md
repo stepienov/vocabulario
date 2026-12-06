@@ -16,11 +16,11 @@ Backend sam tworzy brakujące formy, które T-004 zakwalifikował do klas A–D.
 |---|---|---|
 | `es.map_imperfecto_subjuntivo` | es | Mapuje `SBJV;PST;LGSPEC1` (forma *-ra*) na `imperfecto_subjuntivo`; decyzja 1. |
 | `es.map_futuro_subjuntivo` | es | Mapuje `SBJV;FUT` na `futuro_subjuntivo`. |
-| `es.voseo_filter` | es | W polu tú odrzuca wariant *vos* według wzoru z raportu. Porównanie akcentów nie może usuwać tyldy z *ñ*. |
+| `es.voseo_filter` | es | W polu tú odrzuca wariant *vos* według wzoru z raportu. Porównanie akcentów nie usuwa tyldy z *ñ*; sam akcent dowodzi voseo tylko na oczekiwanej końcówce. Niepewna para pozostaje konfliktem dla AI. |
 | `en.constructions` | en | Konstrukcje dla pól, o które pyta kontrola braków. Stosowalność wynika z pól karty, a nie z cech, których `_fetch_checked_inflection` nie przekazuje. *be* odmawia. |
 | `pl.map_praet_agl` | pl | Tagi `praet…:agl` / `:nagl` (*mógł*/*mogł-*). |
 | `pl.map_pant`, `pl.map_pcon` | pl | `imieslow_przeszly` = `pant`, `imieslow_przyszly` = `pcon`. |
-| `pl.aspect_absent` | pl | Pola nieobecne według aspektu; zob. punkt 12 kontraktu. |
+| `pl.aspect_absent` | pl | Wyłącznie dla jednoznacznego aspektu dokonanego; odmowa dla niedokonanego, zob. punkt 12 kontraktu. |
 | `de.imperativ_du_variant` | de | Para *X*/*Xe* → forma długa *Xe*; decyzja 4. Pozostałe warianty odmawiają. |
 | `it.variant_filter` | it | Odrzuca apokopy (*-o*, *-no*) i enklityki; participio presente nie trafia do gerundio. |
 | `ja.masu_persons` | ja | Slot `masu` kopiowany do 6 pól osobowych. |
@@ -103,6 +103,7 @@ Backend sam tworzy brakujące formy, które T-004 zakwalifikował do klas A–D.
     - Reguła może oznaczyć pole jako nieobecne dla leksemu, np. pl czas teraźniejszy czasownika dokonanego, tylko przy jednoznacznym aspekcie ze źródła.
     - Takie pole nie trafia do `inflection_gaps` i ma `provenance` reguły.
     - Jeśli źródło ma formę dla pola oznaczonego jako nieobecne, reguła odmawia.
+    - Od 5 XII 2026 samo `imperf` nie dowodzi braku imiesłowu uprzedniego: reguła odmawia, a pole pozostaje do rozstrzygnięcia.
 13. **Stałe tablice posiłkowych** (*haber*, *werden*, *być*, *avoir/être*) mają test porównujący je z paradygmatem posiłkowego w indeksie. Znane rozjazdy są opisane w teście, np. *ha*/*hay*.
 14. **Reguły bez formy referencyjnej w źródle** (pl 1./2. os., es, en i fr złożone) przechodzą próg zgodności z punktu 10 na polach, które źródło ma. Pozostałe pola sprawdza przegląd właściciela; opcjonalnie porównanie z wcześniejszymi odpowiedziami AI z kart.
 
@@ -119,7 +120,7 @@ Backend sam tworzy brakujące formy, które T-004 zakwalifikował do klas A–D.
    - pola z reguł nie trafiają do `requested` dla AI;
    - przy odmowie reguły pole trafia do `inflection_gaps`;
    - błąd lub nieprawidłowa odpowiedź pytania o posiłkowy daje dzisiejszy przebieg;
-   - pusta flaga nie zmienia zachowania.
+   - pusta flaga nie włącza źródeł; późniejsza kontrola pełnego AI z F-005 działa niezależnie od flagi.
 3. **Testy klasy C:** odpowiedź spoza zbioru, `both`, wyjątek LLM i limit kosztu.
 4. **Raport walidacji wsadowej** z punktu 10 dla każdej zatwierdzonej reguły jest dołączony do dowodów, a właściciel przejrzał próbki.
 5. **Pełne `python scripts\ci_check.py`** z PostgreSQL i `REQUIRE_PG_TESTS=1` przechodzi.
@@ -211,6 +212,8 @@ Backend sam tworzy brakujące formy, które T-004 zakwalifikował do klas A–D.
 - W pełnym indeksie sprawdzono warianty *naitre, renaitre*: reguła używa *être*; warianty *paraitre, disparaitre, reparaitre, apparaitre* odmawiają z powodu dwóch posiłkowych.
 
 **Weryfikacja korekty (1 XII 2026):** w katalogu `backend` wykonano `.venv\Scripts\python.exe -m pytest -q tests\test_inflection_mapping.py tests\test_inflection_rules.py tests\test_inflection_check.py tests\test_background.py` — 271 passed, 3 testy PostgreSQL pominięte w tym przebiegu.
+
+**Korekta po audycie jakości (5 XII 2026).** Wcześniejsza reguła zakładała brak imiesłowu uprzedniego dla każdego czasownika niedokonanego. [PWN](https://sjp.pwn.pl/poradnia/haslo/imieslow-przyslowkowy-uprzedni;1506.html) wskazuje nieliczne wyjątki, a [WSJP](https://wsjp.pl/haslo/podglad/41449/potrafic/4917487/o-maszynie) wymienia `potrafiwszy` dla `potrafić`. Nie oznacza to, że forma jest przydatna: [PWN](https://sjp.pwn.pl/poradnia/haslo/%3B11101.html) określa ją jako nieużywaną, więc F-005 pozostawia ten sporny slot nierozstrzygnięty. Reguła nie ogłasza już braku na podstawie samego `imperf`; bez takiego konfliktu wynik źródła zachowuje pierwszeństwo, a brak bez dowodu nie staje się `absent`. Dla `perf` nadal odmawia przy sprzecznej formie źródła. Weryfikację obejmują testy reguły i przebiegu F-005; historyczne liczby wsadowe powyżej dotyczą poprzedniej wersji reguły.
 
 ## Smoke test stagingu (1 XII 2026)
 

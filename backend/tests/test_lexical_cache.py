@@ -87,6 +87,20 @@ def test_entry_has_paid_content_accepts_complete_adaptive():
     assert _entry_has_paid_content(_entry("verb"))
 
 
+def test_entry_quality_guard_uses_lexical_identity_for_legacy_content(monkeypatch):
+    from app.core.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "inflection_check_langs", "")
+    entry = _entry("verb", "clore")
+    entry.lang_pair = "pl>fr"
+    entry.content.update(
+        schema_version="vocabulario.card.v1",
+        conjugation={"tenses": {"imparfait": {"je": "closais"}}},
+    )
+    assert not _entry_has_paid_content(entry)
+    assert pick_ready_entry([entry], "verb") is None
+
+
 def test_pick_ready_entry_skips_incomplete_rows():
     broken = _incomplete_entry()
     assert pick_ready_entry([broken], "verb") is None

@@ -15,6 +15,8 @@ Nowe karty otrzymują odmiany wszystkich części mowy z siatek [F-002](../../F-
 5. Znaczenia bez przykładów pozostają `pending`/`preparing`; nauka wymaga `learnable` i przykładów, nie czeka na odmianę. Pełne `ready`, `content_is_complete` i wpis w `lexical_entries` wymagają także wymaganej odmiany oraz pozostałych treści. Zachować wspólną treść i osobny postęp użytkowników.
 6. Włączać kategorię i język dopiero, gdy działają dla niej wszystkie wymagane części przebiegu, i zachować dotychczasowe zachowanie przed przełączeniem. Błąd źródła lub niepełny wynik AI pozostaje jawny; ponowienia są ograniczone.
 
+**Arabski kontrakt:** obecna karta ma jedno pole osoby `3du`, a siatka F-002 osobne formy 3. osoby liczby podwójnej dla rodzaju męskiego i żeńskiego. Uzgodnić z F-007 i wdrożyć pola pozwalające zachować obie tam, gdzie się różnią; pojedyncza stara wartość nie dowodzi kompletnej odmiany. Uwzględnić obie formy w testach i ręcznej kontroli.
+
 Przed implementacją wykonawca zapisuje na podstawie F-002 i F-005 konkretne zmiany POS, przepływu i kontraktu danych backend–Android oraz plan przełączenia i wycofania. Kontrakt musi zachować odczyt istniejących form czasowników oraz kart bez nowej odmiany.
 
 **Poza zakresem:** budowa źródeł i mapowania, kontrola braków i prompt AI, wyświetlanie tabel, ćwiczenia na odmianę oraz migracja i naprawa obecnych kart testowych.

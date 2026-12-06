@@ -247,11 +247,10 @@ def _pl_future_imperfective(c: _Ctx) -> None:
 
 def _pl_aspect_absent(c: _Ctx) -> None:
     aspect = c.aspect()
-    if aspect == "perf":
-        slots = [f"catalog_czas_terazniejszy_p_{p}" for p in _PL_PERSONS9]
-        slots.append("catalog_imieslow_przyszly")
-    else:
-        slots = ["catalog_imieslow_przeszly"]
+    if aspect != "perf":
+        raise Refusal("imperfective_may_have_anterior_participle")
+    slots = [f"catalog_czas_terazniejszy_p_{p}" for p in _PL_PERSONS9]
+    slots.append("catalog_imieslow_przyszly")
     if any(s in c.mapped.forms or s in c.mapped.conflicts for s in slots):
         raise Refusal("source_has_form")
     c.absent.extend(slots)
@@ -313,6 +312,10 @@ FR_AUX = {
 }
 
 
+def fr_uses_dual_auxiliary(lemma: str) -> bool:
+    return _fr_auxiliary_key(lemma.strip()) in _FR_DUAL_KEYS
+
+
 def _fr_person_inputs(c: _Ctx) -> tuple[str, ...]:
     inputs = []
     for person in _FR_PERSONS:
@@ -336,7 +339,7 @@ def _fr_compound_aux(c: _Ctx) -> None:
     lemma = _fr_auxiliary_key(c.mapped.lemma)
     if lemma.startswith(("se ", "s'", "s’")):
         raise Refusal("pronominal")
-    if lemma in _FR_DUAL_KEYS:
+    if fr_uses_dual_auxiliary(lemma):
         raise Refusal("dual_auxiliary")
     participle = c.form("catalog_participe_passe")
     if not participle.endswith(("é", "i", "u", "û", "is", "it", "t", "s")):

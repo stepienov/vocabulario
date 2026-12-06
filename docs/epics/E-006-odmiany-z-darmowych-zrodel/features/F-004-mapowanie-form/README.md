@@ -1,6 +1,6 @@
 # E-006/F-004 · Podłączenie źródeł i dopasowanie odmian
 
-**Status:** `verification_required` · **Epic:** [E-006](../../README.md).
+**Status:** `done` — odbiór lokalny, bez włączenia na becie ani produkcji · **Epic:** [E-006](../../README.md).
 
 ## Problem
 
@@ -60,7 +60,7 @@ Backend pobiera formy z wybranych źródeł i dopasowuje je do siatek [F-002](..
 
 ## Dowody ukończenia
 
-T-001 jest ukończony lokalnie: importer i indeks dla pierwszych pięciu źródeł. [T-002](./tasks/T-002-formy-wszystkich-jezykow.md) rozszerza importery o pięć źródeł i mapuje osiem wybranych artefaktów: 9 660 597 rekordów, jawne pokrycie 16 × 7, testy na pełnych danych oraz pochodzenie i konflikty dla każdego pola.
+T-001 jest ukończony lokalnie: importer i indeks dla pierwszych pięciu źródeł. [T-002](./tasks/T-002-formy-wszystkich-jezykow.md) rozszerza importery i mapuje osiem wybranych źródeł oraz dwa późniejsze segmenty ES: łącznie 10 949 897 rekordów, jawne pokrycie 16 × 7, testy na pełnych danych oraz pochodzenie i konflikty dla każdego pola.
 
 Pomiar AC4 na Railway `staging` (30 XI 2026, [dowody T-003](./tasks/T-003-indeks-na-stagingu-railway.md#dowody)):
 - budowa: 114,5 s, indeks 1,82 GiB;
@@ -69,4 +69,12 @@ Pomiar AC4 na Railway `staging` (30 XI 2026, [dowody T-003](./tasks/T-003-indeks
 - pamięć backendu: bez zmian;
 - koszt: wolumen około 0,3 USD miesięcznie, w ramach zaakceptowanego budżetu.
 
-Smoke test T-003/B7 przeszedł (30 XI 2026). Każdy z ośmiu czasowników w siedmiu językach ma formy ze źródła z pochodzeniem; AI uzupełnia tylko braki przez `inflection_gaps`. Następnie T-004 i T-005 dodały reguły form składanych z walidacją. Ponowiony smoke test 20 czasowników przeszedł 1 XII 2026; szczegóły i porównanie kosztów są w [T-005](./tasks/T-005-formy-skladane-z-walidacja.md#smoke-test-stagingu-1-xii-2026). Feature wymaga jeszcze osobnej akceptacji integracyjnej; dalej pozostaje weryfikacja F-005. Indeks nie jest włączony na becie ani produkcji.
+Smoke test T-003/B7 przeszedł (30 XI 2026). Każdy z ośmiu czasowników w siedmiu językach ma formy ze źródła z pochodzeniem; AI uzupełnia tylko braki przez `inflection_gaps`. Następnie T-004 i T-005 dodały reguły form składanych z walidacją. Ponowiony smoke test 20 czasowników przeszedł 1 XII 2026; szczegóły i porównanie kosztów są w [T-005](./tasks/T-005-formy-skladane-z-walidacja.md#smoke-test-stagingu-1-xii-2026). Indeks nie jest włączony na becie ani produkcji.
+
+Późniejsze porównanie [E-006/F-005/T-001](../F-005-kontrola-i-uzupelnianie/tasks/T-001-sprawdzanie-i-uzupelnianie.md#porównanie-stagingowe-i-wykryte-problemy-4-xii-2026) ujawniło błędny paradygmat DE `erlöschen`, niejednoznaczność ES `freír` i brak odczytów JA. Lokalna weryfikacja 4 XII potwierdziła odrzucenie błędnego paradygmatu, zachowanie hiszpańskiego konfliktu i formy japońskie.
+
+**Odbiór lokalny 5 XII 2026.** [Weryfikator](../../../../../scripts/verify_inflection_mapping.py) na pełnym indeksie przeszedł **44/44 ręcznych oczekiwań**, w tym oryginalne słowa z listy F-003 dla wszystkich **26** kombinacji język × część mowy, dla których wybrano źródło. Tabela obejmuje wszystkie **112** kombinacji; pozostałe 86 nie ma wybranego źródła i nie oznacza braku odmiany. Sprawdzono oczekiwane formy lub konflikty z pochodzeniem dla 31 z 33 wybranych kombinacji źródło × język × POS; segment `unimorph-spa-seg2` nie zawiera rekordów rzeczowników ani przymiotników, co weryfikator sprawdza osobno. Lokalna próba źródło → kontrola na pełnym indeksie i z fałszywym LLM objęła siedem języków ze źródłem; niekompletne wyniki były oczekiwane przy brakujących danych lub odczytach. Szczegóły są w [T-002](./tasks/T-002-formy-wszystkich-jezykow.md#dowody-testów).
+
+To odbiór podłączenia i mapowania, nie dowód językowej poprawności wszystkich źródeł ani zgoda na wydanie. Ryzyka i zabezpieczenia jakości pozostają w [F-005](../F-005-kontrola-i-uzupelnianie/README.md), a wymagania licencji w F-008.
+
+Po dodatkowej kontroli polskich imiesłowów zawężono regułę `pl.aspect_absent`: aspekt niedokonany sam nie dowodzi braku imiesłowu uprzedniego. [T-005](./tasks/T-005-formy-skladane-z-walidacja.md#kontrakt) opisuje wyjątek i zachowanie źródła; ponowiony weryfikator nadal zwraca **44/44** oczekiwań.

@@ -73,6 +73,34 @@ class OrderedPersonsTest {
         )
     }
 
+    @Test
+    fun brazilianPortugueseUsesGroupedPersonsAndPersonalInfinitive() {
+        assertEquals(
+            listOf("eu", "tu", "ele", "nós", "eles"),
+            LanguagePacks.personKeysForTense("pt-br", "presente"),
+        )
+        assertEquals(
+            LanguagePacks.personKeysForTense("pt-br", "presente"),
+            LanguagePacks.personKeysForTense("pt", "presente"),
+        )
+        assertEquals(
+            listOf("tu", "você", "nós", "vocês"),
+            LanguagePacks.personKeysForTense("pt-br", "imperativo"),
+        )
+        assertEquals(
+            listOf("eu", "tu", "ele", "nós", "eles"),
+            LanguagePacks.personKeysForTense("pt-br", "infinitivo_pessoal"),
+        )
+        assertEquals(
+            1,
+            LanguagePacks.get("pt-br").tenses.count { it.key == "infinitivo_pessoal" },
+        )
+        assertEquals(
+            1,
+            LanguagePacks.get("pt-pt").tenses.count { it.key == "infinitivo_pessoal" },
+        )
+    }
+
     private fun jsonStrings(vararg values: String) =
         JsonArray(values.map { JsonPrimitive(it) })
 }

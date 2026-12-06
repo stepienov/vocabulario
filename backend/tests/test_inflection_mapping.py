@@ -571,6 +571,12 @@ def test_english_known_but_incompatible_tags_cannot_fill_positive_or_bare_forms(
             "tienes",
         ),
         (
+            "tener",
+            "tener\ttengas\tV;SBJV;PRS;2;SG\ntener\ttengás\tV;SBJV;PRS;2;SG\n",
+            "catalog_presente_subjuntivo_p_tu",
+            "tengas",
+        ),
+        (
             "hablar",
             "hablar\thabla\tV;IMP;2;SG\nhablar\thablá\tV;IMP;2;SG\n",
             "catalog_imperativo_afirmativo_p_tu",
@@ -592,6 +598,54 @@ def test_spanish_unknown_tu_variant_pair_stays_a_conflict(tmp_path):
     index = load(tmp_path, "unimorph-spa", content)
     result = lookup_mapped_inflection(index, "es", "tener", "verb", source_ids=["unimorph-spa"])
     assert "catalog_presente_p_tu" in result.conflicts
+
+
+def test_spanish_accent_difference_does_not_prove_voseo(tmp_path):
+    content = (
+        "freír\tfrías\tV;SBJV;PRS;2;SG;INFM\n"
+        "freír\tfrias\tV;SBJV;PRS;2;SG;INFM\n"
+    )
+    index = load(tmp_path, "unimorph-spa", content)
+    result = lookup_mapped_inflection(index, "es", "freír", "verb", source_ids=["unimorph-spa"])
+    assert "catalog_presente_subjuntivo_p_tu" in result.conflicts
+    assert "catalog_presente_subjuntivo_p_tu" not in result.forms
+
+
+@pytest.mark.parametrize(
+    ("lemma", "content"),
+    [
+        (
+            "erlöschen",
+            (
+                "erlöschen\tlöschen\tV;NFIN\t-\n"
+                "erlöschen\tlöschte\tV;IND;PST;1;SG\t-\n"
+                "erlöschen\tgelöscht\tV;V.PTCP;PST\t-\n"
+            ),
+        ),
+        (
+            "verdanken",
+            (
+                "verdanken\tverdanken\tV;NFIN\t-\n"
+                "verdanken\tverbüßen\tV;NFIN\t-\n"
+                "verdanken\tverdanke\tV;IND;PRS;1;SG\t-\n"
+            ),
+        ),
+    ],
+)
+def test_german_noncanonical_infinitive_rejects_the_source_paradigm(tmp_path, lemma, content):
+    result = lookup_mapped_inflection(load(tmp_path, "morphynet-deu", content), "de", lemma, "verb")
+    assert not result.forms
+    assert any(issue.reason == "noncanonical_infinitive" for issue in result.issues)
+
+
+def test_german_negative_infinitive_does_not_discard_valid_paradigm(tmp_path):
+    content = (
+        "gehen\tgehen\tV;NFIN\t-\n"
+        "gehen\tnicht gehen\tV;NFIN;NEG\t-\n"
+        "gehen\tging\tV;IND;PST;1;SG\t-\n"
+    )
+    result = lookup_mapped_inflection(load(tmp_path, "morphynet-deu", content), "de", "gehen", "verb")
+    assert result.forms["catalog_prateritum_p_ich"].text == "ging"
 
 
 def test_italian_variants_drop_clitics_apocope_and_present_participle(tmp_path):

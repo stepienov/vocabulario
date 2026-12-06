@@ -1146,7 +1146,9 @@ class LLMService:
             prompt,
             system=(
                 "You are a rigorous morphologist. Return only attested inflected forms. "
-                "Never use placeholder dashes — omit inapplicable categories instead. JSON only."
+                "Use the supplied card meanings to select the intended sense; omit a field rather "
+                "than guess when meanings require different forms. Never use placeholder dashes — "
+                "omit inapplicable categories instead. JSON only."
             ),
             cache_key=cache_key,
             prompt_static=prompt_static,
@@ -1172,8 +1174,9 @@ class LLMService:
             self.enrichment_model,
             prompt_static + "\n\n" + prompt_dynamic,
             system=(
-                "You are a rigorous morphologist. Fill only the requested fields with real "
-                "attested forms; null only for forms that do not exist. JSON only."
+                "You are a rigorous morphologist. Fill only requested gaps for the exact lemma and "
+                "POS, using supplied card meanings to select the intended sense. Never guess; omit "
+                "uncertain fields and use null only when certain the form does not exist. JSON only."
             ),
             cache_key=cache_key,
             prompt_static=prompt_static,

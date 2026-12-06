@@ -143,7 +143,13 @@ def test_polish_imperfective_future_and_perfective_absent_present():
     )
     assert texts(imperf)["catalog_czas_przyszly_p_ja"] == "będę pisać"
     assert texts(imperf)["catalog_czas_przyszly_p_one"] == "będą pisać"
-    assert imperf.absent == {"catalog_imieslow_przeszly": "pl.aspect_absent"}
+    assert imperf.absent == {}
+    assert imperf.refusals["pl.aspect_absent"] == "imperfective_may_have_anterior_participle"
+
+    exception = apply_rules(
+        mapped("pl", "potrafić", {"catalog_bezokolicznik": "potrafić"}, inputs={"pl_aspect": ["imperf"]})
+    )
+    assert "catalog_imieslow_przeszly" not in exception.absent
 
     perf = apply_rules(
         mapped("pl", "napisać", {"catalog_bezokolicznik": "napisać"}, inputs={"pl_aspect": ["perf"]})

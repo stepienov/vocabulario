@@ -34,6 +34,7 @@ verbs:
   paradigm_rules: |
     FRENCH (fr) for "{lemma}":
     - Include être/avoir auxiliary correctly in compound tenses.
+    - For être compounds use masculine agreement by default; nous, vous and ils are plural.
     - Never use placeholders.
 
 nouns:

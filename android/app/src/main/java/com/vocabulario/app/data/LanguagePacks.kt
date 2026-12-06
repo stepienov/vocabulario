@@ -127,6 +127,7 @@ object LanguagePacks {
             TenseItem("condicional", "Condicional"),
             TenseItem("subjuntivo_presente", "Subjuntivo presente"),
             TenseItem("imperativo", "Imperativo"),
+            TenseItem("infinitivo_pessoal", "Infinitivo pessoal"),
         ),
         nonFinite = listOf(
             TenseItem("gerundio", "Gerúndio"),
@@ -139,7 +140,7 @@ object LanguagePacks {
         code = "pt-pt",
         tenses = ptBr.tenses.map {
             if (it.key == "subjuntivo_presente") TenseItem(it.key, "Conjuntivo presente") else it
-        } + TenseItem("infinitivo_pessoal", "Infinitivo pessoal"),
+        },
         nonFinite = ptBr.nonFinite,
         defaultSelectedTenses = ptBr.defaultSelectedTenses,
     )

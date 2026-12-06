@@ -1,5 +1,5 @@
 code: pt-br
-lsp_version: pt-br-1.0.0
+lsp_version: pt-br-1.1.0
 name_en: Portuguese (Brazil)
 script: Latn
 rtl: false
@@ -12,26 +12,29 @@ default_selected_tenses:
 
 verbs:
   tenses:
-    - { key: presente, label_l2: Presente, person_grid: pt_6 }
-    - { key: preterito_perfeito, label_l2: Pretérito perfeito, person_grid: pt_6 }
-    - { key: preterito_imperfeito, label_l2: Pretérito imperfeito, person_grid: pt_6 }
-    - { key: futuro, label_l2: Futuro, person_grid: pt_6 }
-    - { key: condicional, label_l2: Condicional, person_grid: pt_6 }
-    - { key: subjuntivo_presente, label_l2: Subjuntivo presente, person_grid: pt_6 }
-    - { key: imperativo, label_l2: Imperativo, person_grid: pt_imperative }
+    - { key: presente, label_l2: Presente, person_grid: pt_br_5 }
+    - { key: preterito_perfeito, label_l2: Pretérito perfeito, person_grid: pt_br_5 }
+    - { key: preterito_imperfeito, label_l2: Pretérito imperfeito, person_grid: pt_br_5 }
+    - { key: futuro, label_l2: Futuro, person_grid: pt_br_5 }
+    - { key: condicional, label_l2: Condicional, person_grid: pt_br_5 }
+    - { key: subjuntivo_presente, label_l2: Subjuntivo presente, person_grid: pt_br_5 }
+    - { key: imperativo, label_l2: Imperativo, person_grid: pt_br_imperative }
+    - { key: infinitivo_pessoal, label_l2: Infinitivo pessoal, person_grid: pt_br_5 }
   non_finite:
     - { key: gerundio, label_l2: Gerúndio }
     - { key: participio, label_l2: Particípio }
   person_grids:
-    pt_6:
-      keys: ["eu", "tu", "ele", "nós", "vós", "eles"]
-      labels: { eu: eu, tu: tu/você, ele: ele/ela, "nós": nós, "vós": vós, eles: eles/elas }
-    pt_imperative:
-      keys: ["tu", "você", "nós", "vós", "vocês"]
-      labels: { tu: tu, você: você, "nós": nós, "vós": vós, vocês: vocês }
+    pt_br_5:
+      keys: ["eu", "tu", "ele", "nós", "eles"]
+      labels: { eu: eu, tu: tu, ele: você/ele/ela/a gente, "nós": nós, eles: vocês/eles/elas }
+    pt_br_imperative:
+      keys: ["tu", "você", "nós", "vocês"]
+      labels: { tu: tu, você: você, "nós": nós, vocês: vocês }
   paradigm_rules: |
     PORTUGUESE BRAZIL (pt-br) for "{lemma}":
-    - Brazilian usage (você, gente). Real forms only.
+    - Use the exact person grids: tu takes 2nd-person singular forms; você/ele/ela/a gente share 3rd-person singular forms; nós takes 1st-person plural; vocês/eles/elas share 3rd-person plural.
+    - Do not put vós in the default Brazilian paradigm. Include the personal infinitive using the same person grid.
+    - Return real forms only; omit forms that do not apply to this lemma.
 
 nouns:
   numbers: [sg, pl]
@@ -49,6 +52,7 @@ ui_labels:
     condicional: الشرط
     subjuntivo_presente: الشرط الحاضر
     imperativo: الأمر
+    infinitivo_pessoal: المصدر الشخصي
     gerundio: المصدر الحالي
     participio: اسم المفعول
   de:
@@ -59,6 +63,7 @@ ui_labels:
     condicional: Konditional
     subjuntivo_presente: Konjunktiv Präsens
     imperativo: Imperativ
+    infinitivo_pessoal: Persönlicher Infinitiv
     gerundio: Gerundium
     participio: Partizip
   en:
@@ -69,6 +74,7 @@ ui_labels:
     condicional: Conditional
     subjuntivo_presente: Present subjunctive
     imperativo: Imperative
+    infinitivo_pessoal: Personal infinitive
     gerundio: Gerund
     participio: Participle
   es:
@@ -79,6 +85,7 @@ ui_labels:
     condicional: Condicional
     subjuntivo_presente: Presente de subjuntivo
     imperativo: Imperativo
+    infinitivo_pessoal: Infinitivo personal
     gerundio: Gerundio
     participio: Participio
   fr:
@@ -89,6 +96,7 @@ ui_labels:
     condicional: Conditionnel
     subjuntivo_presente: Subjonctif présent
     imperativo: Impératif
+    infinitivo_pessoal: Infinitif personnel
     gerundio: Gérondif
     participio: Participe
   hi:
@@ -99,6 +107,7 @@ ui_labels:
     condicional: संभाव्य
     subjuntivo_presente: संभाव्य वर्तमान
     imperativo: आज्ञार्थ
+    infinitivo_pessoal: व्यक्तिगत अनन्त रूप
     gerundio: क्रियार्थक संज्ञा
     participio: कृदंत
   it:
@@ -109,6 +118,7 @@ ui_labels:
     condicional: Condizionale
     subjuntivo_presente: Congiuntivo presente
     imperativo: Imperativo
+    infinitivo_pessoal: Infinito personale
     gerundio: Gerundio
     participio: Participio
   ja:
@@ -119,6 +129,7 @@ ui_labels:
     condicional: 条件法
     subjuntivo_presente: 接続法現在
     imperativo: 命令形
+    infinitivo_pessoal: 人称不定詞
     gerundio: 動名詞
     participio: 分詞
   ko:
@@ -129,6 +140,7 @@ ui_labels:
     condicional: 조건법
     subjuntivo_presente: 접속법 현재
     imperativo: 명령
+    infinitivo_pessoal: 인칭 부정사
     gerundio: 동명사
     participio: 분사
   pl:
@@ -139,6 +151,7 @@ ui_labels:
     condicional: Tryb warunkowy
     subjuntivo_presente: Tryb łączący — teraźniejszy
     imperativo: Tryb rozkazujący
+    infinitivo_pessoal: Bezokolicznik osobowy
     gerundio: Gerundium
     participio: Imiesłów
   pt-br:
@@ -149,6 +162,7 @@ ui_labels:
     condicional: Condicional
     subjuntivo_presente: Subjuntivo presente
     imperativo: Imperativo
+    infinitivo_pessoal: Infinitivo pessoal
     gerundio: Gerúndio
     participio: Particípio
   pt-pt:
@@ -159,6 +173,7 @@ ui_labels:
     condicional: Condicional
     subjuntivo_presente: Conjuntivo presente
     imperativo: Imperativo
+    infinitivo_pessoal: Infinitivo pessoal
     gerundio: Gerúndio
     participio: Particípio
   ru:
@@ -169,6 +184,7 @@ ui_labels:
     condicional: Условное
     subjuntivo_presente: Сослагательное настоящее
     imperativo: Повелительное
+    infinitivo_pessoal: Личный инфинитив
     gerundio: Герундий
     participio: Причастие
   tr:
@@ -179,6 +195,7 @@ ui_labels:
     condicional: Koşul kipi
     subjuntivo_presente: Dilek kipi şimdiki
     imperativo: Emir kipi
+    infinitivo_pessoal: Kişisel mastar
     gerundio: Ulaç
     participio: Ortaç
   vi:
@@ -189,6 +206,7 @@ ui_labels:
     condicional: Điều kiện
     subjuntivo_presente: Giả định hiện tại
     imperativo: Mệnh lệnh
+    infinitivo_pessoal: Động từ nguyên mẫu có chia theo ngôi
     gerundio: Danh động từ
     participio: Phân từ
   zh:
@@ -199,6 +217,7 @@ ui_labels:
     condicional: 条件式
     subjuntivo_presente: 虚拟式现在
     imperativo: 祈使
+    infinitivo_pessoal: 人称不定式
     gerundio: 动名词
     participio: 分词
 

@@ -802,6 +802,22 @@ def lookup_mapped_inflection(
         if not snapshot["attribution"] or not snapshot["license_url"]:
             logger.error("Mapping source lacks notices; reimport required: %s", source_id)
             raise SourceUnavailableError(f"source notices missing: {source_id}; reimport required")
+        if source_id == "morphynet-deu" and pos == "verb":
+            invalid_paradigm = False
+            for entry in snapshot["entries"]:
+                data = entry["data"]
+                tags = set(data.get("tags", "").replace("|", ";").split(";"))
+                text = data.get("form", "").strip()
+                if (
+                    "NFIN" in tags
+                    and not tags & {"NEG", "PRO", "PRON"}
+                    and text
+                    and unicodedata.normalize("NFC", text) != lemma
+                ):
+                    issue(snapshot, entry, "noncanonical_infinitive", text)
+                    invalid_paradigm = True
+            if invalid_paradigm:
+                continue
         if source.format == "german_nouns":
             rows = snapshot["entries"]
             genders = {e["data"].get("genus", "") for e in rows}
@@ -993,7 +1009,12 @@ def _resolve_variant(
         if ending not in endings:
             return None
         vos = {lemma[:-2] + endings[ending]}
-        vos |= {a for a in texts for b in texts if a != b and _strip_acute(a) == b}
+        vos |= {
+            a
+            for a in texts
+            for b in texts
+            if a != b and a.endswith(endings[ending]) and _strip_acute(a) == b
+        }
         keep, rule = [t for t in texts if t not in vos], "es_voseo_filter"
     elif language == "it":
         candidates = texts

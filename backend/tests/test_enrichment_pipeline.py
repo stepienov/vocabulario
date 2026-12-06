@@ -188,7 +188,8 @@ def test_content_complete_phrase_needs_inflection_and_similar():
     content["similar_words"] = _similar(MIN_SIMILAR_FOR_QUIZ)
     for item in content["similar_words"]:
         item["pos"] = "phrase"
-    assert content_is_complete(content)
+    assert content_is_learnable(content)
+    assert not content_is_complete(content)
 
 
 def test_content_complete_noun_phrase_with_article_without_inflection():
@@ -386,10 +387,12 @@ async def test_inflection_model_calls_for_first_run_and_retry(
 
     profile = SimpleNamespace(app_lang="pl", learning_lang=learning_lang, cefr_level="A2")
     non_finite = get_manifest(learning_lang).non_finite_keys()[0]
+    form = "する" if learning_lang == "ja" else "test-form"
     llm = SimpleNamespace(
         generate_lsp_inflection=AsyncMock(
-            return_value={"verbs": {"non_finite": {non_finite: "test-form"}}}
-        )
+            return_value={"verbs": {"non_finite": {non_finite: form}}}
+        ),
+        generate_lsp_inflection_gaps=AsyncMock(return_value={"forms": {}}),
     )
 
     async def fake_similar(llm, profile, lemma, pos):
@@ -401,10 +404,11 @@ async def test_inflection_model_calls_for_first_run_and_retry(
 
     result = await run_lemma_enrichment(profile, "testword", pos, llm=llm)
     assert content_is_learnable(result)
-    assert content_is_complete(result, learning_lang=learning_lang)
+    expected_complete = not requires_model
+    assert content_is_complete(result, learning_lang=learning_lang) is expected_complete
     assert llm.generate_lsp_inflection.await_count == int(requires_model)
     if requires_model:
-        assert result["inflection"]["verbs"]["non_finite"][non_finite] == "test-form"
+        assert result["inflection"]["verbs"]["non_finite"][non_finite] == form
         assert result.get("inflection_status") != "not_applicable"
     else:
         assert result["inflection"] is None
@@ -413,6 +417,7 @@ async def test_inflection_model_calls_for_first_run_and_retry(
 
     retried = await finish_side_jobs(profile, result, llm=llm)
     assert llm.generate_lsp_inflection.await_count == int(requires_model)
+    assert llm.generate_lsp_inflection_gaps.await_count == int(not expected_complete)
     assert retried["meanings"] == result["meanings"]
     assert retried.get("inflection_status") == result.get("inflection_status")
 
@@ -466,7 +471,12 @@ async def test_inflection_result_follows_pos_after_meanings_and_study(
 
     result = await run_lemma_enrichment(_profile(), "testword", lookup_pos, llm=llm)
     assert result["pos"] == study_pos
-    assert llm.generate_lsp_inflection.await_count == 1
+    expected_calls = int(meanings_pos == "verb" or study_pos == "verb")
+    assert llm.generate_lsp_inflection.await_count == expected_calls
+    if expected_calls:
+        assert "Card meanings (L1):\n  - mówić" in (
+            llm.generate_lsp_inflection.await_args.kwargs["prompt_dynamic"]
+        )
     if study_pos == "noun":
         assert result["inflection"] is None
         assert result["conjugation"] is None
@@ -497,13 +507,16 @@ async def test_obsolete_inflection_is_discarded_after_delayed_completion(
     llm = SimpleNamespace(generate_lsp_inflection=AsyncMock(side_effect=generate))
 
     async def meanings(llm, profile, lemma, pos, *, gloss_hint=None):
+        return _meanings_payload(lemma=lemma, pos="verb")
+
+    async def finish(llm, profile, lemma, pos, locked_meanings):
         await started.wait()
-        return _meanings_payload(lemma=lemma, pos="noun")
+        return _core_payload(lemma=lemma, pos="noun")
 
     async def fake_similar(llm, profile, lemma, pos):
         return _similar()
 
-    _patch_meanings_finish(monkeypatch, enrich_mod, meanings_fn=meanings)
+    _patch_meanings_finish(monkeypatch, enrich_mod, meanings_fn=meanings, finish_fn=finish)
     monkeypatch.setattr(enrich_mod, "_fetch_related_part", _fake_related)
     monkeypatch.setattr(enrich_mod, "fetch_similar_words", fake_similar)
 
@@ -538,10 +551,10 @@ async def test_study_is_delivered_before_obsolete_inflection_cancellation_finish
             return {"verbs": {"non_finite": {"gerundio": "old-form"}}}
 
     async def meanings(llm, profile, lemma, pos, *, gloss_hint=None):
-        await started.wait()
         return _meanings_payload(lemma=lemma, pos="verb")
 
     async def finish(llm, profile, lemma, pos, locked_meanings):
+        await started.wait()
         return _core_payload(lemma=lemma, pos="noun")
 
     async def on_study(card):
@@ -591,7 +604,8 @@ async def test_stale_not_applicable_cannot_complete_required_verb(fails):
     result = await finish_side_jobs(_profile(), content, llm=llm)
     llm.generate_lsp_inflection.assert_awaited_once()
     assert result.get("inflection_status") != "not_applicable"
-    assert content_is_complete(result) is not fails
+    assert result["inflection"]["check"]["ai_error"] is fails
+    assert not content_is_complete(result)
 
 
 def test_skipped_inflection_does_not_bypass_other_readiness_requirements():
@@ -627,7 +641,7 @@ def test_run_lemma_enrichment_fetches_similar_for_construction(monkeypatch):
         similar_calls.append(str(pos))
         return _similar()
 
-    async def fake_infl(llm, profile, lemma, pos):
+    async def fake_infl(llm, profile, lemma, pos, **kwargs):
         return {}
 
     _patch_meanings_finish(monkeypatch, enrich_mod, core_fn=fake_core)
@@ -688,7 +702,7 @@ def test_core_callback_runs_before_slow_similar(monkeypatch):
         order.append("similar_done")
         return _similar()
 
-    async def fake_infl(llm, profile, lemma, pos):
+    async def fake_infl(llm, profile, lemma, pos, **kwargs):
         order.append("infl_start")
         await asyncio.sleep(0.01)
         order.append("infl_done")
@@ -733,7 +747,7 @@ def test_pos_mismatch_refetches_similar(monkeypatch):
         similar_calls.append(str(pos))
         return _similar()
 
-    async def fake_infl(llm, profile, lemma, pos):
+    async def fake_infl(llm, profile, lemma, pos, **kwargs):
         return {"verbs": {"tenses": {"present": {}}}}
 
     _patch_meanings_finish(monkeypatch, enrich_mod, core_fn=fake_core)
@@ -753,7 +767,7 @@ def test_has_required_inflection_treats_null_forms_as_missing():
     assert has_required_inflection(
         {"inflection": empty}, pos="phrase", lemma="de repente", learning_lang="es"
     ) is False
-    assert has_required_inflection(
+    assert not has_required_inflection(
         {"inflection": empty, "inflection_status": "not_applicable"},
         pos="phrase",
         lemma="de repente",
@@ -783,7 +797,7 @@ def test_finish_side_jobs_calls_model_for_null_inflection(monkeypatch):
 
     calls: list[str] = []
 
-    async def fake_infl(llm, profile, lemma, pos):
+    async def fake_infl(llm, profile, lemma, pos, **kwargs):
         calls.append(lemma)
         return {"verbs": {"tenses": None, "non_finite": None}}
 
@@ -798,7 +812,7 @@ def test_finish_side_jobs_calls_model_for_null_inflection(monkeypatch):
 def test_finish_side_jobs_keeps_phrase_open_when_inflection_fails(monkeypatch):
     from app.lsp import enrichment as enrich_mod
 
-    async def fake_infl(llm, profile, lemma, pos):
+    async def fake_infl(llm, profile, lemma, pos, **kwargs):
         raise RuntimeError("model down")
 
     monkeypatch.setattr(enrich_mod, "fetch_lsp_inflection", fake_infl)
@@ -809,7 +823,7 @@ def test_finish_side_jobs_keeps_phrase_open_when_inflection_fails(monkeypatch):
 def test_empty_verb_inflection_is_not_marked_inapplicable(monkeypatch):
     from app.lsp import enrichment as enrich_mod
 
-    async def fake_infl(llm, profile, lemma, pos):
+    async def fake_infl(llm, profile, lemma, pos, **kwargs):
         return {"verbs": {"tenses": None, "non_finite": None}}
 
     monkeypatch.setattr(enrich_mod, "fetch_lsp_inflection", fake_infl)
@@ -828,7 +842,7 @@ def test_run_lemma_marks_empty_phrase_not_applicable(monkeypatch):
     async def fake_similar(llm, profile, lemma, pos):
         return _similar()
 
-    async def fake_infl(llm, profile, lemma, pos):
+    async def fake_infl(llm, profile, lemma, pos, **kwargs):
         return {}
 
     async def fake_fill(llm, core, lang):
@@ -851,6 +865,15 @@ def test_run_lemma_marks_empty_phrase_not_applicable(monkeypatch):
 
 
 def test_related_pending_blocks_complete():
+    from app.lsp.enrichment import _guard_full_inflection
+    from app.services import inflection_check as icheck
+
+    fields = icheck.verb_fields(get_manifest("es"))
+    values = {key: f"form-{index}" for index, key in enumerate(fields.fields)}
+    inflection = _guard_full_inflection(
+        {"verbs": icheck.verbs_from_values(fields, values)},
+        "es", "hablar", "verb", meaning_context=["mówić"],
+    )
     content = {
         "schema_version": "vocabulario.card.v1",
         "pos": "verb",
@@ -858,7 +881,7 @@ def test_related_pending_blocks_complete():
         "language": "es",
         "meanings": [{"gloss_l1": "mówić", "examples": [{"l2": "a", "l1": "b"}]}],
         "similar_words": _similar(),
-        "inflection": {"verbs": {"tenses": {"present": {}}}},
+        "inflection": inflection,
         "related_pending": True,
     }
     assert content_is_learnable(content)
@@ -890,7 +913,7 @@ def test_related_before_study_merges_without_pending(monkeypatch):
     async def fake_similar(llm, profile, lemma, pos):
         return _similar()
 
-    async def fake_infl(llm, profile, lemma, pos):
+    async def fake_infl(llm, profile, lemma, pos, **kwargs):
         return {"verbs": {"tenses": {"present": {}}}}
 
     _patch_meanings_finish(monkeypatch, enrich_mod, core_fn=fake_core)
@@ -925,7 +948,7 @@ def test_related_failure_keeps_pending(monkeypatch):
     async def fake_similar(llm, profile, lemma, pos):
         return _similar()
 
-    async def fake_infl(llm, profile, lemma, pos):
+    async def fake_infl(llm, profile, lemma, pos, **kwargs):
         return {"verbs": {"tenses": {"present": {}}}}
 
     _patch_meanings_finish(monkeypatch, enrich_mod, core_fn=fake_core)

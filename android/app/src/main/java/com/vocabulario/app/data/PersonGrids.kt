@@ -18,6 +18,8 @@ internal object PersonGrids {
     private val de6 = listOf("ich", "du", "er", "wir", "ihr", "sie")
     private val pt6 = listOf("eu", "tu", "ele", "nós", "vós", "eles")
     private val ptImp = listOf("tu", "você", "nós", "vós", "vocês")
+    private val ptBr5 = listOf("eu", "tu", "ele", "nós", "eles")
+    private val ptBrImp = listOf("tu", "você", "nós", "vocês")
     private val en6 = listOf("I", "you", "he_she_it", "we", "you_pl", "they")
     private val plPresent = listOf("ja", "ty", "on", "ona", "ono", "my", "wy", "oni", "one")
     private val plPast = listOf(
@@ -56,12 +58,18 @@ internal object PersonGrids {
             byTense = mapOf("imperativ" to listOf("du", "ihr", "Sie")),
         ),
         "pt" to LangGrids(
-            defaultKeys = pt6,
-            byTense = mapOf("imperativo" to ptImp),
+            defaultKeys = ptBr5,
+            byTense = mapOf(
+                "imperativo" to ptBrImp,
+                "infinitivo_pessoal" to ptBr5,
+            ),
         ),
         "pt-br" to LangGrids(
-            defaultKeys = pt6,
-            byTense = mapOf("imperativo" to ptImp),
+            defaultKeys = ptBr5,
+            byTense = mapOf(
+                "imperativo" to ptBrImp,
+                "infinitivo_pessoal" to ptBr5,
+            ),
         ),
         "pt-pt" to LangGrids(
             defaultKeys = pt6,

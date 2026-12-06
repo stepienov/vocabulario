@@ -88,6 +88,138 @@ def is_real_form(value: object) -> bool:
     )
 
 
+def polish_adverbial_form_valid(field: VerbField, value: object) -> bool:
+    endings = {
+        "imieslow_przeszly": r"(?:wszy|łszy)",
+        "imieslow_przyszly": "ąc",
+    }
+    ending = endings.get(field.nf)
+    if ending is None:
+        return True
+    if not is_real_form(value):
+        return False
+    pattern = rf"(?:nie\s+)?[a-ząćęłńóśźż]+{ending}(?:\s+się)?"
+    return all(
+        re.fullmatch(pattern, form.strip(), re.IGNORECASE) is not None
+        for form in re.split(r"[/;,]", unicodedata.normalize("NFC", str(value)))
+    )
+
+
+def is_japanese_kana(value: object) -> bool:
+    if not is_real_form(value):
+        return False
+    names = [unicodedata.name(char, "") for char in str(value).strip() if char not in " ・･　"]
+    return bool(names) and any(
+        name.startswith(("HIRAGANA LETTER", "KATAKANA LETTER", "HALFWIDTH KATAKANA LETTER"))
+        for name in names
+    ) and all("HIRAGANA" in name or "KATAKANA" in name for name in names)
+
+
+def _fold_kana(text: str) -> str:
+    normalized = unicodedata.normalize("NFKC", text)
+    return "".join(
+        chr(ord(char) - 0x60) if "\u30a1" <= char <= "\u30f6" else char
+        for char in normalized
+        if char not in " ・･　"
+    )
+
+
+def _kana_matches_surface(reading: str, surface: str) -> bool:
+    # Okurigana remains audible even when the reading uses the other kana script.
+    tail: list[str] = []
+    for char in reversed(unicodedata.normalize("NFKC", surface)):
+        name = unicodedata.name(char, "")
+        if "HIRAGANA" not in name and "KATAKANA" not in name:
+            break
+        tail.append(char)
+    if not tail:
+        return True
+    suffix = _fold_kana("".join(reversed(tail)))
+    normalized_reading = _fold_kana(reading)
+    if not normalized_reading.endswith(suffix):
+        return False
+    has_kanji = any(
+        "CJK" in unicodedata.name(char, "") and "IDEOGRAPH" in unicodedata.name(char, "")
+        for char in surface
+    )
+    return not has_kanji or len(normalized_reading) > len(suffix)
+
+
+def japanese_form_has_reading(value: object) -> bool:
+    if is_japanese_kana(value):
+        return True
+    if not is_real_form(value):
+        return False
+    match = re.fullmatch(r"([^()（）]+?)(?:（([^（）]+)）|\(([^()]+)\))", str(value).strip())
+    if not match or not is_japanese_kana(match.group(2) or match.group(3)):
+        return False
+    names = (unicodedata.name(char, "") for char in match.group(1))
+    japanese_surface = any(
+        "HIRAGANA LETTER" in name
+        or "KATAKANA LETTER" in name
+        or ("CJK" in name and "IDEOGRAPH" in name)
+        for name in names
+    )
+    return japanese_surface and _kana_matches_surface(match.group(2) or match.group(3), match.group(1))
+
+
+def japanese_needs_reading(value: str) -> bool:
+    return any(
+        "CJK" in unicodedata.name(char, "") and "IDEOGRAPH" in unicodedata.name(char, "")
+        for char in value
+    ) and not japanese_form_has_reading(value)
+
+
+def japanese_reading_from_answer(value: object, surface: str) -> str | None:
+    if is_japanese_kana(value):
+        reading = str(value).strip()
+        return reading if _kana_matches_surface(reading, surface) else None
+    if not is_real_form(value):
+        return None
+    text = str(value).strip()
+    if not text.startswith(surface):
+        return None
+    suffix = text[len(surface):].strip()
+    if len(suffix) < 3 or (suffix[0], suffix[-1]) not in {("（", "）"), ("(", ")")}:
+        return None
+    reading = suffix[1:-1].strip()
+    return reading if is_japanese_kana(reading) and _kana_matches_surface(reading, surface) else None
+
+
+def japanese_conflicting_fields(
+    fields: VerbFields, values: Mapping[str, object], absent: Iterable[str] = ()
+) -> set[str]:
+    groups: dict[str, list[str]] = {}
+    for key, spec in fields.fields.items():
+        groups.setdefault(spec.slot, []).append(key)
+    absent_keys = set(absent)
+    conflicts: set[str] = set()
+
+    def signature(value: object) -> tuple[str, str | None]:
+        text = unicodedata.normalize("NFKC", str(value).strip())
+        if is_japanese_kana(text):
+            kana = _fold_kana(text)
+            return kana, kana
+        match = re.fullmatch(r"([^()]+)\(([^()]+)\)", text)
+        if match and japanese_form_has_reading(text):
+            return match.group(1).strip(), _fold_kana(match.group(2))
+        return text, None
+
+    for keys in groups.values():
+        if len(keys) < 2:
+            continue
+        forms = [signature(values[key]) for key in keys if is_real_form(values.get(key))]
+        different = any(
+            (left[0] != right[0] and (left[1] is None or left[1] != right[1]))
+            or (left[0] == right[0] and left[1] is not None and right[1] is not None and left[1] != right[1])
+            for index, left in enumerate(forms)
+            for right in forms[index + 1:]
+        )
+        if different or (forms and absent_keys.intersection(keys)):
+            conflicts.update(keys)
+    return conflicts
+
+
 def check_fields(
     category: InflectionCategory,
     fields: Mapping[str, str],

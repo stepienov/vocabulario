@@ -1,18 +1,18 @@
 # E-006/F-005 · Wykrywanie i uzupełnianie braków w odmianie
 
-**Status:** `verification_required` · **Epic:** [E-006](../../README.md).
+**Status:** `in_progress` — T-001 i T-002 lokalnie `done`; otwarte [T-003](./tasks/T-003-ai-rozstrzyga-spory.md) · **Epic:** [E-006](../../README.md).
 
-## Problem i rezultat
+## Punkt wyjścia i rezultat
 
-Dziś niepusty blok odmiany może zostać uznany za gotowy, choć brakuje w nim form ([`has_required_inflection`](../../../../../backend/app/lsp/enrichment.py)). Obecna walidacja nie sprawdza pełnej siatki ([`validate.py`](../../../../../backend/app/lsp/validate.py)). Z kolei [prompt odmiany](../../../../../backend/app/lsp/prompts.py) prosi AI o cały paradygmat.
+Przed zmianą niepusty blok odmiany mógł zostać uznany za gotowy, choć brakowało w nim form. Kontrola w [`enrichment.py`](../../../../../backend/app/lsp/enrichment.py) ocenia teraz wartości względem siatki i zapisuje pochodzenie; samo [`validate.py`](../../../../../backend/app/lsp/validate.py) nadal nie jest kontrolerem kompletności.
 
-Przy tworzeniu nowej karty mechanizm porównuje formy z darmowego źródła z siatką [F-002](../F-002-siatki-odmian/README.md), ustala dokładne braki i zleca AI uzupełnienie tylko tych braków. Jeśli źródło zna wszystkie wymagane formy, nie wywołuje AI; jeśli nie ma żadnych, AI generuje potrzebną odmianę. Gotowe formy ze źródła nie są nadpisywane przez AI.
+Przy tworzeniu nowej karty dla języka z włączonym źródłem mechanizm porównuje jego formy z siatką [F-002](../F-002-siatki-odmian/README.md), ustala dokładne braki i zleca AI uzupełnienie tylko tych braków. Jeśli źródło zna wszystkie wymagane formy właściwe dla karty, nie wywołuje AI; jeśli nie ma żadnych, AI generuje potrzebną odmianę. Gotowe, odpowiednie formy ze źródła nie są nadpisywane przez AI. Gdy źródło nie jest włączone, pełne AI również podlega kontroli i może być ponowione dla brakujących pól. Flaga źródeł jest domyślnie pusta; lokalne ukończenie nie oznacza wdrożenia ani oszczędności na produkcji.
 
 ## Przebieg
 
 1. Pobranie i dopasowanie danych ze źródeł podłączonych w [F-004](../F-004-mapowanie-form/README.md) na podstawie wyników badania [F-003](../F-003-darmowe-zrodla/README.md).
 2. Sprawdzenie względem siatki z F-002: status `complete`, `partial`, `missing` albo `not_applicable`, lista brakujących pól i nieznanych kluczy.
-3. Dla `complete` zapis bez AI; dla `partial` zapytanie o braki z posiadanymi formami jako kontekstem; dla `missing` zapytanie o wymaganą odmianę; dla `not_applicable` bez zapytania.
+3. Dla `complete` zapis bez AI; dla `partial` zapytanie o braki z posiadanymi formami jako kontekstem; dla `missing` zapytanie o wymaganą odmianę; dla `not_applicable` bez zapytania. Nieprzypisane do znaczenia formy `lie`/`hang` nie są dowodem kompletności.
 4. Ponowne sprawdzenie wyniku AI, zapis pochodzenia pól i wspólnej treści po spełnieniu warunków pełnej karty.
 
 Forma, która nie istnieje dla danego słowa, musi być odróżniona od brakujących danych; nie tworzymy jej na siłę. Nowy wymóg pełnej siatki włączamy dla danej kategorii dopiero, gdy działa cały przebieg jej pozyskiwania i uzupełniania.
@@ -27,14 +27,17 @@ Forma, która nie istnieje dla danego słowa, musi być odróżniona od brakują
 
 **Poza zakresem:**
 - badanie źródeł w F-003 oraz ich podłączenie i mapowanie w F-004;
-- ocena poprawności językowej formy, np. literówek, i poprawianie form ze źródła przez AI;
 - inne wywołania AI, wyświetlanie i naprawa obecnych kart testowych.
+
+Ocena poprawności językowej i przydatności form jest osobnym zakresem [E-006/F-005/T-002](./tasks/T-002-weryfikacja-jakosci-form.md), nie częścią kontroli strukturalnej T-001.
 
 ## Task
 
 | Pełne ID | Rezultat | Status |
 |---|---|---|
-| E-006/F-005/T-001 | [Sprawdzanie i uzupełnianie odmiany](./tasks/T-001-sprawdzanie-i-uzupelnianie.md) | `done` — lokalnie |
+| E-006/F-005/T-001 | [Sprawdzanie i uzupełnianie odmiany](./tasks/T-001-sprawdzanie-i-uzupelnianie.md) | `done` — kontrola, pochodzenie i ograniczone ponowienia także dla pełnego AI |
+| E-006/F-005/T-002 | [Weryfikacja jakości i przydatności form](./tasks/T-002-weryfikacja-jakosci-form.md) | `done` — zabezpieczenia znanych błędów i ręcznie sprawdzone próbki, bez gwarancji dla każdego słowa |
+| E-006/F-005/T-003 | [AI rozstrzyga pola, których nie ustaliły źródła](./tasks/T-003-ai-rozstrzyga-spory.md) | `todo` — analiza gotowa; zastępuje zasadę „konflikt pozostaje nierozstrzygnięty” |
 
 ## Kryteria akceptacji
 
@@ -42,7 +45,7 @@ Forma, która nie istnieje dla danego słowa, musi być odróżniona od brakują
 2. Wyjątki, w tym słowo bez liczby pojedynczej, nie powodują żądania nieistniejącej formy. Brak danych nie jest uznawany za brak formy w języku.
 3. Testy z fałszywym LLM potwierdzają brak wywołania dla `complete` i `not_applicable`, zapytanie wyłącznie o braki dla `partial` oraz pełne uzupełnienie dla `missing`. Formy ze źródła pozostają bez zmian, a wynik jest ponownie sprawdzany.
 4. Niepełna odpowiedź AI podlega ograniczeniom ponowień side jobs, bez pętli. Karta jest w pełni gotowa tylko przy `complete` lub uzasadnionym `not_applicable` i spełnieniu pozostałych wymagań; etap nauki ze znaczeniami i przykładami się nie opóźnia.
-5. Istniejące kompletne odmiany czasowników zachowują zgodność; telemetria pozwala mierzyć odmiany bez AI według języka i części mowy.
+5. Starszy cache jest ponownie sprawdzany i nie daje gotowości bez wymaganej tożsamości, wersji siatki i pochodzenia; migracja starych kart nie jest wymagana. Telemetria pozwala mierzyć odmiany bez AI według języka i części mowy.
 
 ## Zależności i otwarte kwestie
 
@@ -50,6 +53,10 @@ Forma, która nie istnieje dla danego słowa, musi być odróżniona od brakują
 - **Integracja:** [F-003](../F-003-darmowe-zrodla/README.md) i [F-004](../F-004-mapowanie-form/README.md); przygotowanie F-004 nie wymaga ukończenia F-005.
 - **Przed implementacją:** wykonawca opisuje format jawnego oznaczenia formy nieistniejącej na podstawie modelu F-002. Próg oszczędności nie blokuje użycia darmowych źródeł.
 
-## Dowody ukończenia
+## Dowody i ograniczenia
 
-Implementacja, testy i pomiar na pełnym indeksie F-004 są opisane w [E-006/F-005/T-001](./tasks/T-001-sprawdzanie-i-uzupelnianie.md#dowody-wykonania). Pełne `ci_check` z PostgreSQL przeszło. Feature czeka na weryfikację środowiskową. Indeks F-004 działa na stagingu Railway, a smoke test [E-006/F-004/T-003](../F-004-mapowanie-form/tasks/T-003-indeks-na-stagingu-railway.md#dowody) potwierdził przebieg źródło → `inflection_gaps` dla siedmiu języków. Do weryfikacji należą jeszcze porównanie kosztu z pełnym `inflection` na tej samej próbce i przegląd próbek przez właściciela. Porównanie kosztu robimy po [F-004/T-005](../F-004-mapowanie-form/tasks/T-005-formy-skladane-z-walidacja.md), który zmniejsza liczbę pól wysyłanych do AI.
+Implementacja, testy i pomiary są opisane w [E-006/F-005/T-001](./tasks/T-001-sprawdzanie-i-uzupelnianie.md#dowody-wykonania). Szeroki audyt 166 czasowników w 16 językach wykazał m.in. błędne lub nieużywane formy mimo `complete`. Celowane poprawki zabezpieczają znane wyjątki i kontekst znaczenia. Kontrola pełnego AI obejmuje obecnie wszystkie 14 języków z odmianą czasownika także przy wyłączonym źródle; sprawdza pochodzenie i nie uznaje pojedynczej formy za pełną siatkę. Szczegóły są w [końcowej kontroli](./tasks/T-001-sprawdzanie-i-uzupelnianie.md#końcowa-kontrola-fallbacku-i-jakości-5-xii-2026).
+
+Końcowe lokalne `python scripts\ci_check.py` z izolowanym PostgreSQL i `REQUIRE_PG_TESTS=1` przeszło: **1583 testy backendu** bez pominiętych testów pg, cztery testy skryptów oraz kontrole UI strings i LSP. Testy Androida, lint i kompilacja debug przeszły wcześniej.
+
+`complete` oznacza kompletność strukturalną, nie niezależne potwierdzenie poprawności wszystkich form AI. Próbki nie gwarantują jakości całego słownictwa ani powtarzalności modelu. Konfliktowe formy `clore`, `falloir`, egzystencjalnego `ある` i `potrafić` pozostają obecnie niewidoczne i nierozstrzygnięte, a ich odmiana `partial`; nie blokuje to nauki po znaczeniach i przykładach, ale karta nie trafia do wspólnego słownika. Decyzją właściciela z 6 XII 2026 rozstrzyga je AI — zakres w [T-003](./tasks/T-003-ai-rozstrzyga-spory.md). Rozszerzenie obecnego arabskiego pola `3du` należy do F-006/F-007. Źródła są domyślnie wyłączone; produkcji nie zmieniano.
