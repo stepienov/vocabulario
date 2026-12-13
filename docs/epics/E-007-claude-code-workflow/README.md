@@ -26,7 +26,7 @@ From 13 December 2026 Vocabulario is developed with **Claude Code as the primary
 3. **Procedures as skills.** Recurring multi-step procedures become versioned, invocable skills.
 4. **Specialised subagents.** Research and domain review run in focused subagents with their own context and tool limits.
 5. **A defined delivery loop.** Every change follows plan → isolated implementation → verification with evidence → multi-angle review → PR with traceable authorship.
-6. **Integration through MCP and the Agent SDK.** Project knowledge (LSP manifests, inflection sources, read-only diagnostics) becomes available to agents through a project MCP server, and the Claude Agent SDK is evaluated for repeatable developer tooling.
+6. **Integration and orchestration.** Saved multi-agent workflows handle wide, structured work; project knowledge (LSP manifests, inflection sources, read-only diagnostics) is available to agents through a project MCP server; the Claude Agent SDK is evaluated for repeatable developer tooling.
 7. **Documented and measurable.** The way of working is described in the repository and its effect is measured.
 8. **A clean, truthful baseline that stays clean.** The repository is cleaned of drift, dead code and contradictions before the context is written, and a recurring steward review keeps code, documentation and AI context accurate.
 
@@ -60,6 +60,8 @@ Thresholds are proposed here and confirmed in [E-007/F-008](./features/F-008-ado
 - An evaluation of the Claude Agent SDK for developer tooling.
 - A cleanup of the repository and documentation based on the [audit of 13 December 2026](./sources/repository-audit-2026-12-13.md), including the defects it found.
 - A recurring steward review of repository clarity and AI context.
+- Saved multi-agent workflows for wide, structured work.
+- Every Claude Code capability assessed against a real project need, as recorded in the [capability map](./sources/claude-code-capability-map-2026-12-13.md).
 - Documentation of the way of working and measurement of its effect.
 
 ## Out of scope
@@ -84,6 +86,7 @@ Thresholds are proposed here and confirmed in [E-007/F-008](./features/F-008-ado
 | E-007/F-008 | [Adoption, documentation and measurement](./features/F-008-adoption-and-measurement/README.md) | `draft` |
 | E-007/F-009 | [Repository and documentation cleanup](./features/F-009-repository-cleanup/README.md) | `draft` |
 | E-007/F-010 | [Repository steward: recurring clarity and context review](./features/F-010-repository-steward/README.md) | `draft` |
+| E-007/F-011 | [Multi-agent workflows](./features/F-011-multi-agent-workflows/README.md) | `draft` |
 
 Feature numbers do not express order (see [zasady.md](../zasady.md)); the order is the rollout plan below.
 
@@ -97,7 +100,7 @@ The epic is introduced in stages. Each stage is usable on its own and is proven 
 | 1 · Foundation | F-001, F-002 | A fresh Claude Code session knows the project commands and invariants without a briefing, and a blocked action (for example reading `.env`) is refused by configuration |
 | 2 · Procedures and review | F-003, F-004 | The next E-006 task uses at least two skills and a subagent review before the PR |
 | 3 · Delivery loop | F-005 | The next E-006 task is delivered end to end with the workflow: plan, worktree, checks with evidence, review, PR |
-| 4 · Continuous hygiene | F-010 | The steward runs on a schedule and its findings are triaged; first baseline run after F-009 |
+| 4 · Continuous hygiene and orchestration | F-010, F-011 | The steward runs on a schedule and its findings are triaged; the `repo-audit` workflow reproduces the 13 December audit |
 | 5 · Integration | F-006, F-007 | An agent answers an LSP or inflection question through the MCP server instead of reading files; the Agent SDK evaluation has a written decision |
 | 6 · Measurement | F-008 | Four weeks of data and a short retrospective in `sources/` |
 
@@ -119,17 +122,17 @@ Approved:
 - **D-004** E-006 is the pilot workload for the rollout.
 - **D-005** The repository is cleaned (F-009) before `CLAUDE.md` is written, so the context describes a truthful baseline.
 - **D-006** Repository clarity and AI context are reviewed continuously by a steward subagent (F-010), not only once.
+- **D-007** Claude review in CI replaces Copilot review; the Copilot instructions file points to the shared source of truth ([F-005](./features/F-005-delivery-workflow/README.md)).
+- **D-008** One CI credential serves PR review and the steward: a subscription token if supported by the GitHub Actions documentation at implementation time, otherwise an API key with a monthly cap; every run has capped turns and a timeout.
+- **D-009** The project MCP server may read only the local development database, through a dedicated read-only role ([F-006](./features/F-006-project-mcp-server/README.md)).
+- **D-010** Agent SDK tooling is written in Python and reuses backend modules ([F-007](./features/F-007-agent-sdk-tooling/README.md)).
+- **D-011** Concrete budgets and supplier pricing are removed from public documents; mechanisms and variable names stay ([F-009](./features/F-009-repository-cleanup/README.md#decisions)).
+- **D-012** Unreachable Android screens are deleted ([F-009](./features/F-009-repository-cleanup/README.md#decisions)).
+- **D-013** The ephemeral `persist_words = false` mode is removed ([F-009](./features/F-009-repository-cleanup/README.md#decisions)).
+- **D-014** The steward runs as a GitHub Actions weekly cron plus manual dispatch, with a monthly deep run ([F-010](./features/F-010-repository-steward/README.md#decisions)).
+- **D-015** A Claude Code capability is adopted only when it solves a named problem in this repository; the [capability map](./sources/claude-code-capability-map-2026-12-13.md) records every adopted, deferred and rejected capability with its reason.
 
-Open (owner, blocking):
-
-| ID | Question | Blocks |
-|---|---|---|
-| Q-001 | Keep Copilot PR review alongside Claude review, or replace it? | F-005 |
-| Q-002 | Which credential runs Claude in GitHub Actions (subscription token or API key), and what monthly budget applies? | F-005 |
-| Q-003 | Is a read-only connection to the **local** development database acceptable for the MCP server? Production stays excluded. | F-006 |
-| Q-004 | Is the Agent SDK tooling written in Python (matching the backend) or TypeScript? | F-007 |
-
-Feature-level decisions are listed in [F-009](./features/F-009-repository-cleanup/README.md#open-decisions) and [F-010](./features/F-010-repository-steward/README.md#open-decisions).
+Open: none. Former questions Q-001 to Q-004 are resolved by D-007 to D-010.
 
 ## Risks
 
@@ -140,9 +143,9 @@ Feature-level decisions are listed in [F-009](./features/F-009-repository-cleanu
 | Over-permissive settings let an agent run destructive commands | Deny list for production, force-push and secrets in F-002; reviewed before `ready` |
 | Prompt injection through MCP servers or fetched content | Project MCP server is read-only and serves only repository data; third-party servers need explicit approval |
 | Duplicated rules drift between Claude, Copilot and Cursor | One source of truth; other files only point to it (F-001) |
-| Cost of CI review on every PR | Budget decision Q-002; review limited to code PRs and capped turns |
+| Cost of CI review on every PR | Decision D-008; review limited to code PRs; capped turns and timeout |
 | Cleanup conflicts with E-006 work in progress | F-009 stages are small PRs; stage 4 is coordinated with the open E-006 PR |
-| The steward produces noise that nobody triages | Accepted exceptions are carried forward; recurring findings become deterministic checks; cadence is a decision (F-010) |
+| The steward produces noise that nobody triages | Accepted exceptions are carried forward; recurring findings become deterministic checks; cadence fixed by D-014 |
 
 ## Closing criteria
 
@@ -153,3 +156,4 @@ The epic is `done` when every feature is `done` or explicitly excluded with a re
 - [Baseline of AI-assisted work on 13 December 2026](./sources/baseline-2026-12-13.md)
 - [Official Claude Code references used for this epic](./sources/references-2026-12-13.md)
 - [Repository audit of 13 December 2026](./sources/repository-audit-2026-12-13.md)
+- [Claude Code capability map of 13 December 2026](./sources/claude-code-capability-map-2026-12-13.md)

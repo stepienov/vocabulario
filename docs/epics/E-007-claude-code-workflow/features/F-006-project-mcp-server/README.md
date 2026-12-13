@@ -53,4 +53,4 @@ Tests in CI, plus a recorded session for criteria 1 and 2.
 
 - **Start:** [E-007/F-001](../F-001-repository-foundation/README.md).
 - **Inputs:** [E-006/F-004](../../../E-006-odmiany-z-darmowych-zrodel/features/F-004-darmowe-zrodla/README.md) and [E-006/F-005](../../../E-006-odmiany-z-darmowych-zrodel/features/F-005-mapowanie-form/README.md) for the inflection index and sources. The inflection tools start once that code is merged; the LSP tools can start now.
-- **Blocked by:** decision Q-003 for the database tool. The other tools can start without it.
+- **Decision:** D-009: the database tool connects only to the local development database through a dedicated read-only role.

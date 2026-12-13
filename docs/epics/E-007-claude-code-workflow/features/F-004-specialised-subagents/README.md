@@ -20,6 +20,16 @@ Focused subagents in `.claude/agents/` handle research and domain review with th
 | `android-reviewer` | Compose state, Room migrations, offline sync, i18n completeness | Read, Grep, Glob | Findings with file:line |
 | `docs-steward` | Checks epic/feature/task documents against [zasady.md](../../../zasady.md): IDs, statuses in header and index, evidence, links | Read, Grep, Glob | List of rule violations |
 
+Model per agent:
+
+| Agent | Model class | Reason |
+|---|---|---|
+| Search and exploration helpers | Smallest | Wide reads, simple judgement |
+| `llm-cost-reviewer`, `backend-invariants-reviewer`, `android-reviewer`, `docs-steward` | Mid | Pattern-based review against written contracts |
+| `lsp-linguist` | Largest | Linguistic judgement across 16 languages |
+
+The model is set in each agent's frontmatter and reviewed in [F-008](../F-008-adoption-and-measurement/README.md) against measured quality and plan usage.
+
 Rules for all agents:
 
 - Read-only by default. Only `lsp-linguist` may run the existing validation scripts.
@@ -43,6 +53,7 @@ Rules for all agents:
 3. On a seeded test diff that marks a card `ready` before examples exist, `backend-invariants-reviewer` reports the broken contract.
 4. On a manifest with a missing case for a Polish noun, `lsp-linguist` reports the gap.
 5. No agent has Edit or Write tools.
+6. Every agent definition sets its model explicitly.
 
 ## Verification
 

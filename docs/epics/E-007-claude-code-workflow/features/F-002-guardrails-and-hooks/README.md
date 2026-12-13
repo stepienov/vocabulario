@@ -24,6 +24,16 @@ Rules that must never be broken are enforced by Claude Code permissions and hook
 | `git push`, `gh pr create` | `ask` | Outward-facing actions stay confirmed |
 | `python scripts/ci_check.py`, `uv run …pytest`, `ruff`, `gradlew.bat :app:testDebugUnitTest/lintDebug/assembleDebug`, `git status/diff/log`, `gh pr view/checks` | `allow` | Safe, frequent verification commands |
 
+### Permission mode policy
+
+| Work | Mode | Reason |
+|---|---|---|
+| Specification, analysis, planning | `plan` | No edits until the plan is approved ([zasady.md](../../../zasady.md): specification before implementation) |
+| Implementation in a dedicated worktree | `acceptEdits` | Edits are isolated and reviewed in the PR |
+| Routine, well-scoped work (documentation fixes, skills) | `auto` | Classifier review instead of per-action prompts |
+| CI and scheduled runs | `dontAsk` with an explicit allow list | No interactive approval is possible |
+| Any work | never `bypassPermissions` | Removes every guardrail defined here |
+
 ### Hooks
 
 | Event | Matcher | Action | Budget |
@@ -32,8 +42,15 @@ Rules that must never be broken are enforced by Claude Code permissions and hook
 | `PostToolUse` | Edit/Write on `backend/**/*.py`, `scripts/**/*.py` | `ruff format` and `ruff check --fix` on the edited file | < 2 s |
 | `PostToolUse` | Edit/Write on `**/res/values*/strings.xml` | `python scripts/check_ui_strings.py`; report missing locales to the agent | < 5 s |
 | `Stop` | — | If backend files changed and no check ran in the session, remind the agent to run `ci_check.py` before claiming completion | < 1 s |
+| `SessionStart` | — | Read the epic/feature/task ID from the branch name and print the linked task document path; warn when the session starts on `main` | < 500 ms |
+| `Notification` | — | Windows desktop notification when the agent waits for input or approval | < 500 ms |
+| `ConfigChange` | — | Append a line to an ignored local log when settings change during a session | < 200 ms |
 
 Hook scripts live in `.claude/hooks/` as small Python scripts (Python is already required by the backend), so they work in PowerShell, Git Bash and CI.
+
+## Sandboxing and devcontainer (decision deferred)
+
+OS-level sandboxing is not available on native Windows. Until unattended runs (`/batch`, workflows) are used on this machine, isolation comes from worktrees, deny rules and the hooks above. A devcontainer with PostgreSQL and JDK 17 is introduced when unattended local runs start; it also gives CI parity. The trigger is recorded here and reviewed in [F-008](../F-008-adoption-and-measurement/README.md).
 
 ## Scope
 
@@ -53,10 +70,12 @@ Hook scripts live in `.claude/hooks/` as small Python scripts (Python is already
 4. Adding a key to one `strings.xml` makes the hook report the missing locales in the same turn.
 5. Each hook stays within its time budget on the maintainer's machine (measured 10 times).
 6. `/status` shows the project settings loaded; `/hooks` lists all hooks.
+7. Starting a session on a task branch prints the task document path; starting on `main` prints a warning.
+8. The permission mode policy is in `CLAUDE.md`, and no project file enables `bypassPermissions`.
 
 ## Verification
 
-A scripted manual test list with the six cases above, executed in a fresh session; results recorded in this README before `done`.
+A scripted manual test list with the eight cases above, executed in a fresh session; results recorded in this README before `done`.
 
 ## Dependencies
 

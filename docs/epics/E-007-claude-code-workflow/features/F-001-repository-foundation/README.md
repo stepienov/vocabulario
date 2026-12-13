@@ -14,19 +14,23 @@ Any Claude Code session opened in the repository knows, without a briefing, how 
 
 | Artefact | In Git | Content |
 |---|---|---|
-| `CLAUDE.md` (root) | Yes | One-paragraph project summary; exact commands (`python scripts/ci_check.py`, Android Gradle checks from [CONTRIBUTING.md](../../../../../CONTRIBUTING.md)); product invariants (`learnable` ≠ `ready`, import limits, no voice/STT, 17 locales); repository map; pointer to [zasady.md](../../../zasady.md) for epics; "what not to do" list. Target: under 150 lines. |
+| `AGENTS.md` (root) | Yes | Tool-neutral source of truth: project summary, commands, invariants, repository map, documentation rules. Read by Copilot, Cursor and other assistants |
+| `CLAUDE.md` (root) | Yes | Imports `@AGENTS.md`, then adds only Claude-specific content: skills, agents, hooks, permission mode policy, auto memory policy. If the shared content is kept in `AGENTS.md`, the items below live there; otherwise in `CLAUDE.md`: one-paragraph project summary; exact commands (`python scripts/ci_check.py`, Android Gradle checks from [CONTRIBUTING.md](../../../../../CONTRIBUTING.md)); product invariants (`learnable` ≠ `ready`, import limits, no voice/STT, 17 locales); repository map; pointer to [zasady.md](../../../zasady.md) for epics; "what not to do" list. Target: under 150 lines. |
 | `.claude/rules/backend.md` | Yes | Scoped to `backend/**`: async SQLAlchemy and SAVEPOINT patterns, LLM call budget, PostgreSQL test contract, Railway deploys only `backend/` |
 | `.claude/rules/android.md` | Yes | Scoped to `android/**`: Compose and Room conventions, i18n in all locales, Android changes do not deploy on Railway |
 | `.claude/rules/docs.md` | Yes | Scoped to `docs/**`: stable IDs, statuses, evidence, relative links |
 | `.claude/settings.json` | Yes | Shared permissions and hooks (contents defined in [F-002](../F-002-guardrails-and-hooks/README.md)) |
 | `CLAUDE.local.md`, `.claude/settings.local.json` | No (ignored) | Machine-specific facts: local PostgreSQL port and data directory, `adb` path, emulator name |
 | `.gitignore` | Yes | Add `CLAUDE.local.md`, `.claude/settings.local.json`, `.claude/worktrees/` |
-| `.github/copilot-instructions.md` | Yes | Reduced to a pointer to `CLAUDE.md` plus Copilot-specific review style, so rules are not duplicated |
+| `.github/copilot-instructions.md` | Yes | Reduced to a pointer to `AGENTS.md` plus Copilot-specific review style, so rules are not duplicated |
+| Auto memory policy (section in `CLAUDE.md`) | Yes | Project facts that every contributor needs go to `AGENTS.md`/`CLAUDE.md` through a reviewed change; auto memory holds only personal working notes. A fact found in auto memory that matters to everyone is moved into the shared files |
+| Code intelligence plugins | Yes (project plugin settings) | LSP plugins for Python and Kotlin, so agents use definition and reference lookup instead of text search in large files. Kotlin plugin availability is confirmed before `ready` |
 | Local `.cursor/rules/*.mdc` | No | Machine-specific content moves to `CLAUDE.local.md`; generic content moves to `CLAUDE.md`; the outdated Railway path is fixed |
 
 ## Scope
 
-- Writing `CLAUDE.md` and the scoped rules from existing, verified content.
+- Writing `AGENTS.md`, `CLAUDE.md` and the scoped rules from existing, verified content, starting from `/init` output and reviewing it against the cleaned repository.
+- The auto memory policy and the code intelligence plugins.
 - Separating shared from machine-specific content.
 - Updating `.gitignore` and the Copilot instructions.
 
@@ -40,13 +44,14 @@ Any Claude Code session opened in the repository knows, without a briefing, how 
 1. A fresh session asked "how do I verify a backend change?" answers with `python scripts/ci_check.py` and the PostgreSQL test requirement, without opening other files first.
 2. A fresh session asked to add a UI string mentions all locales and the CI check.
 3. `CLAUDE.md` is under 150 lines and contains no secrets, personal paths or ports.
-4. No rule appears with different wording in `CLAUDE.md` and `.github/copilot-instructions.md`.
-5. `git status` shows `CLAUDE.local.md` and `.claude/settings.local.json` as ignored.
-6. `/memory` in Claude Code lists the root `CLAUDE.md`; scoped rules load when files in their path are touched.
+4. No rule appears with different wording in `AGENTS.md`, `CLAUDE.md` and `.github/copilot-instructions.md`; shared rules exist only in `AGENTS.md`.
+5. Asked to find all callers of a backend function, a session uses the code intelligence plugin rather than text search.
+6. `git status` shows `CLAUDE.local.md` and `.claude/settings.local.json` as ignored.
+7. `/memory` in Claude Code lists the root `CLAUDE.md`; scoped rules load when files in their path are touched.
 
 ## Verification
 
-Manual checks 1, 2 and 6 in a fresh session, recorded with the prompt and the answer. Checks 3–5 by `wc -l`, `git check-ignore -v` and a diff review.
+Manual checks 1, 2, 5 and 7 in a fresh session, recorded with the prompt and the answer. Checks 3, 4 and 6 by `wc -l`, a diff review and `git check-ignore -v`.
 
 ## Dependencies
 

@@ -37,9 +37,11 @@ The steward never repeats what a deterministic check already enforces. When it f
   - weekly scheduled run;
   - on demand through a skill (`/repo-review`) before a release or after a large merge;
   - the relevant parts run as part of the pre-PR review in [F-005](../F-005-delivery-workflow/README.md) for PRs that touch documentation or agent configuration.
-- **Scheduling mechanism (decision Q-010-1):** a Claude Code cloud scheduled task, or a GitHub Actions workflow on a cron that runs Claude Code headless with read-only repository permissions and permission to open an issue.
+- **Scheduling mechanism (decision D-014):** a GitHub Actions workflow on a weekly cron plus `workflow_dispatch`, running Claude Code headless with read-only repository permissions and permission to open an issue. The configuration is versioned in the repository and its logs are auditable. Cloud scheduled tasks are not used: they are a research preview tied to a personal account and not visible in the repository.
+- **Instruction audit:** each run includes `/doctor prompt-audit` for `AGENTS.md`, `CLAUDE.md`, rules and skills.
+- **Deep run:** once a month the steward runs the `repo-audit` workflow from [F-011](../F-011-multi-agent-workflows/README.md) instead of the weekly sample.
 - **Follow-up:** the maintainer triages the issue; accepted findings are fixed in small PRs that follow the normal delivery loop. The steward does not open PRs that change code by itself in the first version.
-- **Guardrails:** no production access, no secrets, capped turns and cost per run, no merging.
+- **Guardrails:** no production access, no secrets, no merging. Weekly run on a mid-size model with about 30 turns and a 20-minute timeout; the monthly deep run on the largest model. The credential is shared with F-005 (decision D-008).
 
 ## Relationship to other features
 
@@ -68,15 +70,13 @@ The steward never repeats what a deterministic check already enforces. When it f
 
 Seeded-branch test for criterion 2; links to the first four reports and issues; cost per run recorded in this README.
 
-## Open decisions
+## Decisions
 
-| ID | Question | Blocks |
-|---|---|---|
-| Q-010-1 | Cloud scheduled task or GitHub Actions cron? | Scheduling |
-| Q-010-2 | Monthly cost cap for scheduled runs | Scheduling |
-| Q-010-3 | Weekly cadence, or more often during active epics? | Scheduling |
+| ID | Decision |
+|---|---|
+| D-014 | GitHub Actions weekly cron (Monday morning) plus manual dispatch and a run after each epic is closed; caps as listed under guardrails; monthly deep run with `repo-audit` |
 
 ## Dependencies
 
 - **Start:** [F-009](../F-009-repository-cleanup/README.md) stage 1 (deterministic checks) and [F-001](../F-001-repository-foundation/README.md) (`CLAUDE.md` to check).
-- **Integration:** [F-004](../F-004-specialised-subagents/README.md) (agent conventions), [F-005](../F-005-delivery-workflow/README.md) (CI credential and review workflow, decision Q-002).
+- **Integration:** [F-004](../F-004-specialised-subagents/README.md) (agent conventions), [F-005](../F-005-delivery-workflow/README.md) (CI credential, decision D-008), [F-011](../F-011-multi-agent-workflows/README.md) (`repo-audit` workflow).

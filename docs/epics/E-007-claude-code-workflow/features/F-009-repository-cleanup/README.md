@@ -23,6 +23,8 @@ Each stage is one small PR. Stage numbers express order; behaviour changes are l
 | 4 · Dead code and dependencies | Remove dead backend features, prompts, settings, `redis`, `alembic` and the second migration entry point; remove or explicitly park unreachable Android screens; one lemma article set with a backend ↔ Android parity test; consolidate text helpers | 1.4, 4 | M |
 | 5 · Structure | One backend launcher in `scripts/` using `uv`; move or retire root build scripts; fix `i18n_export_gaps.py` output path and `.gitignore`; rename the misnamed test script; "generated" header on `TenseUiLabels.kt`; document the single-replica assumption and the migration rule | 4 | S–M |
 
+Stages 3 and 4 use `/batch` for mechanical changes across many files (epic header normalisation, replacement of duplicated helpers), so each unit is a reviewable change.
+
 Splitting the largest files (`learning.py`, `llm.py`, `HomeScreen.kt`, `HomeViewModel.kt`, `LearningRepository.kt`) is **not** part of this feature. It is effort L and needs its own task once the cleanup is done.
 
 ## Scope
@@ -49,13 +51,13 @@ Splitting the largest files (`learning.py`, `llm.py`, `HomeScreen.kt`, `HomeView
 
 Each stage PR records the commands it ran and their results. The final state is checked by re-running the audit areas in a fresh session and comparing with the baseline report.
 
-## Open decisions
+## Decisions
 
-| ID | Question | Blocks |
+| ID | Decision | Stage |
 |---|---|---|
-| Q-009-1 | Do budgets and supplier pricing stay in public documents? | Stage 2 |
-| Q-009-2 | Are unreachable Android screens deleted or kept as parked work? | Stage 4 |
-| Q-009-3 | Is the ephemeral `persist_words = false` mode still needed, or is it removed? | Stage 0 |
+| D-011 | Concrete budgets and supplier pricing are removed from public documents. Variable names and the mechanism (`AI_MONTHLY_WARN_USD`, `AI_MONTHLY_HARD_USD`) stay documented; values live in environment configuration and private notes | 2 |
+| D-012 | Unreachable Android screens (Learning, Profile, Packs) are deleted. History keeps them; parked epics describe product intent, not this code | 4 |
+| D-013 | The ephemeral `persist_words = false` mode is removed; cards are always persisted. Tests that rely on it are rewritten | 0 |
 
 ## Dependencies
 

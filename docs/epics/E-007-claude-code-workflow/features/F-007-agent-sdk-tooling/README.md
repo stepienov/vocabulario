@@ -44,4 +44,4 @@ A small developer tool built on the Claude Agent SDK runs a defined audit as a h
 ## Dependencies
 
 - **Start:** [E-007/F-006](../F-006-project-mcp-server/README.md) (at least the LSP tools).
-- **Blocked by:** decision Q-004 (language of the tool).
+- **Decision:** D-010: the tool is written in Python and reuses backend modules.
