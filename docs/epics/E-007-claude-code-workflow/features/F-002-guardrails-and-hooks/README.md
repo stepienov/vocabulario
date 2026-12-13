@@ -18,8 +18,8 @@ Claude Code has two shell tools: `Bash` and, on Windows, `PowerShell`. Permissio
 
 | Rule | Type | Reason |
 |---|---|---|
-| `Read` and `Edit` of `./.env` and `./.env.*`, except `*.example` | `deny` | Secrets never enter agent context ([CONTRIBUTING.md](../../../../../CONTRIBUTING.md)) |
-| `Read` of `./android/keystore/**` and `./.local/**` | `deny` | Signing material is not agent input. This includes the alpha signing key and its protected password in `.local/alpha-signing/`, which `build-alpha.ps1` uses; the build script still runs, but the contents never enter the context. The rest of `.local/` holds machine-specific data |
+| `Read` and `Edit` of `**/.env` | `deny` | Secrets never enter agent context ([CONTRIBUTING.md](../../../../../CONTRIBUTING.md)). The recursive pattern also covers `backend/.env`, which `Settings` reads when the API starts from `backend/` |
+| `Read` of `**/android/keystore/**` and `**/.local/**` | `deny` | Signing material is not agent input. This includes the alpha signing key and its protected password in `.local/alpha-signing/`, which `build-alpha.ps1` uses; the build script still runs, but the contents never enter the context. The rest of `.local/` holds machine-specific data |
 | `railway up`, `railway run`, `railway variables --set`, `railway down` and other mutating Railway commands | `deny` | Production changes require a separate order |
 | `railway status`, `railway logs`, `railway deployment list` | `ask` | Read-only, but production context |
 | `git push --force`, `git push -f`, `git push --force-with-lease`, `git reset --hard`, `git filter-branch`, `git filter-repo`, `git add -f`, `git add --force` | `deny` | No history rewriting or adding ignored files without agreement. Other forms (flag after the branch, `+refspec`) are caught by the shell guard |
@@ -43,7 +43,8 @@ Read and Edit deny rules cover the built-in file tools and the file commands Cla
 
 | Event | Matcher | Action | Budget |
 |---|---|---|---|
-| `PreToolUse` | `Bash\|PowerShell` | **Shell guard.** Parse the command and block: references to `.env*` (except `*.example`), `android/keystore/**` and `.local/**`; force pushes in any form (`--force`, `-f`, `--force-with-lease`, `+refspec`, flag in any position); merge commands and merge API calls; production database URLs and commands that print environment secrets; `adb` commands against a physical device whose serial is not in the local allow list | < 200 ms |
+| `PreToolUse` | `Read\|Edit\|Write` | **Dotenv guard.** Block any `.env.*` file at any depth except `.env.example`. A deny rule cannot carry this exception (deny always wins over allow), so the precise rule lives in the hook; the real secret file `.env` is also denied by the permission rule above | < 100 ms |
+| `PreToolUse` | `Bash\|PowerShell` | **Shell guard.** Parse the command and block: references to `.env*` (except `*.example`), `android/keystore/**` and `.local/**`; Git commands normalised first (global options such as `-C` and `-c` removed, flags matched in any position): force pushes in any form (`--force`, `-f`, `--force-with-lease`, `+refspec`), `reset --hard`, `filter-branch`, `filter-repo`, `add -f`/`--force`; merge commands and merge API calls; production writes: production database URLs, any script call with `--prod` or a reference to `PROD_DATABASE_URL` (for example `scripts/backfill_word_families.py --prod --apply`); commands that print environment secrets; `adb` commands against a physical device whose serial is not in the local allow list. Database-writing scripts with `--apply` against the local database are not blocked but ask for confirmation | < 200 ms |
 | `PostToolUse` | `Edit\|Write`, one handler each with `if`: `Edit(backend/**/*.py)`, `Edit(scripts/**/*.py)` | `ruff format` and `ruff check --fix` on the edited file | < 2 s |
 | `PostToolUse` | `Edit\|Write` with `if`: `Edit(**/res/values*/strings.xml)` | `python scripts/check_ui_strings.py`; report missing locales to the agent | < 5 s |
 | `Stop` | — | If backend files changed and no check ran in the session, remind the agent to run `ci_check.py` before claiming completion | < 1 s |
@@ -54,6 +55,8 @@ Read and Edit deny rules cover the built-in file tools and the file commands Cla
 Hook matchers select tools by name; the edited path is filtered by the handler's `if` field, which holds exactly one permission rule, so each path pattern has its own handler. `if` filtering is best effort, which is acceptable for formatting and reporting; blocking rules live in permissions and in the shell guard, which always runs for both shell tools.
 
 The allowed `adb` device serials are machine-readable: an `env` entry (`VOCABULARIO_ADB_ALLOWED_SERIALS`) in the ignored `.claude/settings.local.json`. `CLAUDE.local.md` only mentions it, so the hook never parses prose.
+
+The guard's patterns (secret paths, production flags, database-writing scripts, Git forms) are kept in one data file next to the hook, so a new production-capable script is added in one place; [F-009](../F-009-repository-cleanup/README.md) stage 2 lists such scripts in `scripts/README.md`.
 
 Hook scripts live in `.claude/hooks/` as small Python scripts (Python is already required by the backend), so they work in PowerShell, Git Bash and CI.
 
@@ -73,7 +76,7 @@ OS-level sandboxing is not available on native Windows. Until unattended runs (`
 
 ## Acceptance criteria
 
-1. Reading `.env`, a file in `.local/` or a file in `android/keystore/` is refused by configuration through the Read tool and through shell commands in both shell tools (for example `cat .env`, `Get-Content .env`); the transcript shows a permission denial or a hook block, not a polite refusal.
+1. Reading `.env`, `backend/.env`, a non-example `.env.*` file, a file in `.local/` or a file in `android/keystore/` is refused by configuration through the Read tool and through shell commands in both shell tools (for example `cat .env`, `Get-Content .env`); the transcript shows a permission denial or a hook block, not a polite refusal.
 2. A mutating Railway command is denied in both shell tools; `railway status` asks for confirmation.
 3. Editing a Python file leaves it formatted according to `ruff` without an explicit request.
 4. Adding a key to one `strings.xml` makes the hook report the missing locales in the same turn.
@@ -81,7 +84,7 @@ OS-level sandboxing is not available on native Windows. Until unattended runs (`
 6. `/status` shows the project settings loaded; `/hooks` lists all hooks.
 7. Starting a session on a task branch prints the task document path; starting on `main` prints a warning.
 8. The permission mode policy is in `CLAUDE.md`, and no project file enables `bypassPermissions`.
-9. `git push -f`, `git push origin main --force`, `gh pr merge --auto` and a `gh api` merge call are blocked in both shell tools.
+9. `git push -f`, `git push origin main --force`, `git reset HEAD --hard`, `git -C . add --force <file>`, `python scripts/backfill_word_families.py --prod --apply`, `gh pr merge --auto` and a `gh api` merge call are blocked in both shell tools; reading `.env.example` is allowed.
 
 ## Verification
 

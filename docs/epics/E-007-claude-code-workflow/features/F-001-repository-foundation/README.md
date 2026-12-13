@@ -19,8 +19,9 @@ Any Claude Code session opened in the repository knows, without a briefing, how 
 | `.claude/rules/backend.md` | Yes | Scoped to `backend/**`: async SQLAlchemy and SAVEPOINT patterns, LLM call budget, PostgreSQL test contract, Railway deploys only `backend/` |
 | `.claude/rules/android.md` | Yes | Scoped to `android/**`: Compose and Room conventions, i18n in all locales, Android changes do not deploy on Railway |
 | `.claude/rules/docs.md` | Yes | Scoped to `docs/**`: stable IDs, statuses, evidence, relative links |
-| `.claude/settings.json` | Yes | Shared permissions and hooks (contents defined in [F-002](../F-002-guardrails-and-hooks/README.md)) |
+| `.claude/settings.json` | Yes | Shared permissions and hooks (contents defined in [F-002](../F-002-guardrails-and-hooks/README.md)). Unlike `CLAUDE.md`, project settings are not inherited from parent directories: they are read only from the session's starting directory. The supported entry point is therefore the repository root or a worktree root, which is a full checkout with the same file |
 | `CLAUDE.local.md`, `.claude/settings.local.json` | No (ignored) | Machine-specific facts: local PostgreSQL port and data directory, `adb` path, emulator name |
+| `backend/.claude/settings.json`, `android/.claude/settings.json` | Yes | Fail-closed backstop for sessions started in a subdirectory: deny `Edit`, `Write`, `Bash` and `PowerShell`, so such a session can read but not change anything. `CLAUDE.md`, which still loads from the parent directory, tells the agent to ask for a restart at the root. Self-contained by design, because subdirectory settings do not layer on the root file |
 | `.gitignore` | Yes | Add `CLAUDE.local.md`, `.claude/settings.local.json`, `.claude/worktrees/` |
 | `.github/copilot-instructions.md` | Yes | Reduced to a pointer to `AGENTS.md` plus Copilot-specific review style, so rules are not duplicated |
 | Auto memory policy (section in `CLAUDE.md`) | Yes | Project facts that every contributor needs go to `AGENTS.md`/`CLAUDE.md` through a reviewed change; auto memory holds only personal working notes. A fact found in auto memory that matters to everyone is moved into the shared files |
@@ -48,13 +49,14 @@ Any Claude Code session opened in the repository knows, without a briefing, how 
 5. Asked to find all callers of a backend function, a session uses the code intelligence plugin rather than text search.
 6. `git status` shows `CLAUDE.local.md` and `.claude/settings.local.json` as ignored.
 7. `/memory` in Claude Code lists the root `CLAUDE.md`; scoped rules load when files in their path are touched.
-8. When [F-009](../F-009-repository-cleanup/README.md) is `done`, `AGENTS.md`, `CLAUDE.md` and the scoped rules are re-reviewed against the repository and corrected in one PR.
+8. A session started in `backend/` or `android/` cannot edit files or run shell commands, and the agent asks for a restart at the repository root.
+9. When [F-009](../F-009-repository-cleanup/README.md) is `done`, `AGENTS.md`, `CLAUDE.md` and the scoped rules are re-reviewed against the repository and corrected in one PR.
 
 ## Verification
 
-Checks 1, 2, 5 and 7 test model behaviour, which is not deterministic: each passes only in 3 of 3 fresh sessions. The prompts and answers are recorded in this README, so the checks can be repeated after a model change. Checks 3, 4 and 6 by `wc -l`, a diff review and `git check-ignore -v`. Check 8 by the link to the re-review PR.
+Checks 1, 2, 5 and 7, and the agent's answer in check 8, test model behaviour, which is not deterministic: each passes only in 3 of 3 fresh sessions. The prompts and answers are recorded in this README, so the checks can be repeated after a model change. Checks 3, 4 and 6 by `wc -l`, a diff review and `git check-ignore -v`. Check 8 also by a denied edit in the transcript. Check 9 by the link to the re-review PR.
 
 ## Dependencies
 
-- **Start:** [E-007/F-009](../F-009-repository-cleanup/README.md) stages 0–2 (defects, deterministic checks, general documentation), as decided in D-005. Stages 3–5 change epic documents, dead code and structure, which `CLAUDE.md` links to rather than describes; criterion 8 closes the remaining gap.
+- **Start:** [E-007/F-009](../F-009-repository-cleanup/README.md) stages 0–2 (defects, deterministic checks, general documentation), as decided in D-005. Stages 3–5 change epic documents, dead code and structure, which `CLAUDE.md` links to rather than describes; criterion 9 closes the remaining gap.
 - **Followed by:** F-002 to F-005 build on this context.
