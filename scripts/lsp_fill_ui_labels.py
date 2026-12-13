@@ -659,10 +659,6 @@ def generate_kotlin(all_labels: dict[str, dict[str, dict[str, str]]]) -> str:
 def patch_kotlin(table_src: str) -> None:
     text = KT_PATH.read_text(encoding="utf-8")
     start = text.index("    private val TABLE:")
-    end = text.rindex("    )")
-    # last `    )` of TABLE — find matching from start
-    # TABLE ends with `    )\n}` of object
-    rest = text[start:]
     # object closes with `\n}\n` after TABLE's `    )`
     m = re.search(r"\n    \)\n\}\s*\Z", text[start:], re.S)
     if not m:

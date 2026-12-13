@@ -1014,7 +1014,7 @@ def _same_word(a: str, b: str) -> bool:
     if a == b or _fold(_polish_adjective_citation(a)) == _fold(_polish_adjective_citation(b)):
         return True
     prefix = 0
-    for x, y in zip(a, b):
+    for x, y in zip(a, b, strict=False):
         if x != y:
             break
         prefix += 1

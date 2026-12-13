@@ -2,10 +2,52 @@ name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
 
+# Nowy push do PR anuluje jego starszy przebieg; każdy commit na main ma własny przebieg
+# (wspólna grupa pozwoliłaby nowszemu pushowi anulować czekający przebieg na main).
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  # Decyduje, czy można pominąć job Androida. Pomija go tylko wtedy, gdy różnica zmian
+  # jest znana i nie dotyka żadnego wejścia Androida; każda wątpliwość (pierwszy push,
+  # force-push, brak bazy, pusta różnica, błąd tego joba) uruchamia Androida. Job pominięty
+  # przez `if:` nadal zalicza wymagany check "android".
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      android: ${{ steps.diff.outputs.android }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - id: diff
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          android=true
+          if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ] \
+             && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null \
+             && files=$(git diff --name-only "$BASE_SHA" "$GITHUB_SHA") \
+             && [ -n "$files" ]; then
+            echo "Changed files:"
+            printf '%s\n' "$files"
+            # Here-string zamiast potoku: przy pipefail wcześniejsze wyjście grep mogłoby wywrócić printf.
+            if ! grep -qE \
+              '^(android/|backend/app/public_web/downloads/|backend/app/public_web/alpha\.py$|scripts/check_alpha_apk\.py$|scripts/check_aab_16kb\.py$|\.github/workflows/ci\.yml$)' \
+              <<<"$files"; then
+              android=false
+            fi
+          else
+            echo "Diff unknown; Android runs."
+          fi
+          echo "android=$android" | tee -a "$GITHUB_OUTPUT"
+
   check:
     runs-on: ubuntu-latest
     services:
@@ -46,10 +88,13 @@ jobs:
       - name: Install backend (dev)
         run: uv sync --frozen --project backend --extra dev
 
-      - name: UI strings, LSP sync, backend tests
+      - name: Ruff, UI strings, LSP sync, backend tests
         run: uv run --frozen --project backend --extra dev python scripts/ci_check.py
 
   android:
+    needs: changes
+    # Uruchamia się, chyba że `changes` odpowiedział "false"; błąd lub anulowanie `changes` nie daje odpowiedzi.
+    if: ${{ !cancelled() && needs.changes.outputs.android != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:

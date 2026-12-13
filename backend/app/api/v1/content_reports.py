@@ -25,7 +25,7 @@ def _response(outcome: service.ReportOutcome) -> ContentReportResponse:
     )
 
 
-@router.post("", response_model=ContentReportResponse, status_code=status.HTTP_201_CREATED)
+@router.post("", status_code=status.HTTP_201_CREATED)
 async def create_report(
     body: ContentReportCreate,
     request: Request,
@@ -45,7 +45,7 @@ async def create_report(
     return _response(outcome)
 
 
-@router.get("/{report_id}", response_model=ContentReportResponse)
+@router.get("/{report_id}")
 async def get_report(
     report_id: UUID,
     response: Response,

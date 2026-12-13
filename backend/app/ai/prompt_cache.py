@@ -7,8 +7,8 @@ from typing import Any
 
 def pair_cache_key(prefix: str, native: str, learning: str, *, extra: str = "") -> str:
     """Stable cache key per language pair (and optional suffix like CEFR)."""
-    n, l = (native or "").strip().lower(), (learning or "").strip().lower()
-    base = f"{prefix}:{n}>{l}"
+    n, lrn = (native or "").strip().lower(), (learning or "").strip().lower()
+    base = f"{prefix}:{n}>{lrn}"
     return f"{base}:{extra}" if extra else base
 
 

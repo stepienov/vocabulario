@@ -8,10 +8,10 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.deps import get_verified_user, get_verified_user_id, lang_pair_key, normalize_text
+from app.core.deps import get_verified_user, get_verified_user_id, lang_pair_key
 from app.core.http_errors import api_error
 from app.db.session import get_db
-from app.models import AppliedReviewUndo, CardHistoryEvent, LanguageProfile, LearningCard, LexicalEntry, ListCreationReceipt, ReviewLog, SrsState, User, UserSettings, WordList
+from app.models import AppliedReviewUndo, CardHistoryEvent, LanguageProfile, LearningCard, ListCreationReceipt, ReviewLog, SrsState, User, UserSettings, WordList
 from app.schemas import (
     CardCreateRequest,
     CardHistoryEventResponse,
@@ -52,7 +52,6 @@ from app.services.card_jobs import (
     spawn_enrich,
 )
 from app.services.distractors import generate_choice_options
-from app.services.import_ai import resolve_import_words
 from app.services.import_classify import resolve_import_vocabulario_entries
 from app.core.upload_limits import MAX_IMPORT_FILE_BYTES
 from app.services.import_package import (

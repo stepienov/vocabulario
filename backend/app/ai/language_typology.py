@@ -274,12 +274,12 @@ def word_family_guidance(learning: str) -> str:
 
 def language_pair_guidance(*, native: str, learning: str) -> str:
     """Blok wstrzykiwany do promptów — para L1/L2 + jak sygnalizować UI."""
-    n, l = (native or "").strip().lower(), (learning or "").strip().lower()
+    n, lrn = (native or "").strip().lower(), (learning or "").strip().lower()
     return f"""
 LANGUAGE PAIR CONTEXT
 - L1 (learner's native): {lang_name_en(n)} [{n}], script={lang_script(n)}
-- L2 (language being learned): {lang_name_en(l)} [{l}], script={lang_script(l)}
-- L2 morphology (guidance, not a rigid checklist): {morphology_hint(l)}
+- L2 (language being learned): {lang_name_en(lrn)} [{lrn}], script={lang_script(lrn)}
+- L2 morphology (guidance, not a rigid checklist): {morphology_hint(lrn)}
 - L1 morphology (for glosses/explanations): {morphology_hint(n)}
 
 ADAPT — do NOT assume Spanish (or any single language) paradigms:
@@ -295,8 +295,8 @@ ADAPT — do NOT assume Spanish (or any single language) paradigms:
 UI RENDER SIGNALS (include in JSON when the schema allows `ui_hints`):
 {{
   "ui_hints": {{
-    "script": "{lang_script(l)}",
-    "rtl": {"true" if lang_script(l) in ("Arab", "Hebr") else "false"},
+    "script": "{lang_script(lrn)}",
+    "rtl": {"true" if lang_script(lrn) in ("Arab", "Hebr") else "false"},
     "show_conjugation": true_or_false,
     "conjugation_kind": "person_tense|agglutinative|aspect_particles|minimal|none",
     "has_articles": true_or_false,

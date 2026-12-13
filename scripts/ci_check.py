@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lokalne sprawdzenia CI — UI strings, LSP, kontrola artefaktów i testy backendu."""
+"""Lokalne sprawdzenia CI — ruff, UI strings, LSP, kontrola artefaktów i testy backendu."""
 
 from __future__ import annotations
 
@@ -23,6 +23,14 @@ def run(cmd: list[str], *, cwd: Path | None = None) -> int:
 
 def main() -> int:
     steps = [
+        (
+            [
+                sys.executable, "-m", "ruff", "check",
+                "--config", str(ROOT / "backend" / "pyproject.toml"),
+                str(ROOT / "backend"), str(ROOT / "scripts"),
+            ],
+            ROOT,
+        ),
         ([sys.executable, str(ROOT / "scripts" / "check_ui_strings.py")], ROOT),
         ([sys.executable, str(ROOT / "scripts" / "lsp_sync.py")], ROOT),
         ([sys.executable, "-m", "pytest", "-q", str(ROOT / "scripts" / "tests")], ROOT),

@@ -17,7 +17,7 @@ Each stage is one small PR. Stage numbers express order; behaviour changes are l
 | Stage | Scope | Audit sections | Size |
 |---|---|---|---|
 | 0 · Urgent fixes | Fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19) (merged 13 December 2026): import `api_error` in `sync.py`, fail-closed environment defaults, configuration removed from `/health`. The `persist_words` mode (D-013) and the personal reference in the E-001 README are removed in [PR #21](https://github.com/stepienov/vocabulario/pull/21), which completes stage 0. The E2E follow-up (clear error when `/dev/e2e-seed` returns 404 without `ENVIRONMENT`) is fixed in [PR #20](https://github.com/stepienov/vocabulario/pull/20), merged 13 December 2026 | 1.1–1.3, 1.7, 2 | S |
-| 1 · Quality checks | Explicit `ruff` configuration (FastAPI-aware), safe auto-fixes, `ruff` in `ci_check.py`; Markdown link and anchor check plus epic header/status/index check in `ci_check.py`; test that `.env.example` matches `Settings`; CI: remove `master`, add concurrency and path filters | 1.6, 3 | S |
+| 1 · Quality checks | Split into two PRs. **1a** in [PR #22](https://github.com/stepienov/vocabulario/pull/22): explicit `ruff` configuration (FastAPI-aware, version pinned), safe auto-fixes and manual fixes, `ruff` over `backend/` and `scripts/` in `ci_check.py`; CI without `master`, with a concurrency group and a `changes` job that skips the Android job only for a known diff without Android inputs. **1b** (next PR): Markdown link and anchor check plus epic header/status/index check in `ci_check.py`; test that `.env.example` matches `Settings`. Deferred `ruff` rules: see [Deliberately kept or deferred](#deliberately-kept-or-deferred) | 1.6, 3 | S |
 | 2 · General documentation | One complete deploy-variable table referenced from README and runbooks; one production hostname; one tester APK path; full CI command list in one place; complete `docs/README.md` and `scripts/README.md`; split `wzbogacanie-karty-schemat.md` into contract and dated evidence; neutral wording for device, cloud identifiers and LAN IP | 1.5, 2, 3 | S–M |
 | 3 · Epic documentation | Correct statuses (`cancelled` for withdrawn work; specification-only tasks reclassified or given evidence); fix links and the account policy section; remove outdated "code state" sections and line-number links; one header format and templates in `docs/epics/`; one banner for `sources/`; one verification pass that closes E-002; archive or condense the largest working logs; replace the Cursor-only canvas | 3 | M |
 | 4 · Dead code and dependencies | Remove dead backend features, prompts, settings, `redis`, `alembic` and the second migration entry point; remove or explicitly park unreachable Android screens; one lemma article set with a backend ↔ Android parity test; consolidate text helpers; remove `CardResponse.persisted` (always `true` since stage 0, D-013) together with `card.persisted` in Android | 1.4, 4 | M |
@@ -50,6 +50,17 @@ Splitting the largest files (`learning.py`, `llm.py`, `HomeScreen.kt`, `HomeView
 ## Verification
 
 Each stage PR records the commands it ran and their results. The final state is checked by re-running the audit areas in a fresh session and comparing with the baseline report.
+
+## Deliberately kept or deferred
+
+Findings or checks that are intentionally not fixed yet, with the reason (acceptance criterion 1).
+
+| Item | Reason | Resume when |
+|---|---|---|
+| `ruff` rule `FAST002` (dependencies as `Annotated[...]`) | About 255 mechanical changes across routers, many in files changed by the open E-006 PR #17; a conflict-free rewrite needs that PR merged first | E-006 PR #17 is merged |
+| `ruff` rule set `I` (import sorting) | Reorders imports in 34 files, several of them changed by PR #17 | E-006 PR #17 is merged |
+| `ruff` `E402` in `backend/tests/conftest.py` | Kept by `per-file-ignores`: the test environment is configured before the application is imported, so the order is deliberate | Not planned |
+| `# noqa` on `B039` (`llm_usage.py`), `ASYNC230` (`restore_recovery.py`), `E402` (`scripts/check_alpha_apk.py`) | False positives with a reason next to each `noqa`: a frozen dataclass default, a one-off command-line tool, and an import after `sys.path` setup | Not planned |
 
 ## Decisions
 

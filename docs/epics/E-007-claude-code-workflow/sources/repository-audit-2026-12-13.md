@@ -31,7 +31,7 @@ The problem is content drift. Much of the documentation was written before imple
 | 1.3 | `persist_words` defaults to `False` | `backend/app/core/config.py:129` | A deployment that omits the variable silently stops persisting cards | verified; fixed in [PR #21](https://github.com/stepienov/vocabulario/pull/21): the setting and the mode are removed (D-013) |
 | 1.4 | Lemma article sets differ between backend and Android: two Android copies lack `"l"` | `android/.../data/LemmaKeys.kt:3`, `android/.../data/imports/ImportModels.kt:183` vs `backend/app/core/lemma_keys.py` and `CardMembership.kt` | Different lemma keys on device and server for elided articles | verified |
 | 1.5 | The README deploy variable list is incomplete | `README.md:77-90` vs `Settings.deployment_errors()` | A deployment that follows the README fails `/health/ready` with 503 (missing e.g. `AUTH_RATE_LIMIT_KEY`, `SUPPORT_EMAIL`, mail and AI budget settings) | verified |
-| 1.6 | `ruff` is configured minimally and never runs in CI | `backend/pyproject.toml`, `scripts/ci_check.py` | 504 findings with current defaults (31 with classic `E4,E7,E9,F`); finding 1.1 was not caught | verified |
+| 1.6 | `ruff` is configured minimally and never runs in CI | `backend/pyproject.toml`, `scripts/ci_check.py` | 504 findings with current defaults (31 with classic `E4,E7,E9,F`); finding 1.1 was not caught | verified; fixed in [PR #22](https://github.com/stepienov/vocabulario/pull/22): explicit rule set, `ruff` in `ci_check.py`; deferred rules are listed in [F-009](../features/F-009-repository-cleanup/README.md#deliberately-kept-or-deferred) |
 | 1.7 | `GET /health` publicly returns `environment` and `persist_words` | `backend/app/main.py:178-184` | Unnecessary disclosure of configuration | reported; fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19) |
 
 **Follow-up, 13 December 2026.** Findings 1.1, 1.2 and 1.7 are fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19), merged and deployed to production on 13 December 2026: settings fail closed (`production`, `debug=false`) when `ENVIRONMENT` is missing, `/health` returns only the status, and `sync.py` imports `api_error`. A read-only check of the Railway services showed `ENVIRONMENT` set explicitly in `production` and `staging`, and the development routes returning 404 in both, so finding 1.2 was a latent risk, not an exposed one.
@@ -110,7 +110,7 @@ Other epic findings:
 - Two backend launchers and two install methods (`pip install -e .` vs `uv sync`).
 - `scripts/i18n_export_gaps.py` writes into `docs/` to a path `.gitignore` does not cover; stale entries in `.gitignore`.
 - A script named `*_test.py` that is not a test.
-- CI triggers on a non-existent `master` branch, has no concurrency group and no path filters, so a documentation-only change runs the full Android job.
+- CI triggers on a non-existent `master` branch, has no concurrency group and no path filters, so a documentation-only change runs the full Android job. Fixed in [PR #22](https://github.com/stepienov/vocabulario/pull/22).
 - Redis is started by `infra/docker-compose.yml` but unused.
 
 ### Agent instructions

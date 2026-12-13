@@ -11,7 +11,7 @@ import hashlib
 import json
 from dataclasses import dataclass
 from datetime import datetime
-from functools import lru_cache
+from functools import cache
 
 from app.core.config import get_settings
 from app.core.http_errors import api_error
@@ -42,7 +42,7 @@ def current_version(kind: str) -> str:
     return _VERSIONS[kind]
 
 
-@lru_cache(maxsize=None)
+@cache
 def digest(kind: str, locale: str) -> str:
     body = json.dumps(
         [_VERSIONS[kind], DOCUMENTS[kind][locale]], ensure_ascii=False, sort_keys=True

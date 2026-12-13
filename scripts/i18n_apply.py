@@ -101,7 +101,9 @@ def main() -> int:
         replaced = 0
         inserted = 0
 
-        def replacer(match: re.Match[str]) -> str:
+        def replacer(
+            match: re.Match[str], current=current, trans=trans, folder=folder
+        ) -> str:
             nonlocal replaced
             key = match.group(1)
             if key in DEAD_EXTRA:

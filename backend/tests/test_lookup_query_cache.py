@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Query-keyed lookup cache: normalize + append-never-overwrite."""
 
 from app.services.lookup_candidates import (

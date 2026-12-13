@@ -35,7 +35,8 @@ dependencies = [
 dev = [
     "pytest>=8.3.0",
     "pytest-asyncio>=0.24.0",
-    "ruff>=0.8.0",
+    # Przypięte: ci_check.py uruchamia ruff, więc nowe wydanie nie może po cichu zmienić wyniku.
+    "ruff==0.17.6",
     # Only to build a legacy bcrypt hash in tests; the runtime has no bcrypt verifier.
     "passlib[bcrypt]>=1.7.4",
     "bcrypt>=4.0.1,<4.1",
@@ -60,8 +61,34 @@ app = [
 ]
 
 [tool.ruff]
+# Jedna konfiguracja dla backend/ i scripts/: ci_check.py przekazuje ją przez --config.
 line-length = 100
 target-version = "py312"
+
+[tool.ruff.lint]
+# Jawny zestaw reguł (E-007/F-009 etap 1). Do scalenia E-006 (PR #17) odłożone są
+# FAST002 (zależności przez Annotated) i I (sortowanie importów), bo zmieniłyby jego pliki.
+# Uzasadnienie jest w README F-009.
+select = ["E4", "E7", "E9", "F", "B", "UP", "ASYNC", "FAST"]
+ignore = ["FAST002"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI deklaruje zależności i parametry jako wartości domyślne.
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Query",
+    "fastapi.Form",
+    "fastapi.File",
+    "fastapi.Body",
+    "fastapi.Header",
+    "fastapi.Path",
+    "fastapi.Cookie",
+    "fastapi.Security",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Kolejność importów jest celowa: środowisko jest przygotowane przed importem aplikacji.
+"tests/conftest.py" = ["E402"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
