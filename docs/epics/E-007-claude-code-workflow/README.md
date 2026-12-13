@@ -1,0 +1,137 @@
+# E-007 · Professional agentic workflow with Claude Code
+
+**Status:** `draft` · **Priority:** next, ahead of further E-006 implementation · **Owner:** product owner and sole maintainer · **Start date:** 13 December 2026
+
+> This epic is written in English on purpose: it describes engineering practice that should be readable by any contributor or tool. The epic → feature → task rules in [zasady.md](../zasady.md) still apply.
+
+## Problem
+
+Until 13 December 2026 AI-assisted work on Vocabulario was **steered by hand**. The maintainer worked in VS Code and directed models and agents prompt by prompt: GitHub Copilot (58 co-authored commits on `main`), Cursor Agent (8 commits) and ad-hoc chat sessions. Useful AI context exists, such as [`.github/copilot-instructions.md`](../../../.github/copilot-instructions.md) in Git and two local, untracked `.cursor/rules/*.mdc` files, but it is scattered, tool-specific and advisory only.
+
+Consequences visible in the repository today:
+
+- **Rules live in people's heads or in prose.** "Production changes need a separate order", "never read `.env`", "every `strings.xml` key exists in 17 locales", "Android changes do not deploy on Railway" are written down, but nothing enforces them while an agent works.
+- **Repeated procedures are re-explained every session.** Starting the local API for the emulator, adding a UI string to 17 locales, creating or closing a task according to [zasady.md](../zasady.md) and building the APK are retyped or pasted into prompts.
+- **Verification depends on remembering to ask.** [`scripts/ci_check.py`](../../../scripts/ci_check.py) and the Android Gradle checks exist, but an agent is not systematically required to run them and show evidence before saying "done".
+- **Review is a single pass.** Copilot review on the PR is the only automated reviewer. Domain risks such as extra LLM calls, N+1 queries, LSP grid correctness and the `learnable` ≠ `ready` invariant need specialised attention.
+- **One session does everything sequentially.** Research, planning, implementation and review all share one context, which fills up and drifts on large epics such as E-006.
+- **The history does not show how the work was done.** Commits show the result, not the plan, the checks run or the review findings.
+
+## Outcome
+
+From 13 December 2026 Vocabulario is developed with **Claude Code as the primary agentic environment**, configured in the repository according to the current official Claude Code practices ([references](./sources/references-2026-12-13.md)):
+
+1. **Context as code.** A concise, shared `CLAUDE.md`, path-scoped rules and personal overrides kept out of Git replace scattered, tool-specific instructions.
+2. **Guardrails that cannot be forgotten.** Permissions and hooks enforce the non-negotiable rules deterministically instead of relying on prose.
+3. **Procedures as skills.** Recurring multi-step procedures become versioned, invocable skills.
+4. **Specialised subagents.** Research and domain review run in focused subagents with their own context and tool limits.
+5. **A defined delivery loop.** Every change follows plan → isolated implementation → verification with evidence → multi-angle review → PR with traceable authorship.
+6. **Integration through MCP and the Agent SDK.** Project knowledge (LSP manifests, inflection sources, read-only diagnostics) becomes available to agents through a project MCP server, and the Claude Agent SDK is evaluated for repeatable developer tooling.
+7. **Documented and measurable.** The way of working is described in the repository and its effect is measured.
+
+## Audience
+
+- **The maintainer**, who stops re-explaining the project and steering every step by hand.
+- **Future contributors and reviewers**, who get the same rules, tools and checks from the repository on day one.
+- **Product quality**, protected by enforced invariants and specialised review.
+
+## Success measures
+
+Thresholds are proposed here and confirmed in [E-007/F-008](./features/F-008-adoption-and-measurement/README.md) before the epic moves to `ready`.
+
+| Measure | Baseline (13 Dec 2026) | Target |
+|---|---|---|
+| Non-negotiable rules enforced by permissions or hooks, not prose only | 0 | All rules listed in [F-002](./features/F-002-guardrails-and-hooks/README.md) |
+| Recurring procedures available as skills | 0 | At least 5 ([F-003](./features/F-003-project-skills/README.md)) |
+| PRs whose description records the plan, the checks run and their result | Not tracked | 100% of PRs opened after F-005 is `done` |
+| PRs reviewed by at least one project subagent before opening | 0 | 100% of code PRs after F-004 is `done` |
+| CI failures on first push caused by checks that could have run locally | Not tracked | Measured for 4 weeks, then a reduction target is set |
+| Tool-specific instruction files with duplicated rules | 3 (Copilot in Git, 2 × Cursor local only) | 1 source of truth, other tools point to it |
+
+## Scope
+
+- Repository configuration for Claude Code: `CLAUDE.md`, `.claude/rules/`, `.claude/settings.json`, `.claude/skills/`, `.claude/agents/`, hooks and MCP configuration.
+- Migration of existing Copilot and Cursor instructions to one source of truth.
+- The delivery workflow: planning, worktrees, verification, local and CI review, PR conventions.
+- A project MCP server exposing read-only project knowledge.
+- An evaluation of the Claude Agent SDK for developer tooling.
+- Documentation of the way of working and measurement of its effect.
+
+## Out of scope
+
+- Changes to application behaviour, the Android app or the production backend. Product epics keep their own scope.
+- Replacing OpenAI as the runtime LLM provider of the backend. Any change of the production provider requires a separate cost and product decision.
+- Agents with write access to production (Railway, production database, Google Play Console). Production operations keep requiring a separate order, as stated in [CONTRIBUTING.md](../../../CONTRIBUTING.md).
+- Committing secrets, machine-specific paths or personal settings.
+- Automatic merging. Agents may open PRs; merging stays a human decision.
+
+## Features
+
+| Full ID | Feature | Status |
+|---|---|---|
+| E-007/F-001 | [Repository foundation: context and settings](./features/F-001-repository-foundation/README.md) | `draft` |
+| E-007/F-002 | [Guardrails: permissions and hooks](./features/F-002-guardrails-and-hooks/README.md) | `draft` |
+| E-007/F-003 | [Project skills](./features/F-003-project-skills/README.md) | `draft` |
+| E-007/F-004 | [Specialised subagents](./features/F-004-specialised-subagents/README.md) | `draft` |
+| E-007/F-005 | [Delivery workflow and CI review](./features/F-005-delivery-workflow/README.md) | `draft` |
+| E-007/F-006 | [Project MCP server](./features/F-006-project-mcp-server/README.md) | `draft` |
+| E-007/F-007 | [Claude Agent SDK developer tooling](./features/F-007-agent-sdk-tooling/README.md) | `draft` |
+| E-007/F-008 | [Adoption, documentation and measurement](./features/F-008-adoption-and-measurement/README.md) | `draft` |
+
+## Rollout plan
+
+The epic is introduced in stages. Each stage is usable on its own and is proven on real work before the next one starts.
+
+| Stage | Features | Proof of value |
+|---|---|---|
+| 1 · Foundation | F-001, F-002 | A fresh Claude Code session knows the project commands and invariants without a briefing, and a blocked action (for example reading `.env`) is refused by configuration |
+| 2 · Procedures and review | F-003, F-004 | The next E-006 task uses at least two skills and a subagent review before the PR |
+| 3 · Delivery loop | F-005 | The next E-006 task is delivered end to end with the workflow: plan, worktree, checks with evidence, review, PR |
+| 4 · Integration | F-006, F-007 | An agent answers an LSP or inflection question through the MCP server instead of reading files; the Agent SDK evaluation has a written decision |
+| 5 · Measurement | F-008 | Four weeks of data and a short retrospective in `sources/` |
+
+E-006 work continues as the **pilot workload**: its tasks are used to prove each stage instead of creating artificial examples.
+
+## Dependencies
+
+- **Start:** none. The epic changes only tooling and documentation.
+- **Integration:** must keep [`scripts/ci_check.py`](../../../scripts/ci_check.py) and [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) as the single source of verification commands. Skills and hooks call them; they do not invent parallel checks.
+- **Constraints from other epics:** the invariants protected by [E-002](../E-002-szybka-nauka/README.md) (learning stages, import limits, no polling loops) and [E-005](../E-005-wspolna-tresc-kart/README.md) (shared card content) are inputs to `CLAUDE.md`, the guardrails and the review subagents.
+
+## Decisions
+
+Approved:
+
+- **D-001** Claude Code is the primary agentic environment from 13 December 2026. Other assistants may still be used, but they read the same source of truth ([F-001](./features/F-001-repository-foundation/README.md)).
+- **D-002** Rules that must never be broken are enforced by permissions or hooks. `CLAUDE.md` explains; configuration enforces.
+- **D-003** Agents never get write access to production and never merge PRs.
+- **D-004** E-006 is the pilot workload for the rollout.
+
+Open (owner, blocking):
+
+| ID | Question | Blocks |
+|---|---|---|
+| Q-001 | Keep Copilot PR review alongside Claude review, or replace it? | F-005 |
+| Q-002 | Which credential runs Claude in GitHub Actions (subscription token or API key), and what monthly budget applies? | F-005 |
+| Q-003 | Is a read-only connection to the **local** development database acceptable for the MCP server? Production stays excluded. | F-006 |
+| Q-004 | Is the Agent SDK tooling written in Python (matching the backend) or TypeScript? | F-007 |
+
+## Risks
+
+| Risk | Mitigation |
+|---|---|
+| `CLAUDE.md` grows into a second documentation set and wastes context on every session | Hard size budget and a review rule in F-001; detail goes to skills and scoped rules |
+| Hooks slow down every edit or block legitimate work | Fast hooks only on edit; full checks on stop or on demand; measured in F-008 |
+| Over-permissive settings let an agent run destructive commands | Deny list for production, force-push and secrets in F-002; reviewed before `ready` |
+| Prompt injection through MCP servers or fetched content | Project MCP server is read-only and serves only repository data; third-party servers need explicit approval |
+| Duplicated rules drift between Claude, Copilot and Cursor | One source of truth; other files only point to it (F-001) |
+| Cost of CI review on every PR | Budget decision Q-002; review limited to code PRs and capped turns |
+
+## Closing criteria
+
+The epic is `done` when every feature is `done` or explicitly excluded with a reason, the success measures have recorded values, and a retrospective with evidence is stored in [`sources/`](./sources/).
+
+## Sources
+
+- [Baseline of AI-assisted work on 13 December 2026](./sources/baseline-2026-12-13.md)
+- [Official Claude Code references used for this epic](./sources/references-2026-12-13.md)

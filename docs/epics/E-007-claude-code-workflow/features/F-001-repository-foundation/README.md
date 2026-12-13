@@ -1,0 +1,54 @@
+# E-007/F-001 · Repository foundation: context and settings
+
+**Status:** `draft` · **Epic:** [E-007](../../README.md)
+
+## Problem
+
+A new agent session starts without knowing the project: commands, invariants, the documentation rules or where things live. The knowledge exists, but it is split between Copilot instructions in Git, local Cursor rules and the maintainer's memory. Every session is briefed again by hand.
+
+## Outcome
+
+Any Claude Code session opened in the repository knows, without a briefing, how to build, test and verify the project, which invariants it must not break and how documentation is organised. Other assistants read the same source of truth.
+
+## Proposed design
+
+| Artefact | In Git | Content |
+|---|---|---|
+| `CLAUDE.md` (root) | Yes | One-paragraph project summary; exact commands (`python scripts/ci_check.py`, Android Gradle checks from [CONTRIBUTING.md](../../../../../CONTRIBUTING.md)); product invariants (`learnable` ≠ `ready`, import limits, no voice/STT, 17 locales); repository map; pointer to [zasady.md](../../../zasady.md) for epics; "what not to do" list. Target: under 150 lines. |
+| `.claude/rules/backend.md` | Yes | Scoped to `backend/**`: async SQLAlchemy and SAVEPOINT patterns, LLM call budget, PostgreSQL test contract, Railway deploys only `backend/` |
+| `.claude/rules/android.md` | Yes | Scoped to `android/**`: Compose and Room conventions, i18n in all locales, Android changes do not deploy on Railway |
+| `.claude/rules/docs.md` | Yes | Scoped to `docs/**`: stable IDs, statuses, evidence, relative links |
+| `.claude/settings.json` | Yes | Shared permissions and hooks (contents defined in [F-002](../F-002-guardrails-and-hooks/README.md)) |
+| `CLAUDE.local.md`, `.claude/settings.local.json` | No (ignored) | Machine-specific facts: local PostgreSQL port and data directory, `adb` path, emulator name |
+| `.gitignore` | Yes | Add `CLAUDE.local.md`, `.claude/settings.local.json`, `.claude/worktrees/` |
+| `.github/copilot-instructions.md` | Yes | Reduced to a pointer to `CLAUDE.md` plus Copilot-specific review style, so rules are not duplicated |
+| Local `.cursor/rules/*.mdc` | No | Machine-specific content moves to `CLAUDE.local.md`; generic content moves to `CLAUDE.md`; the outdated Railway path is fixed |
+
+## Scope
+
+- Writing `CLAUDE.md` and the scoped rules from existing, verified content.
+- Separating shared from machine-specific content.
+- Updating `.gitignore` and the Copilot instructions.
+
+## Out of scope
+
+- Hooks and permission rules themselves ([F-002](../F-002-guardrails-and-hooks/README.md)).
+- Rewriting product documentation; `CLAUDE.md` links to it instead of copying it.
+
+## Acceptance criteria
+
+1. A fresh session asked "how do I verify a backend change?" answers with `python scripts/ci_check.py` and the PostgreSQL test requirement, without opening other files first.
+2. A fresh session asked to add a UI string mentions all locales and the CI check.
+3. `CLAUDE.md` is under 150 lines and contains no secrets, personal paths or ports.
+4. No rule appears with different wording in `CLAUDE.md` and `.github/copilot-instructions.md`.
+5. `git status` shows `CLAUDE.local.md` and `.claude/settings.local.json` as ignored.
+6. `/memory` in Claude Code lists the root `CLAUDE.md`; scoped rules load when files in their path are touched.
+
+## Verification
+
+Manual checks 1, 2 and 6 in a fresh session, recorded with the prompt and the answer. Checks 3–5 by `wc -l`, `git check-ignore -v` and a diff review.
+
+## Dependencies
+
+- **Start:** none.
+- **Followed by:** F-002 to F-005 build on this context.
