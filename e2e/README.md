@@ -5,7 +5,7 @@ Current work: [E-001 · Google Play beta](../docs/epics/E-001-google-play-beta/R
 ## Setup
 
 1. Emulator + Maestro (`C:\maestro`) + JDK `C:\Java\jdk-17`
-2. Backend: `.\start-backend.ps1` (albo `scripts/start-backend.ps1`)
+2. Backend: `.\start-backend.ps1` (albo `scripts/start-backend.ps1`), with `ENVIRONMENT=development` in `.env`. Without it the backend uses production defaults and does not mount the `/api/v1/dev/*` routes the seed needs; the prepare script then stops with a clear error
 3. Optional for AI flows: `LLM_MOCK=true` in `.env`, restart backend
 4. Seed user + cards:
 

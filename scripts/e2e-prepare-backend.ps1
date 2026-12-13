@@ -101,7 +101,14 @@ try {
     $seed = Invoke-RestMethod -Method Post -Uri $seedUrl -TimeoutSec 30
     Write-Host "E2E seed cards: created=$($seed.created.Count) reused=$($seed.reused.Count) total=$($seed.count)"
 } catch {
-    Write-Host "WARN: e2e-seed failed (restart backend after pulling /dev/e2e-seed). $_"
+    $status = $null
+    if ($_.Exception.Response) { $status = [int]$_.Exception.Response.StatusCode }
+    if ($status -eq 404) {
+        # Development routes are mounted only when ENVIRONMENT=development; without it the
+        # backend fails closed (production defaults) and the seed endpoint does not exist.
+        throw "E2E seed endpoint not found (404). Set ENVIRONMENT=development in .env and restart the backend (.\start-backend.ps1)."
+    }
+    Write-Host "WARN: e2e-seed failed. $_"
 }
 
 Write-Host ""
