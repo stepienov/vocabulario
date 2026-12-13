@@ -34,7 +34,7 @@ The problem is content drift. Much of the documentation was written before imple
 | 1.6 | `ruff` is configured minimally and never runs in CI | `backend/pyproject.toml`, `scripts/ci_check.py` | 504 findings with current defaults (31 with classic `E4,E7,E9,F`); finding 1.1 was not caught | verified |
 | 1.7 | `GET /health` publicly returns `environment` and `persist_words` | `backend/app/main.py:178-184` | Unnecessary disclosure of configuration | reported; fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19) |
 
-**Follow-up, 13 December 2026.** Findings 1.1, 1.2 and 1.7 are fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19): settings fail closed (`production`, `debug=false`) when `ENVIRONMENT` is missing, `/health` returns only the status, and `sync.py` imports `api_error`. A read-only check of the Railway services showed `ENVIRONMENT` set explicitly in `production` and `staging`, and the development routes returning 404 in both, so finding 1.2 was a latent risk, not an exposed one.
+**Follow-up, 13 December 2026.** Findings 1.1, 1.2 and 1.7 are fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19), merged and deployed to production on 13 December 2026: settings fail closed (`production`, `debug=false`) when `ENVIRONMENT` is missing, `/health` returns only the status, and `sync.py` imports `api_error`. A read-only check of the Railway services showed `ENVIRONMENT` set explicitly in `production` and `staging`, and the development routes returning 404 in both, so finding 1.2 was a latent risk, not an exposed one.
 
 ## 2. Privacy
 

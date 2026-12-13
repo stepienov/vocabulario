@@ -45,7 +45,7 @@ Each task session sets a `/goal` condition derived from the task's acceptance cr
 - The workflow reads `CLAUDE.md`, has read-only repository permissions plus PR comments, and runs with capped turns and a timeout.
 - The credential is stored in repository secrets and shared with [F-010](../F-010-repository-steward/README.md) (decision D-008): a Claude subscription OAuth token (`CLAUDE_CODE_OAUTH_TOKEN`, generated with `claude setup-token`, passed as `claude_code_oauth_token`). Runs have capped turns and a timeout.
 - Claude review replaces Copilot review (decision D-007); the Copilot instructions file is reduced to a pointer.
-- `@claude` mentions in issues and PRs are enabled, so a steward issue can be handed to an agent with one comment.
+- `@claude` mentions in issues and PRs are enabled for questions, analysis and review comments, with the same read-only permissions. The workflow runs only when the commenter is the repository owner: on a public repository anyone can open an issue, and an open trigger would spend the credential. Implementation from an issue (pushing a branch and opening a PR) is out of scope for the first version and happens in local sessions; a separate workflow with its own permissions (branch push only, never `main`, no merge, capped turns, owner-only trigger) is the trigger-based follow-up.
 
 ## Work tracking (decision D-018)
 
@@ -63,12 +63,12 @@ A **GitHub Projects board** is a view over issues and PRs, filled by the board's
 | Column | Contents | Moved by |
 |---|---|---|
 | Backlog | New bug issues | Auto-add on issue creation |
-| Ready | Bugs accepted for fixing | The owner (the acceptance decision) |
+| Accepted | Bugs accepted for fixing (`accepted` label; not `ready`, which keeps its meaning from [zasady.md](../../../zasady.md)) | The owner (the acceptance decision) |
 | In progress | Issues with a linked PR | PR linked to the issue |
 | In review | Open PRs | Auto-add on PR creation |
 | Done | Closed issues, merged PRs | Issue closed, PR merged |
 
-Tasks from `docs/epics/` do not get board cards: the epic registry and feature indexes are their board, and a task appears on the board through its PR. Every PR title starts with the full task ID (for example `E-006/F-005/T-002: …`) or links its bug with `Fixes #N`, so the board shows all current work while plan status stays only in the repository.
+Tasks from `docs/epics/` do not get board cards: the epic registry and feature indexes are their board, and a task appears on the board through its PR. PR titles keep the conventional-commit style used so far, `type(scope): summary`. A PR that delivers one task ends the title with its full ID, for example `feat(lsp): map Polish noun forms (E-006/F-005/T-002)`, and names it under "Linked task" in the PR template; an epic- or feature-level PR uses the ID as the scope, as in `docs(E-007): …`; a bug fix links its issue with `Fixes #N`. The board therefore shows all current work while plan status stays only in the repository.
 
 ## PR template
 
@@ -78,7 +78,7 @@ Tasks from `docs/epics/` do not get board cards: the epic registry and feature i
 
 - The documented loop in `CLAUDE.md` (short) and in the way-of-working guide ([F-008](../F-008-adoption-and-measurement/README.md)).
 - PR template, GitHub Actions review workflow, `.gitignore` entry for worktrees.
-- The GitHub Projects board with its built-in workflows, the labels `bug`, `ready` and `steward`, and the PR title convention.
+- The GitHub Projects board with its built-in workflows, the labels `bug`, `accepted` and `steward`, and the PR title convention.
 
 ## Out of scope
 
@@ -91,10 +91,10 @@ Tasks from `docs/epics/` do not get board cards: the epic registry and feature i
 1. One complete E-006 task is delivered through all seven steps, and its PR contains every evidence item.
 2. The CI review posts comments on a test PR and does not run for documentation-only PRs.
 3. Two sessions can work in parallel worktrees without touching each other's files.
-4. The review workflow has no write permission to contents and cannot merge.
+4. The review workflow has no write permission to contents and cannot merge; an `@claude` comment from a non-owner account does not start a run.
 5. A PR touching account deletion shows a `/security-review` result in its findings table.
 6. A task session ends only after its `/goal` evaluator confirms the definition of done.
-7. On the board, a new bug issue appears in Backlog, moves to In progress when a PR links it and to Done when the PR is merged, without a manual move except Ready.
+7. On the board, a new bug issue appears in Backlog, moves to In progress when a PR links it and to Done when the PR is merged, without a manual move except Accepted.
 
 ## Verification
 

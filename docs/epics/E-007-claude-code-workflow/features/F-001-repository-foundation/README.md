@@ -21,10 +21,11 @@ Any Claude Code session opened in the repository knows, without a briefing, how 
 | `.claude/rules/docs.md` | Yes | Scoped to `docs/**`: stable IDs, statuses, evidence, relative links |
 | `.claude/settings.json` | Yes | Shared permissions and hooks (contents defined in [F-002](../F-002-guardrails-and-hooks/README.md)). Unlike `CLAUDE.md`, project settings are not inherited from parent directories: they are read only from the session's starting directory. The supported entry point is therefore the repository root or a worktree root, which is a full checkout with the same file |
 | `CLAUDE.local.md`, `.claude/settings.local.json` | No (ignored) | Machine-specific facts: local PostgreSQL port and data directory, `adb` path, emulator name |
-| `backend/.claude/settings.json`, `android/.claude/settings.json` | Yes | Fail-closed backstop for sessions started in a subdirectory: deny `Edit`, `Write`, `Bash` and `PowerShell`, so such a session can read but not change anything. `CLAUDE.md`, which still loads from the parent directory, tells the agent to ask for a restart at the root. Self-contained by design, because subdirectory settings do not layer on the root file |
+| `backend/.claude/settings.json`, `android/.claude/settings.json` | Yes | Fail-closed backstop for sessions started in a subdirectory: deny `Read`, `Grep`, `Glob`, `Edit`, `Write`, `Bash` and `PowerShell`, so such a session can neither read secrets (`backend/.env`, signing files under `android/`) nor change anything. `CLAUDE.md`, which still loads from the parent directory, tells the agent to ask for a restart at the root. Self-contained by design, because subdirectory settings do not layer on the root file |
 | `.gitignore` | Yes | Add `CLAUDE.local.md`, `.claude/settings.local.json`, `.claude/worktrees/` |
 | Bug rules in [zasady.md](../../../zasady.md) (new section on defects) | Yes | Small defects live in GitHub Issues, larger ones become a task or feature in the owning epic; a fix needs a reproducing test. Tool-neutral, so every assistant follows the same path ([F-003](../F-003-project-skills/README.md) `report-bug`) |
-| Work-tracking rules in `AGENTS.md` | Yes | Where each kind of work lives (D-018), the PR title convention (full task ID or `Fixes #N`) and the labels `bug`, `ready`, `steward`, so every assistant follows the same flow ([F-005](../F-005-delivery-workflow/README.md#work-tracking-decision-d-018)) |
+| Work-tracking rules in `AGENTS.md` | Yes | Where each kind of work lives (D-018), the PR title convention (conventional commit with the task ID, or `Fixes #N` for a bug) and the labels `bug`, `accepted`, `steward`, so every assistant follows the same flow ([F-005](../F-005-delivery-workflow/README.md#work-tracking-decision-d-018)) |
+| `SECURITY.md` and GitHub private vulnerability reporting | Yes (file); repository setting enabled by the owner | The repository is public: security-relevant defects are reported privately, never as public issues ([F-003](../F-003-project-skills/README.md#bug-reports)) |
 | `.github/ISSUE_TEMPLATE/bug.yml` | Yes | Bug template: steps to reproduce, expected and actual behaviour, environment, app version, evidence without personal data |
 | `.github/copilot-instructions.md` | Yes | Reduced to a pointer to `AGENTS.md` plus Copilot-specific review style, so rules are not duplicated |
 | Auto memory policy (section in `CLAUDE.md`) | Yes | Project facts that every contributor needs go to `AGENTS.md`/`CLAUDE.md` through a reviewed change; auto memory holds only personal working notes. A fact found in auto memory that matters to everyone is moved into the shared files |
@@ -52,12 +53,12 @@ Any Claude Code session opened in the repository knows, without a briefing, how 
 5. Asked to find all callers of a backend function, a session uses the code intelligence plugin rather than text search.
 6. `git status` shows `CLAUDE.local.md` and `.claude/settings.local.json` as ignored.
 7. `/memory` in Claude Code lists the root `CLAUDE.md`; scoped rules load when files in their path are touched.
-8. A session started in `backend/` or `android/` cannot edit files or run shell commands, and the agent asks for a restart at the repository root.
+8. A session started in `backend/` or `android/` cannot read files (tested with `backend/.env` and a file under `android/keystore/`), edit files or run shell commands, and the agent asks for a restart at the repository root.
 9. When [F-009](../F-009-repository-cleanup/README.md) is `done`, `AGENTS.md`, `CLAUDE.md` and the scoped rules are re-reviewed against the repository and corrected in one PR.
 
 ## Verification
 
-Checks 1, 2, 5 and 7, and the agent's answer in check 8, test model behaviour, which is not deterministic: each passes only in 3 of 3 fresh sessions. The prompts and answers are recorded in this README, so the checks can be repeated after a model change. Checks 3, 4 and 6 by `wc -l`, a diff review and `git check-ignore -v`. Check 8 also by a denied edit in the transcript. Check 9 by the link to the re-review PR.
+Checks 1, 2, 5 and 7, and the agent's answer in check 8, test model behaviour, which is not deterministic: each passes only in 3 of 3 fresh sessions. The prompts and answers are recorded in this README, so the checks can be repeated after a model change. Checks 3, 4 and 6 by `wc -l`, a diff review and `git check-ignore -v`. Check 8 also by the denied read and edit in the transcript, from both directories. Check 9 by the link to the re-review PR.
 
 ## Dependencies
 

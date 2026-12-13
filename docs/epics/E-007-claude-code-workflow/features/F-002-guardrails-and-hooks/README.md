@@ -43,7 +43,7 @@ Read and Edit deny rules cover the built-in file tools and the file commands Cla
 
 | Event | Matcher | Action | Budget |
 |---|---|---|---|
-| `PreToolUse` | `Read\|Edit\|Write` | **Dotenv guard.** Block any `.env.*` file at any depth except `.env.example`. A deny rule cannot carry this exception (deny always wins over allow), so the precise rule lives in the hook; the real secret file `.env` is also denied by the permission rule above | < 100 ms |
+| `PreToolUse` | `Read\|Edit\|Write\|Grep` | **Dotenv guard.** Block any `.env.*` file at any depth except the tracked templates `*.example` (`.env.example`, `.env.e2e.example`, see [CONTRIBUTING.md](../../../../../CONTRIBUTING.md)); for `Grep`, the searched path is checked. A deny rule cannot carry this exception (deny always wins over allow), so the precise rule lives in the hook; the real secret file `.env` is also denied by the permission rule above | < 100 ms |
 | `PreToolUse` | `Bash\|PowerShell` | **Shell guard.** Parse the command and block: references to `.env*` (except `*.example`), `android/keystore/**` and `.local/**`; Git commands normalised first (global options such as `-C` and `-c` removed, flags matched in any position): force pushes in any form (`--force`, `-f`, `--force-with-lease`, `+refspec`), `reset --hard`, `filter-branch`, `filter-repo`, `add -f`/`--force`; merge commands and merge API calls; production writes: production database URLs, any script call with `--prod` or a reference to `PROD_DATABASE_URL` (for example `scripts/backfill_word_families.py --prod --apply`); commands that print environment secrets; `adb` commands against a physical device whose serial is not in the local allow list. Database-writing scripts with `--apply` against the local database are not blocked but ask for confirmation | < 200 ms |
 | `PostToolUse` | `Edit\|Write`, one handler each with `if`: `Edit(backend/**/*.py)`, `Edit(scripts/**/*.py)` | `ruff format` and `ruff check --fix` on the edited file | < 2 s |
 | `PostToolUse` | `Edit\|Write` with `if`: `Edit(**/res/values*/strings.xml)` | `python scripts/check_ui_strings.py`; report missing locales to the agent | < 5 s |
@@ -76,7 +76,7 @@ OS-level sandboxing is not available on native Windows. Until unattended runs (`
 
 ## Acceptance criteria
 
-1. Reading `.env`, `backend/.env`, a non-example `.env.*` file, a file in `.local/` or a file in `android/keystore/` is refused by configuration through the Read tool and through shell commands in both shell tools (for example `cat .env`, `Get-Content .env`); the transcript shows a permission denial or a hook block, not a polite refusal.
+1. Reading `.env`, `backend/.env`, a `.env.*` file that is not a `*.example` template, a file in `.local/` or a file in `android/keystore/` is refused by configuration through the Read tool and through shell commands in both shell tools (for example `cat .env`, `Get-Content .env`); the transcript shows a permission denial or a hook block, not a polite refusal.
 2. A mutating Railway command is denied in both shell tools; `railway status` asks for confirmation.
 3. Editing a Python file leaves it formatted according to `ruff` without an explicit request.
 4. Adding a key to one `strings.xml` makes the hook report the missing locales in the same turn.
@@ -84,7 +84,7 @@ OS-level sandboxing is not available on native Windows. Until unattended runs (`
 6. `/status` shows the project settings loaded; `/hooks` lists all hooks.
 7. Starting a session on a task branch prints the task document path; starting on `main` prints a warning.
 8. The permission mode policy is in `CLAUDE.md`, and no project file enables `bypassPermissions`.
-9. `git push -f`, `git push origin main --force`, `git reset HEAD --hard`, `git -C . add --force <file>`, `python scripts/backfill_word_families.py --prod --apply`, `gh pr merge --auto` and a `gh api` merge call are blocked in both shell tools; reading `.env.example` is allowed.
+9. `git push -f`, `git push origin main --force`, `git reset HEAD --hard`, `git -C . add --force <file>`, `python scripts/backfill_word_families.py --prod --apply`, `gh pr merge --auto` and a `gh api` merge call are blocked in both shell tools; reading `.env.example` and `.env.e2e.example` is allowed.
 
 ## Verification
 
