@@ -41,7 +41,6 @@ from app.schemas import (
 )
 from app.schemas.practice import CheckAnswerRequest, CheckAnswerResponse, ChoiceOption, DistractorsRequest, DistractorsResponse
 from app.services.answer_check import check_answer, collect_acceptable_answers
-from app.services.ai_budget import AiBudgetExhausted, AiBudgetUnavailable
 from app.services.card_corrections import history_event_response
 from app.services.card_jobs import (
     STATUS_PENDING,
@@ -82,7 +81,6 @@ from app.services.word_lists import (
     find_card_key_anywhere,
     list_word_lists,
 )
-from app.services.word_persistence import words_persistence_enabled
 
 router = APIRouter(tags=["learning"])
 
@@ -442,27 +440,6 @@ async def create_card(
         profile = await service.get_profile(user.id, body.profile_id)
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
-
-    if not words_persistence_enabled():
-        try:
-            entry = await service.get_or_create_entry(
-                user, profile, body.lemma, body.pos, body.lexical_entry_id
-            )
-        except (AiBudgetExhausted, AiBudgetUnavailable):
-            raise
-        except Exception as exc:
-            raise HTTPException(status_code=502, detail=str(exc)) from exc
-        return CardResponse(
-            id=entry.id,
-            lemma_l2=entry.lemma_l2,
-            pos=entry.pos,
-            gloss_primary=entry.lemma_l1_primary,
-            content=dict(entry.content or {}),
-            lexical_entry_id=None,
-            learning_generation=entry.learning_generation,
-            created_at=datetime.now(UTC),
-            persisted=False,
-        )
 
     existing_id = await find_card_key_anywhere(db, user.id, profile.id, body.lemma, body.pos)
     if existing_id is not None:

@@ -4,7 +4,7 @@
 **Priorytet:** bieżący kierunek pracy.  
 **Odbiorca:** nowy i powracający tester Androida, bez pomocy autora aplikacji.
 
-**Etap pracy:** sesje, odzyskiwanie dostępu, Google, zarządzanie kontem, serwis publiczny i testy CI zostały zaimplementowane w różnym zakresie; ich obecność w kodzie nie jest dowodem odbioru na docelowym wydaniu. Aktualny stan i wyjątki opisują taski. Na produkcji są dane właściciela i jego żony; obecnie nie ma innych użytkowników ani testerów. Nie wolno ich usuwać ani zastępować danymi testowymi.
+**Etap pracy:** sesje, odzyskiwanie dostępu, Google, zarządzanie kontem, serwis publiczny i testy CI zostały zaimplementowane w różnym zakresie; ich obecność w kodzie nie jest dowodem odbioru na docelowym wydaniu. Aktualny stan i wyjątki opisują taski. Na produkcji są wyłącznie konta należące do właściciela; obecnie nie ma innych użytkowników ani testerów. Nie wolno ich usuwać ani zastępować danymi testowymi.
 
 ## Problem i cel biznesowy
 
