@@ -11,6 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.deps import get_verified_user
+from app.core.http_errors import api_error
 from app.db.session import get_db
 from app.models import (
     AppliedReviewUndo,

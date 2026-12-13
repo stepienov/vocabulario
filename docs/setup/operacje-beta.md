@@ -13,7 +13,14 @@ Krótka instrukcja dla operatora. Nie zawiera sekretów ani adresów; wartości 
 
 Bez tych zmiennych `/health/ready` zwraca 503 (w logu tylko nazwy pól). Monitor zewnętrzny (UptimeRobot Free) powinien odpytywać `/health/ready` co 5 minut.
 
-## Alerty (co 15 minut, deduplikowane, przypomnienie najwyżej co 6 h)
+## Alerty (kontrola co 15 minut, deduplikacja)
+
+Pierwszy alert, wzrost poziomu i powrót do normy są wysyłane niezwłocznie.
+Przypomnienia `ai_unresolved` i `reports_overdue` przychodzą we wtorek i piątek
+o 14:00 czasu Wysp Kanaryjskich (`Atlantic/Canary`, z uwzględnieniem zmiany czasu),
+w najbliższym cyklu utrzymania. Jeśli cykl lub wysyłka zawiedzie, ponawia je
+w tym samym dniu; pominiętego dnia nie nadrabia w innym dniu. Pozostałe alerty
+przypominają najwyżej co 6 godzin.
 
 - `ai_budget`: poziom 1 = 70% WARN, 2 = 90% WARN, 3 = powyżej WARN, 4 = osiągnięty HARD (nowe płatne wywołania stoją, karty czekają jako `waiting_budget`).
 - `ai_unresolved`: wywołania z nieznanym kosztem liczone zachowawczo. Uzgodnij z fakturą dostawcy i wywołaj `ai_budget.resolve_unresolved(okres, koszt)`.

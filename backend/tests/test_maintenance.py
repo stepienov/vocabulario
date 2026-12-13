@@ -1,6 +1,6 @@
 """E-001/F-008/T-004: cykl utrzymania, alerty z deduplikacją i heartbeat."""
 
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from uuid import uuid4
 
@@ -78,6 +78,39 @@ async def test_alert_is_sent_once_reminded_after_six_hours_and_closed_on_recover
     async with pg() as db:
         row = (await db.execute(select(OpsAlert))).scalar_one()
     assert row.active is False and row.environment == get_settings().environment[:16]
+
+
+@pytest.mark.parametrize("kind", ["ai_unresolved", "reports_overdue"])
+async def test_scheduled_alert_reminders_and_recovery(pg, transport, kind):
+    start = datetime(2026, 11, 23, 12, tzinfo=UTC)
+    tuesday = datetime(2026, 11, 24, 14, tzinfo=UTC)
+    friday = datetime(2026, 11, 27, 14, tzinfo=UTC)
+    assert await maintenance.raise_alert(kind, 1, "open", start)
+    assert not await maintenance.raise_alert(kind, 1, "open", tuesday - timedelta(minutes=1))
+    assert await maintenance.raise_alert(kind, 1, "open", tuesday)
+    assert not await maintenance.raise_alert(kind, 1, "open", tuesday + timedelta(hours=6))
+    assert not await maintenance.raise_alert(kind, 1, "open", friday - timedelta(minutes=1))
+    assert await maintenance.raise_alert(kind, 1, "open", friday + timedelta(minutes=15))
+    assert await maintenance.raise_alert(kind, 0, "ok", friday + timedelta(hours=1))
+    assert not await maintenance.raise_alert(kind, 0, "ok", friday + timedelta(hours=2))
+    assert [mail.subject.split("] ")[1] for mail in transport.sent] == [
+        f"{kind} level 1", f"{kind} level 1", f"{kind} level 1", f"{kind} level 0",
+    ]
+
+
+async def test_failed_scheduled_reminder_retries_in_the_same_day(pg, transport, monkeypatch):
+    start = datetime(2026, 11, 23, 12, tzinfo=UTC)
+    slot = datetime(2026, 11, 24, 14, tzinfo=UTC)
+    assert await maintenance.raise_alert("reports_overdue", 1, "open", start)
+
+    async def fail(*args):
+        return SendResult("retry", error_code="test")
+
+    original_send = transport.send
+    monkeypatch.setattr(transport, "send", fail)
+    assert not await maintenance.raise_alert("reports_overdue", 1, "open", slot)
+    monkeypatch.setattr(transport, "send", original_send)
+    assert await maintenance.raise_alert("reports_overdue", 1, "open", slot + timedelta(minutes=15))
 
 
 async def test_failed_delivery_is_retried_on_the_next_cycle(pg, monkeypatch):

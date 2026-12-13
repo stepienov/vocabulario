@@ -31,7 +31,7 @@ Maintenance backendu co 15 min wylicza tanie agregaty z indeksów/stanów, bez w
 | Support | Sprawa bez pierwszej odpowiedzi zbliżająca się do 2 dni roboczych/przekroczona: kolejka operatora, auto-ACK nie liczy się jako odpowiedź |
 | Zasoby | DB/volume ≥80%, utrzymujący się brak pamięci/restarty, wyczerpanie puli: alarm, nie automatyczne powiększenie płatnego planu |
 
-Deduplikacja `(environment, alert_kind)`, start/zmiana ważności/recovery i przypomnienie najwyżej raz na 6 h. Alerty wysłane Resend są tylko dodatkiem: utrata poczty/maintenance musi mieć niezależny e-mail monitoringu/platformy. Test odłączenia potwierdza odbiór przez operatora; prywatnego adresu nie zapisujemy w tasku.
+Deduplikacja `(environment, alert_kind)`, start/zmiana ważności/recovery. Dla `ai_unresolved` i `reports_overdue` przypomnienia we wtorek i piątek o 14:00 czasu `Atlantic/Canary`, w najbliższym cyklu; pozostałe przypomnienia najwyżej raz na 6 h. Alerty wysłane Resend są tylko dodatkiem: utrata poczty/maintenance musi mieć niezależny e-mail monitoringu/platformy. Test odłączenia potwierdza odbiór przez operatora; prywatnego adresu nie zapisujemy w tasku.
 
 ## Budżet infrastruktury
 

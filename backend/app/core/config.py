@@ -34,8 +34,10 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    environment: str = "development"
-    debug: bool = True
+    # Fail closed: a deployment without ENVIRONMENT is validated as production and never
+    # mounts development routes. Local setups set ENVIRONMENT=development in .env.
+    environment: str = "production"
+    debug: bool = False
     api_host: str = "0.0.0.0"
     # Railway wstrzykuje PORT
     api_port: int = Field(default=8000, validation_alias=AliasChoices("API_PORT", "PORT"))
