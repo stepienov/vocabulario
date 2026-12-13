@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lokalne sprawdzenia CI — ruff, UI strings, LSP, kontrola artefaktów i testy backendu."""
+"""Lokalne sprawdzenia CI — ruff, UI strings, LSP, dokumentacja, kontrola artefaktów i testy backendu."""
 
 from __future__ import annotations
 
@@ -33,6 +33,7 @@ def main() -> int:
         ),
         ([sys.executable, str(ROOT / "scripts" / "check_ui_strings.py")], ROOT),
         ([sys.executable, str(ROOT / "scripts" / "lsp_sync.py")], ROOT),
+        ([sys.executable, str(ROOT / "scripts" / "check_docs.py"), "--root", str(ROOT)], ROOT),
         ([sys.executable, "-m", "pytest", "-q", str(ROOT / "scripts" / "tests")], ROOT),
         ([sys.executable, "-m", "pytest", "-q"], ROOT / "backend"),
     ]

@@ -6,7 +6,8 @@ Uruchamiaj z katalogu głównego repozytorium, w środowisku z odpowiednimi zale
 
 | Plik | Zastosowanie / skutki |
 |---|---|
-| `ci_check.py` | Zbiorcza kontrola: ruff, napisy, LSP, backend pytest |
+| `ci_check.py` | Zbiorcza kontrola: ruff, napisy, LSP, dokumentacja, backend pytest |
+| `check_docs.py` | Odczyt: linki i kotwice w śledzonych plikach Markdown, statusy epików, feature'ów i tasków oraz ich wpisy w indeksach |
 | `check_ui_strings.py` | Odczyt i walidacja zasobów UI |
 | `lsp_sync.py` | Odczyt i kontrola zgodności kluczy LSP/Android |
 | `i18n_apply.py` | Zapis tłumaczeń z paczki do plików zasobów |

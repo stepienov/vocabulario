@@ -61,7 +61,7 @@ No API keys, tokens, private keys, real e-mail addresses or personal paths are p
 - `scripts/README.md` omits `check_alpha_apk.py`, `check_aab_16kb.py` and `compact_shared_card_content.py` (the last one writes to a database).
 - `docs/README.md` does not list E-005, E-006 or E-007.
 - `docs/reference/wzbogacanie-karty-schemat.md` mixes the maintained contract with dated measurements, a changelog and "today" statements that are no longer true.
-- `.env.example` points to a non-existent path, advertises settings the code does not read and lacks required ones.
+- `.env.example` points to a non-existent path, advertises settings the code does not read and lacks required ones. *Naprawione w [PR #24](https://github.com/stepienov/vocabulario/pull/24) (F-009 etap 1b): poprawna ścieżka, wszystkie pola `Settings`, bez kluczy spoza `Settings` i listy wyjątków; test pilnuje zgodności. Pola `Settings`, których kod nie używa (sekcja 4), usuwa etap 4.*
 
 ### Epic documentation
 
@@ -71,13 +71,13 @@ At least 14 confirmed factual errors about the code, for example:
 |---|---|---|
 | E-001/F-004/T-001 | Password hashing with bcrypt, minimum 8 characters | Argon2, minimum 15 characters (`backend/app/core/passwords.py`) |
 | E-001/F-005/T-001 | Google sign-in without a nonce | Nonce is set |
-| E-001/F-003 tasks | Gates `require_identity` / `require_study_access`; file `TokenRefresher.kt` | Neither exists; the code uses `get_verified_user`; the file was replaced |
+| E-001/F-003 tasks | Gates `require_identity` / `require_study_access`; file `TokenRefresher.kt` | Neither exists; the code uses `get_verified_user`; the file was replaced. *Linki do pliku prowadzą od [PR #24](https://github.com/stepienov/vocabulario/pull/24) do jego wersji w historii; opis zostaje do etapu 3* |
 | E-002/F-001/T-002 | Edit `backend/railway.toml` | File removed; configuration is in `.railway/railway.ts` |
 | E-002 sources | Full system prompts | Differ from the prompts in `backend/app/ai/prompts/v1.py` |
 
 Other epic findings:
 
-- Eight links point to an anchor of the account policy section, which has since been renamed "historical" and still describes the withdrawn e-mail change.
+- Eight links point to an anchor of the account policy section, which has since been renamed "historical" and still describes the withdrawn e-mail change. *Kotwice poprawione w [PR #24](https://github.com/stepienov/vocabulario/pull/24), a `check_docs.py` zgłasza odtąd każdy zepsuty link; treść sekcji zostaje do etapu 3.*
 - Status misuse: the withdrawn e-mail change task is `done` instead of `cancelled`; three specification-only tasks are `done` without implementation evidence.
 - Two header formats across epics; several sources still call the beta analysis "the current plan", against [zasady.md](../../zasady.md).
 - E-005 describes merged code as "this branch".

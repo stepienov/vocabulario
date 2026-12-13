@@ -23,7 +23,7 @@ Wprowadzić serwerowy cykl życia sesji: bezpieczne przechowywanie sekretów ref
 
 ## Zatwierdzona polityka haseł i sesji
 
-Wspólny kontrakt: [F-004 — polityka konta](../../F-004-email-i-hasla/README.md#zatwierdzona-polityka-konta--17112026).
+Wspólny kontrakt: [F-004 — polityka konta](../../F-004-email-i-hasla/README.md#historyczna-polityka-konta--17112026).
 
 - Reset hasła odwołuje wszystkie dotychczasowe sesje aplikacji, także na urządzeniu otwierającym link; ponowne uwierzytelnienie nie kasuje niewysłanej pracy.
 - Zmiana hasła w ustawieniach odwołuje pozostałe sesje. Bieżące urządzenie zachowuje dostęp dopiero przez bezpieczne odnowienie po skutecznej zmianie; wybór bieżącej sesji nie może opierać się na dowolnym ID przesłanym przez klienta.
@@ -45,7 +45,7 @@ Wspólny kontrakt: [F-004 — polityka konta](../../F-004-email-i-hasla/README.m
 - [Deps](../../../../../../backend/app/core/deps.py) ma dwie ścieżki autoryzacji; jedna zwraca samo ID bez odczytu użytkownika. Nowy wspólny kontekst sesji musi obsłużyć obie.
 - Chronione routery wymagające kontroli integracji: [auth/me/profiles](../../../../../../backend/app/api/v1/auth.py), [learning](../../../../../../backend/app/api/v1/learning.py), [imports](../../../../../../backend/app/api/v1/imports.py), [sync](../../../../../../backend/app/api/v1/sync.py), [devices](../../../../../../backend/app/api/v1/devices.py), [admin logs](../../../../../../backend/app/api/v1/admin_logs.py). Publiczne health/meta nie dostają przypadkiem obowiązku logowania. Panel administracyjny ma osobny zakres, nie przebudowujemy jego sesji.
 - Migracje realizuje [apply_schema](../../../../../../backend/app/db/migrations.py), z idempotentnym DDL i blokadą replik. Nie zakładamy nowej infrastruktury migracyjnej tylko dlatego, że pakiet Alembic jest w zależnościach.
-- Android ma już [blokadę refresh](../../../../../../android/app/src/main/java/com/vocabulario/app/data/api/TokenRefresher.kt), ale czyści pamięć także po błędach przejściowych i używa asynchronicznego [zapisu tokenów](../../../../../../android/app/src/main/java/com/vocabulario/app/data/local/TokenStore.kt). To integracja T-002, nie powód do drugiego niezależnego klienta auth.
+- Android ma już [blokadę refresh](https://github.com/stepienov/vocabulario/blob/17908374b80a71732a6177eaa6dad878c87e3f70/android/app/src/main/java/com/vocabulario/app/data/api/TokenRefresher.kt), ale czyści pamięć także po błędach przejściowych i używa asynchronicznego [zapisu tokenów](../../../../../../android/app/src/main/java/com/vocabulario/app/data/local/TokenStore.kt). To integracja T-002, nie powód do drugiego niezależnego klienta auth.
 
 ### 2. Dane i format tokenów
 
