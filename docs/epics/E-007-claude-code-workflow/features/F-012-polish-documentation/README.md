@@ -16,17 +16,18 @@ Każdy utrzymywany dokument w repozytorium jest po polsku, z tą samą terminolo
 
 ## Stan na 13 grudnia 2026
 
-Inwentaryzacja plików Markdown śledzonych w Git (126 plików, około 13 000 linii). Język oceniony heurystycznie po słowach funkcyjnych, bez bloków kodu; wynik każdego pliku do potwierdzenia przy tłumaczeniu.
+Inwentaryzacja plików Markdown śledzonych w Git (126 plików, około 13 000 linii). Język oceniony heurystycznie po słowach funkcyjnych, bez bloków kodu, a następnie poprawiony ręcznie: heurystyka zaliczała hiszpańskie teksty prawne do polskich. Wynik każdego pliku do potwierdzenia przy tłumaczeniu.
 
 | Obszar | Po polsku | Po angielsku |
 |---|---|---|
 | Pliki główne, `docs/README.md`, `docs/setup/`, `docs/testing/`, `docs/archive/`, `scripts/README.md` | 13 plików | — |
 | `docs/epics/` poza E-007 (E-001–E-006, `zasady.md`, `migracja.md`, rejestr) | 81 plików, ~9 300 linii | — |
 | `docs/epics/E-007-claude-code-workflow/` | — | 16 plików, ~1 240 linii |
-| `docs/reference/` | 11 plików | 3 pliki: angielskie wersje dokumentów prawnych (`*.en.md`) |
+| `docs/reference/` poza tekstami prawnymi | 5 plików | — |
 | `.github/copilot-instructions.md`, `e2e/README.md` | — | 2 pliki, ~90 linii |
+| `docs/reference/dokumenty-prawne/*.{en,es,pl}.md`: wersje językowe tekstów prawnych | poza zakresem | poza zakresem |
 
-Do tłumaczenia jest więc 18 plików (~1 330 linii). Pozostałe 105 plików jest po polsku i wymaga tylko ujednolicenia terminologii.
+Do tłumaczenia jest więc 18 plików (~1 330 linii). 99 plików jest po polsku i wymaga tylko ujednolicenia terminologii. 9 tekstów prawnych (po 3 w języku angielskim, hiszpańskim i polskim) to wersje dla użytkowników, nie dokumentacja projektu, i F-012 ich nie zmienia.
 
 ## Zakres
 
@@ -35,14 +36,17 @@ Do tłumaczenia jest więc 18 plików (~1 330 linii). Pozostałe 105 plików jes
 - Wszystkie utrzymywane dokumenty Markdown: pliki główne (`README.md`, `CONTRIBUTING.md`), `docs/` w całości, README w `scripts/` i `e2e/`.
 - Kontekst AI: `CLAUDE.md`, `.claude/rules/`, skille i opisy subagentów z [F-001](../F-001-repository-foundation/README.md), [F-003](../F-003-project-skills/README.md) i [F-004](../F-004-specialised-subagents/README.md), przewodnik z [F-008](../F-008-adoption-and-measurement/README.md) oraz plik instrukcji Copilota.
 - Szablony: PR, issue i nagłówki dokumentów epików.
+- Nowe i zmieniane komentarze oraz docstringi w kodzie. Istniejących komentarzy angielskich nie tłumaczymy masowo; zmieniamy je przy edycji danego miejsca.
+- Opisy commitów i PR-ów: temat po typie i zakresie conventional commits, np. `fix(E-007/F-009): usuń tryb persist_words`, oraz treść opisu PR i komentarze review (także Claude w CI i subagenci).
 - Datowane źródła w `sources/` (audyt, baseline, mapa możliwości, referencje): tłumaczenie bez zmiany treści, dat i ustaleń; dopisek, że to tłumaczenie z dnia wykonania.
 
 ### Co zostaje w oryginale
 
-- Kod: identyfikatory, nazwy plików i katalogów, klucze konfiguracji, nazwy zmiennych środowiskowych.
+- Kod: identyfikatory, nazwy plików i katalogów, klucze konfiguracji, nazwy zmiennych środowiskowych. Także pliki generowane, cytaty ze specyfikacji zewnętrznych oraz komunikaty trafiające do logów i API, jeśli dziś są po angielsku.
 - Tokeny formalne: statusy (`draft`, `ready`, `in_progress`, …), prefiksy ID (`E-`, `F-`, `T-`, `D-`), typy conventional commits (`fix`, `docs`, `feat`, …).
 - Nazwy własne produktów i usług (Claude Code, GitHub Actions, Railway, Google Play) oraz cytaty z dokumentacji zewnętrznej.
-- Angielskie wersje dokumentów prawnych w `docs/reference/dokumenty-prawne/*.en.md`: to celowe wersje językowe dla użytkowników, nie dokumentacja projektu.
+- Wszystkie wersje językowe tekstów prawnych w `docs/reference/dokumenty-prawne/` (`*.en.md`, `*.es.md`, `*.pl.md`): to teksty dla użytkowników, nie dokumentacja projektu; nie tłumaczymy ich ani nie ujednolicamy ich terminologii.
+- Historia: dawne commity i opisy PR-ów zostają w języku, w którym powstały.
 - Teksty interfejsu aplikacji: mają własną lokalizację (17 plików zasobów).
 
 ## Etapy
@@ -51,9 +55,9 @@ Każdy etap to jeden mały PR. Tłumaczenie nie zmienia znaczenia: decyzje, kryt
 
 | Etap | Zakres | Rozmiar |
 |---|---|---|
-| 1 · Zasady i słownik | Reguła językowa w [zasady.md](../../../zasady.md) i `CONTRIBUTING.md`; słownik terminów w `docs/reference/` (termin polski, oryginał, kiedy zostaje w oryginale); kontrola w `ci_check.py` zgłaszająca utrzymywany dokument Markdown w innym języku, z listą wyjątków z sekcji „Co zostaje w oryginale” | S |
+| 1 · Zasady i słownik | Reguła językowa w [zasady.md](../../../zasady.md) i `CONTRIBUTING.md` (dokumenty, komentarze w kodzie, commity i PR-y); słownik terminów w `docs/reference/` (termin polski, oryginał, kiedy zostaje w oryginale); kontrola w `ci_check.py` zgłaszająca utrzymywany dokument Markdown w innym języku, z listą wyjątków z sekcji „Co zostaje w oryginale” | S |
 | 2 · Tłumaczenie E-007 i plików angielskich | Wszystkie 16 dokumentów E-007, `e2e/README.md`, `.github/copilot-instructions.md`; po scaleniu otwartych PR-ów etapów 1–2 F-009, żeby uniknąć konfliktów w README F-009 i w audycie | M |
-| 3 · Ujednolicenie terminologii | Przegląd 105 dokumentów polskich pod kątem słownika, wykonywany razem z [F-009](../F-009-repository-cleanup/README.md) etap 3 (nagłówki, statusy, szablony), żeby każdy plik był zmieniany raz; zmiany mechaniczne przez `/batch` | M |
+| 3 · Ujednolicenie terminologii | Przegląd 99 dokumentów polskich pod kątem słownika, wykonywany razem z [F-009](../F-009-repository-cleanup/README.md) etap 3 (nagłówki, statusy, szablony), żeby każdy plik był zmieniany raz; zmiany mechaniczne przez `/batch` | M |
 
 ## Poza zakresem
 
@@ -64,7 +68,7 @@ Każdy etap to jeden mały PR. Tłumaczenie nie zmienia znaczenia: decyzje, kryt
 
 ## Kryteria akceptacji
 
-1. Kontrola językowa w `ci_check.py` przechodzi na `main`, a dokument Markdown dodany po angielsku w testowym przypadku jest zgłaszany.
+1. Kontrola językowa w `ci_check.py` przechodzi na `main`; w przypadkach testowych dokument Markdown po angielsku i po hiszpańsku jest zgłaszany, a teksty prawne z listy wyjątków nie.
 2. Poza wyjątkami z sekcji „Co zostaje w oryginale” żaden utrzymywany dokument nie jest w innym języku niż polski; wynik sprawdzenia jest zapisany w opisie PR etapu 2.
 3. Słownik terminów istnieje i jest linkowany z `zasady.md`; ręczna próbka 30 wystąpień kluczowych terminów w różnych epikach używa nazw ze słownika.
 4. Przetłumaczone dokumenty zachowują wszystkie linki i kotwice (kontrola linków z F-009 etap 1 przechodzi), a liczba decyzji, kryteriów akceptacji i wierszy tabel w każdym pliku jest taka sama jak przed tłumaczeniem.
@@ -74,12 +78,14 @@ Każdy etap to jeden mały PR. Tłumaczenie nie zmienia znaczenia: decyzje, kryt
 
 Każdy PR zapisuje uruchomione kontrole i ich wynik. Przy etapie 2 recenzja porównuje strukturę każdego pliku przed i po tłumaczeniu (nagłówki, tabele, listy decyzji i kryteriów).
 
-## Otwarte decyzje
+## Decyzje
 
-| Pytanie | Właściciel | Blokuje |
-|---|---|---|
-| Język nowych komentarzy i docstringów w kodzie (dziś mieszany, z przewagą polskiego w części modułów) | Właściciel produktu | Etap 1 (reguła w `CONTRIBUTING.md`), nie blokuje etapów 2–3 |
-| Język opisów commitów i PR-ów poza typem conventional commits | Właściciel produktu | Etap 1 i szablon PR z [F-005](../F-005-delivery-workflow/README.md) |
+| Decyzja | Uzasadnienie |
+|---|---|
+| Po polsku jest wszystko, co czyta człowiek: dokumenty, kontekst AI, komentarze w kodzie, opisy commitów i PR-ów, komentarze review. W oryginale zostaje wszystko, co czyta maszyna lub narzędzie: identyfikatory, tokeny formalne, nazwy produktów (D-019) | Jedna prosta reguła bez przypadków granicznych; właściciel czyta i zatwierdza wszystko w swoim języku, a agentom język nie robi różnicy |
+| Decyzję otwieramy ponownie, gdy dołączy drugi stały współtwórca (jak D-018) | Angielski w kodzie jest standardem zespołów międzynarodowych; przy jednym opiekunie nie daje korzyści |
+
+Szablon PR z [F-005](../F-005-delivery-workflow/README.md) i instrukcje review w `CLAUDE.md` z [F-001](../F-001-repository-foundation/README.md) stosują tę regułę.
 
 ## Zależności
 
