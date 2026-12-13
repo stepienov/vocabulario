@@ -35,7 +35,7 @@ Legend: **adopted** (planned in the named feature) · **later** (condition state
 
 | Capability | Decision | Feature | Need or reason |
 |---|---|---|---|
-| Skills | adopted | [F-003](../features/F-003-project-skills/README.md) | Six recurring procedures are re-explained in every session |
+| Skills | adopted | [F-003](../features/F-003-project-skills/README.md) | Recurring procedures are re-explained in every session, including writing specifications and bug reports by hand |
 | Subagents | adopted | [F-004](../features/F-004-specialised-subagents/README.md) | Domain review (LLM cost, invariants, LSP grids, Android, docs) |
 | Model per subagent | adopted | F-004 | Search on a small model, review on a mid model, architecture on the largest; protects plan limits |
 | MCP (project server, `.mcp.json`) | later | [F-006](../features/F-006-project-mcp-server/README.md) | LSP manifests and inflection data are read from raw files today, but the need is not yet measured and the inflection code is not merged; parked with a trigger (D-016) |

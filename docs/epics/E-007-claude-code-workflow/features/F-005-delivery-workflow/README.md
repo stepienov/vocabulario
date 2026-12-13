@@ -14,7 +14,7 @@ Every change follows the same loop, and the PR carries the evidence.
 
 | Step | How | Evidence |
 |---|---|---|
-| 1 · Plan | Start in plan mode. Read the task document and the code; propose the approach, affected files and checks. The owner approves or corrects the plan. | Plan summary added to the task document or the PR description |
+| 1 · Plan | Start in plan mode. Read the task document (or the bug issue for a small defect) and the code; propose the approach, affected files and checks. The owner approves or corrects the plan. | Plan summary added to the task document or the PR description |
 | 2 · Isolate | Implement in a dedicated branch, using a worktree (`claude --worktree <name>`) when another session is active | Branch name follows the existing convention (`feat/`, `fix/`, `docs/` + epic ID) |
 | 3 · Implement | Small commits; skills from [F-003](../F-003-project-skills/README.md); context reset (`/clear`) between unrelated tasks | Commits with `Co-Authored-By` trailer for the agent |
 | 4 · Verify | Run `ci_check.py` and the Android checks that apply; a failing test first when fixing a bug; check server-rendered pages in a browser when `public_web` or `admin_ui` changes; a `/goal` condition states the task's definition of done | Command, result and environment in the PR; screenshots for page changes |

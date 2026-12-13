@@ -44,6 +44,7 @@ Thresholds are proposed here and confirmed in [E-007/F-008](./features/F-008-ado
 |---|---|---|
 | Non-negotiable rules enforced by permissions or hooks, not prose only | 0 | All rules listed in [F-002](./features/F-002-guardrails-and-hooks/README.md) |
 | Recurring procedures available as skills | 0 | At least 5 ([F-003](./features/F-003-project-skills/README.md)) |
+| New epics, features and tasks drafted by a specification skill and accepted after owner review | 0 (all written by hand) | Every new specification after F-003 is `done`; the share needing major rework is measured in F-008 |
 | PRs whose description records the plan, the checks run and their result | Not tracked | 100% of PRs opened after F-005 is `done` |
 | PRs reviewed by at least one project subagent before opening | 0 | 100% of code PRs after F-004 is `done` |
 | CI failures on first push caused by checks that could have run locally | Not tracked | Measured for 4 weeks, then a reduction target is set |
@@ -130,8 +131,8 @@ Approved:
 - **D-013** The ephemeral `persist_words = false` mode is removed ([F-009](./features/F-009-repository-cleanup/README.md#decisions)).
 - **D-014** The steward runs as a GitHub Actions weekly cron plus manual dispatch, with a monthly deep run ([F-010](./features/F-010-repository-steward/README.md#decisions)).
 - **D-015** A Claude Code capability is adopted only when it solves a named problem in this repository; the [capability map](./sources/claude-code-capability-map-2026-12-13.md) records every adopted, deferred and rejected capability with its reason.
-
 - **D-016** F-006 and F-007 are `parked` under D-015: the need is not yet proven for a single maintainer, and F-006 depends on unmerged E-006 code. Each feature records its trigger to resume; the designs are kept.
+- **D-017** Claude writes specifications (epics, features, tasks) and bug reports through the skills in [F-003](./features/F-003-project-skills/README.md); only the owner sets `ready`. Small defects live in GitHub Issues, larger ones become a task or feature in the owning epic.
 
 Former questions Q-001 to Q-004 are resolved by D-007 to D-010. No question blocks the start of the rollout. The following decisions are deliberately deferred, each with an owner and the work it blocks:
 

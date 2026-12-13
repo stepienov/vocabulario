@@ -41,6 +41,7 @@ The steward never repeats what a deterministic check already enforces. When it f
 - **Scheduling mechanism (decision D-014):** a GitHub Actions workflow on a weekly cron plus `workflow_dispatch`, running Claude Code headless with read-only repository permissions and permission to open an issue. The configuration is versioned in the repository and its logs are auditable. Cloud scheduled tasks are not used: they are a research preview tied to a personal account and not visible in the repository.
 - **Instruction audit:** each run includes `/doctor prompt-audit` for `AGENTS.md`, `CLAUDE.md`, rules and skills.
 - **Deep run:** once a month the steward runs the `repo-audit` workflow from [F-011](../F-011-multi-agent-workflows/README.md) instead of the weekly sample.
+- **Proposed work:** the steward may propose new tasks or bug issues in its report. It does not create them: documents are written with the specification skills from [F-003](../F-003-project-skills/README.md) only when the maintainer accepts a proposal, so the backlog does not grow by itself.
 - **Follow-up:** the maintainer triages the issue; accepted findings are fixed in small PRs that follow the normal delivery loop. The steward does not open PRs that change code by itself in the first version.
 - **Guardrails:** no production access, no secrets, no merging. Weekly run on a mid-size model with about 30 turns and a 20-minute timeout; the monthly deep run on the largest model. The credential is shared with F-005 (decision D-008).
 
