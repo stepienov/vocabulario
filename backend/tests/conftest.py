@@ -32,6 +32,10 @@ _pg_skip_reason: str | None = None
 _pg_required = False
 _pg_not_run: list[str] = []
 
+# The settings default is production (fail closed). Tests run as a local, non-deployed
+# environment unless the caller sets one explicitly; set before `app` is imported.
+os.environ.setdefault("ENVIRONMENT", "test")
+
 
 def _require_flag() -> bool:
     value = os.environ.get(_REQUIRE_ENV, "").strip().lower()

@@ -263,3 +263,17 @@ async def test_list_create_receipt_is_idempotent_and_never_resurrects(pg, pg_cli
     async with pg() as db:
         live = (await db.execute(select(WordList).where(WordList.name == "Viaje", WordList.deleted_at.is_(None)))).all()
         assert live == []
+
+
+async def test_review_push_returns_503_when_shared_content_is_unavailable(pg, pg_client, monkeypatch):
+    _, _, card, headers = await _setup(pg)
+
+    async def unavailable(db, card):
+        raise LookupError("shared content missing")
+
+    monkeypatch.setattr("app.api.v1.sync.current_learning_generation", unavailable)
+    response = await pg_client.post(
+        "/api/v1/sync/push", json={"reviews": [_review(card.id)]}, headers=headers
+    )
+    assert response.status_code == 503
+    assert response.json()["detail"]["code"] == "shared_card_content_unavailable"

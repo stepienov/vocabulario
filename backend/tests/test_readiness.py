@@ -56,6 +56,39 @@ def test_local_environments_accept_dev_defaults():
         assert Settings(_env_file=None, environment=env).deployment_errors() == []
 
 
+def test_missing_environment_fails_closed(monkeypatch):
+    monkeypatch.delenv("ENVIRONMENT", raising=False)
+    monkeypatch.delenv("DEBUG", raising=False)
+    settings = Settings(_env_file=None)
+    assert settings.environment == "production"
+    assert settings.debug is False
+    assert settings.is_deployed
+    assert "jwt_secret" in settings.deployment_errors()
+
+
+async def test_development_routes_are_not_mounted_without_environment(monkeypatch):
+    from app import main
+
+    monkeypatch.delenv("ENVIRONMENT", raising=False)
+    settings = Settings(_env_file=None)
+    monkeypatch.setattr(main, "get_settings", lambda: settings)
+    transport = ASGITransport(app=main.create_app())
+    async with AsyncClient(transport=transport, base_url="https://test") as client:
+        response = await client.get("/api/v1/dev/search/casa")
+    assert response.status_code == 404
+
+
+async def test_health_does_not_disclose_configuration(monkeypatch):
+    from app import main
+
+    monkeypatch.setattr(main, "get_settings", _settings)
+    transport = ASGITransport(app=main.create_app())
+    async with AsyncClient(transport=transport, base_url="https://test") as client:
+        response = await client.get("/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
 def test_unknown_environment_is_an_error():
     assert _settings(environment="prod").deployment_errors() == ["environment"]
 
@@ -128,7 +161,9 @@ def test_each_invalid_deployed_setting_is_named(overrides, field):
 
 def test_deployed_defaults_report_names_without_values():
     errors = Settings(_env_file=None, environment="production").deployment_errors()
-    assert set(errors) >= {"debug", "jwt_secret", "database_url", "allowed_origins"}
+    # debug defaults to False (fail closed), so only unsafe secrets and local URLs remain.
+    assert set(errors) >= {"jwt_secret", "database_url", "allowed_origins"}
+    assert "debug" not in errors
     assert "change-me" not in " ".join(errors)
     assert SECRET not in " ".join(_settings(debug=True).deployment_errors())
 
