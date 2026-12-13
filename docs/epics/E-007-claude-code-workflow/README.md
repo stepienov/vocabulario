@@ -2,7 +2,7 @@
 
 **Status:** `draft` · **Priority:** next, ahead of further E-006 implementation · **Owner:** product owner and sole maintainer · **Start date:** 13 December 2026
 
-> This epic is written in English on purpose: it describes engineering practice that should be readable by any contributor or tool. The epic → feature → task rules in [zasady.md](../zasady.md) still apply.
+> This epic is still in English. Under decision D-019 the repository documentation is Polish; the epic is translated in [F-012](./features/F-012-polish-documentation/README.md) stage 2. The epic → feature → task rules in [zasady.md](../zasady.md) apply.
 
 ## Problem
 
@@ -51,6 +51,7 @@ Thresholds are proposed here and confirmed in [E-007/F-008](./features/F-008-ado
 | Audit findings open (see [audit](./sources/repository-audit-2026-12-13.md)) | All sections 1–4 | 0 open without a recorded reason (F-009) |
 | Steward findings per weekly run | No steward | Falling after F-009, then stable at a low level agreed in F-008 (F-010) |
 | Tool-specific instruction files with duplicated rules | 3 (Copilot in Git, 2 × Cursor local only) | 1 source of truth, other tools point to it |
+| Maintained Markdown documents not in Polish, apart from the exceptions in F-012 | 18 (16 in E-007, 2 others) | 0 (F-012) |
 
 ## Scope
 
@@ -63,6 +64,7 @@ Thresholds are proposed here and confirmed in [E-007/F-008](./features/F-008-ado
 - Saved multi-agent workflows for wide, structured work.
 - Every Claude Code capability assessed against a real project need, as recorded in the [capability map](./sources/claude-code-capability-map-2026-12-13.md).
 - Documentation of the way of working and measurement of its effect.
+- One documentation language, Polish, with a shared glossary and a check that keeps it (D-019, [F-012](./features/F-012-polish-documentation/README.md)).
 
 ## Out of scope
 
@@ -87,6 +89,7 @@ Thresholds are proposed here and confirmed in [E-007/F-008](./features/F-008-ado
 | E-007/F-009 | [Repository and documentation cleanup](./features/F-009-repository-cleanup/README.md) | `in_progress` |
 | E-007/F-010 | [Repository steward: recurring clarity and context review](./features/F-010-repository-steward/README.md) | `draft` |
 | E-007/F-011 | [Multi-agent workflows](./features/F-011-multi-agent-workflows/README.md) | `draft` |
+| E-007/F-012 | [Jeden język dokumentacji: polski](./features/F-012-polish-documentation/README.md) | `draft` |
 
 Feature numbers do not express order (see [zasady.md](../zasady.md)); the order is the rollout plan below.
 
@@ -96,7 +99,7 @@ The epic is introduced in stages. Each stage is usable on its own and is proven 
 
 | Stage | Features | Proof of value |
 |---|---|---|
-| 0 · Clean baseline | F-009 stages 0–2 | The audit defects are fixed, CI runs the new deterministic checks and the general documentation matches the code. F-009 stages 3–5 continue in parallel with stages 1–2 (D-005) |
+| 0 · Clean baseline | F-009 stages 0–2, F-012 stages 1–2 | The audit defects are fixed, CI runs the new deterministic checks, the general documentation matches the code and every maintained document is in Polish. F-009 stages 3–5 and F-012 stage 3 continue in parallel with stages 1–2 (D-005, D-019) |
 | 1 · Foundation | F-001, F-002 | A fresh Claude Code session knows the project commands and invariants without a briefing, and a blocked action (for example reading `.env`) is refused by configuration |
 | 2 · Procedures and review | F-003, F-004 | The next E-006 task uses at least two skills and a subagent review before the PR |
 | 3 · Delivery loop | F-005 | The next E-006 task is delivered end to end with the workflow: plan, worktree, checks with evidence, review, PR |
@@ -134,6 +137,7 @@ Approved:
 - **D-016** F-006 and F-007 are `parked` under D-015: the need is not yet proven for a single maintainer, and F-006 depends on unmerged E-006 code. Each feature records its trigger to resume; the designs are kept.
 - **D-017** Claude writes specifications (epics, features, tasks) and bug reports through the skills in [F-003](./features/F-003-project-skills/README.md); only the owner sets `ready`. Small defects live in GitHub Issues, larger ones become a task or feature in the owning epic. Security-relevant defects are reported privately through GitHub security advisories, never as public issues; an exploitable one is fixed in the advisory's private fork and published with the deploy.
 - **D-018** One source of truth per kind of work: specifications and their status in `docs/epics/`, bugs and steward reports in GitHub Issues, work in progress in PRs. A GitHub Projects board is an automatically filled view over issues and PRs, not a second status register; PR titles keep the conventional-commit style and carry the task ID; accepted bugs use the `accepted` label, so `ready` keeps one meaning ([F-005](./features/F-005-delivery-workflow/README.md#work-tracking-decision-d-018)). Revisited when a second regular contributor joins.
+- **D-019** Everything a person reads is in Polish: maintained Markdown documents, AI context (`CLAUDE.md`, rules, skills, subagents), templates, new and changed code comments and docstrings, commit and PR descriptions and review comments. Everything a machine or tool reads stays as it is: identifiers, formal tokens (statuses, IDs, commit types), product names; the language versions of the legal texts are out of scope. This replaces the earlier choice of English for E-007; a glossary fixes the terms. Revisited when a second regular contributor joins ([F-012](./features/F-012-polish-documentation/README.md)).
 
 Former questions Q-001 to Q-004 are resolved by D-007 to D-010. No question blocks the start of the rollout. The following decisions are deliberately deferred, each with an owner and the work it blocks:
 
