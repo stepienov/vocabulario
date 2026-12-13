@@ -38,8 +38,8 @@ Legend: **adopted** (planned in the named feature) · **later** (condition state
 | Skills | adopted | [F-003](../features/F-003-project-skills/README.md) | Six recurring procedures are re-explained in every session |
 | Subagents | adopted | [F-004](../features/F-004-specialised-subagents/README.md) | Domain review (LLM cost, invariants, LSP grids, Android, docs) |
 | Model per subagent | adopted | F-004 | Search on a small model, review on a mid model, architecture on the largest; protects plan limits |
-| MCP (project server, `.mcp.json`) | adopted | [F-006](../features/F-006-project-mcp-server/README.md) | LSP manifests and inflection data are read from raw files today |
-| Code intelligence (LSP) plugins for Python and Kotlin | adopted | F-001 | About 39,000 lines in each language and files of 2,000–3,000 lines; definition and reference lookup is more precise than text search. Kotlin plugin availability to be confirmed |
+| MCP (project server, `.mcp.json`) | later | [F-006](../features/F-006-project-mcp-server/README.md) | LSP manifests and inflection data are read from raw files today, but the need is not yet measured and the inflection code is not merged; parked with a trigger (D-016) |
+| Code intelligence (LSP) plugins for Python and Kotlin | adopted | F-001 | About 39,000 lines in each language and files of 2,000–3,000 lines; definition and reference lookup is more precise than text search. Official plugins: `pyright-lsp` and `kotlin-lsp` |
 | Plugins and marketplaces | later | — | Useful when a second repository reuses the same skills and agents; one repository is served by `.claude/` |
 | Plugin evals | later | — | Together with a plugin; until then skills and agents are tested with seeded branches (F-004, F-010) |
 | Agent teams | not used | — | Experimental; subagents and workflows cover the need |
@@ -55,7 +55,7 @@ Legend: **adopted** (planned in the named feature) · **later** (condition state
 | Dynamic workflows (saved in `.claude/workflows/`) | adopted | [F-011](../features/F-011-multi-agent-workflows/README.md) | The 13 December audit was a five-agent fan-out with verification; the E-006 audit covers 16 languages |
 | `/batch` | adopted | [F-009](../features/F-009-repository-cleanup/README.md) | Mechanical changes across many files: epic header normalisation (92 files), duplicated helper replacement |
 | Headless mode (`-p`) | adopted | F-005, F-010 | CI review and scheduled steward runs |
-| Agent SDK | adopted | [F-007](../features/F-007-agent-sdk-tooling/README.md) | Headless inflection quality audit as a developer tool |
+| Agent SDK | later | [F-007](../features/F-007-agent-sdk-tooling/README.md) | Headless inflection quality audit as a developer tool; the `language-audit` workflow covers the need interactively until a headless run is required (D-016) |
 | `/loop` | not used | — | Session-bound; recurring runs belong in CI (F-010) |
 | Background sessions, cross-session messaging | not used | — | No parallel long-running sessions that need coordination |
 

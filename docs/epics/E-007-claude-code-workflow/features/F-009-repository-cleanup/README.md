@@ -1,6 +1,6 @@
 # E-007/F-009 · Repository and documentation cleanup
 
-**Status:** `draft` · **Epic:** [E-007](../../README.md) · **Order:** first stage of the epic, before [F-001](../F-001-repository-foundation/README.md)
+**Status:** `draft` · **Epic:** [E-007](../../README.md) · **Order:** stages 0–2 before [F-001](../F-001-repository-foundation/README.md); stages 3–5 in parallel with rollout stages 1–2 (decision D-005)
 
 ## Problem
 
@@ -45,7 +45,7 @@ Splitting the largest files (`learning.py`, `llm.py`, `HomeScreen.kt`, `HomeView
 3. A deployment that follows the documentation passes `/health/ready` on a staging configuration.
 4. A request to development routes returns 404 when `ENVIRONMENT` is unset.
 5. The backend ↔ Android article parity test exists and passes.
-6. No document in `docs/` or the root states a hostname, file, function or setting that does not exist (checked by the link check plus a manual sample of 30 references).
+6. No maintained document states a hostname, file, function or setting that does not exist (checked by the link check plus a manual sample of 30 references). Maintained documents are the root documents, `docs/setup/`, `docs/reference/`, `docs/testing/` and the epic, feature and task READMEs. Dated evidence in `sources/` and `archive/` intentionally describes earlier code ([zasady.md](../../../zasady.md)); it is exempt, but carries the dated banner from stage 3.
 
 ## Verification
 
@@ -62,5 +62,5 @@ Each stage PR records the commands it ran and their results. The final state is 
 ## Dependencies
 
 - **Start:** none.
-- **Followed by:** [F-001](../F-001-repository-foundation/README.md) is written against the cleaned repository; the checks from stage 1 become the deterministic base for [F-010](../F-010-repository-steward/README.md).
+- **Followed by:** [F-001](../F-001-repository-foundation/README.md) starts after stage 2 and re-reviews `CLAUDE.md` when this feature is `done`; the checks from stage 1 become the deterministic base for [F-010](../F-010-repository-steward/README.md).
 - **Constraints:** E-006 work in progress (PR #17) touches inflection code; stage 4 coordinates with it to avoid conflicts.

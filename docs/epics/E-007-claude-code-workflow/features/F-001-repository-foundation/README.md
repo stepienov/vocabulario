@@ -24,7 +24,7 @@ Any Claude Code session opened in the repository knows, without a briefing, how 
 | `.gitignore` | Yes | Add `CLAUDE.local.md`, `.claude/settings.local.json`, `.claude/worktrees/` |
 | `.github/copilot-instructions.md` | Yes | Reduced to a pointer to `AGENTS.md` plus Copilot-specific review style, so rules are not duplicated |
 | Auto memory policy (section in `CLAUDE.md`) | Yes | Project facts that every contributor needs go to `AGENTS.md`/`CLAUDE.md` through a reviewed change; auto memory holds only personal working notes. A fact found in auto memory that matters to everyone is moved into the shared files |
-| Code intelligence plugins | Yes (project plugin settings) | LSP plugins for Python and Kotlin, so agents use definition and reference lookup instead of text search in large files. Kotlin plugin availability is confirmed before `ready` |
+| Code intelligence plugins | Yes (project plugin settings) | The official `pyright-lsp` (Python) and `kotlin-lsp` (Kotlin) plugins, so agents use definition and reference lookup instead of text search in large files. The language server binaries are installed per machine; the Windows installation of `kotlin-lsp` is checked before `ready` |
 | Local `.cursor/rules/*.mdc` | No | Machine-specific content moves to `CLAUDE.local.md`; generic content moves to `CLAUDE.md`; the outdated Railway path is fixed |
 
 ## Scope
@@ -48,12 +48,13 @@ Any Claude Code session opened in the repository knows, without a briefing, how 
 5. Asked to find all callers of a backend function, a session uses the code intelligence plugin rather than text search.
 6. `git status` shows `CLAUDE.local.md` and `.claude/settings.local.json` as ignored.
 7. `/memory` in Claude Code lists the root `CLAUDE.md`; scoped rules load when files in their path are touched.
+8. When [F-009](../F-009-repository-cleanup/README.md) is `done`, `AGENTS.md`, `CLAUDE.md` and the scoped rules are re-reviewed against the repository and corrected in one PR.
 
 ## Verification
 
-Manual checks 1, 2, 5 and 7 in a fresh session, recorded with the prompt and the answer. Checks 3, 4 and 6 by `wc -l`, a diff review and `git check-ignore -v`.
+Checks 1, 2, 5 and 7 test model behaviour, which is not deterministic: each passes only in 3 of 3 fresh sessions. The prompts and answers are recorded in this README, so the checks can be repeated after a model change. Checks 3, 4 and 6 by `wc -l`, a diff review and `git check-ignore -v`. Check 8 by the link to the re-review PR.
 
 ## Dependencies
 
-- **Start:** [E-007/F-009](../F-009-repository-cleanup/README.md), at least stages 0–2, so the context describes a cleaned repository.
+- **Start:** [E-007/F-009](../F-009-repository-cleanup/README.md) stages 0–2 (defects, deterministic checks, general documentation), as decided in D-005. Stages 3–5 change epic documents, dead code and structure, which `CLAUDE.md` links to rather than describes; criterion 8 closes the remaining gap.
 - **Followed by:** F-002 to F-005 build on this context.

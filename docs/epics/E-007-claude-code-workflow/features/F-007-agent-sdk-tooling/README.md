@@ -1,6 +1,8 @@
 # E-007/F-007 · Claude Agent SDK developer tooling
 
-**Status:** `draft` · **Epic:** [E-007](../../README.md)
+**Status:** `parked` · **Epic:** [E-007](../../README.md)
+
+> **Parked (decision D-016).** Under D-015 a separate SDK tool is not yet needed: the `language-audit` workflow in [F-011](../F-011-multi-agent-workflows/README.md) covers the primary use case interactively. **Trigger to resume:** F-006 is resumed, and the inflection audit must run headless (for example in CI) or repeatedly in a way the workflow does not cover. The design below is kept.
 
 ## Problem
 
@@ -44,4 +46,4 @@ A small developer tool built on the Claude Agent SDK runs a defined audit as a h
 ## Dependencies
 
 - **Start:** [E-007/F-006](../F-006-project-mcp-server/README.md) (at least the LSP tools).
-- **Decision:** D-010: the tool is written in Python and reuses backend modules.
+- **Decisions:** D-010 (Python, reuses backend modules) and D-016 (parked with the trigger above).

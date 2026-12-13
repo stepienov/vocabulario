@@ -15,6 +15,7 @@ Nowy temat opisujemy jako epic z założeniami biznesowymi, dzielimy na features
 | Bieżąca praca | [E-001 · Beta](./epics/E-001-google-play-beta/README.md) | Konta, dane, dystrybucja, samodzielna obsługa przez testera |
 | Kontrakty optymalizacji | [E-002 · Szybka nauka](./epics/E-002-szybka-nauka/README.md) | Zachowane taski, zwłaszcza nauki/importu; nie ponowna kolejka |
 | Rozwój później | [E-003 · Paczki](./epics/E-003-paczki-startowe/README.md), [E-004 · Nauka](./epics/E-004-rozwoj-nauki/README.md) | Świadomie odłożone tematy i hipotezy |
+| Kolejne epiki | [E-005 · Wspólna treść kart](./epics/E-005-wspolna-tresc-kart/README.md), [E-006 · Odmiany](./epics/E-006-odmiany-z-darmowych-zrodel/README.md), [E-007 · Proces pracy z agentami](./epics/E-007-claude-code-workflow/README.md) | Statusy i priorytety w rejestrze epików |
 | Dawne oznaczenia | [Mapa migracji](./epics/migracja.md) | B-*, taski 00–12 i E-01 → nowe pełne ID |
 | Start projektu | [README repozytorium](../README.md) | Uruchomienie lokalne, Android i backend |
 | Wspólne zasady | [CONTRIBUTING](../CONTRIBUTING.md) | Publikowanie, sekrety, dokumentacja i walidacja |

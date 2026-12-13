@@ -26,7 +26,7 @@ From 13 December 2026 Vocabulario is developed with **Claude Code as the primary
 3. **Procedures as skills.** Recurring multi-step procedures become versioned, invocable skills.
 4. **Specialised subagents.** Research and domain review run in focused subagents with their own context and tool limits.
 5. **A defined delivery loop.** Every change follows plan → isolated implementation → verification with evidence → multi-angle review → PR with traceable authorship.
-6. **Integration and orchestration.** Saved multi-agent workflows handle wide, structured work; project knowledge (LSP manifests, inflection sources, read-only diagnostics) is available to agents through a project MCP server; the Claude Agent SDK is evaluated for repeatable developer tooling.
+6. **Integration and orchestration.** Saved multi-agent workflows handle wide, structured work; a project MCP server for LSP manifests and inflection sources and Claude Agent SDK tooling are designed and parked until a measured need triggers them (D-016).
 7. **Documented and measurable.** The way of working is described in the repository and its effect is measured.
 8. **A clean, truthful baseline that stays clean.** The repository is cleaned of drift, dead code and contradictions before the context is written, and a recurring steward review keeps code, documentation and AI context accurate.
 
@@ -53,11 +53,10 @@ Thresholds are proposed here and confirmed in [E-007/F-008](./features/F-008-ado
 
 ## Scope
 
-- Repository configuration for Claude Code: `CLAUDE.md`, `.claude/rules/`, `.claude/settings.json`, `.claude/skills/`, `.claude/agents/`, hooks and MCP configuration.
+- Repository configuration for Claude Code: `CLAUDE.md`, `.claude/rules/`, `.claude/settings.json`, `.claude/skills/`, `.claude/agents/` and hooks; MCP configuration when F-006 is resumed.
 - Migration of existing Copilot and Cursor instructions to one source of truth.
 - The delivery workflow: planning, worktrees, verification, local and CI review, PR conventions.
-- A project MCP server exposing read-only project knowledge.
-- An evaluation of the Claude Agent SDK for developer tooling.
+- A project MCP server exposing read-only project knowledge and an evaluation of the Claude Agent SDK, both designed and `parked` until their triggers are met (D-016).
 - A cleanup of the repository and documentation based on the [audit of 13 December 2026](./sources/repository-audit-2026-12-13.md), including the defects it found.
 - A recurring steward review of repository clarity and AI context.
 - Saved multi-agent workflows for wide, structured work.
@@ -81,8 +80,8 @@ Thresholds are proposed here and confirmed in [E-007/F-008](./features/F-008-ado
 | E-007/F-003 | [Project skills](./features/F-003-project-skills/README.md) | `draft` |
 | E-007/F-004 | [Specialised subagents](./features/F-004-specialised-subagents/README.md) | `draft` |
 | E-007/F-005 | [Delivery workflow and CI review](./features/F-005-delivery-workflow/README.md) | `draft` |
-| E-007/F-006 | [Project MCP server](./features/F-006-project-mcp-server/README.md) | `draft` |
-| E-007/F-007 | [Claude Agent SDK developer tooling](./features/F-007-agent-sdk-tooling/README.md) | `draft` |
+| E-007/F-006 | [Project MCP server](./features/F-006-project-mcp-server/README.md) | `parked` |
+| E-007/F-007 | [Claude Agent SDK developer tooling](./features/F-007-agent-sdk-tooling/README.md) | `parked` |
 | E-007/F-008 | [Adoption, documentation and measurement](./features/F-008-adoption-and-measurement/README.md) | `draft` |
 | E-007/F-009 | [Repository and documentation cleanup](./features/F-009-repository-cleanup/README.md) | `draft` |
 | E-007/F-010 | [Repository steward: recurring clarity and context review](./features/F-010-repository-steward/README.md) | `draft` |
@@ -96,12 +95,12 @@ The epic is introduced in stages. Each stage is usable on its own and is proven 
 
 | Stage | Features | Proof of value |
 |---|---|---|
-| 0 · Clean baseline | F-009 | Every audit finding is fixed or deliberately kept with a reason; CI runs the new deterministic checks |
+| 0 · Clean baseline | F-009 stages 0–2 | The audit defects are fixed, CI runs the new deterministic checks and the general documentation matches the code. F-009 stages 3–5 continue in parallel with stages 1–2 (D-005) |
 | 1 · Foundation | F-001, F-002 | A fresh Claude Code session knows the project commands and invariants without a briefing, and a blocked action (for example reading `.env`) is refused by configuration |
 | 2 · Procedures and review | F-003, F-004 | The next E-006 task uses at least two skills and a subagent review before the PR |
 | 3 · Delivery loop | F-005 | The next E-006 task is delivered end to end with the workflow: plan, worktree, checks with evidence, review, PR |
 | 4 · Continuous hygiene and orchestration | F-010, F-011 | The steward runs on a schedule and its findings are triaged; the `repo-audit` workflow reproduces the 13 December audit |
-| 5 · Integration | F-006, F-007 | An agent answers an LSP or inflection question through the MCP server instead of reading files; the Agent SDK evaluation has a written decision |
+| 5 · Integration (parked) | F-006, F-007 | Starts only when the trigger recorded in each feature is met (D-016). Then: an agent answers an LSP or inflection question through the MCP server instead of reading files, and the Agent SDK evaluation has a written decision |
 | 6 · Measurement | F-008 | Four weeks of data and a short retrospective in `sources/` |
 
 E-006 work continues as the **pilot workload**: its tasks are used to prove each stage instead of creating artificial examples.
@@ -120,11 +119,11 @@ Approved:
 - **D-002** Rules that must never be broken are enforced by permissions or hooks. `CLAUDE.md` explains; configuration enforces.
 - **D-003** Agents never get write access to production and never merge PRs.
 - **D-004** E-006 is the pilot workload for the rollout.
-- **D-005** The repository is cleaned (F-009) before `CLAUDE.md` is written, so the context describes a truthful baseline.
+- **D-005** F-009 stages 0–2 (defects, deterministic checks, general documentation) are done before `CLAUDE.md` is written, so the context describes a truthful baseline. F-009 stages 3–5 continue in parallel with rollout stages 1–2, and `CLAUDE.md` is re-reviewed when F-009 is `done` ([F-001](./features/F-001-repository-foundation/README.md)).
 - **D-006** Repository clarity and AI context are reviewed continuously by a steward subagent (F-010), not only once.
 - **D-007** Claude review in CI replaces Copilot review; the Copilot instructions file points to the shared source of truth ([F-005](./features/F-005-delivery-workflow/README.md)).
-- **D-008** One CI credential serves PR review and the steward: a subscription token if supported by the GitHub Actions documentation at implementation time, otherwise an API key with a monthly cap; every run has capped turns and a timeout.
-- **D-009** The project MCP server may read only the local development database, through a dedicated read-only role ([F-006](./features/F-006-project-mcp-server/README.md)).
+- **D-008** One CI credential serves PR review and the steward: a Claude subscription OAuth token (`CLAUDE_CODE_OAUTH_TOKEN`), which the GitHub Actions documentation supports on Max plans. The token is tied to the subscription of the person who generated it; that fits a repository with one maintainer. With more maintainers, or a secret shared across repositories, it is replaced by an API key with a monthly cap. Every run has capped turns and a timeout.
+- **D-009** The project MCP server serves only repository data and has no database access. Import jobs and other database content can contain user data, so any database tool needs its own decision with an explicit data boundary ([F-006](./features/F-006-project-mcp-server/README.md)).
 - **D-010** Agent SDK tooling is written in Python and reuses backend modules ([F-007](./features/F-007-agent-sdk-tooling/README.md)).
 - **D-011** Concrete budgets and supplier pricing are removed from public documents; mechanisms and variable names stay ([F-009](./features/F-009-repository-cleanup/README.md#decisions)).
 - **D-012** Unreachable Android screens are deleted ([F-009](./features/F-009-repository-cleanup/README.md#decisions)).
@@ -132,7 +131,17 @@ Approved:
 - **D-014** The steward runs as a GitHub Actions weekly cron plus manual dispatch, with a monthly deep run ([F-010](./features/F-010-repository-steward/README.md#decisions)).
 - **D-015** A Claude Code capability is adopted only when it solves a named problem in this repository; the [capability map](./sources/claude-code-capability-map-2026-12-13.md) records every adopted, deferred and rejected capability with its reason.
 
-Open: none. Former questions Q-001 to Q-004 are resolved by D-007 to D-010.
+- **D-016** F-006 and F-007 are `parked` under D-015: the need is not yet proven for a single maintainer, and F-006 depends on unmerged E-006 code. Each feature records its trigger to resume; the designs are kept.
+
+Former questions Q-001 to Q-004 are resolved by D-007 to D-010. No question blocks the start of the rollout. The following decisions are deliberately deferred, each with an owner and the work it blocks:
+
+| Deferred decision | Owner | Blocks |
+|---|---|---|
+| Success thresholds | [F-008](./features/F-008-adoption-and-measurement/README.md) | The epic moving to `ready` |
+| Cost cap per workflow run | [F-008](./features/F-008-adoption-and-measurement/README.md), with [F-011](./features/F-011-multi-agent-workflows/README.md) | F-011 moving to `ready` |
+| The one tester APK path (debug build or separately signed alpha) | [F-009](./features/F-009-repository-cleanup/README.md) stage 2 | The `tester-apk` skill in [F-003](./features/F-003-project-skills/README.md) |
+| Sandboxing and devcontainer | [F-002](./features/F-002-guardrails-and-hooks/README.md) | The first unattended local run (`/batch`, workflows) |
+| Resuming F-006 and F-007 | Trigger in each feature (D-016) | Rollout stage 5 |
 
 ## Risks
 
@@ -141,9 +150,9 @@ Open: none. Former questions Q-001 to Q-004 are resolved by D-007 to D-010.
 | `CLAUDE.md` grows into a second documentation set and wastes context on every session | Hard size budget and a review rule in F-001; detail goes to skills and scoped rules |
 | Hooks slow down every edit or block legitimate work | Fast hooks only on edit; full checks on stop or on demand; measured in F-008 |
 | Over-permissive settings let an agent run destructive commands | Deny list for production, force-push and secrets in F-002; reviewed before `ready` |
-| Prompt injection through MCP servers or fetched content | Project MCP server is read-only and serves only repository data; third-party servers need explicit approval |
+| Prompt injection through MCP servers or fetched content | Project MCP server (when resumed) is read-only and serves only repository data (D-009); third-party servers need explicit approval |
 | Duplicated rules drift between Claude, Copilot and Cursor | One source of truth; other files only point to it (F-001) |
-| Cost of CI review on every PR | Decision D-008; review limited to code PRs; capped turns and timeout |
+| Cost of CI review on every PR | Decision D-008; review limited to code and guardrail configuration PRs; capped turns and timeout |
 | Cleanup conflicts with E-006 work in progress | F-009 stages are small PRs; stage 4 is coordinated with the open E-006 PR |
 | The steward produces noise that nobody triages | Accepted exceptions are carried forward; recurring findings become deterministic checks; cadence fixed by D-014 |
 

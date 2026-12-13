@@ -35,13 +35,15 @@ Each task session sets a `/goal` condition derived from the task's acceptance cr
 | LLM calls or prompts | additionally `llm-cost-reviewer` |
 | LSP manifests or inflection | additionally `lsp-linguist` |
 | Very large or cross-cutting PRs (for example F-009 stage 4, E-006 integration) | additionally Ultrareview or the `pr-deep-review` workflow ([F-011](../F-011-multi-agent-workflows/README.md)) |
-| Documentation or agent configuration only | `docs-steward`; no code review in CI |
+| Guardrail configuration: `.claude/settings.json`, `.claude/hooks/`, `.github/workflows/` | CI review: these files enforce the rules in [F-002](../F-002-guardrails-and-hooks/README.md) and are treated as code |
+| Documentation only, including skill and agent definitions | `docs-steward`; no CI review |
 
 ## CI review
 
-- Install the Claude GitHub App and add a workflow that reviews PRs touching `backend/`, `android/` or `scripts/`.
+- Install the Claude GitHub App and add a workflow that reviews PRs touching `backend/`, `android/`, `scripts/`, `.claude/settings.json`, `.claude/hooks/` or `.github/workflows/`.
+- Documentation-only PRs get no CI review by design. They are covered by `docs-steward` before the PR, by the deterministic checks from [F-009](../F-009-repository-cleanup/README.md) stage 1 on every PR, and by the weekly steward ([F-010](../F-010-repository-steward/README.md)).
 - The workflow reads `CLAUDE.md`, has read-only repository permissions plus PR comments, and runs with capped turns and a timeout.
-- The credential is stored in repository secrets and shared with [F-010](../F-010-repository-steward/README.md) (decision D-008): a subscription token if the GitHub Actions documentation supports it at implementation time, otherwise an API key with a monthly cap. Runs have capped turns and a timeout.
+- The credential is stored in repository secrets and shared with [F-010](../F-010-repository-steward/README.md) (decision D-008): a Claude subscription OAuth token (`CLAUDE_CODE_OAUTH_TOKEN`, generated with `claude setup-token`, passed as `claude_code_oauth_token`). Runs have capped turns and a timeout.
 - Claude review replaces Copilot review (decision D-007); the Copilot instructions file is reduced to a pointer.
 - `@claude` mentions in issues and PRs are enabled, so a steward issue can be handed to an agent with one comment.
 

@@ -31,8 +31,9 @@ The steward never repeats what a deterministic check already enforces. When it f
 ## Proposed design
 
 - **Agent definition:** `.claude/agents/repo-steward.md`. Read-only tools (Read, Grep, Glob, and Bash limited to read-only Git commands and the existing check scripts). No Edit or Write; fixes are made in a separate, normal session.
-- **Inputs per run:** the diff since the last run (`git log` from the last report's commit), the list of documents linked from `CLAUDE.md`, and the previous report so known, accepted findings are not repeated.
-- **Output:** a dated Markdown report with findings (severity, location, evidence, proposed action), a list of accepted exceptions carried forward, and proposed new deterministic checks. Reports are stored in an ignored local folder; a summary is posted as a GitHub issue for the run.
+- **Inputs per run:** the diff since the last run, the list of documents linked from `CLAUDE.md`, the previous findings and the accepted exceptions, so known findings are not repeated.
+- **State between runs:** a GitHub Actions runner starts empty, so state lives only in places that persist. The last steward issue (found through `gh` by its `steward` label) records the baseline commit SHA and the findings of that run. Accepted exceptions live in a committed file, `.claude/steward/exceptions.md`, so accepting one is a reviewed change. Each run restores both before it starts. Actions artifacts and cache are not used as the store, because they expire.
+- **Output:** a dated Markdown report with findings (severity, location, evidence, proposed action), the exceptions applied, and proposed new deterministic checks. The report is the body of a new GitHub issue with the `steward` label, which also carries the baseline commit SHA for the next run; the previous steward issue is linked.
 - **Cadence:**
   - weekly scheduled run;
   - on demand through a skill (`/repo-review`) before a release or after a large merge;
@@ -62,7 +63,7 @@ The steward never repeats what a deterministic check already enforces. When it f
 
 1. The steward runs on a schedule without a human starting it and produces a report and an issue.
 2. On a seeded branch containing a stale document reference, an unreferenced function, a duplicated constant and a contradictory hostname, the steward reports all four with locations.
-3. A finding accepted as an exception is not reported again in the next run.
+3. A finding accepted as an exception in `.claude/steward/exceptions.md` is not reported again in the next scheduled run, which starts on a fresh runner.
 4. A run stays within the agreed turn and cost cap and has no write access to repository contents.
 5. After four weekly runs, at least one recurring finding type has been turned into a deterministic check.
 
