@@ -108,7 +108,7 @@ try {
         # backend fails closed (production defaults) and the seed endpoint does not exist.
         throw "E2E seed endpoint not found (404). Set ENVIRONMENT=development in .env and restart the backend (.\start-backend.ps1)."
     }
-    Write-Host "WARN: e2e-seed failed. $_"
+    Write-Host "WARN: e2e-seed failed (restart backend after pulling /dev/e2e-seed). $_"
 }
 
 Write-Host ""
