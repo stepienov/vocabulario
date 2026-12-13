@@ -10,18 +10,20 @@ import pytest
 from sqlalchemy import select
 
 from app.api.v1 import learning
-from app.core.config import get_settings
+from app.core.config import Settings
 from app.models import LearningCard, SrsState
 from tests.pg_factories import auth_headers, create_profile, create_user
 
 
-def test_settings_have_no_persistence_switch():
-    assert "persist_words" not in type(get_settings()).model_fields
+def test_legacy_persist_words_variable_is_ignored(monkeypatch):
+    monkeypatch.setenv("PERSIST_WORDS", "false")
+    settings = Settings()
+    assert "persist_words" not in Settings.model_fields
+    assert not hasattr(settings, "persist_words")
 
 
 @pytest.mark.pg
-async def test_create_card_is_persisted_even_with_legacy_flag_off(pg, pg_client, monkeypatch):
-    monkeypatch.setenv("PERSIST_WORDS", "false")
+async def test_create_card_is_always_persisted(pg, pg_client, monkeypatch):
     spawned: list[UUID] = []
     monkeypatch.setattr(
         learning, "spawn_enrich", lambda card_id, **_: spawned.append(card_id)
