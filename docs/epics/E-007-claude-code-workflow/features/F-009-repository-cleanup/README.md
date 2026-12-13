@@ -1,0 +1,64 @@
+# E-007/F-009 · Repository and documentation cleanup
+
+**Status:** `draft` · **Epic:** [E-007](../../README.md) · **Order:** first stage of the epic, before [F-001](../F-001-repository-foundation/README.md)
+
+## Problem
+
+The [repository audit of 13 December 2026](../../sources/repository-audit-2026-12-13.md) found no secrets and a sound structure, but significant content drift: documentation that contradicts the code, code left behind by withdrawn features, duplicated helpers and scripts, and a few real defects. An agent working in this repository reads the outdated description or the dead code and treats it as current. Writing `CLAUDE.md` on top of this state would document the confusion.
+
+## Outcome
+
+The repository tells the truth: documentation matches the code, dead code and unused settings are gone, there is one way to do each routine task, and deterministic checks in CI stop the most common kinds of drift from returning. `CLAUDE.md` ([F-001](../F-001-repository-foundation/README.md)) is then written against a clean baseline.
+
+## Stages
+
+Each stage is one small PR. Stage numbers express order; behaviour changes are limited to the defects listed in stage 0.
+
+| Stage | Scope | Audit sections | Size |
+|---|---|---|---|
+| 0 · Urgent fixes | Import `api_error` in `sync.py`; make the deployed environment fail closed (no `development` default, or an explicit flag for development routes) and stop exposing configuration on `/health`; resolve the `persist_words` default; remove the personal reference from the E-001 README | 1.1–1.3, 1.7, 2 | S |
+| 1 · Quality checks | Explicit `ruff` configuration (FastAPI-aware), safe auto-fixes, `ruff` in `ci_check.py`; Markdown link and anchor check plus epic header/status/index check in `ci_check.py`; test that `.env.example` matches `Settings`; CI: remove `master`, add concurrency and path filters | 1.6, 3 | S |
+| 2 · General documentation | One complete deploy-variable table referenced from README and runbooks; one production hostname; one tester APK path; full CI command list in one place; complete `docs/README.md` and `scripts/README.md`; split `wzbogacanie-karty-schemat.md` into contract and dated evidence; neutral wording for device, cloud identifiers and LAN IP | 1.5, 2, 3 | S–M |
+| 3 · Epic documentation | Correct statuses (`cancelled` for withdrawn work; specification-only tasks reclassified or given evidence); fix links and the account policy section; remove outdated "code state" sections and line-number links; one header format and templates in `docs/epics/`; one banner for `sources/`; one verification pass that closes E-002; archive or condense the largest working logs; replace the Cursor-only canvas | 3 | M |
+| 4 · Dead code and dependencies | Remove dead backend features, prompts, settings, `redis`, `alembic` and the second migration entry point; remove or explicitly park unreachable Android screens; one lemma article set with a backend ↔ Android parity test; consolidate text helpers | 1.4, 4 | M |
+| 5 · Structure | One backend launcher in `scripts/` using `uv`; move or retire root build scripts; fix `i18n_export_gaps.py` output path and `.gitignore`; rename the misnamed test script; "generated" header on `TenseUiLabels.kt`; document the single-replica assumption and the migration rule | 4 | S–M |
+
+Splitting the largest files (`learning.py`, `llm.py`, `HomeScreen.kt`, `HomeViewModel.kt`, `LearningRepository.kt`) is **not** part of this feature. It is effort L and needs its own task once the cleanup is done.
+
+## Scope
+
+- The six stages above, each as a separate PR with its own checks.
+- Updating every document affected by a change in the same PR.
+
+## Out of scope
+
+- New product behaviour. Stage 0 fixes defects; it does not change features.
+- Production operations. Any configuration change on Railway is requested separately.
+- Rewriting Git history.
+
+## Acceptance criteria
+
+1. Every finding in sections 1–4 of the audit is either fixed or recorded as deliberately kept, with a reason, in this README.
+2. `python scripts/ci_check.py` runs `ruff`, the Markdown link check, the epic structure check and the `.env.example` check, and CI runs them on every PR.
+3. A deployment that follows the documentation passes `/health/ready` on a staging configuration.
+4. A request to development routes returns 404 when `ENVIRONMENT` is unset.
+5. The backend ↔ Android article parity test exists and passes.
+6. No document in `docs/` or the root states a hostname, file, function or setting that does not exist (checked by the link check plus a manual sample of 30 references).
+
+## Verification
+
+Each stage PR records the commands it ran and their results. The final state is checked by re-running the audit areas in a fresh session and comparing with the baseline report.
+
+## Open decisions
+
+| ID | Question | Blocks |
+|---|---|---|
+| Q-009-1 | Do budgets and supplier pricing stay in public documents? | Stage 2 |
+| Q-009-2 | Are unreachable Android screens deleted or kept as parked work? | Stage 4 |
+| Q-009-3 | Is the ephemeral `persist_words = false` mode still needed, or is it removed? | Stage 0 |
+
+## Dependencies
+
+- **Start:** none.
+- **Followed by:** [F-001](../F-001-repository-foundation/README.md) is written against the cleaned repository; the checks from stage 1 become the deterministic base for [F-010](../F-010-repository-steward/README.md).
+- **Constraints:** E-006 work in progress (PR #17) touches inflection code; stage 4 coordinates with it to avoid conflicts.

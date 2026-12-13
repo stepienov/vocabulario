@@ -28,6 +28,7 @@ From 13 December 2026 Vocabulario is developed with **Claude Code as the primary
 5. **A defined delivery loop.** Every change follows plan → isolated implementation → verification with evidence → multi-angle review → PR with traceable authorship.
 6. **Integration through MCP and the Agent SDK.** Project knowledge (LSP manifests, inflection sources, read-only diagnostics) becomes available to agents through a project MCP server, and the Claude Agent SDK is evaluated for repeatable developer tooling.
 7. **Documented and measurable.** The way of working is described in the repository and its effect is measured.
+8. **A clean, truthful baseline that stays clean.** The repository is cleaned of drift, dead code and contradictions before the context is written, and a recurring steward review keeps code, documentation and AI context accurate.
 
 ## Audience
 
@@ -46,6 +47,8 @@ Thresholds are proposed here and confirmed in [E-007/F-008](./features/F-008-ado
 | PRs whose description records the plan, the checks run and their result | Not tracked | 100% of PRs opened after F-005 is `done` |
 | PRs reviewed by at least one project subagent before opening | 0 | 100% of code PRs after F-004 is `done` |
 | CI failures on first push caused by checks that could have run locally | Not tracked | Measured for 4 weeks, then a reduction target is set |
+| Audit findings open (see [audit](./sources/repository-audit-2026-12-13.md)) | All sections 1–4 | 0 open without a recorded reason (F-009) |
+| Steward findings per weekly run | No steward | Falling after F-009, then stable at a low level agreed in F-008 (F-010) |
 | Tool-specific instruction files with duplicated rules | 3 (Copilot in Git, 2 × Cursor local only) | 1 source of truth, other tools point to it |
 
 ## Scope
@@ -55,11 +58,13 @@ Thresholds are proposed here and confirmed in [E-007/F-008](./features/F-008-ado
 - The delivery workflow: planning, worktrees, verification, local and CI review, PR conventions.
 - A project MCP server exposing read-only project knowledge.
 - An evaluation of the Claude Agent SDK for developer tooling.
+- A cleanup of the repository and documentation based on the [audit of 13 December 2026](./sources/repository-audit-2026-12-13.md), including the defects it found.
+- A recurring steward review of repository clarity and AI context.
 - Documentation of the way of working and measurement of its effect.
 
 ## Out of scope
 
-- Changes to application behaviour, the Android app or the production backend. Product epics keep their own scope.
+- New application behaviour. Product epics keep their own scope. The cleanup in [F-009](./features/F-009-repository-cleanup/README.md) removes dead code and fixes only the defects listed in the audit.
 - Replacing OpenAI as the runtime LLM provider of the backend. Any change of the production provider requires a separate cost and product decision.
 - Agents with write access to production (Railway, production database, Google Play Console). Production operations keep requiring a separate order, as stated in [CONTRIBUTING.md](../../../CONTRIBUTING.md).
 - Committing secrets, machine-specific paths or personal settings.
@@ -77,6 +82,10 @@ Thresholds are proposed here and confirmed in [E-007/F-008](./features/F-008-ado
 | E-007/F-006 | [Project MCP server](./features/F-006-project-mcp-server/README.md) | `draft` |
 | E-007/F-007 | [Claude Agent SDK developer tooling](./features/F-007-agent-sdk-tooling/README.md) | `draft` |
 | E-007/F-008 | [Adoption, documentation and measurement](./features/F-008-adoption-and-measurement/README.md) | `draft` |
+| E-007/F-009 | [Repository and documentation cleanup](./features/F-009-repository-cleanup/README.md) | `draft` |
+| E-007/F-010 | [Repository steward: recurring clarity and context review](./features/F-010-repository-steward/README.md) | `draft` |
+
+Feature numbers do not express order (see [zasady.md](../zasady.md)); the order is the rollout plan below.
 
 ## Rollout plan
 
@@ -84,17 +93,19 @@ The epic is introduced in stages. Each stage is usable on its own and is proven 
 
 | Stage | Features | Proof of value |
 |---|---|---|
+| 0 · Clean baseline | F-009 | Every audit finding is fixed or deliberately kept with a reason; CI runs the new deterministic checks |
 | 1 · Foundation | F-001, F-002 | A fresh Claude Code session knows the project commands and invariants without a briefing, and a blocked action (for example reading `.env`) is refused by configuration |
 | 2 · Procedures and review | F-003, F-004 | The next E-006 task uses at least two skills and a subagent review before the PR |
 | 3 · Delivery loop | F-005 | The next E-006 task is delivered end to end with the workflow: plan, worktree, checks with evidence, review, PR |
-| 4 · Integration | F-006, F-007 | An agent answers an LSP or inflection question through the MCP server instead of reading files; the Agent SDK evaluation has a written decision |
-| 5 · Measurement | F-008 | Four weeks of data and a short retrospective in `sources/` |
+| 4 · Continuous hygiene | F-010 | The steward runs on a schedule and its findings are triaged; first baseline run after F-009 |
+| 5 · Integration | F-006, F-007 | An agent answers an LSP or inflection question through the MCP server instead of reading files; the Agent SDK evaluation has a written decision |
+| 6 · Measurement | F-008 | Four weeks of data and a short retrospective in `sources/` |
 
 E-006 work continues as the **pilot workload**: its tasks are used to prove each stage instead of creating artificial examples.
 
 ## Dependencies
 
-- **Start:** none. The epic changes only tooling and documentation.
+- **Start:** none. The epic changes tooling and documentation; F-009 also removes dead code and fixes the defects listed in the audit.
 - **Integration:** must keep [`scripts/ci_check.py`](../../../scripts/ci_check.py) and [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) as the single source of verification commands. Skills and hooks call them; they do not invent parallel checks.
 - **Constraints from other epics:** the invariants protected by [E-002](../E-002-szybka-nauka/README.md) (learning stages, import limits, no polling loops) and [E-005](../E-005-wspolna-tresc-kart/README.md) (shared card content) are inputs to `CLAUDE.md`, the guardrails and the review subagents.
 
@@ -106,6 +117,8 @@ Approved:
 - **D-002** Rules that must never be broken are enforced by permissions or hooks. `CLAUDE.md` explains; configuration enforces.
 - **D-003** Agents never get write access to production and never merge PRs.
 - **D-004** E-006 is the pilot workload for the rollout.
+- **D-005** The repository is cleaned (F-009) before `CLAUDE.md` is written, so the context describes a truthful baseline.
+- **D-006** Repository clarity and AI context are reviewed continuously by a steward subagent (F-010), not only once.
 
 Open (owner, blocking):
 
@@ -115,6 +128,8 @@ Open (owner, blocking):
 | Q-002 | Which credential runs Claude in GitHub Actions (subscription token or API key), and what monthly budget applies? | F-005 |
 | Q-003 | Is a read-only connection to the **local** development database acceptable for the MCP server? Production stays excluded. | F-006 |
 | Q-004 | Is the Agent SDK tooling written in Python (matching the backend) or TypeScript? | F-007 |
+
+Feature-level decisions are listed in [F-009](./features/F-009-repository-cleanup/README.md#open-decisions) and [F-010](./features/F-010-repository-steward/README.md#open-decisions).
 
 ## Risks
 
@@ -126,6 +141,8 @@ Open (owner, blocking):
 | Prompt injection through MCP servers or fetched content | Project MCP server is read-only and serves only repository data; third-party servers need explicit approval |
 | Duplicated rules drift between Claude, Copilot and Cursor | One source of truth; other files only point to it (F-001) |
 | Cost of CI review on every PR | Budget decision Q-002; review limited to code PRs and capped turns |
+| Cleanup conflicts with E-006 work in progress | F-009 stages are small PRs; stage 4 is coordinated with the open E-006 PR |
+| The steward produces noise that nobody triages | Accepted exceptions are carried forward; recurring findings become deterministic checks; cadence is a decision (F-010) |
 
 ## Closing criteria
 
@@ -135,3 +152,4 @@ The epic is `done` when every feature is `done` or explicitly excluded with a re
 
 - [Baseline of AI-assisted work on 13 December 2026](./sources/baseline-2026-12-13.md)
 - [Official Claude Code references used for this epic](./sources/references-2026-12-13.md)
+- [Repository audit of 13 December 2026](./sources/repository-audit-2026-12-13.md)

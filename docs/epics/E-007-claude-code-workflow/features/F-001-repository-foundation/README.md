@@ -50,5 +50,5 @@ Manual checks 1, 2 and 6 in a fresh session, recorded with the prompt and the an
 
 ## Dependencies
 
-- **Start:** none.
+- **Start:** [E-007/F-009](../F-009-repository-cleanup/README.md), at least stages 0–2, so the context describes a cleaned repository.
 - **Followed by:** F-002 to F-005 build on this context.
