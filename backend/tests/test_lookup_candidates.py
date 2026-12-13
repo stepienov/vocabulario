@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Lookup matching must be HIGH RECALL.
 
 The word lookup is the core feature of the app: a missed suggestion is a fatal bug,

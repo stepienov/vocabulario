@@ -53,7 +53,7 @@ def test_documents_are_served_only_for_known_versions(client):
     assert ok.status_code == 200
     assert legal_docs.digest("terms", "pl")[:16] in ok.text
     for bad in (
-        f"/documents/terms/1999-01-01/pl",
+        "/documents/terms/1999-01-01/pl",
         f"/documents/other/{version}/pl",
         f"/documents/terms/{version}/ja",
         f"/documents/terms/{version}/..",

@@ -51,7 +51,7 @@ from app.services.import_package import (
     load_raw_import,
     load_text_import,
 )
-from app.services.import_urls import ImportUrlError, detect_import_url, fetch_words_from_url
+from app.services.import_urls import detect_import_url, fetch_words_from_url
 from app.services.ai_budget import AiBudgetExhausted, AiBudgetUnavailable
 from app.services.llm import LLMService
 from app.services.word_lists import select_live_card_for_lemma

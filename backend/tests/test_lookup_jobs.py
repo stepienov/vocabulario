@@ -3,8 +3,15 @@
 import asyncio
 from uuid import uuid4
 
-from app.services.lexical import LookupOutcome
+import pytest
+from sqlalchemy.orm.attributes import flag_modified
+
+from app.models import LookupQueryCache
 from app.services import lookup_jobs
+from app.services.lexical import LexicalService, LookupOutcome
+from app.services.llm import LLMService
+from app.services.lookup_candidates import normalize_lookup_query
+from tests.pg_factories import auth_headers, create_card, create_profile, create_user
 
 
 def test_waiter_cancel_does_not_stop_expand(monkeypatch):
@@ -159,16 +166,6 @@ def test_lookup_expand_sends_a_short_prompt_without_temperature():
     assert "el perro" in seen["messages"][1]["content"]
     asyncio.run(llm.lookup_expand("Haus", "de", "en"))
     assert "el perro" not in seen["messages"][1]["content"]
-
-
-import pytest
-from sqlalchemy.orm.attributes import flag_modified
-
-from app.models import LookupQueryCache
-from app.services.lexical import LexicalService
-from app.services.llm import LLMService
-from app.services.lookup_candidates import normalize_lookup_query
-from tests.pg_factories import auth_headers, create_card, create_profile, create_user
 
 
 @pytest.mark.asyncio

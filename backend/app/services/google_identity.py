@@ -70,7 +70,7 @@ class _TimedRequest(google_requests.Request):
 
 _cache = DictCache()
 _local = threading.local()
-_semaphores: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore]" = (
+_semaphores: weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore] = (
     weakref.WeakKeyDictionary()
 )
 _refresh_lock = threading.Lock()

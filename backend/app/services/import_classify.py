@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import logging
-import re
 from typing import Any
 
 from app.lsp.lang_utils import articles_for, lemma_preps_for

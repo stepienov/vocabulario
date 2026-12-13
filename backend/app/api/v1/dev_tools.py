@@ -9,7 +9,6 @@ from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
-from app.core.deps import lang_pair_key
 from app.db.session import get_db
 from app.models import LanguageProfile, LearningCard, LexicalEntry, ReviewLog, SrsState, User
 from app.services.card_jobs import STATUS_PENDING, build_pending_content, spawn_enrich

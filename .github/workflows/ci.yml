@@ -2,10 +2,51 @@ name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
 
+# A new push to a PR cancels its older run; runs on main always finish.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  # Decides whether the Android job can be skipped. It skips only when the diff is
+  # known and touches no Android input; any doubt (first push, force-push, missing
+  # base, empty diff, failure of this job) runs Android. A job skipped by `if:`
+  # still satisfies the required "android" check.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      android: ${{ steps.diff.outputs.android }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - id: diff
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          android=true
+          if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ] \
+             && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null \
+             && files=$(git diff --name-only "$BASE_SHA" "$GITHUB_SHA") \
+             && [ -n "$files" ]; then
+            echo "Changed files:"
+            printf '%s\n' "$files"
+            # Here-string, not a pipe: with pipefail an early grep exit could fail printf.
+            if ! grep -qE \
+              '^(android/|backend/app/public_web/downloads/|backend/app/public_web/alpha\.py$|scripts/check_alpha_apk\.py$|scripts/check_aab_16kb\.py$|\.github/workflows/ci\.yml$)' \
+              <<<"$files"; then
+              android=false
+            fi
+          else
+            echo "Diff unknown; Android runs."
+          fi
+          echo "android=$android" | tee -a "$GITHUB_OUTPUT"
+
   check:
     runs-on: ubuntu-latest
     services:
@@ -46,10 +87,13 @@ jobs:
       - name: Install backend (dev)
         run: uv sync --frozen --project backend --extra dev
 
-      - name: UI strings, LSP sync, backend tests
+      - name: Ruff, UI strings, LSP sync, backend tests
         run: uv run --frozen --project backend --extra dev python scripts/ci_check.py
 
   android:
+    needs: changes
+    # Runs unless `changes` answered "false"; a failed or cancelled `changes` gives no answer.
+    if: ${{ !cancelled() && needs.changes.outputs.android != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:

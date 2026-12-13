@@ -16,6 +16,7 @@ Usage (from repo root, backend up):
 from __future__ import annotations
 
 import json
+import re
 import sys
 import time
 import uuid
@@ -245,9 +246,9 @@ def assert_vocab_cards(api_cards: list, expected_lemmas: set[str], label: str, r
             f"FAIL {label}: few vocab cards in DB/API. expected~{expected_lemmas}, found={found}"
         )
         return
-    ready = [by_lemma[l] for l in found if by_lemma[l].get("enrichment_status") == "ready"]
-    failed = [by_lemma[l] for l in found if by_lemma[l].get("enrichment_status") == "failed"]
-    pending = [by_lemma[l] for l in found if by_lemma[l].get("enrichment_status") == "pending"]
+    ready = [by_lemma[lem] for lem in found if by_lemma[lem].get("enrichment_status") == "ready"]
+    failed = [by_lemma[lem] for lem in found if by_lemma[lem].get("enrichment_status") == "failed"]
+    pending = [by_lemma[lem] for lem in found if by_lemma[lem].get("enrichment_status") == "pending"]
     report.append(
         f"INFO {label}: ready={len(ready)} failed={len(failed)} pending={len(pending)} matched={len(found)}"
     )
@@ -354,7 +355,7 @@ def assert_lookup(
         )
         return
     if require_top_lemma_eq_query and top_lemma.casefold() != q.casefold():
-        if any(l.casefold() == q.casefold() for l in lemmas):
+        if any(lem.casefold() == q.casefold() for lem in lemmas):
             report.append(
                 f"FAIL {label}: lookup {query!r} has exact lemma but top={top_lemma!r}"
             )
@@ -367,7 +368,7 @@ def assert_lookup(
     if expect_lemma:
         exp = expect_lemma.strip()
         if top_lemma.casefold() != exp.casefold():
-            if any(l.casefold() == exp.casefold() for l in lemmas):
+            if any(lem.casefold() == exp.casefold() for lem in lemmas):
                 report.append(
                     f"FAIL {label}: lookup {query!r} has {exp!r} but top={top_lemma!r}"
                 )

@@ -83,8 +83,6 @@ def _block_html(block: dict, depth: int = 0) -> str:
         return '<hr class="divider" />'
 
     if btype == "section":
-        collapsed = block.get("collapsed")
-        open_attr = "" if collapsed is False else ""
         # Always show expanded in screenshots so conjugation is visible
         children = "".join(_block_html(ch, depth + 1) for ch in (block.get("children") or []))
         title = heading or "Section"

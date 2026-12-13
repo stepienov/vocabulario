@@ -261,7 +261,8 @@ async def _main(args: argparse.Namespace) -> int:
         return 2
     lines = None
     if not args.no_journal:
-        with open(args.log, encoding="utf-8", errors="replace") as handle:
+        # Command-line tool: nothing else runs on this event loop while the log is read.
+        with open(args.log, encoding="utf-8", errors="replace") as handle:  # noqa: ASYNC230
             lines = handle.read().splitlines()
     async with db_session.async_session_factory() as db:
         report = await recover(db, lines, apply=args.apply)

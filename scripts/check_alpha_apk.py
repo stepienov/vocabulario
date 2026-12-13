@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
-from app.public_web.alpha import ALPHA_CERT_SHA256, ALPHA_PACKAGE
+from app.public_web.alpha import ALPHA_CERT_SHA256, ALPHA_PACKAGE  # noqa: E402 (needs sys.path above)
 
 
 def build_tools() -> Path:

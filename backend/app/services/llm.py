@@ -5,7 +5,6 @@ import re
 import time
 from typing import Any
 
-import httpx
 from openai import AsyncOpenAI
 
 from app.services import ai_budget
@@ -44,7 +43,6 @@ from app.ai.prompts.v1 import (
     build_enrichment_core_prompt_parts,
     build_examples_prompt,
     build_similar_words_fill_prompt,
-    build_similar_words_prompt,
     build_similar_words_prompt_parts,
 )
 from app.ai.prompt_cache import (
@@ -481,8 +479,8 @@ class LLMService:
         }
         if lemma.lower() in pools:
             return [
-                {"lemma": l, "pos": p, "gloss_l1": g}
-                for l, p, g in pools[lemma.lower()]
+                {"lemma": lem, "pos": p, "gloss_l1": g}
+                for lem, p, g in pools[lemma.lower()]
             ]
         if pos_val in {"phrase", "construction", "sentence", "other"}:
             token = lemma.split()[0] if lemma.strip() else "x"
@@ -509,7 +507,7 @@ class LLMService:
             (f"ag{base[-2:]}", pos_val, "oddawać"),
             (f"aj{base[-2:]}", pos_val, "odwoływać"),
         ]
-        return [{"lemma": l, "pos": p, "gloss_l1": g} for l, p, g in variants]
+        return [{"lemma": lem, "pos": p, "gloss_l1": g} for lem, p, g in variants]
 
     def _mock_response(self, prompt: str) -> dict[str, Any]:
         if "full card audit" in prompt.lower() or "flashcard correction" in prompt.lower():

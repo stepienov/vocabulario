@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """POS normalization — all LSP languages must return canonical English buckets."""
 
 import pytest
@@ -12,7 +11,7 @@ from app.services.pos_normalize import (
     merge_lookup_variants,
     normalize_pos_bucket,
 )
-from app.services.lookup_candidates import dedupe_lookup_candidates, sanitize_lookup_candidates
+from app.services.lookup_candidates import sanitize_lookup_candidates
 
 
 @pytest.mark.parametrize(

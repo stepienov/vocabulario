@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Lookup POS: locutions vs periphrases across supported L2s."""
 
 from app.services.lookup_candidates import sanitize_lookup_candidates

@@ -250,7 +250,7 @@ def _google_error(exc: CredentialError) -> HTTPException:
     return api_error(exc.status_code, exc.code)
 
 
-@router.post("/google/challenge", response_model=GoogleChallengeResponse)
+@router.post("/google/challenge")
 async def google_challenge(
     request: Request, response: Response, db: AsyncSession = Depends(get_db)
 ) -> GoogleChallengeResponse:
@@ -288,7 +288,7 @@ async def google_auth(
     return _token_response(login.issued, response)
 
 
-@router.post("/google/link/challenge", response_model=GoogleChallengeResponse)
+@router.post("/google/link/challenge")
 async def google_link_challenge(
     body: GoogleLinkChallengeRequest,
     request: Request,
@@ -333,7 +333,7 @@ async def google_link(
     return _token_response(issued, response)
 
 
-@router.post("/recent-auth/google/challenge", response_model=GoogleChallengeResponse)
+@router.post("/recent-auth/google/challenge")
 async def recent_auth_google_challenge(
     body: RecentAuthGoogleChallengeRequest,
     request: Request,
@@ -358,7 +358,7 @@ async def recent_auth_google_challenge(
     return result
 
 
-@router.post("/recent-auth/google", response_model=RecentAuthResponse)
+@router.post("/recent-auth/google")
 async def recent_auth_google_proof(
     body: RecentAuthGoogleRequest,
     request: Request,
@@ -451,7 +451,6 @@ async def _rollback_error(db: AsyncSession, exc: ActionTokenError | CredentialEr
 
 @router.post(
     "/password-reset/request",
-    response_model=MailAcceptedResponse,
     status_code=status.HTTP_202_ACCEPTED,
 )
 async def password_reset_request(
@@ -483,7 +482,7 @@ async def password_reset_request(
     return MailAcceptedResponse(retry_after_seconds=RETRY_AFTER_SECONDS)
 
 
-@router.post("/password-reset/confirm", response_model=PasswordResetResponse)
+@router.post("/password-reset/confirm")
 async def password_reset_confirm(
     body: PasswordResetConfirm, request: Request, db: AsyncSession = Depends(get_db)
 ) -> PasswordResetResponse:
@@ -554,7 +553,7 @@ async def email_verification_request(
     return MailAcceptedResponse(retry_after_seconds=RETRY_AFTER_SECONDS)
 
 
-@router.get("/email-verification/status", response_model=EmailVerificationStatusResponse)
+@router.get("/email-verification/status")
 async def email_verification_status(
     user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)
 ) -> EmailVerificationStatusResponse:
@@ -567,7 +566,7 @@ async def email_verification_status(
     )
 
 
-@router.post("/email-verification/confirm", response_model=StatusResponse)
+@router.post("/email-verification/confirm")
 async def email_verification_confirm(
     body: EmailVerificationConfirm, request: Request, db: AsyncSession = Depends(get_db)
 ) -> StatusResponse:
@@ -581,7 +580,7 @@ async def email_verification_confirm(
     return StatusResponse(status="email_verified")
 
 
-@router.post("/recent-auth/password", response_model=RecentAuthResponse)
+@router.post("/recent-auth/password")
 async def recent_auth_password(
     body: RecentAuthPasswordRequest,
     request: Request,
@@ -642,7 +641,7 @@ async def mail_events(request: Request) -> Response:
 me_router = APIRouter(prefix="/me", tags=["me"])
 
 
-@me_router.get("", response_model=UserResponse)
+@me_router.get("")
 async def get_me(user: User = Depends(get_current_user)) -> UserResponse:
     methods = [
         name
@@ -668,7 +667,7 @@ async def get_me(user: User = Depends(get_current_user)) -> UserResponse:
     )
 
 
-@me_router.post("/legal-acceptance", response_model=LegalStatus)
+@me_router.post("/legal-acceptance")
 async def accept_legal(
     body: LegalAcceptanceIn,
     user: User = Depends(get_current_user),
@@ -756,7 +755,7 @@ async def create_profile(
         await db.commit()
     except IntegrityError:
         await db.rollback()
-        raise api_error(status.HTTP_409_CONFLICT, "profile_pair_exists", "A profile with this language pair already exists")
+        raise api_error(status.HTTP_409_CONFLICT, "profile_pair_exists", "A profile with this language pair already exists") from None
     await db.refresh(profile)
     return profile
 
@@ -768,7 +767,6 @@ async def update_profile(
     user: User = Depends(get_verified_user),
     db: AsyncSession = Depends(get_db),
 ):
-    from uuid import UUID
 
     pid = UUID(profile_id)
     result = await db.execute(
@@ -821,7 +819,7 @@ async def update_profile(
         await db.commit()
     except IntegrityError:
         await db.rollback()
-        raise api_error(status.HTTP_409_CONFLICT, "profile_pair_exists", "A profile with this language pair already exists")
+        raise api_error(status.HTTP_409_CONFLICT, "profile_pair_exists", "A profile with this language pair already exists") from None
     await db.refresh(profile)
     return profile
 
@@ -832,7 +830,6 @@ async def activate_profile(
     user: User = Depends(get_verified_user),
     db: AsyncSession = Depends(get_db),
 ):
-    from uuid import UUID
     from datetime import UTC, datetime
 
     pid = UUID(profile_id)

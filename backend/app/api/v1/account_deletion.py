@@ -98,7 +98,7 @@ async def _mutation_budget(db: AsyncSession, token: str, purpose: str, action: s
     await enforce(Rule(f"account_deletion_{action}", str(owner), 3, 60 * MIN))
 
 
-@router.post("/proof/password", response_model=DeletionProofResponse)
+@router.post("/proof/password")
 async def proof_password(
     body: DeletionPasswordProofRequest,
     request: Request,
@@ -130,7 +130,7 @@ async def proof_password(
     return result
 
 
-@router.post("/google/challenge", response_model=GoogleChallengeResponse)
+@router.post("/google/challenge")
 async def google_challenge(
     body: DeletionGoogleChallengeRequest,
     request: Request,
@@ -148,7 +148,7 @@ async def google_challenge(
     return result
 
 
-@router.post("/proof/google", response_model=DeletionProofResponse)
+@router.post("/proof/google")
 async def proof_google(
     body: DeletionGoogleProofRequest,
     request: Request,
@@ -177,7 +177,6 @@ async def proof_google(
 
 @router.post(
     "/email/request",
-    response_model=MailAcceptedResponse,
     status_code=status.HTTP_202_ACCEPTED,
 )
 async def email_request(
@@ -208,7 +207,7 @@ async def email_request(
     return MailAcceptedResponse(retry_after_seconds=RETRY_AFTER_SECONDS)
 
 
-@router.post("/request", response_model=DeletionView, status_code=status.HTTP_202_ACCEPTED)
+@router.post("/request", status_code=status.HTTP_202_ACCEPTED)
 async def request_account_deletion(
     body: DeletionRequestBody, request: Request, db: AsyncSession = Depends(get_db)
 ) -> DeletionView:
@@ -232,7 +231,7 @@ async def request_account_deletion(
     return result
 
 
-@router.post("/status", response_model=DeletionView)
+@router.post("/status")
 async def status_of_deletion(
     body: DeletionStatusRequest,
     request: Request,
@@ -254,7 +253,7 @@ async def status_of_deletion(
     return _view(deletion)
 
 
-@router.post("/cancel", response_model=DeletionCancelResponse)
+@router.post("/cancel")
 async def cancel_account_deletion(
     body: DeletionCancelBody,
     request: Request,

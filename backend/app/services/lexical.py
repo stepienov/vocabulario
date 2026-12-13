@@ -34,7 +34,6 @@ from app.services.lookup_candidates import (
     token_similarity,
 )
 from app.services.pos_normalize import normalize_pos_bucket
-from app.services.similar_words import ensure_similar_words
 
 
 logger = logging.getLogger(__name__)
