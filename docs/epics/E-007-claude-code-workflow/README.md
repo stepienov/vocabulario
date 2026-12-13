@@ -133,6 +133,7 @@ Approved:
 - **D-015** A Claude Code capability is adopted only when it solves a named problem in this repository; the [capability map](./sources/claude-code-capability-map-2026-12-13.md) records every adopted, deferred and rejected capability with its reason.
 - **D-016** F-006 and F-007 are `parked` under D-015: the need is not yet proven for a single maintainer, and F-006 depends on unmerged E-006 code. Each feature records its trigger to resume; the designs are kept.
 - **D-017** Claude writes specifications (epics, features, tasks) and bug reports through the skills in [F-003](./features/F-003-project-skills/README.md); only the owner sets `ready`. Small defects live in GitHub Issues, larger ones become a task or feature in the owning epic.
+- **D-018** One source of truth per kind of work: specifications and their status in `docs/epics/`, bugs and steward reports in GitHub Issues, work in progress in PRs. A GitHub Projects board is an automatically filled view over issues and PRs, not a second status register; PR titles carry the full task ID ([F-005](./features/F-005-delivery-workflow/README.md#work-tracking-decision-d-018)). Revisited when a second regular contributor joins.
 
 Former questions Q-001 to Q-004 are resolved by D-007 to D-010. No question blocks the start of the rollout. The following decisions are deliberately deferred, each with an owner and the work it blocks:
 

@@ -47,6 +47,29 @@ Each task session sets a `/goal` condition derived from the task's acceptance cr
 - Claude review replaces Copilot review (decision D-007); the Copilot instructions file is reduced to a pointer.
 - `@claude` mentions in issues and PRs are enabled, so a steward issue can be handed to an agent with one comment.
 
+## Work tracking (decision D-018)
+
+Each kind of work has one source of truth; nothing is tracked twice by hand.
+
+| Work | Source of truth | Status lives in |
+|---|---|---|
+| Epics, features, tasks | `docs/epics/` | The document header and the parent index ([zasady.md](../../../zasady.md)) |
+| Bugs | GitHub Issues from the bug template | The issue; closed by the PR with `Fixes #N` |
+| Steward reports | GitHub Issues with the `steward` label | The issue ([F-010](../F-010-repository-steward/README.md)) |
+| Work in progress | Pull requests | The PR and its CI |
+
+A **GitHub Projects board** is a view over issues and PRs, filled by the board's built-in workflows rather than by hand:
+
+| Column | Contents | Moved by |
+|---|---|---|
+| Backlog | New bug issues | Auto-add on issue creation |
+| Ready | Bugs accepted for fixing | The owner (the acceptance decision) |
+| In progress | Issues with a linked PR | PR linked to the issue |
+| In review | Open PRs | Auto-add on PR creation |
+| Done | Closed issues, merged PRs | Issue closed, PR merged |
+
+Tasks from `docs/epics/` do not get board cards: the epic registry and feature indexes are their board, and a task appears on the board through its PR. Every PR title starts with the full task ID (for example `E-006/F-005/T-002: …`) or links its bug with `Fixes #N`, so the board shows all current work while plan status stays only in the repository.
+
 ## PR template
 
 `.github/pull_request_template.md` with sections: linked task (full ID), plan summary, checks run with results, review findings and their resolution, risks and rollback, and whether a deploy is involved (backend only).
@@ -55,10 +78,12 @@ Each task session sets a `/goal` condition derived from the task's acceptance cr
 
 - The documented loop in `CLAUDE.md` (short) and in the way-of-working guide ([F-008](../F-008-adoption-and-measurement/README.md)).
 - PR template, GitHub Actions review workflow, `.gitignore` entry for worktrees.
+- The GitHub Projects board with its built-in workflows, the labels `bug`, `ready` and `steward`, and the PR title convention.
 
 ## Out of scope
 
 - Automatic merging or auto-approval.
+- One tracking issue per task. With a single maintainer it would duplicate the status kept in the documents. Trigger to revisit: a second regular contributor; that change also requires updating the statuses in [zasady.md](../../../zasady.md).
 - Running agents against production.
 
 ## Acceptance criteria
@@ -69,6 +94,7 @@ Each task session sets a `/goal` condition derived from the task's acceptance cr
 4. The review workflow has no write permission to contents and cannot merge.
 5. A PR touching account deletion shows a `/security-review` result in its findings table.
 6. A task session ends only after its `/goal` evaluator confirms the definition of done.
+7. On the board, a new bug issue appears in Backlog, moves to In progress when a PR links it and to Done when the PR is merged, without a manual move except Ready.
 
 ## Verification
 
