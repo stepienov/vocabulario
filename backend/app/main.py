@@ -177,11 +177,7 @@ def create_app() -> FastAPI:
 
     @app.get("/health")
     async def health():
-        return {
-            "status": "ok",
-            "environment": settings.environment,
-            "persist_words": settings.persist_words,
-        }
+        return {"status": "ok"}
 
     @app.get("/health/ready", include_in_schema=False)
     async def health_ready():
