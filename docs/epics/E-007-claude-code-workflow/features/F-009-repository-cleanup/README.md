@@ -1,6 +1,6 @@
 # E-007/F-009 · Repository and documentation cleanup
 
-**Status:** `ready` · **Epic:** [E-007](../../README.md) · **Order:** stages 0–2 before [F-001](../F-001-repository-foundation/README.md); stages 3–5 in parallel with rollout stages 1–2 (decision D-005)
+**Status:** `in_progress` · **Epic:** [E-007](../../README.md) · **Order:** stages 0–2 before [F-001](../F-001-repository-foundation/README.md); stages 3–5 in parallel with rollout stages 1–2 (decision D-005)
 
 ## Problem
 
