@@ -19,7 +19,22 @@ from app.db.lifecycle import LifecycleBlocked
 from app.lsp.constants import CARD_SCHEMA_VERSION, SUPPORTED_L2_LANGS
 from app.lsp.lang_utils import articles_for
 from app.lsp.models import LanguageManifest
-from app.lsp.prompts import build_inflection_gap_prompt_parts, build_inflection_prompt_parts
+from app.lsp.prompts import (
+    build_inflection_gap_prompt_parts,
+    build_inflection_prompt_parts,
+    build_inflection_sense_prompt_parts,
+    build_slot_inflection_prompt_parts,
+)
+from app.lsp.sense_binding import (
+    QUALITY_GUARD as _QUALITY_GUARD,
+    binding_matches,
+    build_binding,
+    glosses_from_context,
+    groups_from_rejections,
+    independent_forms as _independent_source_forms,
+    parse_mismatches,
+    variants_cover,
+)
 from app.lsp.registry import get_manifest
 from app.lsp.validate import (
     apply_manifest_ui_labels,
@@ -39,7 +54,12 @@ from app.services.enrichment import (
     strip_prepositional_construction_meanings,
 )
 from app.services.inflection_mapping import lookup_mapped_inflection
-from app.services.inflection_rules import RuleResult, apply_rules, fr_uses_dual_auxiliary
+from app.services.inflection_rules import (
+    RULESET_VERSION,
+    RuleResult,
+    apply_rules,
+    fr_uses_dual_auxiliary,
+)
 from app.services.inflection_sources import SourceDataError, SourceUnavailableError
 from app.services.llm import LLMService
 from app.services.pos_normalize import normalize_pos_bucket
@@ -87,70 +107,60 @@ def _same_headword(left: str | None, right: str | None) -> bool:
     return bool(a and b and a == b)
 
 
-_KNOWN_QUALITY_LEMMAS = {
-    "en": frozenset({"lie", "hang"}),
-    "fr": frozenset({"clore", "falloir"}),
-    "ja": frozenset({"ある", "有る", "在る"}),
-    "pl": frozenset({"móc", "potrafić"}),
-    "ru": frozenset({"победить"}),
+_GRID_POS = {
+    "verb": "verb",
+    "noun": "noun",
+    "adj": "adj",
+    "adv": "adv",
+    "pron": "pron",
+    "det": "det",
+    "num": "num",
 }
-_POLISH_REFERENCE_FORMS = {
-    "pójść": {
-        "tenses/tryb_rozkazujacy/ty": "pójdź",
-        "tenses/tryb_rozkazujacy/my": "pójdźmy",
-        "tenses/tryb_rozkazujacy/wy": "pójdźcie",
-    },
-    "potrafić": {
-        f"tenses/czas_przyszly/{person}": form
-        for person, form in {
-            "ja": "potrafię",
-            "ty": "potrafisz",
-            "on": "potrafi",
-            "ona": "potrafi",
-            "ono": "potrafi",
-            "my": "potrafimy",
-            "wy": "potraficie",
-            "oni": "potrafią",
-            "one": "potrafią",
-        }.items()
-    },
-}
-_FULL_AI_GRID_GUARD_LANGUAGES = SUPPORTED_L2_LANGS - {"zh", "vi"}
-_QUALITY_GUARD = "known_verb_exceptions_v1"
-_EN_SENSE_TENSES = frozenset({"past_simple", "present_perfect", "past_perfect", "future_perfect"})
-_FR_SENSE_TENSES = frozenset({"passe_compose", "plus_que_parfait"})
+_POLISH_ANTERIOR = "non_finite/imieslow_przeszly"
+_POLISH_ANTERIOR_RULE = "pl_imperfective_no_anterior"
 
 
-def _known_reference_forms(language: str, lemma: str) -> Mapping[str, str]:
-    if language.strip().lower() != "pl":
-        return {}
-    return _POLISH_REFERENCE_FORMS.get(canonical_lemma(lemma), {})
+def _grid_category(pos: str | None, learning_lang: str) -> str | None:
+    bucket = _resolve_pos(pos)
+    key = _GRID_POS.get(bucket or "")
+    if not key or not (learning_lang or "").strip():
+        return None
+    try:
+        manifest = get_manifest(learning_lang)
+    except Exception:
+        return None
+    grids = manifest.inflection_grids
+    if grids is None or key not in grids.categories:
+        return None
+    category = grids.categories[key]
+    if category.state == "invariant" or not category.slots:
+        return None
+    return key
 
 
-def _matches_reference_form(reference_forms: Mapping[str, str], key: str, value: object) -> bool:
-    expected = reference_forms.get(key)
-    return expected is None or (
-        isinstance(value, str)
-        and unicodedata.normalize("NFC", value.strip()).casefold() == expected
-    )
-
-
-def _has_known_quality_exception(language: str, lemma: str, pos: str | None) -> bool:
-    language = language.strip().lower()
-    return (
-        _resolve_pos(pos) in {"verb", "phrase", "construction"}
-        and (
-            canonical_lemma(lemma) in _KNOWN_QUALITY_LEMMAS.get(language, ())
-            or (language == "fr" and fr_uses_dual_auxiliary(lemma))
-        )
-    )
+def _confirmed_invariant(pos: str | None, learning_lang: str) -> bool:
+    bucket = _resolve_pos(pos)
+    key = _GRID_POS.get(bucket or "")
+    if not key or not (learning_lang or "").strip():
+        return False
+    try:
+        category = get_manifest(learning_lang).inflection_grids.categories[key]
+    except Exception:
+        return False
+    return category.state == "invariant"
 
 
 def _has_full_ai_grid_guard(language: str, pos: str | None) -> bool:
-    return (
-        _resolve_pos(pos) in {"verb", "phrase", "construction"}
-        and language.strip().lower() in _FULL_AI_GRID_GUARD_LANGUAGES
-    )
+    bucket = _resolve_pos(pos)
+    if bucket in {"phrase", "construction"}:
+        return (language or "").strip().lower() not in {"zh", "vi"}
+    return _grid_category(pos, language) is not None
+
+
+def _language_features(language: str) -> dict[str, str]:
+    if language.strip().lower() == "pt-br":
+        return {"regional_variant": "pt_br"}
+    return {}
 
 
 def _russian_perfective_consistent(
@@ -192,100 +202,58 @@ def _polish_perfective_consistent(
     )
 
 
-def _polish_unverified_ai_anterior(
-    lemma: str,
-    values: Mapping[str, object],
-    provenance: Mapping[str, object] | None = None,
+def _generated_binding(
+    glosses: list[str],
+    grid_version: int,
     *,
-    source_imperfective: bool = False,
-) -> bool:
-    key = "non_finite/imieslow_przeszly"
-    form = values.get(key)
-    if not icheck.is_real_form(form):
-        return False
-    entry = provenance.get(key) if provenance else None
-    if isinstance(entry, dict) and entry.get("source") != icheck.AI_SOURCE:
-        return False
-    if canonical_lemma(lemma) == "potrafić" and str(form).strip().casefold() == "potrafiwszy":
-        return False
-    present = values.get("tenses/czas_terazniejszy/ja")
-    future = values.get("tenses/czas_przyszly/ja")
-    match = re.match(r"(?:ja\s+)?będę\s+\S", str(future or "").strip(), re.IGNORECASE)
-    return source_imperfective or bool(
-        icheck.is_real_form(present) and match
+    decision: str = "generated",
+    groups: list[list[int]] | None = None,
+    independent: Mapping[str, str | None] | None = None,
+    sources: Mapping[str, object] | None = None,
+) -> dict:
+    if groups is None:
+        groups = [list(range(len(glosses)))] if glosses else []
+    return build_binding(
+        glosses=glosses,
+        groups=groups,
+        independent=independent or {},
+        sources=sources,
+        grid_version=grid_version,
+        ruleset_version=RULESET_VERSION,
+        decision=decision,
     )
 
 
-def _sense_dependent_fields(language: str, lemma: str, fields: icheck.VerbFields) -> set[str]:
-    language = language.strip().lower()
-    if language == "en" and canonical_lemma(lemma) in {"lie", "hang"}:
-        return {
-            key
-            for key, field in fields.fields.items()
-            if field.tense in _EN_SENSE_TENSES or field.nf == "past_participle"
-        }
-    if language == "fr" and fr_uses_dual_auxiliary(lemma):
-        return {key for key, field in fields.fields.items() if field.tense in _FR_SENSE_TENSES}
-    return set()
+def _source_exclusively_imperfective(mapped: object) -> bool:
+    inputs = getattr(mapped, "inputs", None)
+    items = inputs.get("pl_aspect") if isinstance(inputs, Mapping) else None
+    if not items:
+        return False
+    texts = {
+        str(getattr(item, "text", "")).strip().casefold()
+        for item in items
+        if str(getattr(item, "text", "")).strip()
+    }
+    return texts == {"imperf"}
 
 
-def _sense_context(meaning_context: list[str] | None) -> list[str]:
-    return [gloss.strip() for gloss in (meaning_context or []) if gloss.strip()]
-
-
-def _sense_context_matches(check: object, context: list[str], language: str) -> bool:
-    return (
-        isinstance(check, dict)
-        and check.get("sense_guard") == f"{language.strip().lower()}_meaning_variant_v1"
-        and check.get("meaning_context") == context
-    )
-
-
-def _known_field_exceptions(
-    language: str, lemma: str, fields: icheck.VerbFields
-) -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
-    language = language.strip().lower()
-    lemma_key = canonical_lemma(lemma)
-    unresolved: dict[str, str] = {}
-    absent: dict[str, str] = {}
-    features: dict[str, str] = {}
-    if language == "fr" and lemma_key == canonical_lemma("clore"):
-        unresolved.update(
-            (key, "larousse_inusite")
-            for key, field in fields.fields.items()
-            if field.tense == "imparfait"
-        )
-    elif language == "fr" and lemma_key == canonical_lemma("falloir"):
-        unresolved.update(
-            (key, "source_disagreement")
-            for key, field in fields.fields.items()
-            if field.nf == "gerondif"
-        )
-    elif language == "ja" and lemma_key in _KNOWN_QUALITY_LEMMAS["ja"]:
-        unresolved.update(
-            (key, "potential_not_useful")
-            for key, field in fields.fields.items()
-            if field.tense == "potential"
-        )
-    elif language == "pl" and lemma_key == canonical_lemma("móc"):
-        features["allows_tryb_rozkazujacy"] = "no"
-        features["allows_imieslow_przeszly"] = "no"
-    elif language == "pl" and lemma_key == canonical_lemma("potrafić"):
-        unresolved.update(
-            (key, "source_disagreement_or_disuse")
-            for key, field in fields.fields.items()
-            if field.nf in {"imieslow_przeszly", "imieslow_przyszly"}
-        )
-    elif language == "ru" and lemma_key == canonical_lemma("победить"):
-        absent.update(
-            (key, "https://gramota.ru/meta/pobedit-131358")
-            for key, field in fields.fields.items()
-            if field.tense == "budushchee" and field.person == "ya"
-        )
-        features["aspect"] = "perfective"
-    elif language == "pt-br":
-        features["regional_variant"] = "pt_br"
-    return unresolved, absent, features
+def _apply_polish_anterior_rule(
+    values: dict[str, str],
+    absent: set[str],
+    provenance: dict[str, dict],
+    *,
+    imperfective: bool,
+) -> None:
+    """Niedokonany nie ma imiesłowu uprzedniego. To reguła, nie lista słów i nie pętla."""
+    if not imperfective:
+        return
+    values.pop(_POLISH_ANTERIOR, None)
+    absent.add(_POLISH_ANTERIOR)
+    provenance[_POLISH_ANTERIOR] = {
+        "source": "rule",
+        "rule": _POLISH_ANTERIOR_RULE,
+        "absent": True,
+    }
 
 
 def _normalize_pt_br_person_keys(
@@ -373,56 +341,139 @@ def _pt_br_ui_meta(manifest, existing: object) -> dict:
     return meta
 
 
-def _record_known_absences(
-    known_absent: dict[str, str], provenance: dict[str, dict], sources: dict[str, dict]
-) -> None:
-    for key, source_url in known_absent.items():
-        provenance[key] = {
-            "source": "gramota.ru",
-            "entry": "победить: future 1st-person singular is not listed",
-            "url": source_url,
-            "absent": True,
-        }
-        sources["gramota.ru"] = {
-            "revision": "online reference",
-            "sha256": None,
-            "license": "reference citation only; no dataset redistributed",
-            "license_url": None,
-            "url": source_url,
-            "attribution": "Грамота.ру, Русский орфографический словарь",
-        }
+def _table_spec(manifest: LanguageManifest, category_name: str, features=None):
+    if category_name == "verb":
+        fields = icheck.verb_fields(manifest)
+        return fields, fields.slot_map(features)
+    return None, icheck.category_fields(manifest.inflection_grids.categories[category_name])
 
 
-def _record_known_exclusions(
+def _table_values(inflection: dict, category_name: str, fields: icheck.VerbFields | None) -> dict:
+    if category_name == "verb":
+        return icheck.values_from_verbs(fields, inflection.get("verbs"))
+    forms = inflection.get("forms")
+    return dict(forms) if isinstance(forms, dict) else {}
+
+
+def _features_acceptable(
     language: str,
+    features: Mapping[str, object],
+    fields: icheck.VerbFields | None,
+    values: Mapping[str, object],
     lemma: str,
-    fields: icheck.VerbFields,
-    excluded: set[str],
-    provenance: dict[str, dict],
-    sources: dict[str, dict],
-) -> None:
-    if language.strip().lower() != "pl" or canonical_lemma(lemma) != canonical_lemma("móc"):
-        return
-    url = "https://wsjp.pl/haslo/podglad/35513/moc/3884666/obiektywna-mozliwosc"
-    for key in excluded:
-        field = fields.fields[key]
-        if field.tense == "tryb_rozkazujacy":
-            provenance[key] = {"source": "wsjp.pl", "url": url, "reason": "unused"}
-        elif field.nf == "imieslow_przeszly":
-            provenance[key] = {
-                "source": "wsjp.pl",
-                "url": url,
-                "reason": "imperfective",
-                "rule_url": "https://sjp.pwn.pl/poradnia/haslo/b-imieslow-przyslowkowy-uprzedni-b;1506.html",
-            }
-    sources["wsjp.pl"] = {
-        "revision": "online reference",
-        "sha256": None,
-        "license": "reference citation only; no dataset redistributed",
-        "license_url": None,
-        "url": url,
-        "attribution": "Wielki słownik języka polskiego PAN",
-    }
+    check: Mapping[str, object],
+) -> bool:
+    expected = _language_features(language)
+    allowed = set(expected)
+    if language in {"pl", "ru"} and fields is not None:
+        allowed.add("aspect")
+    elif fields is None:
+        category_name = check.get("category")
+        if isinstance(category_name, str):
+            try:
+                dimensions = get_manifest(language).inflection_grids.categories[category_name].features
+                allowed.update(dimensions)
+                if any(
+                    key in features and (
+                        not isinstance(features[key], str) or features[key] not in dimension.values
+                    )
+                    for key, dimension in dimensions.items()
+                ):
+                    return False
+            except Exception:
+                return False
+    if set(features) - allowed:
+        return False
+    if any(features.get(key) != value for key, value in expected.items()):
+        return False
+    aspect = features.get("aspect")
+    if aspect is None:
+        return True
+    if aspect not in {"perfective", "imperfective", "biaspectual"} or fields is None:
+        return False
+    if aspect != "perfective":
+        return True
+    sources = check.get("feature_sources")
+    if check.get("source_mode") == "full_ai" and (
+        not isinstance(sources, Mapping) or sources.get("aspect") != icheck.AI_SOURCE
+    ):
+        return False
+    if language == "ru":
+        return _russian_perfective_consistent(fields, values)
+    if language == "pl":
+        return _polish_perfective_consistent(fields, values, lemma) and not icheck.is_real_form(
+            values.get("non_finite/imieslow_przyszly")
+        )
+    return False
+
+
+def _sense_ready(
+    content: Mapping[str, object],
+    inflection: Mapping[str, object],
+    check: Mapping[str, object],
+    *,
+    values: Mapping[str, str],
+    absent: list[str],
+    grid_version: int,
+) -> bool:
+    glosses = _locked_glosses(content.get("meanings") or [])
+    if not glosses:
+        return True
+    provenance = inflection.get("provenance") if isinstance(inflection.get("provenance"), dict) else {}
+    binding = check.get("sense_binding")
+    stored = check.get("independent_forms")
+    independent = (
+        stored
+        if isinstance(stored, Mapping)
+        else _independent_source_forms(values, set(absent), provenance)
+    )
+    if not binding_matches(
+        binding,
+        glosses=glosses,
+        independent=independent,
+        sources=inflection.get("sources") if isinstance(inflection.get("sources"), dict) else {},
+        grid_version=grid_version,
+        ruleset_version=RULESET_VERSION,
+    ):
+        return False
+    if not variants_cover(content, binding):
+        return False
+    for variant in content.get("inflection_variants") or []:
+        variant_inflection = variant["inflection"]
+        variant_check = variant_inflection["check"]
+        if (
+            variant_check.get("category") != check.get("category")
+            or variant_check.get("grid_version") != check.get("grid_version")
+            or variant_check.get("source_mode") != check.get("source_mode")
+            or "features" not in variant_check
+            or "absent" not in variant_check
+            or "excluded" not in variant_check
+        ):
+            return False
+        checked_variant = {
+            **variant_inflection,
+            "check": {
+                "language": check.get("language"),
+                "lemma": check.get("lemma"),
+                "pos": check.get("pos"),
+                "quality_guard": check.get("quality_guard"),
+                "feature_sources": check.get("feature_sources", {}),
+                **variant_check,
+            },
+        }
+        category = check.get("category")
+        if category in {"noun", "adj"}:
+            display_key = "nouns" if category == "noun" else "adjectives"
+            if checked_variant.get(display_key) != checked_variant.get("forms"):
+                return False
+        if not has_required_inflection(
+            {"inflection": checked_variant},
+            pos=str(check.get("pos") or ""),
+            lemma=str(check.get("lemma") or ""),
+            learning_lang=str(check.get("language") or ""),
+        ):
+            return False
+    return True
 
 
 def has_required_inflection(
@@ -434,11 +485,9 @@ def has_required_inflection(
         return True
     inf = content.get("inflection") if isinstance(content.get("inflection"), dict) else {}
     check = inf.get("check")
-    known_exception = _has_known_quality_exception(learning_lang, lemma, pos)
     full_ai_grid_guard = _has_full_ai_grid_guard(learning_lang, pos)
     if (
         icheck.check_enabled(learning_lang)
-        or known_exception
         or full_ai_grid_guard
         or (
             isinstance(check, dict) and check.get("quality_guard") == _QUALITY_GUARD
@@ -456,99 +505,67 @@ def has_required_inflection(
         assert isinstance(check, dict)
         language = learning_lang.strip().lower()
         manifest = get_manifest(language)
-        fields = icheck.verb_fields(manifest)
+        category_name = key if key in _GRID_POS.values() else "verb"
         source_mode = check.get("source_mode")
         features = check.get("features", {})
+        fields, slot_map = _table_spec(
+            manifest, category_name, features if isinstance(features, dict) else None
+        )
         absent = check.get("absent")
         excluded = check.get("excluded")
         if (
             source_mode not in {"full_ai", "sources"}
-            or check.get("category") != "verb"
+            or check.get("category") != category_name
             or check.get("grid_version") != manifest.inflection_grids.version
             or not isinstance(features, dict)
             or not isinstance(absent, list)
             or not isinstance(excluded, list)
-            or any(not isinstance(key, str) for key in absent + excluded)
+            or any(not isinstance(item, str) for item in absent + excluded)
             or check.get("source_error")
             or check.get("ai_error")
+            or check.get("sense_error")
         ):
             return False
-        values = icheck.values_from_verbs(fields, inf.get("verbs"))
-        reference_forms = _known_reference_forms(language, lemma)
-        if set(absent).intersection(reference_forms) or any(
-            not _matches_reference_form(reference_forms, key, value)
-            for key, value in values.items()
+        values = _table_values(inf, category_name, fields)
+        if source_mode == "full_ai" and (
+            check.get("quality_guard") != _QUALITY_GUARD or not full_ai_grid_guard
         ):
             return False
-        if source_mode == "full_ai":
-            if (
-                check.get("quality_guard") != _QUALITY_GUARD
-                or not (full_ai_grid_guard or known_exception)
-            ):
-                return False
-            if language == "ru":
-                aspect = features.get("aspect")
-                if set(features) - {"aspect"} or (aspect is not None and aspect != "perfective"):
-                    return False
-                if known_exception and features != {"aspect": "perfective"}:
-                    return False
-                if features.get("aspect") == "perfective" and not known_exception:
-                    sources = check.get("feature_sources")
-                    if (
-                        not isinstance(sources, dict)
-                        or sources.get("aspect") != icheck.AI_SOURCE
-                        or not _russian_perfective_consistent(fields, values)
-                    ):
-                        return False
-            elif language == "pl" and features == {"aspect": "perfective"} and not known_exception:
-                sources = check.get("feature_sources")
-                if (
-                    not isinstance(sources, dict)
-                    or sources.get("aspect") != icheck.AI_SOURCE
-                    or not _polish_perfective_consistent(fields, values, lemma)
-                    or icheck.is_real_form(values.get("non_finite/imieslow_przyszly"))
-                ):
-                    return False
-            elif features != _known_field_exceptions(language, lemma, fields)[2]:
-                return False
-        elif features != (
-            _known_field_exceptions(language, lemma, fields)[2] if known_exception else {}
-        ):
+        if not _features_acceptable(language, features, fields, values, lemma, check):
             return False
         actual = icheck.check_fields(
-            manifest.inflection_grids.categories["verb"],
-            fields.slot_map(),
+            manifest.inflection_grids.categories[category_name],
+            slot_map,
             values,
             features=features,
             absent=absent,
         )
+        shape_invalid = False
+        if category_name == "verb" and fields is not None:
+            shape_invalid = (
+                language == "ja"
+                and (
+                    any(not icheck.japanese_form_has_reading(values[item]) for item in actual.filled)
+                    or bool(icheck.japanese_conflicting_fields(fields, values, absent))
+                )
+            ) or (
+                language == "pl"
+                and any(
+                    not icheck.polish_adverbial_form_valid(fields.fields[item], values[item])
+                    for item in actual.filled
+                )
+            )
         if (
             _final_status(actual, _resolve_pos(pos) or "unknown", 0) != check["status"]
             or actual.unknown
             or set(values) != set(actual.filled)
             or set(absent) != set(actual.absent)
             or set(excluded) != set(actual.excluded)
-            or (
-                language == "ja"
-                and any(not icheck.japanese_form_has_reading(values[key]) for key in actual.filled)
-            )
-            or (
-                language == "ja"
-                and icheck.japanese_conflicting_fields(fields, values, absent)
-            )
-            or (
-                language == "pl"
-                and any(
-                    not icheck.polish_adverbial_form_valid(fields.fields[key], values[key])
-                    for key in actual.filled
-                )
-            )
+            or shape_invalid
         ):
             return False
         provenance = inf.get("provenance")
         if not isinstance(provenance, dict):
-            return False
-        if language == "pl" and _polish_unverified_ai_anterior(lemma, values, provenance):
             return False
         for field in actual.filled:
             entry = provenance.get(field)
@@ -570,81 +587,24 @@ def has_required_inflection(
                 or (
                     source_mode == "full_ai"
                     and entry["source"] != icheck.AI_SOURCE
-                    and not (
-                        language == "ru"
-                        and canonical_lemma(lemma) == "победить"
-                        and entry["source"] == "gramota.ru"
-                    )
+                    and entry.get("rule") != _POLISH_ANTERIOR_RULE
                 )
             ):
                 return False
-        if content.get("conjugation") and (
-            icheck.values_from_verbs(fields, content["conjugation"]) != values
-        ):
-            return False
-        if not known_exception:
-            return True
-        unresolved, absent, features = _known_field_exceptions(language, lemma, fields)
-        excluded = set(
-            icheck.check_fields(
-                manifest.inflection_grids.categories["verb"], fields.slot_map(), {}, features=features
-            ).excluded
-        )
-        provenance = inf.get("provenance") if isinstance(inf.get("provenance"), dict) else {}
-        blocked = set(absent) | excluded
-        moc_exclusions = {
-            key: "unused" if fields.fields[key].tense == "tryb_rozkazujacy" else "imperfective"
-            for key in excluded
-            if language == "pl" and canonical_lemma(lemma) == "móc"
-            and (
-                fields.fields[key].tense == "tryb_rozkazujacy"
-                or fields.fields[key].nf == "imieslow_przeszly"
-            )
-        }
         if (
-            unresolved
-            or check.get("quality_guard") != _QUALITY_GUARD
-            or check.get("status") != icheck.COMPLETE
-            or not set(absent).issubset(check.get("absent") or ())
-            or not excluded.issubset(check.get("excluded") or ())
-            or any(
-                not isinstance(provenance.get(k), dict)
-                or provenance[k].get("source") != "gramota.ru"
-                or provenance[k].get("absent") is not True
-                for k in absent
-            )
-            or any(
-                not isinstance(provenance.get(k), dict)
-                or provenance[k].get("source") != "wsjp.pl"
-                or provenance[k].get("reason") != reason
-                for k, reason in moc_exclusions.items()
-            )
+            category_name == "verb"
+            and content.get("conjugation")
+            and icheck.values_from_verbs(fields, content["conjugation"]) != values
         ):
             return False
-        for verbs in (inf.get("verbs"), content.get("conjugation")):
-            values = icheck.values_from_verbs(fields, verbs)
-            if blocked.intersection(values) or any(k not in fields.fields for k in values):
-                return False
-        sense_fields = _sense_dependent_fields(language, lemma, fields)
-        if sense_fields:
-            context = _sense_context(_card_meaning_context(content))
-            values = icheck.values_from_verbs(fields, inf.get("verbs"))
-            if (
-                len(context) != 1
-                or not _sense_context_matches(check, context, language)
-                or any(
-                    not icheck.is_real_form(values.get(k))
-                    or not isinstance(provenance.get(k), dict)
-                    or provenance[k].get("source") != icheck.AI_SOURCE
-                    for k in sense_fields
-                )
-            ):
-                return False
-            if content.get("conjugation"):
-                legacy_values = icheck.values_from_verbs(fields, content["conjugation"])
-                if any(legacy_values.get(k) != values[k] for k in sense_fields):
-                    return False
-        return True
+        return _sense_ready(
+            content,
+            inf,
+            check,
+            values=values,
+            absent=absent,
+            grid_version=manifest.inflection_grids.version,
+        )
     if (
         content.get("inflection_status") == "not_applicable"
         and _resolve_pos(pos) in {"phrase", "construction"}
@@ -671,10 +631,8 @@ def check_identity_matches(
 
 
 def _skip_current_inflection(pos: str | None, learning_lang: str) -> bool:
-    bucket = _resolve_pos(pos)
-    return bucket in {"noun", "adj"} or (
-        bucket == "verb" and (learning_lang or "").strip().lower() in {"zh", "vi"}
-    )
+    """Potwierdzona nieodmienność. Brak implementacji nie jest już not_applicable."""
+    return _confirmed_invariant(pos, learning_lang)
 
 
 def normalize_inflection_status(
@@ -682,7 +640,7 @@ def normalize_inflection_status(
 ) -> dict:
     if _skip_current_inflection(pos, learning_lang):
         return {**content, "inflection_status": "not_applicable"}
-    if _resolve_pos(pos) == "verb" and content.get("inflection_status") == "not_applicable":
+    if _resolve_pos(pos) in _GRID_POS and content.get("inflection_status") == "not_applicable":
         content = dict(content)
         content.pop("inflection_status")
     return content
@@ -690,19 +648,17 @@ def normalize_inflection_status(
 
 def inflect_pos_key(pos: str | None, lemma: str = "", learning_lang: str = "") -> str | None:
     bucket = _resolve_pos(pos) or "unknown"
-    if _skip_current_inflection(pos, learning_lang):
-        return None
-    if bucket == "verb":
-        return "verb"
     if bucket == "construction":
-        return "verb"
+        return None if _confirmed_invariant("verb", learning_lang) else "verb"
     if bucket == "phrase":
         words = (lemma or "").split()
         articles = articles_for(learning_lang)
         if words and words[0].lower().rstrip("'") in articles:
             return None
-        return "verb"
-    return None
+        return None if _confirmed_invariant("verb", learning_lang) else "verb"
+    if _skip_current_inflection(pos, learning_lang):
+        return None
+    return _grid_category(pos, learning_lang)
 
 
 def side_jobs_need_retry(
@@ -842,6 +798,18 @@ async def fetch_lsp_inflection(
     if pos_final is None:
         return {}
     if icheck.check_enabled(profile.learning_lang):
+        if pos_final != "verb":
+            from app.lsp.inflection_arbitration import fetch_checked_slots
+
+            return await fetch_checked_slots(
+                llm,
+                profile,
+                lemma,
+                pos,
+                pos_final,
+                previous=previous,
+                meaning_context=meaning_context,
+            )
         return await _fetch_checked_inflection(
             llm,
             profile,
@@ -851,8 +819,19 @@ async def fetch_lsp_inflection(
             meaning_context=meaning_context,
         )
     manifest = get_manifest(profile.learning_lang)
-    known_exception = _has_known_quality_exception(profile.learning_lang, lemma, pos)
     full_ai_grid_guard = _has_full_ai_grid_guard(profile.learning_lang, pos)
+    if pos_final != "verb":
+        from app.lsp.inflection_arbitration import fetch_slot_inflection
+
+        return await fetch_slot_inflection(
+            llm,
+            profile,
+            lemma,
+            pos,
+            pos_final,
+            previous=previous,
+            meaning_context=meaning_context,
+        )
     if full_ai_grid_guard and isinstance(previous, dict):
         check = previous.get("check")
         if (
@@ -864,10 +843,29 @@ async def fetch_lsp_inflection(
             and check_identity_matches(
                 check, learning_lang=profile.learning_lang, lemma=lemma, pos=pos
             )
-        ):
-            return await _retry_full_ai_inflection(
-                llm, profile, lemma, pos, previous, meaning_context=meaning_context
+            and binding_matches(
+                check.get("sense_binding"),
+                glosses=glosses_from_context(meaning_context),
+                independent={},
+                sources=previous.get("sources") if isinstance(previous.get("sources"), dict) else {},
+                grid_version=manifest.inflection_grids.version,
+                ruleset_version=RULESET_VERSION,
             )
+        ):
+            glosses = glosses_from_context(meaning_context)
+            if has_required_inflection(
+                {
+                    "inflection": previous,
+                    "inflection_variants": previous.get("inflection_variants", []),
+                    "meanings": [{"gloss_l1": gloss} for gloss in glosses],
+                },
+                pos=pos, lemma=lemma, learning_lang=profile.learning_lang,
+            ):
+                return dict(previous)
+            if len(glosses) <= 1 and not previous.get("inflection_variants") and not check.get("sense_error"):
+                return await _retry_full_ai_inflection(
+                    llm, profile, lemma, pos, previous, meaning_context=meaning_context
+                )
     app_lang = profile.app_lang
     static, dynamic = build_inflection_prompt_parts(
         manifest,
@@ -888,7 +886,7 @@ async def fetch_lsp_inflection(
     except asyncio.CancelledError:
         raise
     except Exception:
-        if not (known_exception or full_ai_grid_guard):
+        if not full_ai_grid_guard:
             raise
         logger.exception("inflection_check ai_error lang=%s pos=%s", manifest.code, pos)
         failed = _guard_full_inflection(
@@ -901,7 +899,7 @@ async def fetch_lsp_inflection(
         failed["check"]["ai_error"] = True
         return failed
     inflection = validate_inflection(raw, manifest, pos=pos_final)
-    if known_exception or full_ai_grid_guard:
+    if full_ai_grid_guard:
         guarded = _guard_full_inflection(
             inflection, manifest.code, lemma, pos, meaning_context=meaning_context
         )
@@ -919,7 +917,14 @@ async def fetch_lsp_inflection(
             rejected=guarded["check"]["rejected"],
             ai_called=True,
         )
-        return guarded
+        from app.lsp.inflection_arbitration import attach_generated_variants
+
+        return attach_generated_variants(
+            guarded,
+            raw if isinstance(raw, dict) else None,
+            glosses=glosses_from_context(meaning_context),
+            manifest=manifest,
+        )
     return inflection
 
 
@@ -935,8 +940,9 @@ def _guard_full_inflection(
     language = manifest.code
     category = manifest.inflection_grids.categories["verb"]
     fields = icheck.verb_fields(manifest)
-    unresolved, known_absent, features = _known_field_exceptions(language, lemma, fields)
-    reference_forms = _known_reference_forms(language, lemma)
+    unresolved: dict[str, str] = {}
+    known_absent: dict[str, str] = {}
+    features = _language_features(language)
     previous_check = inflection.get("check")
     saved_check = (
         isinstance(previous_check, dict)
@@ -949,15 +955,6 @@ def _guard_full_inflection(
     previous_provenance = inflection.get("provenance")
     ai_absent: set[str] = set()
     if saved_check:
-        reasons = previous_check.get("unresolved_reasons")
-        if isinstance(reasons, dict):
-            unresolved.update(
-                (key, reason)
-                for key, reason in reasons.items()
-                if key in fields.fields
-                and isinstance(reason, str)
-                and reason in {"person_alias_conflict", "aspect_conflicts_with_present"}
-            )
         if isinstance(previous_provenance, dict):
             ai_absent = {
                 key
@@ -974,10 +971,7 @@ def _guard_full_inflection(
         else (inflection.get("verbs"), {})
     )
     unresolved.update(alias_conflicts)
-    sense_fields = _sense_dependent_fields(language, lemma, fields)
-    context = _sense_context(meaning_context)
-    if sense_fields and len(context) != 1:
-        unresolved.update((key, "sense_ambiguous_or_unavailable") for key in sense_fields)
+    context = glosses_from_context(meaning_context)
     raw_values = icheck.values_from_verbs(fields, old_verbs)
     raw_value_count = len(raw_values)
     if isinstance(previous_check, dict) and not saved_check:
@@ -995,18 +989,12 @@ def _guard_full_inflection(
                 and provenance[key].get("absent") is not True
             )
         }
-        if sense_fields and not _sense_context_matches(previous_check, context, language):
-            raw_values = {key: value for key, value in raw_values.items() if key not in sense_fields}
-            ai_absent -= sense_fields
     if language == "ja":
         conflicts = icheck.japanese_conflicting_fields(fields, raw_values, ai_absent)
         if conflicts:
             logger.warning("inflection_check inconsistent_japanese_slots count=%d", len(conflicts))
             raw_values = {key: value for key, value in raw_values.items() if key not in conflicts}
             ai_absent -= conflicts
-    if language == "pl" and _polish_unverified_ai_anterior(lemma, raw_values):
-        raw_values.pop("non_finite/imieslow_przeszly")
-        logger.info("inflection_quality lang=pl rejected_unverified_anterior=1")
     feature_sources: dict[str, str] = {}
     if language in {"pl", "ru"} and "aspect" not in features:
         supplied = old_verbs.get("features") if isinstance(old_verbs, dict) else None
@@ -1019,12 +1007,18 @@ def _guard_full_inflection(
             and previous_sources.get("aspect") == icheck.AI_SOURCE
         ):
             supplied = previous_check.get("features")
-        if isinstance(supplied, dict) and supplied.get("aspect") == "perfective":
+        if isinstance(supplied, dict) and supplied.get("aspect") in {
+            "perfective",
+            "imperfective",
+            "biaspectual",
+        }:
+            aspect = supplied.get("aspect")
             tense = "nastoyashchee" if language == "ru" else "czas_terazniejszy"
             present = {key for key, field in fields.fields.items() if field.tense == tense}
-            if any(icheck.is_real_form(raw_values.get(key)) for key in present):
+            present_filled = any(icheck.is_real_form(raw_values.get(key)) for key in present)
+            if aspect == "perfective" and present_filled:
                 unresolved.update((key, "aspect_conflicts_with_present") for key in present)
-            elif (
+            elif aspect == "perfective" and (
                 _russian_perfective_consistent(fields, raw_values)
                 if language == "ru"
                 else _polish_perfective_consistent(fields, raw_values, lemma)
@@ -1036,19 +1030,26 @@ def _guard_full_inflection(
                     logger.info("inflection_quality lang=pl rejected_perfective_contemporary=1")
                 features["aspect"] = "perfective"
                 feature_sources["aspect"] = icheck.AI_SOURCE
-    excluded = set(icheck.check_fields(category, fields.slot_map(), {}, features=features).excluded)
+            elif aspect == "imperfective":
+                features["aspect"] = "imperfective"
+                feature_sources["aspect"] = icheck.AI_SOURCE
+            elif aspect == "biaspectual":
+                features["aspect"] = "biaspectual"
+                feature_sources["aspect"] = icheck.AI_SOURCE
+    excluded = set(icheck.check_fields(category, fields.slot_map(features), {}, features=features).excluded)
     if language == "ru" and "aspect" not in features:
         present = {key for key, field in fields.fields.items() if field.tense == "nastoyashchee"}
         if present and present.issubset(ai_absent):
             ai_absent -= present
-    ai_absent -= set(unresolved) | set(known_absent) | excluded | set(reference_forms)
-    absent = set(known_absent) | ai_absent
+    ai_absent -= set(unresolved) | excluded
+    absent = set(ai_absent)
+    if language == "pl" and features.get("aspect") == "imperfective" and _POLISH_ANTERIOR in fields.fields:
+        absent.add(_POLISH_ANTERIOR)
     blocked = set(unresolved) | absent | excluded
     values = {
         key: str(value).strip()
         for key, value in raw_values.items()
         if key in fields.fields and key not in blocked and icheck.is_real_form(value)
-        and _matches_reference_form(reference_forms, key, value)
         and (language != "pl" or icheck.polish_adverbial_form_valid(fields.fields[key], value))
         and (
             language != "ja"
@@ -1066,7 +1067,7 @@ def _guard_full_inflection(
         if language != "ja" or icheck.japanese_form_has_reading(value)
     }
     checked = icheck.check_fields(
-        category, fields.slot_map(), {**unknown, **checked_values}, features=features, absent=absent
+        category, fields.slot_map(features), {**unknown, **checked_values}, features=features, absent=absent
     )
     verbs = icheck.verbs_from_values(fields, values)
     if verbs and language == "pt-br":
@@ -1084,9 +1085,13 @@ def _guard_full_inflection(
     provenance.update(
         (key, {"source": icheck.AI_SOURCE, "absent": True}) for key in checked.absent if key in ai_absent
     )
+    if language == "pl" and _POLISH_ANTERIOR in absent and features.get("aspect") == "imperfective":
+        provenance[_POLISH_ANTERIOR] = {
+            "source": "rule",
+            "rule": _POLISH_ANTERIOR_RULE,
+            "absent": True,
+        }
     sources: dict[str, dict] = {}
-    _record_known_absences(known_absent, provenance, sources)
-    _record_known_exclusions(language, lemma, fields, excluded, provenance, sources)
     rejected = raw_value_count - len(values)
     if rejected:
         logger.info("inflection_quality lang=%s rejected=%d", language, rejected)
@@ -1099,9 +1104,10 @@ def _guard_full_inflection(
             "grid_version": manifest.inflection_grids.version,
             "quality_guard": _QUALITY_GUARD,
             "source_mode": "full_ai",
-            **(
-                {"sense_guard": f"{language.strip().lower()}_meaning_variant_v1", "meaning_context": context}
-                if sense_fields else {}
+            "sense_binding": _generated_binding(
+                context,
+                manifest.inflection_grids.version,
+                decision="generated",
             ),
             "status": _final_status(checked, _resolve_pos(pos) or "unknown", 0),
             "missing": list(checked.missing),
@@ -1134,7 +1140,6 @@ async def _retry_full_ai_inflection(
     language = profile.learning_lang
     manifest = get_manifest(language)
     fields = icheck.verb_fields(manifest)
-    reference_forms = _known_reference_forms(language, lemma)
     current = _guard_full_inflection(
         previous, language, lemma, pos, meaning_context=meaning_context
     )
@@ -1148,11 +1153,11 @@ async def _retry_full_ai_inflection(
         if language == "ja" and not icheck.japanese_form_has_reading(form)
     }
     reading_groups = _japanese_reading_groups(fields, reading_needed)
-    requested = [
+    requested = list(dict.fromkeys(
         key
-        for key in check["missing"]
-        if key not in unresolved and (key not in reading_needed or key in reading_groups)
-    ]
+        for key in [*check["missing"], *sorted(unresolved)]
+        if key not in reading_needed or key in reading_groups
+    ))
     if not requested:
         return current
 
@@ -1199,7 +1204,6 @@ async def _retry_full_ai_inflection(
     answer = raw.get("forms") if isinstance(raw, dict) else None
     if isinstance(answer, dict):
         wanted = set(requested)
-        sense_fields = _sense_dependent_fields(language, lemma, fields)
         for key, form in answer.items():
             if key not in wanted:
                 rejected += 1
@@ -1215,8 +1219,6 @@ async def _retry_full_ai_inflection(
                         **provenance[target],
                         "reading_source": icheck.AI_SOURCE,
                     }
-            elif form is None and (key in sense_fields or key in reference_forms):
-                rejected += 1
             elif form is None:
                 absent.add(key)
                 provenance[key] = {"source": icheck.AI_SOURCE, "absent": True}
@@ -1224,8 +1226,6 @@ async def _retry_full_ai_inflection(
                 language != "ja" or icheck.japanese_form_has_reading(form)
             ) and (
                 language != "pl" or icheck.polish_adverbial_form_valid(fields.fields[key], form)
-            ) and (
-                _matches_reference_form(reference_forms, key, form)
             ):
                 known[key] = str(form).strip()
                 provenance[key] = {"source": icheck.AI_SOURCE}
@@ -1380,439 +1380,17 @@ async def _fetch_checked_inflection(
     previous: dict | None,
     meaning_context: list[str] | None,
 ) -> dict:
-    """E-006/F-005: źródło F-004 → kontrola F-002 → AI tylko dla brakujących pól."""
-    lang = profile.learning_lang
-    manifest = get_manifest(lang)
-    category = manifest.inflection_grids.categories["verb"]
-    fields = icheck.verb_fields(manifest)
-    reference_forms = _known_reference_forms(lang, lemma)
-    identity = _check_identity(lang, lemma, pos)
-    bucket = identity["pos"]
-    slot_map = fields.slot_map()
-    values: dict[str, str] = {}
-    provenance: dict[str, dict] = {}
-    sources: dict[str, dict] = {}
-    known_exception = _has_known_quality_exception(lang, lemma, pos)
-    known_unresolved, known_absent, features = (
-        _known_field_exceptions(lang, lemma, fields) if known_exception else ({}, {}, {})
-    )
-    sense_fields = _sense_dependent_fields(lang, lemma, fields) if known_exception else set()
-    context = _sense_context(meaning_context)
-    if sense_fields and len(context) != 1:
-        known_unresolved.update((key, "sense_ambiguous_or_unavailable") for key in sense_fields)
-    absent: set[str] = set(known_absent)
-    unresolved: set[str] = set(known_unresolved)
-    unresolved_reasons = dict(known_unresolved)
-    excluded = set(icheck.check_fields(category, slot_map, {}, features=features).excluded)
-    _record_known_absences(known_absent, provenance, sources)
-    _record_known_exclusions(lang, lemma, fields, excluded, provenance, sources)
+    """E-006/F-005: zrodlo, potem AI tylko dla pol nieustalonych dla znaczenia 0."""
+    from app.lsp.inflection_arbitration import fetch_checked_verb
 
-    def result(
-        check: icheck.CheckResult,
-        status: str,
-        *,
-        stats: dict[str, int],
-        source_error: bool = False,
-        ai_error: bool = False,
-    ) -> dict:
-        return {
-            "verbs": icheck.verbs_from_values(fields, values),
-            "nouns": None,
-            "adjectives": None,
-            "periphrases": [],
-            "check": {
-                **identity,
-                "category": "verb",
-                "grid_version": manifest.inflection_grids.version,
-                "source_mode": "sources",
-                **({"quality_guard": _QUALITY_GUARD, "features": features} if known_exception else {}),
-                **(
-                    {"sense_guard": f"{lang.strip().lower()}_meaning_variant_v1", "meaning_context": context}
-                    if sense_fields else {}
-                ),
-                "status": status,
-                "missing": list(check.missing),
-                "absent": list(check.absent),
-                "excluded": list(check.excluded),
-                "unresolved": sorted(unresolved),
-                "unresolved_reasons": dict(unresolved_reasons),
-                "unknown": list(check.unknown),
-                "source_error": source_error,
-                "ai_error": ai_error,
-                **stats,
-            },
-            "provenance": {
-                k: v for k, v in provenance.items() if k in values or k in absent or k in excluded
-            },
-            "sources": sources,
-        }
-
-    index = icheck.source_index()
-    try:
-        if index is None:
-            raise SourceUnavailableError("inflection source index not configured")
-        mapped = await asyncio.to_thread(lookup_mapped_inflection, index, lang, lemma, "verb")
-    except (SourceDataError, SourceUnavailableError) as exc:
-        logger.warning("inflection_check source_error lang=%s pos=%s: %s", lang, bucket, type(exc).__name__)
-        _, prev_absent, prev = _previous_ai_answers(
-            previous, fields, identity, manifest.inflection_grids.version
-        )
-        if prev:
-            old_values = icheck.values_from_verbs(fields, prev.get("verbs"))
-            old_provenance = prev.get("provenance") if isinstance(prev.get("provenance"), dict) else {}
-            old_check = prev.get("check") if isinstance(prev.get("check"), dict) else {}
-            if sense_fields:
-                context_matches = len(context) == 1 and _sense_context_matches(old_check, context, lang)
-                old_values = {
-                    key: form
-                    for key, form in old_values.items()
-                    if key not in sense_fields
-                    or (
-                        context_matches
-                        and isinstance(old_provenance.get(key), dict)
-                        and old_provenance[key].get("source") == icheck.AI_SOURCE
-                    )
-                }
-                prev_absent -= sense_fields
-            old_unresolved = {
-                key for key in old_check.get("unresolved") or []
-                if key in fields.fields and key not in excluded
-            }
-            unresolved.update(old_unresolved)
-            for key in old_unresolved:
-                unresolved_reasons.setdefault(key, "previous_source_conflict")
-                absent.discard(key)
-                provenance.pop(key, None)
-            invalid_previous = {
-                key for key, form in old_values.items()
-                if key in fields.fields
-                and (
-                    (
-                        lang == "ja"
-                        and isinstance(old_provenance.get(key), dict)
-                        and old_provenance[key].get("source") == icheck.AI_SOURCE
-                        and not icheck.japanese_form_has_reading(form)
-                    )
-                    or (
-                        lang == "pl"
-                        and not icheck.polish_adverbial_form_valid(fields.fields[key], form)
-                    )
-                    or not _matches_reference_form(reference_forms, key, form)
-                )
-            }
-            if invalid_previous:
-                logger.warning(
-                    "inflection_check discarded_invalid_previous lang=%s pos=%s count=%d",
-                    lang, bucket, len(invalid_previous),
-                )
-            values.update(
-                {
-                    k: str(v).strip()
-                    for k, v in old_values.items()
-                    if k in fields.fields
-                    and k not in invalid_previous
-                    and k not in unresolved
-                    and k not in absent
-                    and k not in excluded
-                    and icheck.is_real_form(v)
-                }
-            )
-            prev_absent -= unresolved | excluded | set(known_absent) | set(reference_forms)
-            provenance.update({
-                key: value
-                for key, value in old_provenance.items()
-                if key in values or key in prev_absent
-            })
-            sources.update(prev.get("sources") or {})
-            absent |= prev_absent
-        if lang == "ja":
-            _restore_japanese_conflicts(fields, values, absent, provenance)
-        checked_values = {
-            key: form
-            for key, form in values.items()
-            if lang != "ja" or icheck.japanese_form_has_reading(form)
-        }
-        check = icheck.check_fields(
-            category, slot_map, checked_values, features=features, absent=absent
-        )
-        icheck.log_outcome(
-            language=lang, pos=bucket, before=icheck.SOURCE_ERROR, after=icheck.SOURCE_ERROR,
-            source_forms=0, ai_forms=0, requested=0, rejected=0, ai_called=False,
-        )
-        return result(check, icheck.SOURCE_ERROR, stats={}, source_error=True)
-
-    mapped_conflicts = {
-        key for key, field in fields.fields.items() if field.slot in mapped.conflicts
-    }
-    if mapped_conflicts & sense_fields:
-        mapped_conflicts |= sense_fields
-    for key in sense_fields:
-        mapped.forms.pop(fields.fields[key].slot, None)
-    reference_conflicts = {
-        key for key in known_absent
-        if fields.fields[key].slot in mapped.forms or key in mapped_conflicts
-    }
-    unresolved.update((mapped_conflicts | reference_conflicts) - excluded)
-    for key in (mapped_conflicts | reference_conflicts) - excluded:
-        unresolved_reasons.setdefault(key, "source_disagreement")
-        absent.discard(key)
-        provenance.pop(key, None)
-    unambiguous = _single_field_slots(fields) | _person_invariant_fields(lang, fields)
-    for key, f in fields.fields.items():
-        form = mapped.forms.get(f.slot)
-        if (
-            key in unresolved
-            or key in absent
-            or key in excluded
-            or form is None
-            or key not in unambiguous
-            or not icheck.is_real_form(form.text)
-        ):
-            continue
-        if lang == "pl" and not icheck.polish_adverbial_form_valid(f, form.text):
-            unresolved.add(key)
-            unresolved_reasons[key] = "invalid_adverbial_form"
-            logger.warning("inflection_check invalid_source_form lang=%s field=%s", lang, key)
-            continue
-        if not _matches_reference_form(reference_forms, key, form.text):
-            unresolved.add(key)
-            unresolved_reasons[key] = "source_disagreement"
-            logger.warning("inflection_check reference_conflict lang=%s field=%s", lang, key)
-            continue
-        values[key] = form.text.strip()
-        first = form.provenance[0]
-        provenance[key] = {"source": first.source, "entry": first.entry}
-        _add_sources(sources, form.provenance)
-    source_forms = len(values)
-    try:
-        rules = apply_rules(mapped)
-    except Exception:
-        logger.exception("inflection_rule error lang=%s pos=%s", lang, bucket)
-        rules = RuleResult()
-    for key, f in fields.fields.items():
-        if key in unresolved or key in absent or key in excluded or key in values or key not in unambiguous:
-            continue
-        rule_form = rules.forms.get(f.slot)
-        if rule_form is not None:
-            if lang == "pl" and not icheck.polish_adverbial_form_valid(f, rule_form.text):
-                unresolved.add(key)
-                unresolved_reasons[key] = "invalid_adverbial_form"
-                logger.warning("inflection_check invalid_rule_form lang=%s field=%s", lang, key)
-                continue
-            if not _matches_reference_form(reference_forms, key, rule_form.text):
-                unresolved.add(key)
-                unresolved_reasons[key] = "source_disagreement"
-                logger.warning("inflection_check reference_conflict lang=%s field=%s", lang, key)
-                continue
-            values[key] = rule_form.text
-            provenance[key] = {
-                "source": "rule",
-                "rule": rule_form.rule,
-                "inputs": list(rule_form.inputs),
-                "input_sources": [
-                    {"source": p.source, "entry": p.entry} for p in rule_form.provenance[:8]
-                ],
-            }
-            _add_sources(sources, rule_form.provenance)
-        elif f.slot in rules.absent:
-            if key in reference_forms:
-                unresolved.add(key)
-                unresolved_reasons[key] = "source_disagreement"
-                logger.warning("inflection_check reference_conflict lang=%s field=%s", lang, key)
-            else:
-                absent.add(key)
-                provenance[key] = {"source": "rule", "rule": rules.absent[f.slot], "absent": True}
-    rule_forms = len(values) - source_forms
-    source_values = dict(values)
-    prev_forms, prev_absent, prev = _previous_ai_answers(
-        previous, fields, identity, manifest.inflection_grids.version
-    )
-    if sense_fields:
-        previous_check = prev.get("check") if prev else None
-        if not _sense_context_matches(previous_check, context, lang):
-            prev_forms = {key: form for key, form in prev_forms.items() if key not in sense_fields}
-        prev_absent -= sense_fields
-    if lang in {"ja", "pl"}:
-        invalid_previous = {
-            key for key, form in prev_forms.items()
-            if key not in values
-            and key not in absent
-            and (
-                (lang == "ja" and not icheck.japanese_form_has_reading(form))
-                or (
-                    lang == "pl"
-                    and not icheck.polish_adverbial_form_valid(fields.fields[key], form)
-                )
-                or not _matches_reference_form(reference_forms, key, form)
-            )
-        }
-        if invalid_previous:
-            logger.warning(
-                "inflection_check discarded_invalid_previous lang=%s pos=%s count=%d",
-                lang, bucket, len(invalid_previous),
-            )
-            for key in invalid_previous:
-                del prev_forms[key]
-    prev_absent -= set(reference_forms)
-    for key, form in prev_forms.items():
-        if key not in unresolved and key not in excluded and key not in values and key not in absent:
-            values[key] = form
-            provenance[key] = {"source": icheck.AI_SOURCE}
-    for key in prev_absent - values.keys() - absent - unresolved - excluded:
-        absent.add(key)
-        provenance[key] = {"source": icheck.AI_SOURCE, "absent": True}
-
-    if lang == "ja" and prev:
-        _reuse_japanese_readings(prev, fields, values, provenance)
-    if lang == "ja":
-        _restore_japanese_conflicts(fields, values, absent, provenance, source_values)
-    source_imperfective = lang == "pl" and {
-        item.text for item in mapped.inputs.get("pl_aspect") or []
-    } == {"imperf"}
-    if lang == "pl" and _polish_unverified_ai_anterior(
-        lemma, values, provenance, source_imperfective=source_imperfective
-    ):
-        values.pop("non_finite/imieslow_przeszly")
-        provenance.pop("non_finite/imieslow_przeszly", None)
-        logger.info("inflection_quality lang=pl rejected_unverified_anterior=1")
-    reading_needed = {
-        key: form
-        for key, form in values.items()
-        if lang == "ja" and not icheck.japanese_form_has_reading(form)
-    }
-    checked_values = {key: form for key, form in values.items() if key not in reading_needed}
-    before = icheck.check_fields(
-        category, slot_map, checked_values, features=features, absent=absent
-    )
-    rule_stats = {"rule_forms": rule_forms, "rule_refusals": len(rules.refusals)}
-    stats = {
-        "source_forms": source_forms,
-        "ai_forms": len(values) - source_forms - rule_forms,
-        **rule_stats,
-    }
-    if lang == "ja":
-        stats["ai_readings"] = sum(p.get("reading_source") == icheck.AI_SOURCE for p in provenance.values())
-    if not before.missing:
-        icheck.log_outcome(
-            language=lang, pos=bucket, before=before.status, after=before.status,
-            source_forms=source_forms, ai_forms=stats["ai_forms"], requested=0, rejected=0,
-            ai_called=False, **rule_stats,
-        )
-        return result(before, _final_status(before, bucket, source_forms + rule_forms), stats=stats)
-
-    reading_groups = _japanese_reading_groups(fields, reading_needed)
-    requested = [
-        key
-        for key in before.missing
-        if key not in unresolved and (key not in reading_needed or key in reading_groups)
-    ]
-    if not requested:
-        status = _final_status(before, bucket, source_forms + rule_forms)
-        icheck.log_outcome(
-            language=lang, pos=bucket, before=before.status, after=status,
-            source_forms=source_forms, ai_forms=stats["ai_forms"], requested=0, rejected=0,
-            ai_called=False, **rule_stats,
-        )
-        return result(before, status, stats=stats)
-    labels = [
-        (k, " · ".join(x for x in (fields.fields[k].tense_label, fields.fields[k].person_label) if x))
-        for k in requested
-    ]
-    static, dynamic = build_inflection_gap_prompt_parts(
-        manifest,
-        lemma=lemma,
-        pos=inflect_pos_key(pos, lemma=lemma, learning_lang=lang) or "verb",
-        app_lang=profile.app_lang,
-        known=checked_values,
-        requested=labels,
-        reading_forms={key: reading_needed[key] for key in reading_groups},
+    return await fetch_checked_verb(
+        llm,
+        profile,
+        lemma,
+        pos,
+        previous=previous,
         meaning_context=meaning_context,
     )
-    ai_error = False
-    raw: object = None
-    try:
-        raw = await llm.generate_lsp_inflection_gaps(
-            prompt_static=static,
-            prompt_dynamic=dynamic,
-            cache_key=pair_cache_key("inflect_gaps", profile.app_lang, manifest.code),
-            requested=requested,
-        )
-    except asyncio.CancelledError:
-        raise
-    except Exception:
-        logger.exception("inflection_check ai_error lang=%s pos=%s", lang, bucket)
-        ai_error = True
-
-    wanted = set(requested)
-    rejected = 0
-    ai_forms = 0
-    answer = raw.get("forms") if isinstance(raw, dict) else None
-    if isinstance(answer, dict):
-        for key, form in answer.items():
-            if key not in wanted:
-                rejected += 1
-            elif key in reading_groups:
-                reading = icheck.japanese_reading_from_answer(form, reading_needed[key])
-                annotated = f"{reading_needed[key]}（{reading}）" if reading else ""
-                if not reading or not icheck.japanese_form_has_reading(annotated):
-                    rejected += 1
-                    continue
-                for target in reading_groups[key]:
-                    values[target] = annotated
-                    provenance[target] = {**provenance[target], "reading_source": icheck.AI_SOURCE}
-                    del reading_needed[target]
-            elif form is None and (key in sense_fields or key in reference_forms):
-                rejected += 1
-            elif form is None:
-                absent.add(key)
-                provenance[key] = {"source": icheck.AI_SOURCE, "absent": True}
-            elif icheck.is_real_form(form) and (
-                lang != "ja" or icheck.japanese_form_has_reading(form)
-            ) and (
-                lang != "pl" or icheck.polish_adverbial_form_valid(fields.fields[key], form)
-            ) and (
-                _matches_reference_form(reference_forms, key, form)
-            ):
-                values[key] = str(form).strip()
-                provenance[key] = {"source": icheck.AI_SOURCE}
-                ai_forms += 1
-            else:
-                rejected += 1
-    elif raw is not None:
-        rejected += 1
-    if lang == "ja":
-        _restore_japanese_conflicts(fields, values, absent, provenance, source_values)
-        reading_needed = {
-            key: form for key, form in values.items() if not icheck.japanese_form_has_reading(form)
-        }
-    if lang == "pl" and _polish_unverified_ai_anterior(
-        lemma, values, provenance, source_imperfective=source_imperfective
-    ):
-        values.pop("non_finite/imieslow_przeszly")
-        provenance.pop("non_finite/imieslow_przeszly", None)
-        rejected += 1
-        ai_forms -= 1
-        logger.info("inflection_quality lang=pl rejected_unverified_anterior=1")
-    checked_values = {key: form for key, form in values.items() if key not in reading_needed}
-    after = icheck.check_fields(
-        category, slot_map, checked_values, features=features, absent=absent
-    )
-    stats = {
-        "source_forms": source_forms,
-        "ai_forms": len(values) - source_forms - rule_forms,
-        **rule_stats,
-        "requested": len(requested),
-        "rejected": rejected,
-    }
-    if lang == "ja":
-        stats["ai_readings"] = sum(p.get("reading_source") == icheck.AI_SOURCE for p in provenance.values())
-    status = _final_status(after, bucket, source_forms + rule_forms)
-    icheck.log_outcome(
-        language=lang, pos=bucket, before=before.status, after=status,
-        source_forms=source_forms, ai_forms=ai_forms, requested=len(requested),
-        rejected=rejected, ai_called=True, **rule_stats,
-    )
-    return result(after, status, stats=stats, ai_error=ai_error)
 
 
 def _add_sources(sources: dict[str, dict], provenance) -> None:
@@ -1934,6 +1512,17 @@ def assemble_meanings_card(
         "examples_pending": True,
         "related_pending": True,
     })
+
+
+def _previous_inflection(content: dict) -> dict | None:
+    previous = content.get("inflection")
+    if not isinstance(previous, dict):
+        return None
+    previous = dict(previous)
+    variants = content.get("inflection_variants")
+    if variants:
+        previous["inflection_variants"] = variants
+    return previous
 
 
 def _card_meaning_context(content: dict) -> list[str]:
@@ -2117,12 +1706,17 @@ def merge_side_jobs(
     merged = dict(card)
     if similar:
         merged["similar_words"] = similar
-    inflection = inflection or {}
+    inflection = dict(inflection or {})
     if inflection:
+        variants = inflection.pop("inflection_variants", None)
         manifest = get_manifest(profile.learning_lang)
         apply_manifest_ui_labels(inflection, manifest, app_lang=profile.app_lang)
         merged["inflection"] = inflection
         merged["conjugation"] = inflection_to_legacy_conjugation(inflection)
+        if variants:
+            merged["inflection_variants"] = variants
+        else:
+            merged.pop("inflection_variants", None)
         ui_hints = dict(merged.get("ui_hints") or {})
         if inflection.get("verbs"):
             ui_hints["show_conjugation"] = True
@@ -2277,9 +1871,8 @@ async def finish_side_jobs(
                 lemma,
                 pos,
                 **(
-                    {"previous": content.get("inflection")}
+                    {"previous": _previous_inflection(content)}
                     if icheck.check_enabled(profile.learning_lang)
-                    or _has_known_quality_exception(profile.learning_lang, lemma, pos)
                     or _has_full_ai_grid_guard(profile.learning_lang, pos)
                     else {}
                 ),

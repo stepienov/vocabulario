@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-006 — co działa, co nie działa</title>
+  <style>
+    :root{color-scheme:light;--ink:#17243a;--muted:#516079;--line:#dce4ef;--paper:#fff;--bg:#f4f7fb;--red:#a6282b;--redbg:#fff0f0;--amber:#8b5200;--amberbg:#fff6e3;--green:#146345;--greenbg:#eaf8f1;--blue:#1748a0}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+    header{background:#102743;color:#fff;padding:42px 24px 36px}header>div,main{max-width:1180px;margin:auto}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 12px}header p{max-width:900px;color:#d4e4f7;margin:8px 0}
+    main{padding:24px 20px 60px}section{margin:28px 0}h2{font-size:25px;line-height:1.25;margin:0 0 14px}h3{font-size:19px;margin:20px 0 6px}p{margin:8px 0 12px}a{color:var(--blue)}code{font:0.9em ui-monospace,Consolas,monospace;background:#edf2f8;padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+    .intro,.card,.tablewrap,.note{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 3px 14px #1834560a}
+    .intro{border-left:6px solid var(--red)}.intro strong{color:var(--red)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.card h3{margin:0 0 8px}.card p{margin:0}
+    nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}nav a{background:#e8effa;border-radius:7px;padding:5px 10px;text-decoration:none}
+    .badge{display:inline-block;font-size:12px;font-weight:750;line-height:1.3;padding:4px 8px;border-radius:999px;white-space:nowrap}
+    .bad{color:var(--red);background:var(--redbg)}.warn{color:var(--amber);background:var(--amberbg)}.good{color:var(--green);background:var(--greenbg)}.muted{color:var(--muted)}
+    .tablewrap{overflow-x:auto;padding:0}table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}th{background:#eef3f9;font-size:13px;text-transform:uppercase;letter-spacing:.025em}tr:last-child td{border-bottom:0}td:first-child{font-weight:700}
+    ul,ol{padding-left:22px;margin:8px 0 12px}li{margin:5px 0}.note{border-left:5px solid #d5a322}.small{font-size:14px}.nowrap{white-space:nowrap}
+    @media print{body{background:#fff}header{background:#fff;color:#000;padding:0}header p{color:#333}main{padding:0}nav{display:none}.tablewrap,.card,.intro,.note{box-shadow:none}a{color:#000}section{break-inside:avoid}table{min-width:0;font-size:10px}th,td{padding:5px}}
+  </style>
+</head>
+<body>
+<header><div>
+  <h1>E-006: rzeczywisty stan mechanizmu odmian</h1>
+  <p>Co jest w kodzie, co potwierdzono, co nie działa i czego nadal nie wiadomo.</p>
+  <p class="small">Stan lokalnego drzewa z 6 grudnia 2026 · raport bez nowych płatnych wywołań · nie jest oceną aktualnego wdrożenia produkcyjnego</p>
+</div></header>
+<main>
+  <div class="intro">
+    <strong>Werdykt: epik nie jest ukończony. Także backend czasowników przed F-006 nie jest kompletny.</strong>
+    <p>W kodzie istnieją źródła, reguły, uzupełnianie AI, strukturalna walidacja i warianty znaczeń. Jednak część form zapisanych w siatkach nie jest objęta ścieżką czasownika, a rzeczywisty model potrafi zaakceptować błędną odmianę jako gotową. Zielone testy nie dowodzą poprawności wszystkich form.</p>
+    <p>Raport obejmuje <strong>cały E-006</strong>. „Działa” oznacza konkretny potwierdzony zakres, nie obietnicę dla każdego słowa. Nie sprawdzałem teraz produkcji ani nie uruchamiałem nowych prób AI.</p>
+  </div>
+  <nav aria-label="Spis treści">
+    <a href="#skrot">W skrócie</a><a href="#bledy">Błędy i ograniczenia</a><a href="#jezyki">16 języków</a><a href="#features">F-001–F-008</a><a href="#proby">Rzeczywiste próby</a><a href="#dowody">Testy i dowody</a><a href="#pozostalo">Co zostało</a>
+  </nav>
+
+  <section id="skrot">
+    <h2>1. W skrócie</h2>
+    <div class="grid">
+      <div class="card"><h3><span class="badge good">POTWIERDZONE LOKALNIE</span></h3><p>Istnieje 16 manifestów, indeks i mapper wybranych źródeł, reguły oraz kontrola braków i pochodzenia. Pełne lokalne CI przeszło.</p></div>
+      <div class="card"><h3><span class="badge bad">NIEKOMPLETNE</span></h3><p>Pełna siatka czasowników nie jest podłączona do karty. „Kompletna” tabela oznacza kompletność tego, co backend obecnie sprawdza, nie całego manifestu.</p></div>
+      <div class="card"><h3><span class="badge bad">POTWIERDZONY BŁĄD</span></h3><p>W realnej próbie <i>Band</i> dla „tomu książki” dostał błędny rodzaj nijaki mimo <code>ready</code>.</p></div>
+      <div class="card"><h3><span class="badge warn">JESZCZE NIEGOTOWE</span></h3><p>Android nie pokazuje nowych odmian pozostałych części mowy ani tabel według znaczeń. Atrybucja przed wydaniem nie jest ukończona.</p></div>
+    </div>
+  </section>
+
+  <section id="bledy">
+    <h2>2. Konkretne błędy i ograniczenia</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Problem</th><th>Co faktycznie sprawdzono</th><th>Skutek</th></tr></thead>
+      <tbody>
+      <tr><td>Siatka ≠ obsługa</td><td><a href="../../../../backend/app/services/inflection_check.py">verb_fields</a> buduje pola przede wszystkim ze starszego katalogu <code>verbs.tenses</code>, a nie ze wszystkich slotów <code>inflection_grids</code>. Np. DE <code>futur_ii</code> i <code>konjunktiv_i</code> są w siatce, lecz nie mają pól w tej ścieżce; AR tryby i strona bierna podobnie.</td><td><span class="badge bad">BŁĄD ZAKRESU</span><br>Odmiana może być uznana za kompletną bez tych pól. To dotyczy także uzupełniania luk przez AI.</td></tr>
+      <tr><td>Fałszywe <code>ready</code></td><td>W ostatniej zapisanej próbie źródłowej dwie niezależne odpowiedzi AI przypisały rodzaj nijaki znaczeniu „tom książki” dla DE <i>Band</i>; poprawny rodzaj to męski. Wynik otrzymał <code>ready</code>.</td><td><span class="badge bad">ODTWORZONE</span><br>Dodatkowe pytanie tego samego modelu nie gwarantuje prawidłowej decyzji. Nie można uznać semantycznej kontroli za zamkniętą.</td></tr>
+      <tr><td>Rozbieżność form według znaczeń</td><td>We wcześniejszej próbie RU <i>колено</i> znaczenia „pokolenie” i „kolanko łodygi” zostały nieprawidłowo połączone, a miejscownik liczby mnogiej nie pasował do tabeli. Inna próba rozdzieliła trzy znaczenia prawidłowo.</td><td><span class="badge bad">ODTWORZONE</span><br>Wyniki są niestabilne; sam status <code>ready</code> nie potwierdza jakości.</td></tr>
+      <tr><td>Cechy wariantów czasownika</td><td><a href="../../../../backend/app/lsp/inflection_arbitration.py">attach_generated_variants</a> używa cech tabeli głównej dla wariantów; ścieżka źródłowa także przekazuje wspólne cechy do wariantów. Osobny aspekt wariantu nie jest w ten sposób niezależnie ustalany.</td><td><span class="badge warn">LUKA W KONSTRUKCJI</span><br>Brak dowodu poprawnej obsługi czasownika, którego znaczenia wymagają różnych cech. Nie stwierdzono tu konkretnej błędnej karty na żywo.</td></tr>
+      <tr><td>Pełne AI bez niezależnej kontroli czasownika</td><td>Gdy źródła są wyłączone, kod przyjmuje wygenerowaną tabelę i warianty po kontroli struktury; nie wykonuje ogólnego, osobnego sprawdzenia semantycznego każdego pola czasownika.</td><td><span class="badge warn">RYZYKO</span><br>Kompletna odpowiedź AI może być językowo błędna. Jednorazowy dobry wynik nie gwarantuje powtarzalności.</td></tr>
+      <tr><td>Listy lematu w regułach</td><td>W <a href="../../../../backend/app/services/inflection_rules.py">inflection_rules.py</a> istnieją listy <code>EN_STATIVE</code>, <code>FR_ETRE</code>, <code>FR_DUAL</code> oraz odmowy dla wybranych japońskich lematu. Służą decyzjom reguły/odmowie i przekazaniu sprawy do AI, a nie wszystkie trwale ukrywają formy.</td><td><span class="badge warn">DO ROZSTRZYGNIĘCIA W KODZIE</span><br>Nie można twierdzić, że kod nie zawiera żadnych list konkretnych słów. Trzeba ocenić i usunąć kolizje z nadrzędną zasadą właściciela, nie zmieniając jej po cichu.</td></tr>
+      <tr><td>Konflikt w dokumentacji</td><td>F-001 opisuje tymczasowy brak odmiany rzeczowników i przymiotników; obecny kod F-006 już wprowadza dla nich sprawdzanie. Statusy <code>done</code> dawnych zadań opisują dawne zakresy i nie zastępują kontroli obecnej integracji.</td><td><span class="badge warn">NIE TRAKTOWAĆ JAKO DOWODU</span><br>Nie wolno czytać starszego opisu jako bieżącego zachowania wszystkich POS.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="jezyki">
+    <h2>3. Czasowniki — wszystkie 16 języków</h2>
+    <p>Kolumna „sloty” to <strong>liczba zdefiniowanych slotów siatki → liczba slotów, do których prowadzi obecne mapowanie pól czasownika</strong>. Uwzględnia alternatywne mapowanie czasu przyszłego PL/RU. To porównanie struktury, nie wynik jakości. Część slotów jest warunkowa albo alternatywna: różnica liczb nie oznacza automatycznie, że dokładnie tyle form zawsze powinno pojawić się na karcie. Również pełna liczba nie gwarantuje poprawnych form.</p>
+    <p>„Źródło” oznacza wybór w lokalnym <a href="../../../../backend/app/services/inflection_mapping.py">rejestrze mappera</a>, a nie pewność, że źródło zna słowo lub każdą formę. Wywołania źródła są domyślnie wyłączone konfiguracją.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Język</th><th>Sloty</th><th>Wybrane źródło czasowników</th><th>Wynik audytu</th></tr></thead><tbody>
+      <tr><td>ar — arabski</td><td>90 → 33</td><td>Brak</td><td>W mapowaniu brak całych kategorii: tryb łączący i jussive oraz strona bierna. Osobne <code>3du_m</code>/<code>3du_f</code> są uwzględnione w sprawdzanych polach, lecz nie zamykają pozostałych luk.</td></tr>
+      <tr><td>de — niemiecki</td><td>54 → 41</td><td>MorphyNet DE</td><td>Brak pól Futur II, Konjunktiv I i Partizip I w mapowaniu. Starszy katalog obejmuje m.in. Präsens, Perfekt i Präteritum.</td></tr>
+      <tr><td>en — angielski</td><td>88 → 56</td><td>MorphyNet EN</td><td>Mapowanie nie obejmuje m.in. future perfect/continuous i perfect continuous. Część reguł potrafi konstruować formy, ale samo istnienie reguły nie dowodzi ich przepływu do karty.</td></tr>
+      <tr><td>es — hiszpański</td><td>97 → 84</td><td>UniMorph ES + 2 segmenty</td><td>Nie są mapowane m.in. złożone subjuntivo perfecto i pluscuamperfecto. Dla <i>freír</i> występują konflikty źródła rozstrzygane przez AI.</td></tr>
+      <tr><td>fr — francuski</td><td>73 → 48</td><td>MorphyNet FR</td><td>Nie są mapowane m.in. passé simple, futur antérieur, conditionnel passé i subjonctif passé. Próba <i>passer</i> rozdzieliła znaczenia i posiłkowe, ale nie dowodzi wszystkich czasów.</td></tr>
+      <tr><td>hi — hindi</td><td>51 → 21</td><td>Brak</td><td>Osobne kategorie aspektu i zgody w siatce nie są objęte starym mapowaniem; kompletność językowa niepotwierdzona.</td></tr>
+      <tr><td>it — włoski</td><td>84 → 41</td><td>Morph-it UD</td><td>Brak mapowania m.in. passato remoto, trapassato prossimo i części congiuntivo oraz czasów złożonych.</td></tr>
+      <tr><td>ja — japoński</td><td>9 → 7</td><td>J-UniMorph</td><td>Starszy katalog zawiera formy potencjalną i rozkazującą, lecz dwa osobne sloty siatki nie są mapowane tym samym kluczem. Należy sprawdzić, czy to brak funkcjonalny czy zdublowany opis. Istnieje kontrola odczytu kana.</td></tr>
+      <tr><td>ko — koreański</td><td>12 → 5</td><td>Brak</td><td>Osobne sloty poziomów grzeczności, honoryfikatywności i przeczenia nie są mapowane. Ich relację do istniejących pól trzeba zweryfikować.</td></tr>
+      <tr><td>pl — polski</td><td>59 → 59</td><td>PoliMorf</td><td>Każdy slot ma adres bezpośredni albo alternatywny: czas przyszły niedokonany korzysta z osobnego mapowania. To nie dowodzi obsługi wszystkich jednocześnie, poprawnego aspektu ani poprawności językowej każdej odpowiedzi.</td></tr>
+      <tr><td>pt-br — portugalski BR</td><td>92 → 41</td><td>Brak</td><td>Brak mapowania m.in. subjuntivo futuro/imperfecto, mais-que-perfeito i wielu złożonych form. Jest cecha wariantu BR i kontrola aliasów osób.</td></tr>
+      <tr><td>pt-pt — portugalski PT</td><td>92 → 49</td><td>Brak</td><td>Podobne brakujące kategorie jak BR. Osobny manifest nie dowodzi poprawności regionalnej każdej formy.</td></tr>
+      <tr><td>ru — rosyjski</td><td>32 → 27</td><td>Brak</td><td>Osobne sloty trybu warunkowego i imiesłowu nie są mapowane. Alternatywny przyszły niedokonany jest uwzględniony w liczbie.</td></tr>
+      <tr><td>tr — turecki</td><td>68 → 25</td><td>Brak</td><td>Nie są mapowane m.in. formy strony biernej, zwrotnej, przyczynowej, trybu warunkowego i <i>-miş</i>.</td></tr>
+      <tr><td>vi — wietnamski</td><td>0 → 0</td><td>Brak</td><td>Siatka oznacza czasownik jako nieodmienny. Brak tabeli odmiany przez osoby i czas jest zamierzony; nie jest błędem.</td></tr>
+      <tr><td>zh — chiński</td><td>0 → 0</td><td>Brak</td><td>Siatka oznacza czasownik jako nieodmienny. Nie wolno generować fikcyjnej odmiany przez osoby i czas.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted">Metoda: odczyt 16 manifestów i porównanie kluczy <code>verb_fields()</code> ze slotami kategorii <code>verb</code>, w tym alternatywą <code>future_analytic</code>. Konkretne znaczenia i przypadki językowe nadal wymagają osobnego sprawdzenia.</p>
+    <h3>Gdzie wybrano darmowe źródła dla pozostałych części mowy?</h3>
+    <p>W mapperze wybrano łącznie 26 par język–część mowy. Poza czasownikami są to: <strong>DE, EN, ES i FR</strong> — rzeczownik i przymiotnik; <strong>IT</strong> — rzeczownik, przymiotnik, przysłówek, zaimek, określnik i liczebnik; <strong>PL</strong> — rzeczownik, przymiotnik, przysłówek, zaimek i liczebnik. Japońskie wybrane źródło dotyczy czasownika. Inne kombinacje nie mają wybranego źródła w tym mapperze. To nie znaczy, że karta nie może być generowana przez AI ani że wybrane źródło pokryje każde słowo.</p>
+  </section>
+
+  <section id="features">
+    <h2>4. Stan całego epiku: F-001–F-008</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Feature</th><th>Co już jest / działa w ograniczonym zakresie</th><th>Czego brakuje lub nie potwierdzono</th></tr></thead><tbody>
+      <tr><td>F-001<br><span class="badge warn">ZMIENIONY ZAKRES</span></td><td>Dla nieodmiennych czasowników ZH/VI mechanizm nie wymaga wymyślonej koniugacji. Testy obejmują zmianę części mowy oraz granicę gotowości.</td><td>Dawne tymczasowe wyłączenie odmiany rzeczowników/przymiotników zostało zastąpione kodem F-006. Stare kryterium „nigdy nie pytaj o noun/adj” nie opisuje obecnego stanu.</td></tr>
+      <tr><td>F-002<br><span class="badge warn">OPIS JEST</span></td><td>W 16 manifestach istnieją siatki siedmiu kategorii; struktura i synchronizacja przechodzą istniejące testy. Osobne manifesty BR/PT i jawna nieodmienność ZH/VI.</td><td>Siatki są specyfikacją, nie generatorem. Powiązanie wszystkich pól czasownika z resztą kodu jest niepełne; nie potwierdzono kompletu wszystkich możliwych form języka.</td></tr>
+      <tr><td>F-003<br><span class="badge good">BADANIE LOKALNE</span></td><td>Dokumentacja zawiera katalog źródeł, wyniki prób i wstępną kwalifikację konkretnych artefaktów. Historycznie rozliczono 236 identyfikatorów próbą, wykluczeniem lub blokadą.</td><td>To nie oznacza, że wszystkie źródła działają lub mogą być użyte. Źródło z niejasnymi prawami wymaga wyjaśnienia przed integracją; wymagania atrybucji pozostają do realizacji.</td></tr>
+      <tr><td>F-004<br><span class="badge warn">CZĘŚCIOWO</span></td><td>Są importery, indeks SQLite, wyszukiwanie, mapowanie tagów, konflikty i pochodzenie. Wybrane źródła czasowników: EN, DE, ES, FR, IT, JA, PL. Historyczna weryfikacja dokumentuje 44/44 przygotowanych oczekiwań i stagingowy smoke test.</td><td>Pozostałe kody nie mają wybranego źródła czasowników w rejestrze. Nawet wybrane źródło nie gwarantuje pokrycia słowa ani rozróżnienia znaczeń. Mapowanie całej siatki do karty nie jest kompletne; dawne „done” nie dowodzi tego końcowego przepływu.</td></tr>
+      <tr><td>F-005<br><span class="badge bad">NIEUKOŃCZONE</span></td><td>Kontrola <code>complete/partial/missing</code>, jawne braki i błędy, uzupełnianie braków lub sporów przez AI, pochodzenie, ograniczone ponowienia oraz warianty znaczeń są w kodzie. Test PG potwierdził współdzielenie dwóch syntetycznych wariantów.</td><td>Kontrola czasownika obejmuje tylko mapowane pola. Warianty nie zapewniają niezależnych cech czasownika; decyzja semantyczna AI bywa błędna mimo <code>ready</code>. T-003/T-004 nie są zamknięte.</td></tr>
+      <tr><td>F-006<br><span class="badge bad">NIEUKOŃCZONE</span></td><td>Backend ma ścieżkę ogólnych slotów dla noun, adj, adv, pron, det i num. Testy z atrapą AI obejmują 92 aktywne nieczasownikowe siatki.</td><td>Przejście syntetycznych siatek nie potwierdza wartości językowych ani jakości dla wszystkich słów. <i>Band</i> i wcześniejsze <i>колено</i> pokazują realne błędy. Rozpoznawanie i prezentacja pełnego zakresu nadal wymagają odbioru.</td></tr>
+      <tr><td>F-007<br><span class="badge bad">NIEZAIMPLEMENTOWANE</span></td><td>Obecny Android potrafi wyświetlać istniejący blok koniugacji czasownika.</td><td>Nie obsługuje nowej ogólnej tabeli innych POS ani <code>inflection_variants</code> według znaczeń. Etykiety i układ na karcie/fiszce pozostają do wspólnej pracy nad UI.</td></tr>
+      <tr><td>F-008<br><span class="badge bad">NIEUKOŃCZONE</span></td><td>Backendowe dane źródeł zawierają identyfikatory, rewizje, licencje i informacje o pochodzeniu.</td><td>Nie ma dowodu wykonania kompletnego ekranu źródeł i spełnienia warunków dystrybucji. Wymagania muszą być spełnione przed wydaniem danych; samo testowanie lokalne nie jest wydaniem.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Dokumentacja: <a href="../../../../docs/epics/E-006-odmiany-z-darmowych-zrodel/README.md">epik i zależności</a> · <a href="../../../../docs/epics/E-006-odmiany-z-darmowych-zrodel/features/F-005-kontrola-i-uzupelnianie/tasks/T-004-odmiana-dla-kazdego-znaczenia.md">kontrakt wariantów i dowody</a> · <a href="../../../../docs/epics/E-006-odmiany-z-darmowych-zrodel/features/F-007-odmiany-w-androidzie/README.md">Android</a> · <a href="../../../../docs/epics/E-006-odmiany-z-darmowych-zrodel/features/F-008-atrybucja-zrodel/README.md">atrybucja</a>.</p>
+  </section>
+
+  <section>
+    <h2>5. Jak działa obecny backend</h2>
+    <div class="grid">
+      <div class="card"><h3>1 · Znaczenia i nauka</h3><p>Znaczenia są przekazywane do odmiany. Przygotowanie odmiany nie ma blokować etapu nauki; <code>learnable</code> to nie <code>ready</code>, a nauka wymaga także przykładów.</p></div>
+      <div class="card"><h3>2 · Źródło lub pełne AI</h3><p>Przy włączonym języku backend pyta lokalny indeks, mapuje formy i reguły, a brak/spór przekazuje AI. Przy wyłączonym źródle używa pełnego AI. Awaria skonfigurowanego źródła jest błędem, nie dowodem braku form.</p></div>
+      <div class="card"><h3>3 · Kontrola</h3><p>Pola są sprawdzane dla aktualnego mapowania, łącznie z tożsamością, wersją, brakami, wariantami i pochodzeniem. Jawne <code>null</code> oznacza zadeklarowany brak, nie niezależny dowód językowy.</p></div>
+      <div class="card"><h3>4 · Wspólna treść</h3><p>Kompletna karta może trafić do wspólnej treści dla tej samej pary języków. Test PG potwierdza współdzielenie wariantów w syntetycznym scenariuszu, nie poprawność wszystkich decyzji modelu.</p></div>
+    </div>
+    <p><strong>Ile tabel?</strong> Kod dopuszcza grupy dla więcej niż dwóch różnych odmian. Obecny produkt ogranicza kartę do trzech znaczeń, więc na jednej karcie są najwyżej trzy tabele; nie jest to dowód, że słowo w języku nie może mieć większej liczby odmian zależnych od znaczenia.</p>
+    <p><strong>Dlaczego AI, skoro źródło jest kompletne?</strong> Komplet pól z hasła nie musi mówić, która forma pasuje do którego znaczenia. W źródłowej ścieżce czasownika kod może dodatkowo zapytać AI o dopasowanie znaczeń nawet bez luk; jest też przypadek jednego znaczenia bez form zależnych od kontekstu, w którym tego dodatkowego pytania nie wykonuje. To kontrola znaczeń, nie automatyczny dowód, że źródło jest słabe lub że AI na pewno poprawi wynik.</p>
+    <p class="small">Kod: <a href="../../../../backend/app/lsp/enrichment.py">enrichment.py</a>, <a href="../../../../backend/app/lsp/inflection_arbitration.py">inflection_arbitration.py</a>, <a href="../../../../backend/app/lsp/sense_binding.py">sense_binding.py</a>, <a href="../../../../backend/app/services/inflection_check.py">inflection_check.py</a>.</p>
+  </section>
+
+  <section id="proby">
+    <h2>6. Co pokazały rzeczywiste próby</h2>
+    <div class="note"><strong>To próbki, nie pełne testy wszystkich języków.</strong> Raporty mogą pochodzić z różnych kolejnych wersji kodu. Każdy dobry wynik potwierdza tylko pokazane formy w tej konkretnej próbie.</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Przypadek</th><th>Zaobserwowano</th><th>Wniosek</th></tr></thead><tbody>
+      <tr><td>EN <i>lie</i></td><td>Pełne AI: „leżeć” <i>lay/lain</i>, „kłamać” <i>lied/lied</i>, osobne tabele.</td><td><span class="badge good">PRÓBKA POPRAWNA</span> Nie dowodzi wszystkich znaczeń i słów.</td></tr>
+      <tr><td>FR <i>passer</i></td><td>Pełne AI: „przejść” z <i>être</i>, „zdać egzamin” z <i>avoir</i>, osobne tabele.</td><td><span class="badge good">PRÓBKA POPRAWNA</span> Dawniej próba źródłowa błędnie połączyła znaczenia.</td></tr>
+      <tr><td>EN <i>hang</i>, DE <i>hängen</i>, PL <i>słać</i></td><td>W zapisanych próbach źródłowych wybrane formy różnią się zgodnie z podanymi znaczeniami.</td><td><span class="badge warn">CZĘŚCIOWO SPRAWDZONE</span> Nie przeprowadzono tu niezależnego audytu każdej komórki.</td></tr>
+      <tr><td>DE <i>Band</i></td><td>W jednej wcześniejszej próbie tabele były prawidłowe; w ostatniej źródłowej rodzaj „tomu książki” był błędny i mimo to wynik <code>ready</code>.</td><td><span class="badge bad">BŁĄD POTWIERDZONY</span> Niezależny profil i sprawdzenie modelu mogą zgodzić się co do błędu.</td></tr>
+      <tr><td>RU <i>колено</i></td><td>Różne próby dały zarówno błędne połączenie znaczeń, jak i osobne tabele <i>колени / колена / коленья</i>.</td><td><span class="badge warn">NIEPOWTARZALNE</span> Rzeczywista poprawność nie wynika z samego statusu.</td></tr>
+      <tr><td>ES <i>freír</i>, PL <i>potrafić</i>, FR <i>clore</i></td><td>Próby otrzymały strukturalne <code>ready</code>; nie przeprowadzono niezależnego audytu całych tabel.</td><td><span class="badge warn">JAKOŚĆ NIEPOTWIERDZONA</span> Dla <i>clore</i> Usito podaje <i>closais</i>, podczas gdy Larousse oznacza imparfait jako nieużywany; rzadkość nie dowodzi nieistnienia.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Surowe wyniki prób pozostają lokalne i nie są publikowane. Dla <i>clore</i>: <a href="https://examen-francais-quebec.usito.usherbrooke.ca/d%C3%A9finitions/clore">Usito</a> i <a href="https://www.larousse.fr/conjugaison/francais/clore/1635">Larousse</a>.</p>
+  </section>
+
+  <section id="dowody">
+    <h2>7. Testy, środowisko i granice dowodów</h2>
+    <ul>
+      <li><strong>Ostatnie pełne lokalne CI:</strong> 1697 testów backendu i 4 testy skryptów przeszły na izolowanej bazie PostgreSQL; kontrole 17 lokalizacji i synchronizacji 16 języków przeszły. To wynik sesji po ostatniej zmianie kodu, nie nowo wykonany test w trakcie tworzenia tego raportu.</li>
+      <li><strong>Regresje celowane:</strong> 410 testów odmiany i treści współdzielonej; test PG obejmował zapis dwóch wariantów i ponowne użycie przez kolejnego użytkownika. Większość testów odmiany używa atrap AI i danych syntetycznych.</li>
+      <li><strong>Historyczne wyniki F-004:</strong> 44/44 ręcznych oczekiwań mappera i smoke test stagingu są odnotowane w dokumentacji. Nie są aktualnym audytem pełnej karty we wszystkich językach.</li>
+      <li><strong>Konfiguracja:</strong> domyślne <code>inflection_check_langs</code> i ścieżka indeksu są puste. To stwierdzenie o domyślnym kodzie; aktualnej konfiguracji produkcji ani danych użytkowników w tym raporcie nie sprawdzano.</li>
+      <li><strong>Stan Git:</strong> raport dotyczy lokalnej gałęzi wraz ze zmianami niezatwierdzonymi, w tym nowymi plikami. Nie oznacza wdrożenia ani commita.</li>
+    </ul>
+    <p class="small">Przy przyszłych testach PostgreSQL istniejące lokalne bazy mają dane; testy z fixture czyszczącym tabele wymagają osobnej izolowanej bazy. Nie uruchamiano ich ponownie dla tego raportu.</p>
+  </section>
+
+  <section id="pozostalo">
+    <h2>8. Co musi zostać zrobione, aby zamknąć epik</h2>
+    <ol>
+      <li><strong>Czasowniki przed F-006:</strong> prześledzić każdy wymagany slot przez źródło/regułę/AI, walidację, zapis i późniejszego odbiorcę; obsłużyć brakujące czasy, osoby i cechy. Rozróżnić prawdziwe luki od alternatywnych slotów; nie wymyślać form dla ZH/VI.</li>
+      <li><strong>Znaczenia i jakość:</strong> zapewnić właściwą tabelę i właściwe cechy dla każdej grupy znaczeń. Rozwiązać potwierdzone fałszywe <code>ready</code>; przydatne źródła rozróżniające znaczenia wymagają wcześniejszej kwalifikacji licencji i weryfikacji mapowania.</li>
+      <li><strong>Źródła i ograniczenie kosztu:</strong> korzystać z dopuszczonych źródeł tam, gdzie rzeczywiście ustalają formy; nie nazywać braku wybranego źródła „pokryciem”. Sprawdzić skuteczność i koszt na porównywalnych próbkach.</li>
+      <li><strong>F-006:</strong> zweryfikować pozostałe części mowy, prawdziwe formy, klasy słów i brak odmiany tam, gdzie jest uzasadniony — nie tylko czy sztuczna tabela przechodzi walidator.</li>
+      <li><strong>F-007/F-008:</strong> wspólny projekt i implementacja Androida dla wszystkich tabel i znaczeń; następnie realizacja obowiązków źródeł przed wydaniem.</li>
+      <li><strong>Końcowy odbiór:</strong> testy deterministyczne i izolowane CI, następnie zaplanowane próby rzeczywiste z limitem kosztu oraz ocena wyników. Żadna skończona próbka ani zgodność dwóch odpowiedzi AI nie gwarantuje poprawności każdego słowa.</li>
+    </ol>
+    <div class="note"><strong>Ważne:</strong> Powyższe to lista braków, nie deklaracja, że są już zaimplementowane. Nie uruchomiono nowych płatnych zapytań i nie zmieniono kodu aplikacji podczas przygotowania raportu.</div>
+  </section>
+</main>
+</body>
+</html>

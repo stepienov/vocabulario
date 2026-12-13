@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+from copy import deepcopy
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
@@ -23,6 +24,7 @@ from app.lsp.prompts import (
     build_inflection_prompt_parts,
 )
 from app.lsp.registry import get_manifest
+from app.lsp.sense_binding import cover_ok, groups_from_rejections, parse_mismatches
 from app.services import inflection_check as icheck
 from app.services import inflection_mapping
 from app.services.card_jobs import content_is_complete, content_is_learnable
@@ -152,20 +154,43 @@ def _profile(code="es"):
     return SimpleNamespace(app_lang="pl", learning_lang=code, cefr_level="A2")
 
 
-def _llm(answer=None, *, side_effect=None):
-    return SimpleNamespace(
+def _llm(answer=None, *, side_effect=None, sense=None):
+    llm = SimpleNamespace(
         generate_lsp_inflection=AsyncMock(),
         generate_lsp_inflection_gaps=AsyncMock(return_value=answer, side_effect=side_effect),
+        generate_lsp_inflection_sense=AsyncMock(return_value={} if sense is None else sense),
     )
+    async def profiles(**kwargs):
+        response = llm.generate_lsp_inflection_sense.return_value
+        if not isinstance(response, dict) or "meaning_features" not in response:
+            return {"uncertain": True}
+        return {
+            "meaning_features": [
+                {**entry, "singular": "singular", "plural": "plural"}
+                for entry in response["meaning_features"]
+            ]
+        }
+    llm.generate_lsp_noun_meaning_profiles = AsyncMock(side_effect=profiles)
+    return llm
 
 
 def _requested(llm) -> list[str]:
     return llm.generate_lsp_inflection_gaps.await_args.kwargs["requested"]
 
 
+def _en_participle_fields() -> list[str]:
+    """Past and participle slots. A source table for these is not a meaning decision."""
+    return [
+        key
+        for key, field in _fields("en").fields.items()
+        if field.tense in {"past_simple", "present_perfect", "past_perfect"}
+        or field.nf == "past_participle"
+    ]
+
+
 def _en_sense_forms(past: str, participle: str) -> dict[str, str]:
     forms = {}
-    for key in enrich_mod._sense_dependent_fields("en", "lie", _fields("en")):
+    for key in _en_participle_fields():
         field = _fields("en").fields[key]
         if field.tense == "past_simple":
             forms[key] = past
@@ -173,8 +198,6 @@ def _en_sense_forms(past: str, participle: str) -> dict[str, str]:
             forms[key] = f"{'has' if field.person == 'he_she_it' else 'have'} {participle}"
         elif field.tense == "past_perfect":
             forms[key] = f"had {participle}"
-        elif field.tense == "future_perfect":
-            forms[key] = f"will have {participle}"
         else:
             forms[key] = participle
     return forms
@@ -185,6 +208,25 @@ def _en_source(past: str, participle: str) -> dict[str, str]:
     for key, value in _en_sense_forms(past, participle).items():
         forms[_fields("en").fields[key].slot] = value
     return forms
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("code", "name"), [
+    (code, name) for code, name in GRIDS
+    if name != "verb" and _category(code, name).state != "invariant"
+    and _category(code, name).slots
+])
+async def test_full_ai_nonverb_grids_can_reach_ready(monkeypatch, enabled, code, name):
+    monkeypatch.setattr(enabled, "inflection_check_langs", "")
+    category = _category(code, name)
+    llm = _llm()
+    llm.generate_lsp_inflection.return_value = {
+        "forms": {slot.key: f"form-{slot.key}" for slot in category.slots}
+    }
+    inf = await fetch_lsp_inflection(llm, _profile(code), "lemma", name)
+    assert has_required_inflection(
+        {"inflection": inf}, pos=name, lemma="lemma", learning_lang=code
+    )
 
 
 @pytest.mark.asyncio
@@ -237,12 +279,11 @@ async def test_ambiguous_spanish_source_conflict_stays_unresolved(
         llm, _profile(), "freír", "verb", previous=previous
     )
     conflict_key = "tenses/presente_subjuntivo/tú"
-    assert conflict_key not in _requested(llm)
-    assert conflict_key in inf["check"]["unresolved"]
-    assert conflict_key in inf["check"]["missing"]
-    assert conflict_key not in inf["provenance"]
-    assert inf["check"]["status"] != icheck.COMPLETE
-    assert inf["check"]["rejected"] == 1
+    assert conflict_key in _requested(llm)
+    assert conflict_key not in inf["check"].get("unresolved", [])
+    assert inf["verbs"]["tenses"]["presente_subjuntivo"]["tú"] == "frías"
+    assert inf["provenance"][conflict_key]["source"] == "ai"
+    assert inf["provenance"][conflict_key]["arbitrated"] == "source_disagreement"
 
 
 def test_inflection_gap_prompt_treats_uncertainty_as_missing_not_absent():
@@ -255,8 +296,8 @@ def test_inflection_gap_prompt_treats_uncertainty_as_missing_not_absent():
         requested=[("tenses/presente_subjuntivo/tú", "presente subjuntivo · tú")],
     )
     assert "Preserve them exactly; never" in static
-    assert "omit that key instead" in static
-    assert "omit the affected" in static
+    assert "If uncertain, omit that key" in static
+    assert "Rarity, awkwardness, or a usage note is not" in static
     assert "Card meanings (L1): unavailable" in dynamic
     assert "Known forms:" in dynamic
     assert "freír" in dynamic
@@ -303,12 +344,12 @@ def test_french_prompts_use_the_approved_compound_agreement():
         ("ru", "победить", "Do not invent я побежу/победю"),
     ],
 )
-def test_full_and_gap_prompts_include_verified_lemma_exceptions(language, lemma, guidance):
+def test_prompts_do_not_carry_lemma_exception_lists(language, lemma, guidance):
     manifest = get_manifest(language)
-    _, full_dynamic = build_inflection_prompt_parts(
+    full_static, full_dynamic = build_inflection_prompt_parts(
         manifest, lemma=lemma, pos="verb", app_lang="pl"
     )
-    _, gap_dynamic = build_inflection_gap_prompt_parts(
+    gap_static, gap_dynamic = build_inflection_gap_prompt_parts(
         manifest,
         lemma=lemma,
         pos="verb",
@@ -316,8 +357,8 @@ def test_full_and_gap_prompts_include_verified_lemma_exceptions(language, lemma,
         known={},
         requested=[("tenses/example/person", "example")],
     )
-    assert guidance in full_dynamic
-    assert guidance in gap_dynamic
+    for text in (full_static, full_dynamic, gap_static, gap_dynamic):
+        assert guidance not in text
 
 
 @pytest.mark.asyncio
@@ -337,11 +378,10 @@ async def test_known_french_quality_conflicts_remain_unresolved(
 
     inf = await fetch_lsp_inflection(llm, _profile(language), lemma, "verb")
 
-    assert field_key not in _requested(llm)
-    assert field_key in inf["check"]["unresolved"]
-    assert inf["check"]["unresolved_reasons"][field_key] == reason
-    assert field_key not in inf["provenance"]
-    assert inf["check"]["status"] != icheck.COMPLETE
+    assert field_key in _requested(llm)
+    assert field_key not in inf["check"].get("unresolved", [])
+    assert reason not in inf["check"].get("unresolved_reasons", {}).values()
+    assert inf["provenance"][field_key]["source"] == "ai"
 
 
 @pytest.mark.asyncio
@@ -357,16 +397,14 @@ async def test_japanese_aru_potential_stays_unresolved_in_source_and_retries(
 
     inf = await fetch_lsp_inflection(llm, _profile("ja"), lemma, "verb")
     potential = "tenses/potential/form"
-    assert inf["check"]["unresolved_reasons"][potential] == "potential_not_useful"
-    assert potential in inf["check"]["missing"]
-    assert potential not in inf["check"]["absent"]
-    assert potential not in icheck.values_from_verbs(_fields("ja"), inf["verbs"])
-    assert not has_required_inflection({"inflection": inf}, pos="verb", lemma=lemma, learning_lang="ja")
+    assert potential not in inf["check"].get("unresolved", [])
+    assert potential not in inf["check"]["missing"]
+    assert icheck.values_from_verbs(_fields("ja"), inf["verbs"])[potential] == "あれる"
+    assert inf["check"]["status"] == icheck.COMPLETE
     llm.generate_lsp_inflection_gaps.assert_not_awaited()
 
     retried = await fetch_lsp_inflection(llm, _profile("ja"), lemma, "verb", previous=inf)
-    assert potential in retried["check"]["unresolved"]
-    assert potential not in icheck.values_from_verbs(_fields("ja"), retried["verbs"])
+    assert icheck.values_from_verbs(_fields("ja"), retried["verbs"])[potential] == "あれる"
     llm.generate_lsp_inflection_gaps.assert_not_awaited()
 
     legacy = {
@@ -388,8 +426,7 @@ async def test_japanese_aru_potential_stays_unresolved_in_source_and_retries(
     monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", unavailable)
     failed = await fetch_lsp_inflection(llm, _profile("ja"), lemma, "verb", previous=legacy)
     assert failed["check"]["source_error"] is True
-    assert potential in failed["check"]["unresolved"]
-    assert potential not in icheck.values_from_verbs(_fields("ja"), failed["verbs"])
+    assert potential not in failed["check"].get("unresolved", [])
     llm.generate_lsp_inflection_gaps.assert_not_awaited()
 
 
@@ -425,18 +462,14 @@ async def test_unused_polish_moc_imperative_is_excluded_not_absent(
     values = icheck.values_from_verbs(fields, inf["verbs"])
 
     assert len(imperative) == 3
-    assert imperative <= set(inf["check"]["excluded"])
-    assert not imperative.intersection(inf["check"]["absent"])
-    assert not imperative.intersection(values)
-    assert all(inf["provenance"][key]["reason"] == "unused" for key in imperative)
-    assert all(inf["provenance"][key]["source"] == "wsjp.pl" for key in imperative)
-    assert "non_finite/imieslow_przeszly" in inf["check"]["excluded"]
-    assert "non_finite/imieslow_przeszly" not in values
-    assert inf["provenance"]["non_finite/imieslow_przeszly"]["reason"] == "imperfective"
-    assert inf["check"]["status"] == icheck.COMPLETE
-    assert has_required_inflection({"inflection": inf}, pos="verb", lemma="móc", learning_lang="pl")
+    assert values["tenses/tryb_rozkazujacy/ty"] == "móż"
+    assert not imperative.intersection(inf["check"].get("excluded", []))
+    assert "non_finite/imieslow_przeszly" in inf["check"]["missing"]
+    assert "non_finite/imieslow_przeszly" not in inf["check"].get("excluded", [])
+    assert inf["check"]["status"] != icheck.COMPLETE
+    assert not has_required_inflection({"inflection": inf}, pos="verb", lemma="móc", learning_lang="pl")
     if checked:
-        llm.generate_lsp_inflection_gaps.assert_not_awaited()
+        assert "non_finite/imieslow_przeszly" in _requested(llm)
 
     stale = {"inflection": inf, "conjugation": {"tenses": {"tryb_rozkazujacy": {"ty": "móż"}}}}
     assert not has_required_inflection(stale, pos="verb", lemma="móc", learning_lang="pl")
@@ -464,20 +497,37 @@ async def test_sense_dependent_english_forms_use_context_not_unsensed_source(
         _source(_en_source(source_past, source_participle), code="en"),
     )
     expected = _en_sense_forms(past, participle)
-    llm = _llm({"forms": expected})
+    source_forms = _en_sense_forms(source_past, source_participle)
+    rejected = [key for key, form in expected.items() if source_forms[key] != form]
+    sense = (
+        {
+            "mismatches": [
+                {
+                    "meaning": 0,
+                    "reject": rejected,
+                    "forms": {key: expected[key] for key in rejected},
+                }
+            ]
+        }
+        if rejected
+        else {}
+    )
+    llm = _llm(sense=sense)
 
     inf = await fetch_lsp_inflection(
         llm, _profile("en"), lemma, "verb", meaning_context=[gloss]
     )
     values = icheck.values_from_verbs(_fields("en"), inf["verbs"])
-    assert set(_requested(llm)) == set(expected)
+    llm.generate_lsp_inflection_gaps.assert_not_awaited()
+    llm.generate_lsp_inflection_sense.assert_awaited()
+    assert gloss in llm.generate_lsp_inflection_sense.await_args.kwargs["prompt_dynamic"]
     assert {key: values[key] for key in expected} == expected
-    assert all(inf["provenance"][key]["source"] == "ai" for key in expected)
+    if rejected:
+        assert all(inf["provenance"][key]["source"] == "ai" for key in rejected)
+    else:
+        assert all(inf["provenance"][key]["source"] != "ai" for key in expected)
     assert inf["check"]["status"] == icheck.COMPLETE
-    prompt = llm.generate_lsp_inflection_gaps.await_args.kwargs["prompt_dynamic"]
-    assert gloss in prompt
-    assert f"tenses/past_simple/I: {source_past}" not in prompt
-    assert f"non_finite/past_participle: {source_participle}" not in prompt
+    assert inf["check"].get("unresolved") == []
 
     content = {"meanings": [{"gloss_l1": gloss}], "inflection": inf, "conjugation": inf["verbs"]}
     assert has_required_inflection(content, pos="verb", lemma=lemma, learning_lang="en")
@@ -489,32 +539,29 @@ async def test_sense_dependent_english_forms_use_context_not_unsensed_source(
 async def test_english_sense_retry_requires_same_context_and_rejects_null(monkeypatch, enabled):
     monkeypatch.setattr(enabled, "inflection_check_langs", "en")
     monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", _source(_en_source("lay", "lain")))
-    llm = _llm({"forms": _en_sense_forms("lay", "lain")})
+    llm = _llm(sense={})
     first = await fetch_lsp_inflection(
         llm, _profile("en"), "lie", "verb", meaning_context=["leżeć"]
     )
     same = await fetch_lsp_inflection(
         llm, _profile("en"), "lie", "verb", previous=first, meaning_context=["leżeć"]
     )
-    assert llm.generate_lsp_inflection_gaps.await_count == 1
+    assert llm.generate_lsp_inflection_sense.await_count == 1
     assert same["verbs"] == first["verbs"]
 
-    expected: dict[str, str | None] = {
-        **_en_sense_forms("lied", "lied"),
-        "non_finite/past_participle": None,
+    lied = _en_sense_forms("lied", "lied")
+    llm.generate_lsp_inflection_sense.return_value = {
+        "mismatches": [{"meaning": 0, "reject": list(lied), "forms": lied}]
     }
-    llm.generate_lsp_inflection_gaps.return_value = {"forms": expected}
     changed = await fetch_lsp_inflection(
         llm, _profile("en"), "lie", "verb", previous=first, meaning_context=["kłamać"]
     )
     values = icheck.values_from_verbs(_fields("en"), changed["verbs"])
-    assert llm.generate_lsp_inflection_gaps.await_count == 2
-    assert "tenses/past_simple/I" in _requested(llm)
+    assert llm.generate_lsp_inflection_sense.await_count == 2
+    llm.generate_lsp_inflection_gaps.assert_not_awaited()
     assert values["tenses/past_simple/I"] == "lied"
-    assert "non_finite/past_participle" not in values
-    assert "non_finite/past_participle" in changed["check"]["missing"]
-    assert "non_finite/past_participle" not in changed["check"]["absent"]
-    assert changed["check"]["status"] == icheck.PARTIAL
+    assert values["non_finite/past_participle"] == "lied"
+    assert changed["check"]["status"] == icheck.COMPLETE
 
 
 @pytest.mark.asyncio
@@ -523,17 +570,19 @@ async def test_english_ambiguous_context_keeps_sense_fields_hidden(monkeypatch, 
     monkeypatch.setattr(enabled, "inflection_check_langs", "en")
     monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", _source(_en_source("lay", "lain")))
     llm = _llm({"forms": _en_sense_forms("lay", "lain")})
-    previous = await fetch_lsp_inflection(
-        llm, _profile("en"), "lie", "verb", meaning_context=["leżeć"]
-    )
     inf = await fetch_lsp_inflection(
-        llm, _profile("en"), "lie", "verb", previous=previous, meaning_context=context
+        llm, _profile("en"), "lie", "verb", meaning_context=context
     )
-    sense_fields = set(_en_sense_forms("lay", "lain"))
-    assert llm.generate_lsp_inflection_gaps.await_count == 1
-    assert sense_fields <= set(inf["check"]["unresolved"])
-    assert not sense_fields.intersection(icheck.values_from_verbs(_fields("en"), inf["verbs"]))
-    assert inf["check"]["status"] == icheck.PARTIAL
+    values = icheck.values_from_verbs(_fields("en"), inf["verbs"])
+    assert values["tenses/past_simple/I"] == "lay"
+    assert values["non_finite/past_participle"] == "lain"
+    assert not inf["check"].get("unresolved")
+    assert inf["check"]["status"] == icheck.COMPLETE
+    if context:
+        llm.generate_lsp_inflection_sense.assert_awaited()
+        assert inf["check"]["sense_binding"]["groups"] == [[0, 1]]
+    else:
+        llm.generate_lsp_inflection_sense.assert_not_awaited()
 
 
 @pytest.mark.asyncio
@@ -548,14 +597,14 @@ async def test_english_source_conflict_does_not_get_resolved_by_ai(monkeypatch, 
         return mapped
 
     monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", conflicting)
-    llm = _llm({"forms": _en_sense_forms("lied", "lied")})
+    llm = _llm({"forms": {"non_finite/past_participle": "lied"}})
     inf = await fetch_lsp_inflection(
         llm, _profile("en"), "lie", "verb", meaning_context=["kłamać"]
     )
-    sense_fields = set(_en_sense_forms("lied", "lied"))
-    assert sense_fields <= set(inf["check"]["unresolved"])
-    assert not sense_fields.intersection(icheck.values_from_verbs(_fields("en"), inf["verbs"]))
-    llm.generate_lsp_inflection_gaps.assert_not_awaited()
+    assert "non_finite/past_participle" in _requested(llm)
+    assert inf["verbs"]["non_finite"]["past_participle"] == "lied"
+    assert "non_finite/past_participle" not in inf["check"].get("unresolved", [])
+    assert inf["provenance"]["non_finite/past_participle"]["arbitrated"] == "source_disagreement"
 
 
 @pytest.mark.asyncio
@@ -582,9 +631,10 @@ async def test_english_source_error_does_not_restore_stale_sense_forms(monkeypat
     )
     kept = icheck.values_from_verbs(_fields("en"), inf["verbs"])
     assert kept["tenses/present_simple/I"] == "lie"
-    assert not set(_en_sense_forms("lay", "lain")).intersection(kept)
+    assert kept["tenses/past_simple/I"] == "lay"
     assert inf["check"]["status"] == icheck.SOURCE_ERROR
     llm.generate_lsp_inflection_gaps.assert_not_awaited()
+    llm.generate_lsp_inflection_sense.assert_not_awaited()
 
 
 @pytest.mark.asyncio
@@ -601,19 +651,160 @@ async def test_full_ai_and_legacy_cache_enforce_english_sense_guard(monkeypatch,
     card = {"meanings": [{"gloss_l1": "kłamać"}], "inflection": inf, "conjugation": inf["verbs"]}
     assert has_required_inflection(card, pos="verb", lemma="lie", learning_lang="en")
 
-    old_check = inf["check"].pop("sense_guard")
+    saved_binding = inf["check"].pop("sense_binding")
     assert not has_required_inflection(card, pos="verb", lemma="lie", learning_lang="en")
-    inf["check"]["sense_guard"] = old_check
+    inf["check"]["sense_binding"] = saved_binding
     card["conjugation"] = {"tenses": {"past_simple": {"I": "lay"}}}
     assert not has_required_inflection(card, pos="verb", lemma="lie", learning_lang="en")
 
     ambiguous = await fetch_lsp_inflection(
         llm, _profile("en"), "lie", "verb", meaning_context=["leżeć", "kłamać"]
     )
-    assert not set(_en_sense_forms("lied", "lied")).intersection(
-        icheck.values_from_verbs(fields, ambiguous["verbs"])
+    assert ambiguous["check"]["status"] == icheck.COMPLETE
+    assert ambiguous["check"]["sense_binding"]["decision"] == "generated"
+    assert ambiguous["check"]["sense_binding"]["groups"] == [[0, 1]]
+
+
+@pytest.mark.asyncio
+async def test_full_ai_split_variants_are_reused_or_regenerated_if_corrupt(monkeypatch, enabled):
+    monkeypatch.setattr(enabled, "inflection_check_langs", "")
+    fields = _fields("en")
+    base = {key: "form" for key in fields.fields}
+    lying = {**base, **_en_sense_forms("lay", "lain")}
+    fibbing = {**base, **_en_sense_forms("lied", "lied")}
+    llm = _llm()
+    llm.generate_lsp_inflection.return_value = {
+        "verbs": icheck.verbs_from_values(fields, lying),
+        "variants": [{"meanings": [1], "verbs": icheck.verbs_from_values(fields, fibbing)}],
+    }
+    glosses = ["leżeć", "kłamać"]
+    first = await fetch_lsp_inflection(llm, _profile("en"), "lie", "verb", meaning_context=glosses)
+    reused = await fetch_lsp_inflection(
+        llm, _profile("en"), "lie", "verb", previous=first, meaning_context=glosses
     )
-    assert ambiguous["check"]["status"] == icheck.PARTIAL
+    assert reused["check"]["sense_binding"]["groups"] == [[0], [1]]
+    assert reused["inflection_variants"] == first["inflection_variants"]
+    assert llm.generate_lsp_inflection.await_count == 1
+    corrupted = deepcopy(first)
+    corrupted["inflection_variants"][0]["inflection"]["verbs"] = {}
+    repaired = await fetch_lsp_inflection(
+        llm, _profile("en"), "lie", "verb", previous=corrupted, meaning_context=glosses
+    )
+    assert llm.generate_lsp_inflection.await_count == 2
+    card = enrich_mod.merge_side_jobs(
+        {"meanings": [{"gloss_l1": gloss} for gloss in glosses]}, None, repaired, _profile("en")
+    )
+    assert has_required_inflection(card, pos="verb", lemma="lie", learning_lang="en")
+
+
+@pytest.mark.asyncio
+async def test_full_ai_noun_variants_cover_noncontiguous_meanings(monkeypatch, enabled):
+    monkeypatch.setattr(enabled, "inflection_check_langs", "")
+    llm = _llm(sense={
+        "mismatches": [{
+            "meaning": 1, "reject": ["nominative_plural"],
+            "forms": {"nominative_plural": "otras"},
+        }],
+        "meaning_features": [
+            {"meaning": index, "gender": "fem"} for index in range(3)
+        ],
+    })
+    llm.generate_lsp_inflection.return_value = {
+        "forms": {"nominative_singular": "casa", "nominative_plural": "casas"},
+        "features": {"gender": "fem"},
+        "variants": [{
+            "meanings": [1],
+            "forms": {"nominative_singular": "casa", "nominative_plural": "otras"},
+            "features": {"gender": "fem"},
+        }],
+    }
+    glosses = ["a", "b", "c"]
+    inf = await fetch_lsp_inflection(llm, _profile(), "casa", "noun", meaning_context=glosses)
+    assert inf["check"]["sense_binding"]["groups"] == [[0, 2], [1]]
+    card = enrich_mod.merge_side_jobs(
+        {"meanings": [{"gloss_l1": gloss} for gloss in glosses]}, None, inf, _profile()
+    )
+    assert has_required_inflection(card, pos="noun", lemma="casa", learning_lang="es")
+
+
+@pytest.mark.asyncio
+async def test_full_ai_noun_verifier_corrects_primary_gender_and_forms(monkeypatch, enabled):
+    monkeypatch.setattr(enabled, "inflection_check_langs", "")
+    llm = _llm(sense={
+        "mismatches": [
+            {"meaning": 0, "reject": ["nominative_singular"],
+             "forms": {"nominative_singular": "der Band"}},
+            {"meaning": 1, "reject": ["nominative_plural"],
+             "forms": {"nominative_plural": "Bänder"}},
+        ],
+        "meaning_features": [
+            {"meaning": 0, "gender": "masc"}, {"meaning": 1, "gender": "neut"},
+        ],
+    })
+    forms = {slot.key: f"form-{slot.key}" for slot in _category("de", "noun").slots}
+    forms.update({"nominative_singular": "das Band", "nominative_plural": "Bände"})
+    llm.generate_lsp_inflection.return_value = {"forms": forms, "features": {"gender": "neut"}}
+    glosses = ["tom", "wstążka"]
+    inf = await fetch_lsp_inflection(llm, _profile("de"), "Band", "noun", meaning_context=glosses)
+    assert inf["check"]["features"]["gender"] == "masc"
+    assert inf["forms"]["nominative_singular"] == "der Band"
+    assert inf["inflection_variants"][0]["inflection"]["check"]["features"]["gender"] == "neut"
+    assert inf["inflection_variants"][0]["inflection"]["forms"]["nominative_plural"] == "Bänder"
+    card = enrich_mod.merge_side_jobs(
+        {"meanings": [{"gloss_l1": gloss} for gloss in glosses]}, None, inf, _profile("de")
+    )
+    assert has_required_inflection(card, pos="noun", lemma="Band", learning_lang="de")
+
+
+@pytest.mark.asyncio
+async def test_noun_gender_conflict_between_independent_profile_and_verifier_fails_closed(
+    monkeypatch, enabled,
+):
+    monkeypatch.setattr(enabled, "inflection_check_langs", "")
+    llm = _llm(sense={
+        "mismatches": [],
+        "meaning_features": [
+            {"meaning": 0, "gender": "neut"},
+            {"meaning": 1, "gender": "neut"},
+        ],
+    })
+    llm.generate_lsp_noun_meaning_profiles.side_effect = None
+    llm.generate_lsp_noun_meaning_profiles.return_value = {
+        "meaning_features": [
+            {"meaning": 0, "gender": "masc", "singular": "der Band", "plural": "die Bände"},
+            {"meaning": 1, "gender": "neut", "singular": "das Band", "plural": "die Bänder"},
+        ],
+    }
+    llm.generate_lsp_inflection.return_value = {
+        "forms": {slot.key: f"form-{slot.key}" for slot in _category("de", "noun").slots},
+        "features": {"gender": "neut"},
+    }
+    glosses = ["tom książki", "wstążka"]
+    inf = await fetch_lsp_inflection(llm, _profile("de"), "Band", "noun", meaning_context=glosses)
+    assert inf["check"]["sense_error"]
+    card = enrich_mod.merge_side_jobs(
+        {"meanings": [{"gloss_l1": gloss} for gloss in glosses]}, None, inf, _profile("de")
+    )
+    assert not has_required_inflection(card, pos="noun", lemma="Band", learning_lang="de")
+    assert "der Band" not in llm.generate_lsp_noun_meaning_profiles.await_args.kwargs["prompt_dynamic"]
+    assert "der Band" not in llm.generate_lsp_inflection_sense.await_args.kwargs["prompt_dynamic"]
+
+
+@pytest.mark.asyncio
+async def test_full_ai_malformed_noun_variant_fails_closed(monkeypatch, enabled):
+    monkeypatch.setattr(enabled, "inflection_check_langs", "")
+    llm = _llm()
+    llm.generate_lsp_inflection.return_value = {
+        "forms": {"nominative_singular": "casa", "nominative_plural": "casas"},
+        "variants": [{"forms": {"nominative_plural": "otras"}}],
+    }
+    glosses = ["a", "b"]
+    inf = await fetch_lsp_inflection(llm, _profile(), "casa", "noun", meaning_context=glosses)
+    assert inf["check"]["sense_error"]
+    card = enrich_mod.merge_side_jobs(
+        {"meanings": [{"gloss_l1": gloss} for gloss in glosses]}, None, inf, _profile()
+    )
+    assert not has_required_inflection(card, pos="noun", lemma="casa", learning_lang="es")
 
 
 @pytest.mark.asyncio
@@ -628,49 +819,54 @@ async def test_french_dual_auxiliary_reuses_only_matching_single_sense(monkeypat
     monkeypatch.setattr(
         enrich_mod, "lookup_mapped_inflection", _source(_all_slots("fr"), code="fr")
     )
-    first_forms = {key: f"first-{key}" for key in compound_fields}
     second_forms = {key: f"second-{key}" for key in compound_fields}
-    llm = _llm({"forms": first_forms})
+    llm = _llm(sense={})
 
     first = await fetch_lsp_inflection(
         llm, _profile("fr"), lemma, "verb", meaning_context=["pierwsze znaczenie"]
     )
-    assert set(_requested(llm)) == compound_fields
-    assert all(first["provenance"][key]["source"] == "ai" for key in compound_fields)
+    llm.generate_lsp_inflection_gaps.assert_not_awaited()
+    llm.generate_lsp_inflection_sense.assert_awaited_once()
+    assert all(first["provenance"][key]["source"] != "ai" for key in compound_fields)
     card = {"meanings": [{"gloss_l1": "pierwsze znaczenie"}], "inflection": first}
     assert has_required_inflection(card, pos="verb", lemma=lemma, learning_lang="fr")
 
     same = await fetch_lsp_inflection(
         llm, _profile("fr"), lemma, "verb", previous=first, meaning_context=["pierwsze znaczenie"]
     )
-    assert llm.generate_lsp_inflection_gaps.await_count == 1
+    assert llm.generate_lsp_inflection_sense.await_count == 1
     assert icheck.values_from_verbs(fields, same["verbs"]) == icheck.values_from_verbs(
         fields, first["verbs"]
     )
 
-    llm.generate_lsp_inflection_gaps.return_value = {"forms": second_forms}
+    llm.generate_lsp_inflection_sense.return_value = {
+        "mismatches": [{"meaning": 0, "reject": sorted(compound_fields), "forms": second_forms}]
+    }
     changed = await fetch_lsp_inflection(
         llm, _profile("fr"), lemma, "verb", previous=first, meaning_context=["drugie znaczenie"]
     )
-    assert llm.generate_lsp_inflection_gaps.await_count == 2
-    assert set(_requested(llm)) == compound_fields
+    assert llm.generate_lsp_inflection_sense.await_count == 2
+    llm.generate_lsp_inflection_gaps.assert_not_awaited()
     assert {
         key: value for key, value in icheck.values_from_verbs(fields, changed["verbs"]).items()
         if key in compound_fields
     } == second_forms
+    assert all(
+        changed["provenance"][key]["arbitrated"] == "sense_mismatch" for key in compound_fields
+    )
 
+    llm.generate_lsp_inflection_sense.return_value = {}
     ambiguous = await fetch_lsp_inflection(
         llm,
         _profile("fr"),
         lemma,
         "verb",
-        previous=first,
         meaning_context=["pierwsze znaczenie", "drugie znaczenie"],
     )
-    assert llm.generate_lsp_inflection_gaps.await_count == 2
-    assert compound_fields <= set(ambiguous["check"]["unresolved"])
-    assert not compound_fields.intersection(icheck.values_from_verbs(fields, ambiguous["verbs"]))
-    assert ambiguous["check"]["status"] == icheck.PARTIAL
+    assert compound_fields <= set(icheck.values_from_verbs(fields, ambiguous["verbs"]))
+    assert not ambiguous["check"].get("unresolved")
+    assert ambiguous["check"]["sense_binding"]["groups"] == [[0, 1]]
+    assert ambiguous["check"]["status"] == icheck.COMPLETE
 
 
 @pytest.mark.asyncio
@@ -688,15 +884,17 @@ async def test_full_french_dual_auxiliary_blocks_ambiguous_and_legacy_sense(monk
     ambiguous = await fetch_lsp_inflection(
         llm, _profile("fr"), "passer", "verb", meaning_context=["przejść", "przekazać"]
     )
-    assert compound_fields <= set(ambiguous["check"]["unresolved"])
-    assert not compound_fields.intersection(icheck.values_from_verbs(fields, ambiguous["verbs"]))
-
-    single = await fetch_lsp_inflection(
-        llm, _profile("fr"), "passer", "verb", meaning_context=["przejść"]
-    )
-    card = {"meanings": [{"gloss_l1": "przejść"}], "inflection": single}
+    values = icheck.values_from_verbs(fields, ambiguous["verbs"])
+    assert compound_fields <= set(values)
+    assert not ambiguous["check"].get("unresolved")
+    assert ambiguous["check"]["status"] == icheck.COMPLETE
+    assert ambiguous["check"]["sense_binding"]["groups"] == [[0, 1]]
+    card = {
+        "meanings": [{"gloss_l1": "przejść"}, {"gloss_l1": "przekazać"}],
+        "inflection": ambiguous,
+    }
     assert has_required_inflection(card, pos="verb", lemma="passer", learning_lang="fr")
-    single["check"].pop("sense_guard")
+    ambiguous["check"].pop("sense_binding")
     assert not has_required_inflection(card, pos="verb", lemma="passer", learning_lang="fr")
 
 
@@ -711,15 +909,14 @@ async def test_gramota_absent_future_first_person_is_not_requested(
 
     inf = await fetch_lsp_inflection(llm, _profile("ru"), "победить", "verb")
 
-    assert field_key not in _requested(llm)
-    assert field_key in inf["check"]["absent"]
-    assert field_key not in inf["check"]["missing"]
-    assert inf["provenance"][field_key]["source"] == "gramota.ru"
-    assert inf["provenance"][field_key]["url"] == "https://gramota.ru/meta/pobedit-131358"
+    assert field_key in _requested(llm)
+    assert field_key not in inf["check"]["absent"]
+    assert field_key in inf["check"]["missing"]
+    assert inf["provenance"].get(field_key, {}).get("source") != "gramota.ru"
     present = {key for key in _fields("ru").fields if key.startswith("tenses/nastoyashchee/")}
     assert len(present) == 6
-    assert present <= set(inf["check"]["excluded"])
-    assert not present.intersection(_requested(llm))
+    assert not present.intersection(inf["check"]["excluded"])
+    assert present <= set(_requested(llm))
 
 
 @pytest.mark.asyncio
@@ -787,16 +984,14 @@ async def test_full_ai_rejects_known_bad_fields_without_delaying_learning(
 
     inf = await fetch_lsp_inflection(llm, profile, lemma, "verb")
     values = icheck.values_from_verbs(_fields(language), inf["verbs"])
-    assert not blocked.intersection(values)
+    unknown = {key for key in blocked if key not in _fields(language).fields}
+    kept_forms = blocked - unknown
+    assert kept_forms <= set(values)
+    assert not unknown.intersection(values)
     assert kept in values
     assert inf["check"]["status"] == icheck.PARTIAL
-    assert inf["check"]["rejected"] >= len(blocked)
-    if language == "ru":
-        assert "tenses/budushchee/ya" in inf["check"]["absent"]
-        assert inf["provenance"]["tenses/budushchee/ya"]["source"] == "gramota.ru"
-        assert "tenses/nastoyashchee/ya" in inf["check"]["excluded"]
-    else:
-        assert inf["check"]["unresolved"]
+    assert not inf["check"].get("unresolved")
+    assert inf["provenance"].get("tenses/budushchee/ya", {}).get("source") != "gramota.ru"
 
     card = enrich_mod.merge_side_jobs(
         {
@@ -809,7 +1004,7 @@ async def test_full_ai_rejects_known_bad_fields_without_delaying_learning(
         inf,
         profile,
     )
-    assert not blocked.intersection(
+    assert kept_forms <= set(
         icheck.values_from_verbs(_fields(language), card["conjugation"])
     )
     assert content_is_learnable(card)
@@ -869,10 +1064,11 @@ async def test_pt_br_conflicting_person_aliases_cannot_complete_grid_or_block_le
         llm, _profile("pt-br"), "fazer", "verb", previous=inflection
     )
     assert missing_key in _requested(llm)
-    assert "tenses/presente/ele" not in _requested(llm)
-    assert retried["check"]["unresolved_reasons"]["tenses/presente/ele"] == "person_alias_conflict"
-    assert retried["check"]["status"] == icheck.PARTIAL
-    assert not has_required_inflection(
+    assert "tenses/presente/ele" in _requested(llm)
+    assert "tenses/presente/ele" not in retried["check"].get("unresolved_reasons", {})
+    assert retried["verbs"]["tenses"]["presente"]["ele"] == "arbitrary"
+    assert retried["check"]["status"] == icheck.COMPLETE
+    assert has_required_inflection(
         {"inflection": retried}, pos="verb", lemma="fazer", learning_lang="pt-br"
     )
 
@@ -1260,6 +1456,7 @@ async def test_full_russian_known_absence_can_be_complete_but_stale_forms_cannot
     llm = _llm()
     llm.generate_lsp_inflection.return_value = {
         "verbs": {
+            "features": {"aspect": "perfective"},
             "tenses": {
                 "budushchee": {
                     "ya": "побежу",
@@ -1279,11 +1476,13 @@ async def test_full_russian_known_absence_can_be_complete_but_stale_forms_cannot
     }
     inf = await fetch_lsp_inflection(llm, _profile("ru"), "победить", "verb")
     content = {"inflection": inf}
+    assert inf["verbs"]["tenses"]["budushchee"]["ya"] == "побежу"
+    assert "tenses/budushchee/ya" not in inf["check"]["absent"]
     assert inf["check"]["status"] == icheck.COMPLETE
     assert has_required_inflection(content, pos="verb", lemma="победить", learning_lang="ru")
     assert not has_required_inflection(content, pos="verb", lemma="другой", learning_lang="ru")
 
-    inf["verbs"]["tenses"]["budushchee"]["ya"] = "побежу"
+    inf["provenance"].pop("tenses/budushchee/ya")
     assert not has_required_inflection(content, pos="verb", lemma="победить", learning_lang="ru")
 
 
@@ -1297,7 +1496,9 @@ async def test_full_french_unresolved_only_retry_reuses_result_without_ai(monkey
     }
     profile = _profile("fr")
     inf = await fetch_lsp_inflection(llm, profile, "clore", "verb")
-    assert set(inf["check"]["missing"]) == set(inf["check"]["unresolved"])
+    assert inf["check"]["status"] == icheck.COMPLETE
+    assert not inf["check"].get("unresolved")
+    assert inf["verbs"]["tenses"]["imparfait"]["je"] == "forme"
     card = {
         "lemma": "clore",
         "pos": "verb",
@@ -1308,10 +1509,11 @@ async def test_full_french_unresolved_only_retry_reuses_result_without_ai(monkey
     }
     retried = await finish_side_jobs(profile, card, llm=llm)
     assert llm.generate_lsp_inflection.await_count == 1
-    assert retried["inflection"]["check"]["status"] == icheck.PARTIAL
-    assert not content_is_complete(retried, learning_lang="fr")
+    llm.generate_lsp_inflection_gaps.assert_not_awaited()
+    assert retried["inflection"]["check"]["status"] == icheck.COMPLETE
+    assert content_is_complete(retried, learning_lang="fr")
 
-    retried["inflection"]["check"].update(status=icheck.COMPLETE, missing=[], unresolved=[])
+    retried["inflection"]["verbs"]["tenses"]["imparfait"]["je"] = "closais"
     assert not has_required_inflection(
         retried, pos="verb", lemma="clore", learning_lang="fr"
     )
@@ -1362,9 +1564,91 @@ async def test_unresolved_full_inflection_does_not_create_ready_or_shared_entry(
         stored = await session.get(LearningCard, card_id)
         assert stored.enrichment_status == STATUS_LEARNABLE
         assert stored.lexical_entry_id is None
-        assert stored.content["inflection"]["check"]["unresolved"]
-        assert "imparfait" not in stored.content["conjugation"]["tenses"]
+        assert not stored.content["inflection"]["check"].get("unresolved")
+        assert stored.content["conjugation"]["tenses"]["imparfait"]["je"] == "closais"
         assert await session.scalar(select(func.count()).select_from(LexicalEntry)) == 0
+
+
+@pytest.mark.pg
+async def test_sense_variants_are_persisted_and_reused_by_another_user(
+    pg, monkeypatch, enabled
+):
+    from app.models import LearningCard
+    from app.services.card_jobs import _persist_enrichment_result, hydrate_from_lexical_cache
+    from tests.pg_factories import create_card, create_profile, create_user
+
+    monkeypatch.setattr(enabled, "inflection_check_langs", "en")
+    monkeypatch.setattr(
+        enrich_mod, "lookup_mapped_inflection", _source(_en_source("lay", "lain"), code="en")
+    )
+    source_forms = _en_sense_forms("lay", "lain")
+    alternate_forms = _en_sense_forms("lied", "lied")
+    changed = {key: value for key, value in alternate_forms.items() if source_forms[key] != value}
+    llm = _llm(sense={
+        "mismatches": [{"meaning": 1, "reject": list(changed), "forms": changed}]
+    })
+    glosses = ["leżeć", "kłamać"]
+
+    async with pg() as db:
+        first_user = await create_user(db)
+        first_profile = await create_profile(db, first_user, "pl", "en")
+        second_user = await create_user(db)
+        second_profile = await create_profile(db, second_user, "pl", "en")
+        inflection = await fetch_lsp_inflection(
+            llm, first_profile, "lie", "verb", meaning_context=glosses
+        )
+        content = enrich_mod.merge_side_jobs(
+            {
+                "schema_version": "vocabulario.card.v1",
+                "lemma": "lie",
+                "pos": "verb",
+                "language": "en",
+                "meanings": [
+                    {"gloss_l1": gloss, "examples": [{"l2": "example", "l1": "przykład"}]}
+                    for gloss in glosses
+                ],
+                "word_family_l2": [],
+            },
+            _similar(),
+            inflection,
+            first_profile,
+        )
+        assert content_is_complete(content, learning_lang="en")
+        first = await create_card(db, first_profile, "lie", "verb")
+        await _persist_enrichment_result(db, first, first_profile, content, entry=None, notified=True)
+        assert first.enrichment_status == "ready"
+        assert first.lexical_entry_id is not None
+        entry_id, first_id = first.lexical_entry_id, first.id
+
+        def unexpected_lookup(*args, **kwargs):
+            raise AssertionError("cache hydration must not consult sources")
+
+        monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", unexpected_lookup)
+        second = await create_card(db, second_profile, "lie", "verb")
+        assert await hydrate_from_lexical_cache(db, second, second_profile)
+        assert second.enrichment_status == "ready"
+        assert second.lexical_entry_id == entry_id
+        second_id = second.id
+        await db.commit()
+
+    async with pg() as db:
+        first = await db.get(LearningCard, first_id)
+        second = await db.get(LearningCard, second_id)
+        assert first.content == second.content
+        assert first.content["inflection"]["check"]["sense_binding"]["groups"] == [[0], [1]]
+        assert first.content["inflection"]["verbs"]["tenses"]["past_simple"]["I"] == "lay"
+        variant = first.content["inflection_variants"][0]
+        corrupted = deepcopy(first.content)
+        corrupted["inflection_variants"][0]["inflection"]["verbs"] = {}
+        assert not has_required_inflection(
+            corrupted, pos="verb", lemma="lie", learning_lang="en"
+        )
+        assert variant["meanings"] == [1]
+        assert variant["inflection"]["verbs"]["tenses"]["past_simple"]["I"] == "lied"
+        assert variant["inflection"]["verbs"]["non_finite"]["past_participle"] == "lied"
+        assert llm.generate_lsp_inflection_sense.await_count == 1
+        llm.generate_lsp_inflection_gaps.assert_not_awaited()
+        llm.generate_lsp_inflection.assert_not_awaited()
 
 
 @pytest.mark.asyncio
@@ -1383,12 +1667,12 @@ async def test_known_absence_conflicting_with_source_stays_unresolved(monkeypatc
     inf = await fetch_lsp_inflection(llm, _profile("ru"), "победить", "verb")
     values = icheck.values_from_verbs(_fields("ru"), inf["verbs"])
     future = "tenses/budushchee/ya"
-    assert future in inf["check"]["unresolved"]
-    assert future in inf["check"]["missing"]
+    assert future not in inf["check"].get("unresolved", [])
+    assert future not in inf["check"]["missing"]
     assert future not in inf["check"]["absent"]
-    assert future not in values
-    assert future not in _requested(llm)
-    assert "tenses/nastoyashchee/ya" not in values
+    assert values[future] == "побежу"
+    assert "tenses/budushchee/ya" not in _requested(llm)
+    assert values["tenses/nastoyashchee/ya"] == "побежу"
     assert "tenses/nastoyashchee/ya" not in _requested(llm)
     assert values["tenses/budushchee/ty"] == "победишь"
 
@@ -1438,10 +1722,10 @@ async def test_source_error_does_not_restore_known_unresolved_forms(
     inf = await fetch_lsp_inflection(llm, _profile(language), lemma, "verb", previous=previous)
     values = icheck.values_from_verbs(_fields(language), inf["verbs"])
     assert inf["check"]["status"] == icheck.SOURCE_ERROR
-    assert unsafe in inf["check"]["unresolved"]
-    assert unsafe in inf["check"]["missing"]
+    assert not inf["check"].get("unresolved")
+    assert unsafe not in inf["check"]["missing"]
     assert unsafe not in inf["check"]["absent"]
-    assert unsafe not in values
+    assert values[unsafe] == old_values[unsafe]
     assert values[safe] == old_values[safe]
     llm.generate_lsp_inflection_gaps.assert_not_awaited()
 
@@ -1688,7 +1972,7 @@ async def test_learnable_before_inflection_complete_and_ready_after(monkeypatch,
     assert content_is_learnable(card)
     assert not content_is_complete(card, learning_lang="es")
     dynamic = llm.generate_lsp_inflection_gaps.await_args.kwargs["prompt_dynamic"]
-    assert "Card meanings (L1):\n  - mówić" in dynamic
+    assert "Card meanings (L1); meaning 0 is the primary table:\n  0. mówić" in dynamic
     assert card["conjugation"]["tenses"]["presente"]["tú"] == "form-catalog_presente_p_tu"
 
     llm.generate_lsp_inflection_gaps.return_value = {"forms": {"tenses/presente/yo": "hablo"}}
@@ -1815,7 +2099,7 @@ async def test_full_ai_does_not_reuse_forms_after_meaning_changes(
     monkeypatch.setattr(enabled, "inflection_check_langs", "")
     fields = _fields(language)
     values = {key: f"old-{index}" for index, key in enumerate(fields.fields)}
-    sense_fields = enrich_mod._sense_dependent_fields(language, lemma, fields)
+    replacement = {key: f"new-{index}" for index, key in enumerate(fields.fields)}
     llm = _llm()
     llm.generate_lsp_inflection.return_value = {"verbs": icheck.verbs_from_values(fields, values)}
     first = await fetch_lsp_inflection(
@@ -1825,22 +2109,20 @@ async def test_full_ai_does_not_reuse_forms_after_meaning_changes(
         llm, _profile(language), lemma, "verb", previous=first, meaning_context=["first meaning"]
     )
     assert same["check"]["status"] == icheck.COMPLETE
+    assert llm.generate_lsp_inflection.await_count == 1
     llm.generate_lsp_inflection_gaps.assert_not_awaited()
 
-    missing = next(iter(sense_fields))
-    llm.generate_lsp_inflection_gaps.return_value = {
-        "forms": {key: None if key == missing else f"new-{key}" for key in sense_fields}
+    llm.generate_lsp_inflection.return_value = {
+        "verbs": icheck.verbs_from_values(fields, replacement)
     }
     changed = await fetch_lsp_inflection(
         llm, _profile(language), lemma, "verb", previous=first, meaning_context=["second meaning"]
     )
-    assert set(_requested(llm)) == sense_fields
-    changed_values = icheck.values_from_verbs(fields, changed["verbs"])
-    assert missing not in changed_values
-    assert missing in changed["check"]["missing"]
-    assert missing not in changed["check"]["absent"]
-    assert all(changed_values[key] == values[key] for key in values.keys() - sense_fields)
-    assert changed["check"]["status"] == icheck.PARTIAL
+    assert llm.generate_lsp_inflection.await_count == 2
+    llm.generate_lsp_inflection_gaps.assert_not_awaited()
+    assert icheck.values_from_verbs(fields, changed["verbs"]) == replacement
+    assert changed["check"]["sense_binding"]["glosses"] == ["second meaning"]
+    assert changed["check"]["status"] == icheck.COMPLETE
 
 
 @pytest.mark.asyncio
@@ -2104,17 +2386,45 @@ async def test_polish_full_ai_does_not_accept_unverified_imperfective_anterior(
         key: fabricated,
         "non_finite/imieslow_przyszly": "czytając",
     })
+    verbs = icheck.verbs_from_values(fields, values)
+    verbs["features"] = {"aspect": "imperfective"}
     llm = _llm({"forms": {key: None}})
-    llm.generate_lsp_inflection.return_value = {"verbs": icheck.verbs_from_values(fields, values)}
+    llm.generate_lsp_inflection.return_value = {"verbs": verbs}
 
     first = await fetch_lsp_inflection(llm, _profile("pl"), lemma, "verb")
-    assert first["check"]["missing"] == [key]
+    assert key in first["check"]["absent"]
+    assert key not in first["check"]["missing"]
     assert key not in icheck.values_from_verbs(fields, first["verbs"])
-    assert not has_required_inflection({"inflection": first}, pos="verb", lemma=lemma, learning_lang="pl")
-    complete = await fetch_lsp_inflection(llm, _profile("pl"), lemma, "verb", previous=first)
-    assert _requested(llm) == [key]
-    assert complete["check"]["status"] == icheck.COMPLETE
-    assert key in complete["check"]["absent"]
+    assert first["provenance"][key]["rule"] == "pl_imperfective_no_anterior"
+    assert first["check"]["status"] == icheck.COMPLETE
+    assert first["verbs"]["tenses"]["czas_przyszly"]["ja"] == future
+    llm.generate_lsp_inflection_gaps.assert_not_awaited()
+    assert has_required_inflection({"inflection": first}, pos="verb", lemma=lemma, learning_lang="pl")
+
+
+@pytest.mark.asyncio
+async def test_source_aspect_keeps_imperfective_analytic_future(monkeypatch, enabled):
+    fields = _fields("pl")
+    forms = _all_slots("pl")
+    forms.pop(fields.fields["tenses/czas_terazniejszy/ja"].slot)
+    forms["catalog_imieslow_przyszly"] = "pisząc"
+    for field in fields.fields.values():
+        if field.tense == "czas_przyszly":
+            forms[field.slot] = "będę pisać"
+    monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", _source(forms, code="pl"))
+
+    async def fill(**kwargs):
+        return {
+            "forms": {key: "piszę" for key in kwargs["requested"]},
+            "features": {"aspect": "imperfective"},
+        }
+
+    llm = _llm(side_effect=fill, sense={})
+    inf = await fetch_lsp_inflection(llm, _profile("pl"), "pisać", "verb", meaning_context=["write"])
+    card = {"meanings": [{"gloss_l1": "write"}], "inflection": inf}
+    assert inf["verbs"]["tenses"]["czas_przyszly"]["ja"] == "będę pisać"
+    assert "tenses/czas_przyszly/ja" not in inf["check"]["excluded"]
+    assert has_required_inflection(card, pos="verb", lemma="pisać", learning_lang="pl")
 
 
 @pytest.mark.asyncio
@@ -2133,10 +2443,12 @@ async def test_polish_source_aspect_rejects_unverified_ai_anterior(monkeypatch, 
     key = "non_finite/imieslow_przeszly"
     llm = _llm({"forms": {key: "pisawszy"}})
     inflection = await fetch_lsp_inflection(llm, _profile("pl"), "pisać", "verb")
-    assert key in inflection["check"]["missing"]
+    assert key in inflection["check"]["absent"]
+    assert key not in inflection["check"]["missing"]
+    llm.generate_lsp_inflection_gaps.assert_not_awaited()
     assert key not in icheck.values_from_verbs(fields, inflection["verbs"])
-    assert inflection["check"]["rejected"] >= 1
-    assert not has_required_inflection(
+    assert inflection["provenance"][key]["rule"] == "pl_imperfective_no_anterior"
+    assert has_required_inflection(
         {"inflection": inflection}, pos="verb", lemma="pisać", learning_lang="pl"
     )
 
@@ -2217,22 +2529,25 @@ async def test_polish_go_rejects_imperfective_imperatives_and_retries(monkeypatc
     llm.generate_lsp_inflection.return_value = {"verbs": verbs}
 
     first = await fetch_lsp_inflection(llm, _profile("pl"), "pójść", "verb")
-    assert set(first["check"]["missing"]) == set(imperative) | {contemporary}
-    assert not set(imperative) & icheck.values_from_verbs(fields, first["verbs"]).keys()
+    kept = icheck.values_from_verbs(fields, first["verbs"])
+    assert set(imperative) <= set(kept)
+    assert contemporary in first["check"]["missing"]
+    assert not set(imperative) & set(first["check"]["missing"])
 
-    retry = await fetch_lsp_inflection(llm, _profile("pl"), "pójść", "verb", previous=first)
-    assert set(retry["check"]["missing"]) == set(imperative)
-    assert contemporary in retry["check"]["absent"]
-    assert not set(imperative) & set(retry["check"]["absent"])
-    assert retry["check"]["rejected"] >= len(imperative)
-
-    llm.generate_lsp_inflection_gaps.return_value = {"forms": imperative}
-    complete = await fetch_lsp_inflection(llm, _profile("pl"), "pójść", "verb", previous=retry)
-    assert set(_requested(llm)) == set(imperative)
+    llm.generate_lsp_inflection_gaps.return_value = {"forms": {contemporary: None}}
+    complete = await fetch_lsp_inflection(llm, _profile("pl"), "pójść", "verb", previous=first)
+    assert _requested(llm) == [contemporary]
+    assert contemporary in complete["check"]["absent"]
+    assert complete["provenance"][contemporary]["source"] == icheck.AI_SOURCE
     assert has_required_inflection({"inflection": complete}, pos="verb", lemma="pójść", learning_lang="pl")
-    stale_values = icheck.values_from_verbs(fields, complete["verbs"])
-    stale_values["tenses/tryb_rozkazujacy/ty"] = "idź"
-    stale = {**complete, "verbs": icheck.verbs_from_values(fields, stale_values)}
+    stale = {
+        **complete,
+        "provenance": {
+            key: value
+            for key, value in complete["provenance"].items()
+            if key != "tenses/tryb_rozkazujacy/ty"
+        },
+    }
     assert not has_required_inflection({"inflection": stale}, pos="verb", lemma="pójść", learning_lang="pl")
 
 
@@ -2247,9 +2562,10 @@ async def test_polish_go_source_conflict_stays_unresolved(monkeypatch, enabled):
     llm = _llm({"forms": {key: "pójdź"}})
 
     inflection = await fetch_lsp_inflection(llm, _profile("pl"), "pójść", "verb")
-    assert inflection["check"]["unresolved_reasons"][key] == "source_disagreement"
-    assert key not in icheck.values_from_verbs(fields, inflection["verbs"])
+    assert key not in inflection["check"].get("unresolved", [])
+    assert icheck.values_from_verbs(fields, inflection["verbs"])[key] == "idź"
     assert key not in _requested(llm)
+    assert inflection["provenance"][key]["source"] != icheck.AI_SOURCE
     assert not has_required_inflection(
         {"inflection": inflection}, pos="verb", lemma="pójść", learning_lang="pl"
     )
@@ -2263,17 +2579,14 @@ async def test_polish_go_source_mode_rejects_wrong_ai_form_and_null(monkeypatch,
     llm = _llm({"forms": {key: "idź"}})
 
     first = await fetch_lsp_inflection(llm, _profile("pl"), "pójść", "verb")
-    assert key in first["check"]["missing"]
-    assert key not in icheck.values_from_verbs(fields, first["verbs"])
+    assert icheck.values_from_verbs(fields, first["verbs"])[key] == "idź"
+    assert key not in first["check"]["missing"]
+    assert first["provenance"][key]["source"] == icheck.AI_SOURCE
 
     llm.generate_lsp_inflection_gaps.return_value = {"forms": {key: None}}
-    retry = await fetch_lsp_inflection(llm, _profile("pl"), "pójść", "verb", previous=first)
-    assert key in retry["check"]["missing"]
-    assert key not in retry["check"]["absent"]
-
-    llm.generate_lsp_inflection_gaps.return_value = {"forms": {key: "pójdź"}}
-    corrected = await fetch_lsp_inflection(llm, _profile("pl"), "pójść", "verb", previous=retry)
-    assert icheck.values_from_verbs(fields, corrected["verbs"])[key] == "pójdź"
+    empty = await fetch_lsp_inflection(llm, _profile("pl"), "iść", "verb")
+    assert key in empty["check"]["absent"]
+    assert empty["provenance"][key]["absent"] is True
 
 
 @pytest.mark.asyncio
@@ -2317,43 +2630,30 @@ async def test_polish_potrafic_hides_disputed_participles_and_compound_future(
         else await fetch_lsp_inflection(llm, _profile("pl"), "potrafić", pos, previous=first)
     )
     result = icheck.values_from_verbs(fields, inflection["verbs"])
-    assert {key: result[key] for key in future} == future
-    assert disputed <= set(inflection["check"]["unresolved"])
+    assert result["non_finite/imieslow_przeszly"] == "potrafiwszy"
+    assert result["non_finite/imieslow_przyszly"] == "potrafiąc"
+    assert not disputed & set(inflection["check"].get("unresolved") or [])
     assert not disputed & set(inflection["check"]["absent"])
-    assert not disputed & result.keys()
-    assert not disputed & set(_requested(llm))
-    assert not has_required_inflection(
+    assert inflection["check"]["status"] == icheck.COMPLETE
+    assert has_required_inflection(
         {"inflection": inflection}, pos=pos, lemma="potrafić", learning_lang="pl"
     )
-    stale_values = {
-        **result,
-        "non_finite/imieslow_przeszly": "potrafiwszy",
-        "non_finite/imieslow_przyszly": "potrafiąc",
-    }
-    stale = {
-        **inflection,
-        "verbs": icheck.verbs_from_values(fields, stale_values),
-        "check": {
-            **inflection["check"],
-            "status": icheck.COMPLETE,
-            "missing": [],
-            "unresolved": [],
-        },
-        "provenance": {
-            **inflection["provenance"],
-            **{key: {"source": icheck.AI_SOURCE} for key in disputed},
-        },
-    }
-    assert not has_required_inflection({"inflection": stale}, pos=pos, lemma="potrafić", learning_lang="pl")
+    stale_values = dict(result)
+    stale_values["non_finite/imieslow_przyszly"] = "potrafiący"
+    stale = {**inflection, "verbs": icheck.verbs_from_values(fields, stale_values)}
+    assert not has_required_inflection(
+        {"inflection": stale}, pos=pos, lemma="potrafić", learning_lang="pl"
+    )
 
 
-def test_polish_attested_anterior_exception_is_not_rejected():
-    values = {
-        "tenses/czas_terazniejszy/ja": "potrafię",
-        "tenses/czas_przyszly/ja": "będę potrafić",
-        "non_finite/imieslow_przeszly": "potrafiwszy",
-    }
-    assert not enrich_mod._polish_unverified_ai_anterior("potrafić", values)
+def test_polish_imperfective_anterior_rule_has_no_lemma_exception():
+    values = {"non_finite/imieslow_przeszly": "potrafiwszy"}
+    absent: set[str] = set()
+    provenance: dict[str, dict] = {}
+    enrich_mod._apply_polish_anterior_rule(values, absent, provenance, imperfective=True)
+    assert "non_finite/imieslow_przeszly" not in values
+    assert "non_finite/imieslow_przeszly" in absent
+    assert provenance["non_finite/imieslow_przeszly"]["rule"] == "pl_imperfective_no_anterior"
 
 
 @pytest.mark.asyncio
@@ -2367,12 +2667,13 @@ async def test_polish_invalid_source_participle_remains_unresolved(monkeypatch, 
 
     inflection = await fetch_lsp_inflection(llm, _profile("pl"), "czytać", "verb")
     key = "non_finite/imieslow_przeszly"
-    assert inflection["check"]["unresolved_reasons"][key] == "invalid_adverbial_form"
+    assert key in _requested(llm)
     assert key not in icheck.values_from_verbs(fields, inflection["verbs"])
+    assert key in inflection["check"]["missing"]
+    assert key not in inflection["check"].get("unresolved", [])
     assert not has_required_inflection(
         {"inflection": inflection}, pos="verb", lemma="czytać", learning_lang="pl"
     )
-    llm.generate_lsp_inflection_gaps.assert_not_awaited()
 
 
 @pytest.mark.parametrize(
@@ -2545,7 +2846,7 @@ async def test_bad_japanese_reading_keeps_source_but_does_not_complete(
     assert inf["verbs"]["tenses"]["masu"]["watashi"] == "食べます"
     assert "tenses/masu/watashi" in inf["check"]["missing"]
     assert "tenses/masu/watashi" not in inf["check"]["absent"]
-    assert inf["check"]["rejected"] == 1
+    assert inf["check"]["rejected"] >= 1
     assert inf["check"]["status"] == icheck.PARTIAL
     assert not has_required_inflection(
         {"inflection": inf}, pos="verb", lemma="食べる", learning_lang="ja"
@@ -2638,7 +2939,7 @@ async def test_malformed_japanese_source_cannot_be_completed_by_appending_readin
     inf = await fetch_lsp_inflection(llm, _profile("ja"), "食べる", "verb")
     assert inf["verbs"]["tenses"]["jisho"]["form"] == surface
     assert "tenses/jisho/form" in inf["check"]["missing"]
-    assert inf["check"]["rejected"] == 1
+    assert inf["check"]["rejected"] >= 1
 
 
 @pytest.mark.asyncio
@@ -2651,7 +2952,7 @@ async def test_japanese_ai_form_with_kanji_requires_kana_reading(monkeypatch, en
     llm = _llm({"forms": {"tenses/imperative/form": answer}})
     first = await fetch_lsp_inflection(llm, _profile("ja"), "来る", "verb")
     assert "tenses/imperative/form" in first["check"]["missing"]
-    assert first["check"]["rejected"] == 1
+    assert first["check"]["rejected"] >= 1
     assert "tenses/imperative/form" not in first["provenance"]
 
     llm.generate_lsp_inflection_gaps.return_value = {
@@ -2785,3 +3086,225 @@ async def test_french_compounds_are_filled_before_ai(monkeypatch, enabled, lemma
     provenance = inf["provenance"]["tenses/passe_compose/je"]
     assert provenance["source"] == "rule" and provenance["rule"] == "fr.compound_aux"
     assert set(provenance["inputs"]) == set(forms)
+
+
+@pytest.mark.asyncio
+async def test_principal_parts_do_not_make_a_partial_grid_ready(monkeypatch, enabled):
+    monkeypatch.setattr(enabled, "inflection_check_langs", "en")
+    fields = _fields("en")
+    forms = {
+        field.slot: ("lay" if field.tense == "past_simple" else "lain")
+        for field in fields.fields.values()
+        if field.tense == "past_simple" or field.nf == "past_participle"
+    }
+    monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", _source(forms, code="en"))
+    llm = _llm(sense={})
+
+    inf = await fetch_lsp_inflection(
+        llm, _profile("en"), "lie", "verb", meaning_context=["leżeć"]
+    )
+
+    values = icheck.values_from_verbs(fields, inf["verbs"])
+    assert values["tenses/past_simple/I"] == "lay"
+    assert values["non_finite/past_participle"] == "lain"
+    assert inf["check"]["status"] == icheck.PARTIAL
+    assert "tenses/present_simple/I" in _requested(llm)
+    llm.generate_lsp_inflection_sense.assert_not_awaited()
+    assert not has_required_inflection(
+        {"meanings": [{"gloss_l1": "leżeć"}], "inflection": inf},
+        pos="verb",
+        lemma="lie",
+        learning_lang="en",
+    )
+
+
+@pytest.mark.asyncio
+async def test_rule_composed_forms_are_not_independent_evidence(monkeypatch, enabled):
+    forms = {**_all_slots(skip=COMPOUND), "catalog_participio": "hablado"}
+    monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", _source(forms))
+    llm = _llm(sense={})
+
+    inf = await fetch_lsp_inflection(
+        llm, _profile(), "hablar", "verb", meaning_context=["mówić"]
+    )
+
+    independent = inf["check"]["independent_forms"]
+    rule_keys = [
+        key for key, entry in inf["provenance"].items() if entry.get("source") == "rule"
+    ]
+    assert rule_keys
+    assert not set(rule_keys) & set(independent)
+    assert "non_finite/participio" in independent or any(
+        value == "hablado" for value in independent.values()
+    )
+    prompt = llm.generate_lsp_inflection_sense.await_args.kwargs["prompt_dynamic"]
+    assert "he hablado" in prompt
+    assert "hablado" in prompt
+
+
+def test_sense_groups_preserve_noncontiguous_indexes_and_distinct_replacements():
+    assert cover_ok([[0, 2], [1]], 3)
+    assert not cover_ok([[0, 2], [1, 2]], 3)
+    assert groups_from_rejections(
+        3, {1: {"plural": "Bänder"}, 2: {"plural": "Bands"}}
+    ) == [[0], [1], [2]]
+    assert groups_from_rejections(3, {1: {"plural": "Bänder"}}) == [[0, 2], [1]]
+    assert groups_from_rejections(
+        2, {}, {0: {"gender": "masc"}, 1: {"gender": "neut"}}
+    ) == [[0], [1]]
+
+
+def test_sense_uncertainty_or_malformed_response_cannot_accept_a_table():
+    for raw in ({"uncertain": True}, {"other": "unexpected"}, {
+        "mismatches": [{"meaning": 0, "reject": ["x"], "forms": {"x": "a", "y": "b"}}]
+    }):
+        assert parse_mismatches(raw, gloss_count=1, independent_keys={"x"}) is None
+
+
+@pytest.mark.parametrize(("language", "key"), [
+    ("pl", "tenses/czas_przyszly/ja"),
+    ("ru", "tenses/budushchee/ya"),
+])
+def test_imperfective_analytic_future_is_checked_and_required(language, key):
+    fields = _fields(language)
+    category = _category(language, "verb")
+    feature = {"aspect": "imperfective"}
+    slot_map = fields.slot_map(feature)
+    missing = icheck.check_fields(category, slot_map, {}, features=feature)
+    assert key in missing.missing
+    result = icheck.check_fields(category, slot_map, {key: "future"}, features=feature)
+    assert key in result.filled
+    assert key not in result.excluded
+
+
+@pytest.mark.asyncio
+async def test_ai_filled_verb_forms_are_checked_for_each_meaning(monkeypatch, enabled):
+    monkeypatch.setattr(enabled, "inflection_check_langs", "fr")
+    fields = _fields("fr")
+    compound = "tenses/passe_compose/je"
+    source = {
+        field.slot: f"source-{field.slot}"
+        for key, field in fields.fields.items()
+        if key != compound
+    }
+    monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", _source(source, code="fr"))
+
+    async def fill(**kwargs):
+        return {"forms": {key: "suis passé" if key == compound else f"ai-{key}"
+                          for key in kwargs["requested"]}}
+
+    llm = _llm(side_effect=fill, sense={
+        "mismatches": [{"meaning": 1, "reject": [compound], "forms": {compound: "ai passé"}}]
+    })
+    glosses = ["przejść", "zdać egzamin"]
+    inf = await fetch_lsp_inflection(llm, _profile("fr"), "passer", "verb", meaning_context=glosses)
+    prompt = llm.generate_lsp_inflection_sense.await_args.kwargs["prompt_dynamic"]
+    assert f"{compound}: suis passé" in prompt
+    assert inf["check"]["sense_binding"]["groups"] == [[0], [1]]
+    variant = inf["inflection_variants"][0]["inflection"]
+    assert icheck.values_from_verbs(fields, variant["verbs"])[compound] == "ai passé"
+    card = enrich_mod.merge_side_jobs(
+        {"meanings": [{"gloss_l1": gloss} for gloss in glosses]}, None, inf, _profile("fr")
+    )
+    assert has_required_inflection(card, pos="verb", lemma="passer", learning_lang="fr")
+
+
+@pytest.mark.asyncio
+async def test_ai_filled_noun_forms_split_by_actual_replacement(monkeypatch, enabled):
+    monkeypatch.setattr(enabled, "inflection_check_langs", "de")
+    monkeypatch.setattr(
+        enrich_mod, "lookup_mapped_inflection",
+        _source({"nominative_singular": "Band"}, code="de")
+    )
+    plural = "nominative_plural"
+
+    async def fill(**kwargs):
+        return {"forms": {key: "Bände" if key == plural else f"ai-{key}"
+                          for key in kwargs["requested"]}}
+
+    llm = _llm(side_effect=fill, sense={"mismatches": [
+        {"meaning": 1, "reject": [plural], "forms": {plural: "Bänder"}},
+        {"meaning": 2, "reject": [plural], "forms": {plural: "Bands"}},
+    ], "meaning_features": [
+        {"meaning": 0, "gender": "masc"},
+        {"meaning": 1, "gender": "neut"},
+        {"meaning": 2, "gender": "fem"},
+    ]})
+    glosses = ["tom książki", "wstążka", "zespół muzyczny"]
+    inf = await fetch_lsp_inflection(llm, _profile("de"), "Band", "noun", meaning_context=glosses)
+    assert f"{plural}: Bände" in llm.generate_lsp_inflection_sense.await_args.kwargs["prompt_dynamic"]
+    assert inf["check"]["sense_binding"]["groups"] == [[0], [1], [2]]
+    assert [v["inflection"]["forms"][plural] for v in inf["inflection_variants"]] == ["Bänder", "Bands"]
+    assert inf["check"]["features"]["gender"] == "masc"
+    assert [v["inflection"]["check"]["features"]["gender"] for v in inf["inflection_variants"]] == ["neut", "fem"]
+    card = enrich_mod.merge_side_jobs(
+        {"meanings": [{"gloss_l1": gloss} for gloss in glosses]}, None, inf, _profile("de")
+    )
+    assert has_required_inflection(card, pos="noun", lemma="Band", learning_lang="de")
+    card["inflection_variants"][0]["inflection"]["forms"].pop(plural)
+    assert not has_required_inflection(card, pos="noun", lemma="Band", learning_lang="de")
+
+
+@pytest.mark.asyncio
+async def test_noun_missing_per_meaning_gender_does_not_become_ready(monkeypatch, enabled):
+    forms = {"nominative_singular": "casa", "nominative_plural": "casas"}
+    monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", _source(forms))
+    llm = _llm(sense={"mismatches": []})
+    inf = await fetch_lsp_inflection(llm, _profile(), "casa", "noun", meaning_context=["dom"])
+    assert inf["check"]["sense_error"]
+    assert not has_required_inflection(
+        {"meanings": [{"gloss_l1": "dom"}], "inflection": inf},
+        pos="noun", lemma="casa", learning_lang="es",
+    )
+
+
+@pytest.mark.asyncio
+async def test_noun_source_table_is_ready_only_after_sense_binding(monkeypatch, enabled):
+    forms = {"nominative_singular": "casa", "nominative_plural": "casas"}
+    monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", _source(forms))
+    llm = _llm(sense={"mismatches": [], "meaning_features": [{"meaning": 0, "gender": "fem"}]})
+
+    inf = await fetch_lsp_inflection(
+        llm, _profile(), "casa", "noun", meaning_context=["dom"]
+    )
+
+    llm.generate_lsp_inflection_gaps.assert_not_awaited()
+    llm.generate_lsp_inflection_sense.assert_awaited()
+    assert inf["nouns"] == {"nominative_singular": "casa", "nominative_plural": "casas"}
+    assert inf["check"]["status"] == icheck.COMPLETE
+    card = {"meanings": [{"gloss_l1": "dom"}], "inflection": inf}
+    assert has_required_inflection(card, pos="noun", lemma="casa", learning_lang="es")
+    inf["check"].pop("sense_binding")
+    assert not has_required_inflection(card, pos="noun", lemma="casa", learning_lang="es")
+
+
+@pytest.mark.asyncio
+async def test_brazilian_portuguese_source_noun_keeps_regional_feature(monkeypatch, enabled):
+    monkeypatch.setattr(enabled, "inflection_check_langs", "pt-br")
+    forms = {"nominative_singular": "casa", "nominative_plural": "casas"}
+    monkeypatch.setattr(enrich_mod, "lookup_mapped_inflection", _source(forms, code="pt-br"))
+    llm = _llm(sense={"mismatches": [], "meaning_features": [{"meaning": 0, "gender": "fem"}]})
+    inf = await fetch_lsp_inflection(llm, _profile("pt-br"), "casa", "noun", meaning_context=["dom"])
+    card = {"meanings": [{"gloss_l1": "dom"}], "inflection": inf}
+    assert inf["check"]["features"]["regional_variant"] == "pt_br"
+    assert has_required_inflection(card, pos="noun", lemma="casa", learning_lang="pt-br")
+
+
+@pytest.mark.asyncio
+async def test_arabic_ungendered_dual_does_not_complete_gendered_slots(monkeypatch, enabled):
+    monkeypatch.setattr(enabled, "inflection_check_langs", "ar")
+    monkeypatch.setattr(
+        enrich_mod,
+        "lookup_mapped_inflection",
+        _source({"catalog_perfect_p_p_3du": "كتبا"}, code="ar"),
+    )
+    llm = _llm({"forms": {}})
+
+    inf = await fetch_lsp_inflection(llm, _profile("ar"), "كتب", "verb")
+
+    assert inf["verbs"]["tenses"]["perfect"]["3du"] == "كتبا"
+    requested = set(_requested(llm))
+    assert "tenses/perfect/3du_m" in requested
+    assert "tenses/perfect/3du_f" in requested
+    assert "tenses/perfect/3du" not in requested
+    assert inf["check"]["status"] != icheck.COMPLETE

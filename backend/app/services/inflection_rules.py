@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import unicodedata
 from collections.abc import Callable, Iterable
@@ -29,6 +30,10 @@ APPROVED_RULES = frozenset(
         "ja.imperative",
     }
 )
+# T-004 reuse key. Changes when the approved rule set changes.
+RULESET_VERSION = hashlib.sha256(
+    ",".join(sorted(APPROVED_RULES)).encode("utf-8")
+).hexdigest()[:16]
 
 
 @dataclass(frozen=True)

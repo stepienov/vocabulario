@@ -37,6 +37,7 @@ Formy nieregularne są wyróżnione, gdy ich nieregularność jest potwierdzona 
 | Pełne ID | Rezultat | Status |
 |---|---|---|
 | E-006/F-007/T-001 | [Wyświetlanie odmian na karcie i fiszce](./tasks/T-001-wyswietlanie-odmian.md) | `ready` |
+| E-006/F-007/T-002 | [Odmiana według znaczeń na karcie i fiszce](./tasks/T-002-odmiana-wedlug-znaczen.md) | `todo` — kontrakt z F-005/T-004 |
 
 ## Kryteria akceptacji
 

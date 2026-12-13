@@ -44,14 +44,19 @@ class VerbField:
     nf: str | None
     tense_label: str
     person_label: str
+    imperfective_slot: str | None = None
 
 
 @dataclass
 class VerbFields:
     fields: dict[str, VerbField] = field(default_factory=dict)
 
-    def slot_map(self) -> dict[str, str]:
-        return {key: f.slot for key, f in self.fields.items()}
+    def slot_map(self, features: Mapping[str, str] | None = None) -> dict[str, str]:
+        imperfective = (features or {}).get("aspect") == "imperfective"
+        return {
+            key: f.imperfective_slot if imperfective and f.imperfective_slot else f.slot
+            for key, f in self.fields.items()
+        }
 
 
 def grid_key(text: str) -> str:
@@ -238,12 +243,15 @@ def check_fields(
     ):
         return CheckResult(NOT_APPLICABLE, unknown=unknown)
     slots = {slot.key: slot for slot in category.slots}
+    applicability_features = features
+    if features.get("aspect") == "biaspectual":
+        applicability_features = {key: value for key, value in features.items() if key != "aspect"}
     missing: list[str] = []
     declared: list[str] = []
     excluded: list[str] = []
     filled: list[str] = []
     for key, slot_key in fields.items():
-        if category.slot_applicability(slots[slot_key], features) is False:
+        if category.slot_applicability(slots[slot_key], applicability_features) is False:
             excluded.append(key)
         elif is_real_form(values.get(key)):
             filled.append(key)
@@ -293,6 +301,15 @@ def verb_fields(manifest: LanguageManifest) -> VerbFields:
             continue
         for person in grid.keys:
             slot = prefix if no_person_axis else f"{prefix}_p_{grid_key(person)}"
+            imperfective_slot = None
+            if (manifest.code, item.key) in {("pl", "czas_przyszly"), ("ru", "budushchee")}:
+                alternative = f"future_analytic_p_{grid_key(person)}"
+                if alternative in slots:
+                    imperfective_slot = alternative
+            if manifest.code == "ar" and slot not in slots:
+                doubled = f"{prefix}_p_p_{grid_key(person)}"
+                if doubled in slots:
+                    slot = doubled
             add(
                 VerbField(
                     key=f"tenses/{item.key}/{person}",
@@ -302,8 +319,22 @@ def verb_fields(manifest: LanguageManifest) -> VerbFields:
                     nf=None,
                     tense_label=item.label_l2,
                     person_label=grid.labels.get(person, person),
+                    imperfective_slot=imperfective_slot,
                 )
             )
+            if manifest.code == "ar" and person == "3du":
+                for suffix in ("m", "f"):
+                    add(
+                        VerbField(
+                            key=f"tenses/{item.key}/3du_{suffix}",
+                            slot=f"{prefix}_p_3du_{suffix}",
+                            tense=item.key,
+                            person=f"3du_{suffix}",
+                            nf=None,
+                            tense_label=item.label_l2,
+                            person_label=grid.labels.get(person, person),
+                        )
+                    )
     for item in spec.non_finite:
         add(
             VerbField(

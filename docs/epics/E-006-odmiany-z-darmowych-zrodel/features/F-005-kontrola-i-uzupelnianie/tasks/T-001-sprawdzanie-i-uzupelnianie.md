@@ -2,6 +2,8 @@
 
 **Status:** `done` — lokalnie, dla obecnego kontraktu odmiany czasowników · **Priorytet:** zgodnie z kolejnością epiku · **Feature:** [E-006/F-005](../README.md).
 
+**Uwaga (6 XII 2026):** zdanie „kompletne dane nie wywołują AI” opisuje kontrolę strukturalną tego tasku: brak uzupełniania luk, gdy siatka jest pełna. Nie jest już zasadą gotowości. Źródło opisuje lemat, nie znaczenie. Powiązanie niezależnych form ze znaczeniami jest w [T-004](./T-004-odmiana-dla-kazdego-znaczenia.md); spory rozstrzyga [T-003](./T-003-ai-rozstrzyga-spory.md).
+
 ## Cel
 
 Dla nowej karty sprawdzić formy z F-004 względem siatki F-002 i poprosić AI tylko o te wymagane formy, których brakuje. Jeśli darmowe dane są kompletne albo odmiana nie dotyczy słowa, nie wywoływać AI do odmiany.

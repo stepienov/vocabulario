@@ -2,6 +2,8 @@
 
 **Status:** `done` — lokalne zabezpieczenia i ocena próbek, bez gwarancji poprawności każdego słowa · **Priorytet:** po weryfikacji mapowania F-004 · **Feature:** [E-006/F-005](../README.md).
 
+> **Zastąpione częściowo (6 XII 2026):** zasady „konflikt źródeł nie trafia do AI i pozostaje nierozstrzygnięty” oraz osłony dla konkretnych słów (`clore`, `falloir`, `ある`, `móc`, `pójść`, `potrafić`, `победить`, `lie`/`hang`) zastępuje decyzja właściciela: gdy źródła nie ustalą formy, decyduje AI, bez list wyjątków dla słów. Realizacja: [T-003](./T-003-ai-rozstrzyga-spory.md). Kompletna tabela lematu nie jest formą ustaloną dla znaczenia karty; powiązanie opisuje [T-004](./T-004-odmiana-dla-kazdego-znaczenia.md). Poniższy opis to stan historyczny.
+
 ## Problem
 
 T-001 sprawdza kompletność strukturalną, ale `complete` nie dowodzi poprawności językowej. Audyt 166 czasowników wykazał m.in. nieużywaną formę AI `je closais` dla `clore`, błędne rosyjskie `я побежу` dla `победить`, regułę tworzącą francuskie `en fallant` oraz niepełne wyniki pełnego AI dla rosyjskiego i portugalskiego brazylijskiego. Źródła i reguły również mogą zawierać dane nieprzydatne lub sprzeczne. Nie ma narzędzia automatycznie potwierdzającego semantyczną poprawność każdej odpowiedzi AI; prompt i walidacja strukturalna ograniczają ryzyko, ale nie są dowodem prawdziwości.

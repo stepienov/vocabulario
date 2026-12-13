@@ -1,6 +1,6 @@
 # E-006/F-006 · Odmiany wszystkich części mowy z siatek
 
-**Status:** `ready` · **Epic:** [E-006](../../README.md).
+**Status:** `in_progress` — backend używa przebiegu F-005 dla siatek nieczasownikowych i rozpoznaje `num`; próby nadal wykazały błędną odmianę zależną od znaczenia pomimo `ready`. Etykiety POS w Androidzie oraz kontrola każdego języka pozostają otwarte · **Epic:** [E-006](../../README.md).
 
 ## Problem i rezultat
 
@@ -25,7 +25,7 @@ Nowe karty otrzymują odmiany wszystkich części mowy opisanych w siatkach [F-0
 
 | Pełne ID | Rezultat | Status |
 |---|---|---|
-| E-006/F-006/T-001 | [Odmiany na kartach](./tasks/T-001-odmiany-na-kartach.md) | `ready` |
+| E-006/F-006/T-001 | [Odmiany na kartach](./tasks/T-001-odmiany-na-kartach.md) | `in_progress` — backend; Android i próbka: nie `done` |
 
 ## Kryteria akceptacji
 
@@ -37,7 +37,7 @@ Nowe karty otrzymują odmiany wszystkich części mowy opisanych w siatkach [F-0
 
 ## Zależności
 
-- Siatki [F-002](../F-002-siatki-odmian/README.md) i kompletny przebieg [F-005](../F-005-kontrola-i-uzupelnianie/README.md).
+- Siatki [F-002](../F-002-siatki-odmian/README.md) i kompletny przebieg [F-005](../F-005-kontrola-i-uzupelnianie/README.md), łącznie z kontraktem odmiany według znaczeń [F-005/T-004](../F-005-kontrola-i-uzupelnianie/tasks/T-004-odmiana-dla-kazdego-znaczenia.md). F-006 go używa, nie wymyśla drugiego.
 - Widok na karcie należy do F-007; atrybucja źródeł do F-008 przed wydaniem.
 
 ## Otwarte decyzje
@@ -47,4 +47,4 @@ Nowe karty otrzymują odmiany wszystkich części mowy opisanych w siatkach [F-0
 
 ## Dowody ukończenia
 
-Brak.
+Nieukończone. Backend: ścieżka slotów woła F-005, a `normalize_pos_bucket("num"|"numeral"|"liczebnik")` zwraca `num`. Testy fałszywego LLM: rzeczownik es i arabskie `3du_m`/`3du_f` w [`test_inflection_check.py`](../../../../../backend/tests/test_inflection_check.py). Stary kontrakt F-001, w którym rzeczownik i przymiotnik nie wymagały odmiany, jest odwrócony w testach pipeline i współdzielonej treści. Rzeczywiste próby ujawniły także po poprawkach błędne formy `Band` i `колено` mimo `ready`: zob. [F-005/T-004](../F-005-kontrola-i-uzupelnianie/tasks/T-004-odmiana-dla-kazdego-znaczenia.md). Etykiety `pos_num` w 17 lokalizacjach i [LocalizedPos.kt](../../../../../android/app/src/main/java/com/vocabulario/app/ui/card/LocalizedPos.kt) celowo nietknięte — widok należy do wspólnej sesji F-007. Ręczna próbka każdego języka i części mowy: `verification_required`. Źródła produkcji wyłączone.
