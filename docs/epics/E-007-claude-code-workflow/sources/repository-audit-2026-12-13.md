@@ -26,13 +26,15 @@ The problem is content drift. Much of the documentation was written before imple
 
 | # | Finding | Location | Impact | Status |
 |---|---|---|---|---|
-| 1.1 | `api_error` is used but not imported | `backend/app/api/v1/sync.py:350` | A `LookupError` produces HTTP 500 instead of the intended 503 | verified |
-| 1.2 | `environment` defaults to `"development"` and `debug` to `True`; development routes are mounted when `environment == "development"` | `backend/app/core/config.py:37-38`, `backend/app/main.py:169` | If `ENVIRONMENT` is missing in a deployed environment, unauthenticated development routes go live, including one that deletes all learning data; `deployment_errors()` does not catch it | verified |
+| 1.1 | `api_error` is used but not imported | `backend/app/api/v1/sync.py:350` | A `LookupError` produces HTTP 500 instead of the intended 503 | verified; fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19) |
+| 1.2 | `environment` defaults to `"development"` and `debug` to `True`; development routes are mounted when `environment == "development"` | `backend/app/core/config.py:37-38`, `backend/app/main.py:169` | If `ENVIRONMENT` is missing in a deployed environment, unauthenticated development routes go live, including one that deletes all learning data; `deployment_errors()` does not catch it | verified; fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19) |
 | 1.3 | `persist_words` defaults to `False` | `backend/app/core/config.py:129` | A deployment that omits the variable silently stops persisting cards | verified |
 | 1.4 | Lemma article sets differ between backend and Android: two Android copies lack `"l"` | `android/.../data/LemmaKeys.kt:3`, `android/.../data/imports/ImportModels.kt:183` vs `backend/app/core/lemma_keys.py` and `CardMembership.kt` | Different lemma keys on device and server for elided articles | verified |
 | 1.5 | The README deploy variable list is incomplete | `README.md:77-90` vs `Settings.deployment_errors()` | A deployment that follows the README fails `/health/ready` with 503 (missing e.g. `AUTH_RATE_LIMIT_KEY`, `SUPPORT_EMAIL`, mail and AI budget settings) | verified |
 | 1.6 | `ruff` is configured minimally and never runs in CI | `backend/pyproject.toml`, `scripts/ci_check.py` | 504 findings with current defaults (31 with classic `E4,E7,E9,F`); finding 1.1 was not caught | verified |
-| 1.7 | `GET /health` publicly returns `environment` and `persist_words` | `backend/app/main.py:178-184` | Unnecessary disclosure of configuration | reported |
+| 1.7 | `GET /health` publicly returns `environment` and `persist_words` | `backend/app/main.py:178-184` | Unnecessary disclosure of configuration | reported; fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19) |
+
+**Follow-up, 13 December 2026.** Findings 1.1, 1.2 and 1.7 are fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19): settings fail closed (`production`, `debug=false`) when `ENVIRONMENT` is missing, `/health` returns only the status, and `sync.py` imports `api_error`. A read-only check of the Railway services showed `ENVIRONMENT` set explicitly in `production` and `staging`, and the development routes returning 404 in both, so finding 1.2 was a latent risk, not an exposed one.
 
 ## 2. Privacy
 
