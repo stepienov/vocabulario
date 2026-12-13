@@ -84,7 +84,6 @@ AUTH_REFRESH_RETRY_KEY=<klucz Fernet, inny niż JWT_SECRET>
 OPENAI_API_KEY=sk-...
 LLM_PROVIDER=openai
 LLM_MOCK=false
-PERSIST_WORDS=true
 GOOGLE_OAUTH_CLIENT_ID=<web client ID>
 ALLOWED_ORIGINS=<puste albo publiczne https://… po przecinku>
 ```

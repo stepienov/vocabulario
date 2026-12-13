@@ -127,9 +127,6 @@ class Settings(BaseSettings):
         "Vocabulario/1.0 (https://github.com/stepienov/vocabulario; wiktionary-lookup)"
     )
 
-    # Zapis lexical_entries + learning_cards do Postgres (wyłączone = tylko podgląd AI)
-    persist_words: bool = False
-
     google_oauth_client_id: str = ""
     google_oauth_client_id_android: str = ""
     google_oauth_client_secret: str = ""

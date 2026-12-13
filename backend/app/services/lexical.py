@@ -35,14 +35,6 @@ from app.services.lookup_candidates import (
 )
 from app.services.pos_normalize import normalize_pos_bucket
 from app.services.similar_words import ensure_similar_words
-from app.services.word_persistence import (
-    EphemeralLexicalEntry,
-    build_ephemeral_entry,
-    words_persistence_enabled,
-)
-
-
-LexicalEntryLike = LexicalEntry | EphemeralLexicalEntry
 
 
 logger = logging.getLogger(__name__)
@@ -191,18 +183,6 @@ class LexicalService:
     async def _annotate_candidates(
         self, user_id: UUID, profile_id: UUID, candidates: list[dict]
     ) -> list[dict]:
-        if not words_persistence_enabled():
-            return [
-                {
-                    **c,
-                    "in_learning": False,
-                    "learning_card_id": None,
-                    "list_id": None,
-                    "list_name": None,
-                }
-                for c in candidates
-            ]
-
         from app.models import WordList
         from app.services.word_lists import ensure_system_list
 
@@ -1151,8 +1131,6 @@ class LexicalService:
     async def _exact_db_entry(
         self, profile: LanguageProfile, text: str
     ) -> LexicalEntry | None:
-        if not words_persistence_enabled():
-            return None
         pair = lang_pair_key(profile.app_lang, profile.learning_lang)
         from app.services.card_jobs import find_ready_entry
 
@@ -1252,27 +1230,6 @@ class LexicalService:
                 valid.append(hit)
         return valid, invalid
 
-    async def _enrich_ephemeral(
-        self,
-        profile: LanguageProfile,
-        lemma: str,
-        pos: str | None,
-    ) -> EphemeralLexicalEntry:
-        pair = lang_pair_key(profile.app_lang, profile.learning_lang)
-        content = await enrich_card_content(profile, lemma, pos)
-        gloss = ""
-        meanings = content.get("meanings", [])
-        if meanings:
-            gloss = meanings[0].get("gloss_l1", "")
-        return build_ephemeral_entry(
-            lang_pair=pair,
-            lemma_l2=content.get("lemma", lemma),
-            lemma_l1_primary=gloss,
-            pos=content.get("pos", pos),
-            content=content,
-            cefr=profile.cefr_level,
-        )
-
     async def get_or_create_entry(
         self,
         user: User,
@@ -1280,10 +1237,7 @@ class LexicalService:
         lemma: str,
         pos: str | None,
         lexical_entry_id: UUID | None,
-    ) -> LexicalEntryLike:
-        if not words_persistence_enabled():
-            return await self._enrich_ephemeral(profile, lemma, pos)
-
+    ) -> LexicalEntry:
         pair = lang_pair_key(profile.app_lang, profile.learning_lang)
 
         if lexical_entry_id:

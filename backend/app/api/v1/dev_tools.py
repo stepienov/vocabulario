@@ -15,7 +15,6 @@ from app.models import LanguageProfile, LearningCard, LexicalEntry, ReviewLog, S
 from app.services.card_jobs import STATUS_PENDING, build_pending_content, spawn_enrich
 from app.services.distractors import generate_choice_options
 from app.services.lexical import LexicalService
-from app.services.word_persistence import words_persistence_enabled
 
 router = APIRouter(prefix="/dev", tags=["dev"])
 
@@ -26,15 +25,14 @@ def _require_dev() -> None:
 
 
 def _entry_payload(entry, *, include_content: bool = False) -> dict:
-    lang_pair = getattr(entry, "lang_pair", None)
     payload = {
         "id": str(entry.id),
-        "lang_pair": lang_pair,
+        "lang_pair": entry.lang_pair,
         "lemma_l2": entry.lemma_l2,
         "lemma_l1_primary": entry.lemma_l1_primary,
         "pos": entry.pos,
-        "source": getattr(entry, "source", "ephemeral"),
-        "usage_count": getattr(entry, "usage_count", 0),
+        "source": entry.source,
+        "usage_count": entry.usage_count,
     }
     if include_content:
         payload["content"] = entry.content if isinstance(entry.content, dict) else {}
@@ -123,7 +121,6 @@ async def dev_search(
     await db.commit()
     return {
         "query": word,
-        "persist_words": words_persistence_enabled(),
         "user_email": user.email,
         "profile": {
             "id": str(profile.id),
@@ -157,27 +154,6 @@ async def dev_add(
     _require_dev()
     user, profile = await _resolve_user_profile(db, email, profile_id)
 
-    if not words_persistence_enabled():
-        service = LexicalService(db)
-        try:
-            entry = await service.get_or_create_entry(user, profile, word, pos, None)
-        except ValueError as exc:
-            raise HTTPException(status_code=502, detail=str(exc)) from exc
-        return {
-            "action": "preview_only",
-            "persist_words": False,
-            "lemma_l2": entry.lemma_l2,
-            "user_email": user.email,
-            "profile": {
-                "id": str(profile.id),
-                "native_lang": profile.native_lang,
-                "learning_lang": profile.learning_lang,
-            },
-            "enrichment": _entry_payload(entry),
-            "note": "Nic nie zapisano w bazie. Ustaw PERSIST_WORDS=true aby włączyć zapis. "
-            "similar_words → enrichment.content.similar_words",
-        }
-
     existing = await db.execute(
         select(LearningCard).where(
             LearningCard.user_id == user.id,
@@ -190,7 +166,6 @@ async def dev_add(
     if card is not None:
         return {
             "action": "already_in_learning",
-            "persist_words": True,
             "lemma_l2": card.lemma_l2,
             "user_email": user.email,
             "profile": {
@@ -234,7 +209,6 @@ async def dev_add(
         await db.refresh(card)
         return {
             "action": "created_sync",
-            "persist_words": True,
             "lemma_l2": card.lemma_l2,
             "user_email": user.email,
             "profile": {
@@ -271,7 +245,6 @@ async def dev_add(
     spawn_enrich(card.id)
     return {
         "action": "created_pending",
-        "persist_words": True,
         "lemma_l2": card.lemma_l2,
         "user_email": user.email,
         "profile": {
@@ -543,5 +516,4 @@ async def dev_clear_words(db: AsyncSession = Depends(get_db)):
     return {
         "cleared": True,
         "deleted": counts,
-        "persist_words": words_persistence_enabled(),
     }

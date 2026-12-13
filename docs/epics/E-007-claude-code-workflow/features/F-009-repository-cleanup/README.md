@@ -1,6 +1,6 @@
 # E-007/F-009 · Repository and documentation cleanup
 
-**Status:** `draft` · **Epic:** [E-007](../../README.md) · **Order:** stages 0–2 before [F-001](../F-001-repository-foundation/README.md); stages 3–5 in parallel with rollout stages 1–2 (decision D-005)
+**Status:** `in_progress` · **Epic:** [E-007](../../README.md) · **Order:** stages 0–2 before [F-001](../F-001-repository-foundation/README.md); stages 3–5 in parallel with rollout stages 1–2 (decision D-005)
 
 ## Problem
 
@@ -16,11 +16,11 @@ Each stage is one small PR. Stage numbers express order; behaviour changes are l
 
 | Stage | Scope | Audit sections | Size |
 |---|---|---|---|
-| 0 · Urgent fixes | Fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19) (merged 13 December 2026): import `api_error` in `sync.py`, fail-closed environment defaults, configuration removed from `/health`. Remaining: remove the `persist_words` mode (D-013); remove the personal reference from the E-001 README. The E2E follow-up (clear error when `/dev/e2e-seed` returns 404 without `ENVIRONMENT`) is fixed in [PR #20](https://github.com/stepienov/vocabulario/pull/20), merged 13 December 2026 | 1.1–1.3, 1.7, 2 | S |
+| 0 · Urgent fixes | Fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19) (merged 13 December 2026): import `api_error` in `sync.py`, fail-closed environment defaults, configuration removed from `/health`. The `persist_words` mode (D-013) and the personal reference in the E-001 README are removed in [PR #21](https://github.com/stepienov/vocabulario/pull/21), which completes stage 0. The E2E follow-up (clear error when `/dev/e2e-seed` returns 404 without `ENVIRONMENT`) is fixed in [PR #20](https://github.com/stepienov/vocabulario/pull/20), merged 13 December 2026 | 1.1–1.3, 1.7, 2 | S |
 | 1 · Quality checks | Explicit `ruff` configuration (FastAPI-aware), safe auto-fixes, `ruff` in `ci_check.py`; Markdown link and anchor check plus epic header/status/index check in `ci_check.py`; test that `.env.example` matches `Settings`; CI: remove `master`, add concurrency and path filters | 1.6, 3 | S |
 | 2 · General documentation | One complete deploy-variable table referenced from README and runbooks; one production hostname; one tester APK path; full CI command list in one place; complete `docs/README.md` and `scripts/README.md`; split `wzbogacanie-karty-schemat.md` into contract and dated evidence; neutral wording for device, cloud identifiers and LAN IP | 1.5, 2, 3 | S–M |
 | 3 · Epic documentation | Correct statuses (`cancelled` for withdrawn work; specification-only tasks reclassified or given evidence); fix links and the account policy section; remove outdated "code state" sections and line-number links; one header format and templates in `docs/epics/`; one banner for `sources/`; one verification pass that closes E-002; archive or condense the largest working logs; replace the Cursor-only canvas | 3 | M |
-| 4 · Dead code and dependencies | Remove dead backend features, prompts, settings, `redis`, `alembic` and the second migration entry point; remove or explicitly park unreachable Android screens; one lemma article set with a backend ↔ Android parity test; consolidate text helpers | 1.4, 4 | M |
+| 4 · Dead code and dependencies | Remove dead backend features, prompts, settings, `redis`, `alembic` and the second migration entry point; remove or explicitly park unreachable Android screens; one lemma article set with a backend ↔ Android parity test; consolidate text helpers; remove `CardResponse.persisted` (always `true` since stage 0, D-013) together with `card.persisted` in Android | 1.4, 4 | M |
 | 5 · Structure | One backend launcher in `scripts/` using `uv`; move or retire root build scripts; fix `i18n_export_gaps.py` output path and `.gitignore`; rename the misnamed test script; "generated" header on `TenseUiLabels.kt`; document the single-replica assumption and the migration rule | 4 | S–M |
 
 Stages 3 and 4 use `/batch` for mechanical changes across many files (epic header normalisation, replacement of duplicated helpers), so each unit is a reviewable change.

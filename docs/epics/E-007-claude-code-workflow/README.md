@@ -84,7 +84,7 @@ Thresholds are proposed here and confirmed in [E-007/F-008](./features/F-008-ado
 | E-007/F-006 | [Project MCP server](./features/F-006-project-mcp-server/README.md) | `parked` |
 | E-007/F-007 | [Claude Agent SDK developer tooling](./features/F-007-agent-sdk-tooling/README.md) | `parked` |
 | E-007/F-008 | [Adoption, documentation and measurement](./features/F-008-adoption-and-measurement/README.md) | `draft` |
-| E-007/F-009 | [Repository and documentation cleanup](./features/F-009-repository-cleanup/README.md) | `draft` |
+| E-007/F-009 | [Repository and documentation cleanup](./features/F-009-repository-cleanup/README.md) | `in_progress` |
 | E-007/F-010 | [Repository steward: recurring clarity and context review](./features/F-010-repository-steward/README.md) | `draft` |
 | E-007/F-011 | [Multi-agent workflows](./features/F-011-multi-agent-workflows/README.md) | `draft` |
 
