@@ -35,13 +35,14 @@ The steward never repeats what a deterministic check already enforces. When it f
 - **Inputs per run:** the diff since the last run, the list of documents linked from `CLAUDE.md`, the previous findings and the accepted exceptions, so known findings are not repeated.
 - **State between runs:** a GitHub Actions runner starts empty, so state lives only in places that persist. The last steward issue (found through `gh` by its `steward` label) records the baseline commit SHA and the findings of that run. Accepted exceptions live in a committed file, `.claude/steward/exceptions.md`, so accepting one is a reviewed change. Each run restores both before it starts. Actions artifacts and cache are not used as the store, because they expire.
 - **Output:** a dated Markdown report with findings (severity, location, evidence, proposed action), the exceptions applied, and proposed new deterministic checks. The report is the body of a new GitHub issue with the `steward` label, which also carries the baseline commit SHA for the next run; the previous steward issue is linked.
+- **Confidential findings:** security and privacy findings (a possible vulnerability, a leaked secret or personal data) never appear in the public issue or in the public Actions log. The scheduled run does not print its transcript; the public report states only how many findings were withheld and that the owner should run `/repo-review` locally. The owner reviews them in a local session and files real ones as a private advisory ([F-003](../F-003-project-skills/README.md#bug-reports)).
 - **Cadence:**
   - weekly scheduled run;
   - on demand through a skill (`/repo-review`) before a release or after a large merge;
   - the relevant parts run as part of the pre-PR review in [F-005](../F-005-delivery-workflow/README.md) for PRs that touch documentation or agent configuration.
 - **Scheduling mechanism (decision D-014):** a GitHub Actions workflow on a weekly cron plus `workflow_dispatch`, running Claude Code headless with read-only repository permissions and permission to open an issue. The configuration is versioned in the repository and its logs are auditable. Cloud scheduled tasks are not used: they are a research preview tied to a personal account and not visible in the repository.
 - **Instruction audit:** each run includes `/doctor prompt-audit` for `AGENTS.md`, `CLAUDE.md`, rules and skills.
-- **Deep run:** once a month the steward runs the `repo-audit` workflow from [F-011](../F-011-multi-agent-workflows/README.md) instead of the weekly sample.
+- **Deep run:** once a month the owner runs the `repo-audit` workflow from [F-011](../F-011-multi-agent-workflows/README.md) in a local session instead of the weekly sample. It includes the defect review that found audit finding 1.2, so its findings reach the owner first; only a sanitised summary goes into a public steward issue.
 - **Proposed work:** the steward may propose new tasks or bug issues in its report. It does not create them: documents are written with the specification skills from [F-003](../F-003-project-skills/README.md) only when the maintainer accepts a proposal, so the backlog does not grow by itself.
 - **Follow-up:** the maintainer triages the issue; accepted findings are fixed in small PRs that follow the normal delivery loop. The steward does not open PRs that change code by itself in the first version.
 - **Guardrails:** no production access, no secrets, no merging. Weekly run on a mid-size model with about 30 turns and a 20-minute timeout; the monthly deep run on the largest model. The credential is shared with F-005 (decision D-008).
@@ -67,17 +68,18 @@ The steward never repeats what a deterministic check already enforces. When it f
 2. On a seeded branch containing a stale document reference, an unreferenced function, a duplicated constant and a contradictory hostname, the steward reports all four with locations.
 3. A finding accepted as an exception in `.claude/steward/exceptions.md` is not reported again in the next scheduled run, which starts on a fresh runner.
 4. A run stays within the agreed turn and cost cap and has no write access to repository contents.
-5. After four weekly runs, at least one recurring finding type has been turned into a deterministic check.
+5. On a seeded branch containing a fake secret, the scheduled run withholds the finding: the public issue shows only the count, and the Actions log does not contain the finding.
+6. After four weekly runs, at least one recurring finding type has been turned into a deterministic check.
 
 ## Verification
 
-Seeded-branch test for criterion 2; links to the first four reports and issues; cost per run recorded in this README.
+Seeded-branch tests for criteria 2 and 5; links to the first four reports and issues; cost per run recorded in this README.
 
 ## Decisions
 
 | ID | Decision |
 |---|---|
-| D-014 | GitHub Actions weekly cron (Monday morning) plus manual dispatch and a run after each epic is closed; caps as listed under guardrails; monthly deep run with `repo-audit` |
+| D-014 | GitHub Actions weekly cron (Monday morning) plus manual dispatch and a run after each epic is closed; caps as listed under guardrails; monthly deep run with `repo-audit` in a local owner session, because it may surface security findings |
 
 ## Dependencies
 

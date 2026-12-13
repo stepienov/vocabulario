@@ -40,7 +40,12 @@ The three skills share one procedure file and differ only in the level and the t
 
 ## Bug reports
 
-**Security first.** The repository is public. A security-relevant defect (authentication, accounts and account deletion, data exposure, secrets, `public_web`, `admin_ui`) is never filed as a public issue: `report-bug` routes it to a private GitHub security advisory (private vulnerability reporting, [F-001](../F-001-repository-foundation/README.md)), and the fix goes through a normal PR with a neutral description. Audit finding 1.2 is an example of such a defect.
+**Security first.** The repository is public. A security-relevant defect (authentication, accounts and account deletion, data exposure, secrets, `public_web`, `admin_ui`) is never filed as a public issue: `report-bug` routes it to a private GitHub security advisory (private vulnerability reporting, [F-001](../F-001-repository-foundation/README.md)). A neutral PR description does not hide the diff or the regression test, so the fix path depends on severity, decided by the owner in the advisory:
+
+| Severity | Fix path |
+|---|---|
+| Exploitable in a deployed version | The fix is developed and reviewed in the advisory's temporary private fork. The owner merges and deploys it, then publishes the advisory; nothing about the defect is public before the patched version runs |
+| Latent or low risk (not exploitable in the deployed configuration, as audit finding 1.2 was after the Railway check) | A normal PR with a neutral description; the advisory is closed with a link |
 
 For other defects, `report-bug` turns a description into a GitHub issue from the bug template: steps to reproduce, expected and actual behaviour, environment and app version, and evidence (log excerpt with personal data removed, screenshot). Before filing, it searches the code and existing issues, and adds the suspected location and any duplicate.
 
@@ -66,7 +71,7 @@ Bugs found during work on a task are fixed within that task when they are in its
 2. `local-api` ends with a request from the emulator visible in the API log, not just `/health` on the host.
 3. From a one-sentence description, `new-feature` produces a document that passes `docs-steward` against [zasady.md](../../../zasady.md) (ID, status, parent index row, relative links, every required section filled or marked not applicable), and every question it asked was an owner decision. Tested on two real requests.
 4. No specification skill sets `ready`; the PR leaves the status at `draft`.
-5. `report-bug` files an issue from the template with reproduction steps and a suspected code location; a seeded duplicate is detected; a seeded security defect goes to a private advisory, not a public issue.
+5. `report-bug` files an issue from the template with reproduction steps and a suspected code location; a seeded duplicate is detected; a seeded security defect goes to a private advisory, not a public issue, and the skill proposes the fix path for its severity.
 6. `close-task` refuses to mark `done` when a required check failed or was skipped, and says which one.
 7. No skill contains secrets or machine-specific values; those come from `CLAUDE.local.md`.
 

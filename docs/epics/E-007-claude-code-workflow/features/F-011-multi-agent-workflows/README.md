@@ -14,7 +14,7 @@ Repeatable multi-agent processes are saved in the repository as Claude Code work
 
 | Workflow | Fan-out | Output | Used by |
 |---|---|---|---|
-| `repo-audit` | One reviewer per area (privacy, general docs, epic docs, backend, Android/scripts/CI), then verification of each finding | Dated audit report in the format of the 13 December audit | [F-010](../F-010-repository-steward/README.md) monthly deep run; before closing an epic |
+| `repo-audit` | One reviewer per area (privacy, general docs, epic docs, backend, Android/scripts/CI), then verification of each finding | Dated audit report in the format of the 13 December audit | [F-010](../F-010-repository-steward/README.md) monthly deep run in a local owner session (security findings stay private); before closing an epic |
 | `language-audit` | One agent per language for a given part of speech or grid, then a consolidation step | Per-language findings for E-006 review | E-006 quality work |
 | `pr-deep-review` | One reviewer per changed area plus the matching [F-004](../F-004-specialised-subagents/README.md) subagents, then adversarial verification | Verified findings table for the PR | Large PRs before opening, as an alternative to Ultrareview |
 
