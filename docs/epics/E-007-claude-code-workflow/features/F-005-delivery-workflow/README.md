@@ -43,6 +43,7 @@ Each task session sets a `/goal` condition derived from the task's acceptance cr
 - Install the Claude GitHub App and add a workflow that reviews PRs touching `backend/`, `android/`, `scripts/`, `.claude/settings.json`, `.claude/hooks/` or `.github/workflows/`.
 - Documentation-only PRs get no CI review by design. They are covered by `docs-steward` before the PR, by the deterministic checks from [F-009](../F-009-repository-cleanup/README.md) stage 1 on every PR, and by the weekly steward ([F-010](../F-010-repository-steward/README.md)).
 - The workflow reads `CLAUDE.md`, has read-only repository permissions plus PR comments, and runs with capped turns and a timeout.
+- **Fork PRs:** the automatic review runs only for PRs whose head branch is in this repository (`github.event.pull_request.head.repo.full_name == github.repository`). GitHub does not pass secrets to `pull_request` runs from forks, and `pull_request_target` is not used, because it would expose the credential to a run that could execute PR-owned code, hooks or settings. A fork PR is reviewed by the owner in a local session, from a trusted checkout.
 - The credential is stored in repository secrets and shared with [F-010](../F-010-repository-steward/README.md) (decision D-008): a Claude subscription OAuth token (`CLAUDE_CODE_OAUTH_TOKEN`, generated with `claude setup-token`, passed as `claude_code_oauth_token`). Runs have capped turns and a timeout.
 - Claude review replaces Copilot review (decision D-007); the Copilot instructions file is reduced to a pointer.
 - `@claude` mentions in issues and PRs are enabled for questions, analysis and review comments, with the same read-only permissions. The workflow runs only when the commenter is the repository owner: on a public repository anyone can open an issue, and an open trigger would spend the credential. Implementation from an issue (pushing a branch and opening a PR) is out of scope for the first version and happens in local sessions; a separate workflow with its own permissions (branch push only, never `main`, no merge, capped turns, owner-only trigger) is the trigger-based follow-up.
@@ -89,7 +90,7 @@ Tasks from `docs/epics/` do not get board cards: the epic registry and feature i
 ## Acceptance criteria
 
 1. One complete E-006 task is delivered through all seven steps, and its PR contains every evidence item.
-2. The CI review posts comments on a test PR and does not run for documentation-only PRs.
+2. The CI review posts comments on a test PR, does not run for documentation-only PRs, and is skipped (not failed) for a PR from a fork.
 3. Two sessions can work in parallel worktrees without touching each other's files.
 4. The review workflow has no write permission to contents and cannot merge; an `@claude` comment from a non-owner account does not start a run.
 5. A PR touching account deletion shows a `/security-review` result in its findings table.

@@ -26,7 +26,7 @@ The steward never repeats what a deterministic check already enforces. When it f
 3. **Dead code and leftovers.** Find unreferenced modules, functions, settings, dependencies, screens and scripts; leftovers of features marked `cancelled`; generated files without a header.
 4. **Duplication and inconsistency.** Find logic implemented in several places (for example backend vs Android sets), contradictory values across documents (hostnames, counts, limits), and two ways of doing the same task.
 5. **Documentation rules.** Status semantics from [zasady.md](../../../zasady.md) that need judgement (for example `done` without evidence), sources acting as a second backlog, documents that outgrew their purpose.
-6. **Work-tracking consistency.** A task `in_progress` without an open PR, a merged PR whose task is not updated, a PR without a task ID (title or "Linked task") or `Fixes #N`, a bug issue without a label or stale in Accepted ([F-005](../F-005-delivery-workflow/README.md#work-tracking-decision-d-018)).
+6. **Work-tracking consistency.** A task `in_progress` with no commits on its branch and no PR activity for 14 days (stale work; a task without a PR is normal during F-005 steps 2–5), a merged PR whose task is not updated, a PR without a task ID (title or "Linked task") or `Fixes #N`, a bug issue without a label or stale in Accepted ([F-005](../F-005-delivery-workflow/README.md#work-tracking-decision-d-018)).
 7. **Privacy.** Personal data, machine-specific paths, production identifiers or budgets entering public files.
 
 ## Proposed design
