@@ -1,55 +1,37 @@
 # E-006/F-001 · Koniec płatnych zapytań o odmianę bez wyniku
 
-**Status:** `draft` · **Epic:** [E-006](../../README.md).
+**Status:** `done` · **Epic:** [E-006](../../README.md).
 
-## Problem
+## Cel
 
-Backend wysyła płatne zapytanie `inflection` w dwóch sytuacjach, w których nie może ono dać użytecznego wyniku:
+Nie płacić za osobne wywołanie odmiany dla rzeczowników i przymiotników ani dla chińskich i wietnamskich czasowników. Brak takiej odmiany nie blokuje pełnego przygotowania karty, jeśli pozostała treść jest gotowa. Zwykłe znaczenia i przykłady pozostają bez zmian.
 
-1. **Rzeczownik i przymiotnik we wszystkich 16 językach.**
-   - [`inflect_pos_key`](../../../../../backend/app/lsp/enrichment.py) kieruje rzeczownik i przymiotnik do odmiany.
-   - [Prompt](../../../../../backend/app/lsp/prompts.py) opisuje tylko czasowniki i każe zwrócić `nouns: null` oraz `adjectives: null`.
-   - Wtedy [`has_required_inflection`](../../../../../backend/app/lsp/enrichment.py) zwraca fałsz. Karta nie przechodzi do stanu complete, więc ponowienia znów wywołują model.
-   - Android i tak nie wyświetla odmiany rzeczownika ani przymiotnika ([`CardInflection.kt`](../../../../../android/app/src/main/java/com/vocabulario/app/data/CardInflection.kt)).
-2. **Czasownik w chińskim (zh) i wietnamskim (vi).** Te języki nie odmieniają czasowników. Manifesty deklarują jednak czasy, więc model zwraca w zasadzie tę samą formę, czasem z partykułą.
+To **tymczasowe wyłączenie** odmiany rzeczowników i przymiotników: docelowo zapewni ją [E-006/F-006](../F-006-odmiany-wszystkich-czesci-mowy/README.md). F-001 nie dodaje darmowych źródeł ani nie zmienia widoku karty; wyświetlanie jest zakresem [E-006/F-007](../F-007-odmiany-w-androidzie/README.md).
 
-## Rezultat
+Skutek dla chińskich i wietnamskich czasowników: bez wygenerowanej koniugacji nie powstanie obecna tabela odmiany. Zwykłe przykłady zdań nadal są przygotowywane. F-001 nie wprowadza w jej miejsce nowej sekcji.
 
-- **Rzeczownik i przymiotnik:** status odmiany to `not_applicable` i AI nie jest wywoływane. Karta może dojść do stanu complete bez ponowień. To rozwiązanie tymczasowe, które zastąpi prawdziwa odmiana z [E-006/F-007](../F-007-rzeczowniki-i-przymiotniki/README.md).
-- **Czasownik zh/vi:** status odmiany to `not_applicable` na stałe i AI nie jest wywoływane.
-- **Pozostałe języki i czasowniki:** bez zmian.
+## Task
 
-## Zakres / poza zakresem
+| Pełne ID | Zakres | Status |
+|---|---|---|
+| E-006/F-001/T-001 | [Wyłączenie zbędnych zapytań o odmianę](./tasks/T-001-wylaczenie-zbednych-zapytan.md) | `done` |
 
-**Zakres:**
-- przypisanie POS do odmiany: tylko czasowniki z języków, które je odmieniają;
-- warunek pełnej karty;
-- ponowienia side jobs;
-- testy backendu.
+## Zakres i kryteria akceptacji
 
-**Poza zakresem:**
-- prawdziwa odmiana rzeczownika i przymiotnika — należy do [E-006/F-007](../F-007-rzeczowniki-i-przymiotniki/README.md);
-- zmiany w Androidzie;
-- przeliczanie historycznych kart.
+1. Dla znanego POS `noun`/`adj` w 16 językach oraz `verb` w `zh`/`vi` brak wywołania `inflection`, również przy ponawianiu brakujących części.
+2. Karta z tych grup może osiągnąć `ready`, gdy ma wymagane znaczenia, przykłady, powiązania i podobne słowa. Same znaczenia bez przykładów nie pozwalają na naukę; brak pozostałych wymaganych części nadal blokuje `ready` i zapis pełnego wpisu.
+3. Dla czasownika w pozostałych 14 kodach L2 odmiana i obsługa jej błędów pozostają dostępne. Frazy i konstrukcje zachowują dotychczasowe zasady; nie zakładamy, że każda fraza jest czasownikiem.
+4. Zmiana lemma/POS podczas przygotowania nie przypisuje odmiany innej tożsamości ani nie pozostawia oznaczenia „nie dotyczy” na czasowniku wymagającym odmiany. Szczegóły współbieżności i ograniczenia oszczędności opisuje task.
+5. Testy z fałszywym LLM, w tym testy gotowości i ponowień, potwierdzają powyższe. Nie uruchamiamy płatnych wywołań dla testów. Dokładne przypadki i środowisko: task.
 
-## Kryteria akceptacji
+## Zależności i granice
 
-1. Dla rzeczownika i przymiotnika w każdym z 16 języków przygotowanie karty nie wywołuje `inflection`. W teście sprawdza to fałszywy LLM z licznikiem wywołań.
-2. Dla czasownika zh/vi nie ma wywołania `inflection`, a karta dochodzi do stanu complete.
-3. Dla czasownika w pozostałych 14 kodach L2 jest dokładnie jedno wywołanie `inflection`, jak dotąd.
-4. Karta rzeczownika lub przymiotnika z kompletem pozostałych danych przechodzi `content_is_complete` i nie zostaje zaplanowana do ponowienia odmiany.
-5. Zmiana nie przesuwa momentu `learnable` ani `ready` przed pełnym wzbogaceniem karty: znaczenia, przykłady, słowa powiązane i podobne nadal są wymagane.
-6. `python scripts/ci_check.py` przechodzi.
+- **Rozpoczęcie:** bez zależności od innych features. Implementacja wymaga osobnego zlecenia.
+- **Integracja i odbiór:** zachować [E-002/F-004](../../../E-002-szybka-nauka/features/F-004-karty/README.md) (etapy nauki, brak pętli) oraz [E-002/F-005](../../../E-002-szybka-nauka/features/F-005-import/README.md) (limity i kolejka importu); pełna treść pozostaje wspólna zgodnie z [E-005/F-001](../../../E-005-wspolna-tresc-kart/features/F-001-wspolna-tresc/README.md).
+- **Poza zakresem:** nowe odmiany, darmowe źródła, zmiany Androida, przenoszenie ani uzupełnianie obecnych kart testowych. Jednorazowy reset obecnej bazy to odrębna decyzja wydaniowa [epiku](../../README.md#decyzje), nie część taska.
 
-## Zależności
+## Weryfikacja i decyzje
 
-Brak zależności od innych featurów. Obowiązują inwarianty z [E-002/F-004](../../../E-002-szybka-nauka/features/F-004-karty/README.md).
+Zakres produktu opisany powyżej nie wymaga dalszej decyzji. Kolejność testów, scenariusze awarii, dane i wyniki odbioru są w tasku. `done` oznacza wykonanie i weryfikację lokalnego drzewa, **nie deploy**.
 
-## Otwarte decyzje
-
-- **Czasownik zh/vi.** W kartach czasowników zh/vi zniknie sekcja „odmiana”. Czy informację o partykułach aspektu (了/着/过 w zh, đã/đang/sẽ w vi) przenieść do notatki gramatycznej karty, czy pominąć? Decyduje właściciel produktu. Do czasu decyzji status pozostaje `draft`.
-- **Istniejące karty.** Czy karty rzeczowników i przymiotników zatrzymane dziś przed stanem complete przez brak odmiany mają zostać domknięte jednorazowo? Decyduje właściciel produktu.
-
-## Dowody ukończenia
-
-Brak.
+**Dowody ukończenia:** [wynik F-001/T-001](./tasks/T-001-wylaczenie-zbednych-zapytan.md#zależności-i-odbiór). Pozostaje późniejsza integracja nowych odmian w F-006; ten feature nie zmieniał Androida ani istniejących danych.

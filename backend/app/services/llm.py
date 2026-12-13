@@ -1146,7 +1146,10 @@ class LLMService:
             prompt,
             system=(
                 "You are a rigorous morphologist. Return only attested inflected forms. "
-                "Never use placeholder dashes — omit inapplicable categories instead. JSON only."
+                "Fill meaning 0 completely. Every applicable field is a real form or null; "
+                "null means the form does not exist for that meaning, not that you are unsure. "
+                "If another meaning needs different forms, return a complete variants entry. "
+                "Never use placeholder dashes. JSON only."
             ),
             cache_key=cache_key,
             prompt_static=prompt_static,
@@ -1156,6 +1159,84 @@ class LLMService:
         if isinstance(data.get("inflection"), dict):
             return data["inflection"]
         return data if isinstance(data, dict) else {}
+
+    async def generate_lsp_inflection_gaps(
+        self,
+        *,
+        prompt_static: str,
+        prompt_dynamic: str,
+        cache_key: str | None,
+        requested: list[str],
+    ) -> dict[str, Any]:
+        """E-006/F-005: tylko brakujące pola odmiany; {"forms": {pole: forma | null}}."""
+        if self.mock:
+            return {"forms": {key: "mock" for key in requested}}
+        data = await self._chat_json(
+            self.enrichment_model,
+            prompt_static + "\n\n" + prompt_dynamic,
+            system=(
+                "You are a rigorous morphologist. Answer every requested field for the exact lemma "
+                "and POS in meaning 0. Each value is a real form or null. null means the form does "
+                "not exist for that meaning; rarity or a usage note is not a reason for null. "
+                "Do not omit a requested key. If asked for sense, judge only whether each listed "
+                "source form belongs to each meaning. JSON only."
+            ),
+            cache_key=cache_key,
+            prompt_static=prompt_static,
+            prompt_dynamic=prompt_dynamic,
+            purpose="inflection_gaps",
+        )
+        return data if isinstance(data, dict) else {}
+
+    async def generate_lsp_inflection_sense(
+        self,
+        *,
+        prompt_static: str,
+        prompt_dynamic: str,
+        cache_key: str | None,
+    ) -> dict[str, Any]:
+        """E-006/F-005/T-004: sprawdzenie pełnej tabeli względem znaczeń karty."""
+        if self.mock:
+            return {}
+        data = await self._chat_json(
+            self.enrichment_model,
+            prompt_static + "\n\n" + prompt_dynamic,
+            system=(
+                "You are a rigorous morphologist. Check every listed form against every card "
+                "meaning and supply requested grammatical features. Do not judge style or rarity. "
+                "Follow the requested JSON schema exactly."
+            ),
+            cache_key=cache_key,
+            prompt_static=prompt_static,
+            prompt_dynamic=prompt_dynamic,
+            purpose="inflection_sense",
+            reasoning_effort="high",
+        )
+        if not isinstance(data, dict):
+            raise ValueError("Inflection sense response must be an object")
+        return data
+
+    async def generate_lsp_noun_meaning_profiles(
+        self, *, prompt_static: str, prompt_dynamic: str, cache_key: str | None,
+    ) -> dict[str, Any]:
+        if self.mock:
+            return {"uncertain": True}
+        data = await self._chat_json(
+            self.enrichment_model,
+            prompt_static + "\n\n" + prompt_dynamic,
+            system=(
+                "You are a careful lexicographer. Identify the correct noun independently "
+                "for each meaning. Return the requested JSON only."
+            ),
+            cache_key=cache_key,
+            prompt_static=prompt_static,
+            prompt_dynamic=prompt_dynamic,
+            purpose="inflection_meaning_profiles",
+            reasoning_effort="high",
+        )
+        if not isinstance(data, dict):
+            raise ValueError("Inflection meaning profiles response must be an object")
+        return data
 
     async def enrich(
         self,

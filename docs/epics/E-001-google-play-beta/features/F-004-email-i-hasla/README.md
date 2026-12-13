@@ -139,7 +139,7 @@ Szczegóły techniczne są zapisane przez wykonawcę po sprawdzeniu kodu. Nowe z
 | E-001/F-004/T-004 | [Zmiana adresu e-mail](./tasks/T-004-zmiana-emaila.md) | `done` — funkcja wycofana |
 | E-001/F-004/T-005 | [Dodanie hasła do Google-only](./tasks/T-005-dodanie-hasla.md) | `in_progress` |
 
-**Zależności:** decyzje E-001/F-001/T-001; sesje E-001/F-003/T-001 dla resetu/rotacji i końcowych testów. Moment wymagania weryfikacji nowych i starych kont uzgodniony, Resend Free wybrany warunkowo; ocena/uruchomienie poczty, konkretne uprawnienia/parametry i techniczna migracja istniejących kont pozostają do domknięcia.
+**Zależności:** decyzje E-001/F-001/T-001; sesje E-001/F-003/T-001 dla resetu/rotacji i końcowych testów. Moment wymagania weryfikacji nowych i starych kont uzgodniony, Resend Free wybrany warunkowo; ocena/uruchomienie poczty i konkretne uprawnienia/parametry pozostają do domknięcia. Migracja kont obecnych testerów nie jest wymagana przez jednorazowy reset obecnej bazy po wejściu bety do Play ([decyzja E-001](../../README.md)); ochrona późniejszych kont nadal obowiązuje.
 
 **Poza zakresem:** zmiana dostawcy całego auth, MFA/passkeys, samodzielne odłączanie metod. Dawna propozycja odłożenia zmiany e-maila do P1 została zastąpiona decyzją o pierwszej becie i pełnym kontraktem T-004; nie jest ponownie otwartą decyzją.
 

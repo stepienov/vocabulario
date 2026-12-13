@@ -22,7 +22,12 @@ from app.core.deps import lang_pair_key, normalize_text
 from app.core.lemma_keys import cache_lookup_keys, canonical_lemma
 from app.db.lifecycle import LifecycleBlocked, pin_lifecycle
 from app.db.session import async_session_factory
-from app.lsp.enrichment import finish_side_jobs, has_required_inflection, run_lemma_enrichment
+from app.lsp.enrichment import (
+    finish_side_jobs,
+    has_required_inflection,
+    normalize_inflection_status,
+    run_lemma_enrichment,
+)
 from app.lsp.lang_utils import articles_for
 from app.models import LanguageProfile, LearningCard, LexicalEntry, User
 from app.services.ai_budget import AiBudgetExhausted, AiBudgetUnavailable
@@ -425,7 +430,11 @@ def public_enrichment_error(exc: BaseException) -> str:
 
 def _entry_has_paid_content(entry: LexicalEntry) -> bool:
     """Tylko pełna treść — samo similar_words / odmiana bez znaczeń nie wchodzi do cache."""
-    return content_is_complete(getattr(entry, "content", None) or {})
+    content = dict(getattr(entry, "content", None) or {})
+    content["lemma"] = content.get("lemma") or getattr(entry, "lemma_l2", None)
+    content["pos"] = content.get("pos") or getattr(entry, "pos", None)
+    language = str(getattr(entry, "lang_pair", "") or "").partition(">")[2] or None
+    return content_is_complete(content, learning_lang=language)
 
 
 def same_pos_bucket(left: str | None, right: str | None) -> bool:
@@ -448,7 +457,7 @@ def pick_ready_entry(rows: list, pos: str | None, require_lemma: str | None = No
     """Pick a cached lexical row. Never return a different POS than requested."""
     if not rows:
         return None
-    pool = [e for e in rows if content_is_complete(getattr(e, "content", None))]
+    pool = [e for e in rows if _entry_has_paid_content(e)]
     if not pool:
         return None
     if require_lemma:
@@ -611,7 +620,7 @@ async def hydrate_from_lexical_cache(
         if (
             pinned is not None
             and pinned.lang_pair == pair
-            and content_is_complete(pinned.content, learning_lang=profile.learning_lang)
+            and _entry_has_paid_content(pinned)
             and entry_compatible_with_card(card, pinned)
         ):
             try:
@@ -715,7 +724,7 @@ async def _store_lexical_entry(
     requested_pos: str | None = None,
 ) -> tuple[dict, LexicalEntry | None]:
     """Zapisuje pełną kartę do wspólnego cache. Nie wołać z treścią niekompletną."""
-    if not content_is_complete(content):
+    if not content_is_complete(content, learning_lang=profile.learning_lang):
         return content, None
     pair = lang_pair_key(profile.app_lang, profile.learning_lang)
     final_lemma = content.get("lemma")
@@ -1198,6 +1207,10 @@ async def _persist_enrichment_result(
     from app.services.push import notify_cards_ready
 
     content = _guard_enrichment_lemma(card, content)
+    if content.get("schema_version") != "vocabulario.adaptive.v1":
+        content = normalize_inflection_status(
+            content, pos=content.get("pos"), learning_lang=profile.learning_lang
+        )
     if content_is_complete(content, learning_lang=profile.learning_lang):
         if entry is None:
             content, entry = await _store_lexical_entry(

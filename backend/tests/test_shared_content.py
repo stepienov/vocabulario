@@ -8,10 +8,12 @@ from app.ai.schemas.similar_words import MIN_SIMILAR_FOR_QUIZ
 from app.models import LearningCard, LexicalEntry
 
 
-def _complete_content(gloss: str) -> dict:
+def _complete_content(gloss: str, lemma: str = "la parada") -> dict:
+    from tests.inflection_fixtures import checked_slot_inflection
+
     return {
         "schema_version": "vocabulario.card.v1",
-        "lemma": "la parada",
+        "lemma": lemma,
         "language": "es",
         "pos": "noun",
         "meanings": [{"gloss_l1": gloss, "examples": [{"l2": "a", "l1": "b"}]}],
@@ -19,11 +21,9 @@ def _complete_content(gloss: str) -> dict:
             {"lemma": f"la palabra {i}", "pos": "noun", "gloss_l1": f"słowo {i}"}
             for i in range(MIN_SIMILAR_FOR_QUIZ)
         ],
-        "inflection": {
-            "verbs": None,
-            "nouns": {"singular": "la parada", "plural": "las paradas"},
-            "adjectives": None,
-        },
+        "inflection": checked_slot_inflection(
+            language="es", lemma=lemma, pos="noun", glosses=[gloss]
+        ),
         "word_family_l2": [],
     }
 
@@ -138,6 +138,77 @@ async def test_new_shared_card_removes_its_working_content(pg, path):
 
 
 @pytest.mark.pg
+@pytest.mark.parametrize(
+    ("language", "lemma", "gloss", "tense", "person", "form"),
+    [
+        ("fr", "clore", "zamykać", "imparfait", "je", "closais"),
+        ("en", "lie", "kłamać", "past_simple", "I", "lay"),
+    ],
+)
+@pytest.mark.parametrize("pinned", [False, True])
+async def test_old_unsafe_verb_without_language_is_not_hydrated(
+    pg, monkeypatch, language, lemma, gloss, tense, person, form, pinned
+):
+    from app.core.config import get_settings
+    from app.services.card_jobs import apply_lexical_keys, hydrate_from_lexical_cache
+    from tests.pg_factories import create_card, create_profile, create_user
+
+    monkeypatch.setattr(get_settings(), "inflection_check_langs", "")
+    content = _complete_content(gloss)
+    for key in ("language", "lemma", "pos"):
+        content.pop(key)
+    content["conjugation"] = {"tenses": {tense: {person: form}}}
+    content["inflection"] = {
+        "verbs": content["conjugation"],
+        "check": {
+            "language": language, "lemma": lemma, "pos": "verb",
+            "status": "complete", "missing": [], "unresolved": [],
+        },
+    }
+    entry = LexicalEntry(lang_pair=f"pl>{language}", lemma_l2=lemma, pos="verb", content=content)
+    apply_lexical_keys(entry)
+    async with pg() as db:
+        user = await create_user(db)
+        profile = await create_profile(db, user, "pl", language)
+        db.add(entry)
+        await db.flush()
+        card = await create_card(db, profile, lemma, "verb")
+        if pinned:
+            card.lexical_entry_id = entry.id
+            await db.flush()
+        assert not await hydrate_from_lexical_cache(db, card, profile)
+        assert card.lexical_entry_id is None
+        assert card.enrichment_status == "pending"
+
+
+@pytest.mark.pg
+async def test_new_noun_without_checked_inflection_is_not_reused(pg):
+    from app.services.card_jobs import _persist_enrichment_result, hydrate_from_lexical_cache
+    from tests.pg_factories import create_card, create_profile, create_user
+
+    content = _complete_content("przystanek")
+    content["inflection"] = None
+    content["conjugation"] = None
+
+    async with pg() as db:
+        first_user = await create_user(db)
+        first_profile = await create_profile(db, first_user, "pl", "es")
+        second_user = await create_user(db)
+        second_profile = await create_profile(db, second_user, "pl", "es")
+        first = await create_card(db, first_profile, "la parada", "noun")
+        await _persist_enrichment_result(
+            db, first, first_profile, content, entry=None, notified=True
+        )
+        second = await create_card(db, second_profile, "la parada", "noun")
+        assert not await hydrate_from_lexical_cache(db, second, second_profile)
+        assert first.enrichment_status == "learnable"
+        assert first.lexical_entry_id is None
+        assert second.enrichment_status == "pending"
+        assert second.lexical_entry_id is None
+        assert first.content.get("inflection_status") != "not_applicable"
+
+
+@pytest.mark.pg
 @pytest.mark.parametrize("invalid", ["other_pair", "incomplete", "content_headword"])
 async def test_cache_hydration_does_not_share_an_invalid_pinned_entry(pg, invalid):
     from app.services.card_jobs import hydrate_from_lexical_cache
@@ -179,9 +250,7 @@ async def test_enrichment_does_not_share_an_entry_matching_only_the_l1_gloss(pg)
     from tests.pg_factories import create_card, create_profile, create_user
 
     content = _complete_content("przystanek")
-    other_content = _complete_content("parada")
-    other_content["lemma"] = "el sombrero"
-    other_content["inflection"]["nouns"] = {"singular": "el sombrero", "plural": "los sombreros"}
+    other_content = _complete_content("parada", lemma="el sombrero")
     async with pg() as db:
         user = await create_user(db)
         profile = await create_profile(db, user, "pl", "es")
@@ -223,9 +292,7 @@ async def test_cache_hydration_does_not_merge_ambiguous_gendered_headwords(
         profile = await create_profile(db, user, "pl", "es")
         entries = {}
         for headword in ("el cura", "la cura"):
-            content = _complete_content(headword)
-            content["lemma"] = headword
-            content["inflection"]["nouns"] = {"singular": headword, "plural": headword}
+            content = _complete_content(headword, lemma=headword)
             entry = LexicalEntry(lang_pair="pl>es", lemma_l2=headword, pos="noun", content=content)
             apply_lexical_keys(entry)
             db.add(entry)
@@ -829,11 +896,13 @@ async def test_publication_updates_headword_and_family_projections(pg):
     from tests.pg_factories import create_profile, create_user
 
     old = {
-        **_complete_content("postój"),
-        "lemma": "parada",
+        **_complete_content("postój", lemma="parada"),
         "word_family_l2": [{"lemma": "parar", "pos": "verb", "gloss_l1": "zatrzymywać"}],
     }
-    corrected = {**old, "lemma": "la parada", "meanings": _complete_content("przystanek")["meanings"]}
+    corrected = {
+        **_complete_content("przystanek", lemma="la parada"),
+        "word_family_l2": old["word_family_l2"],
+    }
     async with pg() as db:
         user = await create_user(db)
         profile = await create_profile(db, user, "pl", "es")

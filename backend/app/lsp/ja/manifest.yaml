@@ -170,3 +170,604 @@ ui_labels:
     nai: ない形
     potential: 可能形
     imperative: 祈使
+
+inflection_grids:
+  version: 1
+  categories:
+    verb:
+      state: conditional
+      axes:
+        form:
+          label: 形
+          values:
+            base: 基本形
+            polite_present: 丁寧形
+            past: 過去
+            negative: 否定形
+            te_form: て形
+            potential: 可能形
+            imperative: 命令形
+            jisho: 辞書形
+            masu: ます形
+            te: て形
+            ta: た形
+            nai: ない形
+      features:
+        class:
+          label: 形容詞の種類
+          values:
+            godan: 五段
+            ichidan: 一段
+            irregular: 不規則
+        allows_jisho:
+          label: 辞書形
+          values:
+            'yes': 辞書形
+            'no': 辞書形 ∅
+        allows_masu:
+          label: ます形
+          values:
+            'yes': ます形
+            'no': ます形 ∅
+        allows_te:
+          label: て形
+          values:
+            'yes': て形
+            'no': て形 ∅
+        allows_ta:
+          label: た形
+          values:
+            'yes': た形
+            'no': た形 ∅
+        allows_nai:
+          label: ない形
+          values:
+            'yes': ない形
+            'no': ない形 ∅
+        allows_potential:
+          label: 可能形
+          values:
+            'yes': 可能形
+            'no': 可能形 ∅
+        allows_imperative:
+          label: 命令形
+          values:
+            'yes': 命令形
+            'no': 命令形 ∅
+        has_potential:
+          label: 語形 · 可能形
+          values:
+            'yes': 形あり
+            'no': 形なし
+        has_imperative:
+          label: 語形 · 命令形
+          values:
+            'yes': 形あり
+            'no': 形なし
+      slots:
+      - key: catalog_jisho
+        label: 辞書形
+        axes:
+          form: jisho
+        kind: synthetic
+        when:
+        - feature: allows_jisho
+          one_of:
+          - 'yes'
+        - feature: class
+          one_of:
+          - godan
+          - ichidan
+          - irregular
+      - key: catalog_masu
+        label: ます形
+        axes:
+          form: masu
+        kind: synthetic
+        when:
+        - feature: allows_masu
+          one_of:
+          - 'yes'
+        - feature: class
+          one_of:
+          - godan
+          - ichidan
+          - irregular
+      - key: catalog_te
+        label: て形
+        axes:
+          form: te
+        kind: synthetic
+        when:
+        - feature: allows_te
+          one_of:
+          - 'yes'
+        - feature: class
+          one_of:
+          - godan
+          - ichidan
+          - irregular
+      - key: catalog_ta
+        label: た形
+        axes:
+          form: ta
+        kind: synthetic
+        when:
+        - feature: allows_ta
+          one_of:
+          - 'yes'
+        - feature: class
+          one_of:
+          - godan
+          - ichidan
+          - irregular
+      - key: catalog_nai
+        label: ない形
+        axes:
+          form: nai
+        kind: synthetic
+        when:
+        - feature: allows_nai
+          one_of:
+          - 'yes'
+        - feature: class
+          one_of:
+          - godan
+          - ichidan
+          - irregular
+      - key: catalog_potential
+        label: 可能形
+        axes:
+          form: potential
+        kind: synthetic
+        when:
+        - feature: allows_potential
+          one_of:
+          - 'yes'
+        - feature: class
+          one_of:
+          - godan
+          - ichidan
+          - irregular
+      - key: catalog_imperative
+        label: 命令形
+        axes:
+          form: imperative
+        kind: synthetic
+        when:
+        - feature: allows_imperative
+          one_of:
+          - 'yes'
+        - feature: class
+          one_of:
+          - godan
+          - ichidan
+          - irregular
+      - key: potential
+        label: 可能形
+        axes:
+          form: potential
+        kind: synthetic
+        when:
+        - feature: class
+          one_of:
+          - godan
+          - ichidan
+          - irregular
+        - feature: has_potential
+          one_of:
+          - 'yes'
+      - key: imperative
+        label: 命令形
+        axes:
+          form: imperative
+        kind: synthetic
+        when:
+        - feature: class
+          one_of:
+          - godan
+          - ichidan
+          - irregular
+        - feature: has_imperative
+          one_of:
+          - 'yes'
+    noun:
+      state: invariant
+    adj:
+      state: conditional
+      axes:
+        form:
+          label: 形
+          values:
+            present: 非過去
+            past: 過去
+            negative: 否定形
+            attributive: 連体形
+            copula: 終止形
+            negative_past: 過去否定形
+            na_negative: 否定形
+            na_negative_past: 過去否定形
+        degree:
+          label: 程度
+          values:
+            comparative: 比較級
+            superlative: 最上級
+      features:
+        class:
+          label: 形容詞の種類
+          values:
+            i: い形容詞
+            na: な形容詞
+            invariant: 連体詞
+        gradation:
+          label: 程度表現
+          values:
+            regular: 規則的
+            irregular: 不規則
+            non_gradable: 比較不可
+        comparison_style:
+          label: 比較の種類
+          values:
+            synthetic: 語形変化
+            analytic: 構文
+            both: 両方
+            none: 比較不可
+      slots:
+      - key: i_nonpast
+        label: 非過去
+        axes:
+          form: present
+        kind: synthetic
+        when:
+        - feature: class
+          one_of:
+          - i
+      - key: i_past
+        label: 過去
+        axes:
+          form: past
+        kind: synthetic
+        when:
+        - feature: class
+          one_of:
+          - i
+      - key: i_negative
+        label: 否定形
+        axes:
+          form: negative
+        kind: synthetic
+        when:
+        - feature: class
+          one_of:
+          - i
+      - key: na_attributive
+        label: 連体形
+        axes:
+          form: attributive
+        kind: construction
+        when:
+        - feature: class
+          one_of:
+          - na
+      - key: na_copula
+        label: 終止形
+        axes:
+          form: copula
+        kind: construction
+        when:
+        - feature: class
+          one_of:
+          - na
+      - key: na_past
+        label: 過去
+        axes:
+          form: past
+        kind: construction
+        when:
+        - feature: class
+          one_of:
+          - na
+      - key: i_attributive
+        label: 連体形
+        axes:
+          form: attributive
+        kind: synthetic
+        when:
+        - feature: class
+          one_of:
+          - i
+      - key: comparative_analytic
+        label: 比較級 · 構文
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_analytic
+        label: 最上級 · 構文
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: i_negative_past
+        label: 過去否定形
+        axes:
+          form: negative_past
+        kind: synthetic
+        when:
+        - feature: class
+          one_of:
+          - i
+      - key: na_negative
+        label: 否定形
+        axes:
+          form: na_negative
+        kind: construction
+        when:
+        - feature: class
+          one_of:
+          - na
+      - key: na_negative_past
+        label: 過去否定形
+        axes:
+          form: na_negative_past
+        kind: construction
+        when:
+        - feature: class
+          one_of:
+          - na
+    adv:
+      state: conditional
+      axes:
+        degree:
+          label: 程度
+          values:
+            positive: 原級
+            comparative: 比較級
+            superlative: 最上級
+      features:
+        gradation:
+          label: 程度表現
+          values:
+            regular: 規則的
+            irregular: 不規則
+            non_gradable: 比較不可
+        comparison_style:
+          label: 比較の種類
+          values:
+            synthetic: 語形変化
+            analytic: 構文
+            both: 両方
+            none: 比較不可
+      slots:
+      - key: positive
+        label: 原級
+        axes:
+          degree: positive
+        kind: synthetic
+        when: []
+      - key: comparative_analytic
+        label: 比較級 · 構文
+        axes:
+          degree: comparative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+      - key: superlative_analytic
+        label: 最上級 · 構文
+        axes:
+          degree: superlative
+        kind: construction
+        when:
+        - feature: gradation
+          one_of:
+          - regular
+          - irregular
+        - feature: comparison_style
+          one_of:
+          - analytic
+          - both
+    pron:
+      state: conditional
+      axes:
+        function:
+          label: 機能
+          values:
+            subject: 主語
+            object: 目的語
+            possessive: 所有
+      features:
+        lexical_class:
+          label: 語の種類
+          values:
+            personal: 人称
+            demonstrative: 指示
+            interrogative: 疑問
+            relative: 関係
+            possessive: 所有
+            reflexive: 再帰
+            invariant: 不変
+        has_function_subject:
+          label: 語形 · 主語
+          values:
+            'yes': 形あり
+            'no': 形なし
+        has_function_object:
+          label: 語形 · 目的語
+          values:
+            'yes': 形あり
+            'no': 形なし
+        has_function_possessive:
+          label: 語形 · 所有
+          values:
+            'yes': 形あり
+            'no': 形なし
+      slots:
+      - key: function_subject
+        label: 主語
+        axes:
+          function: subject
+        kind: construction
+        when:
+        - feature: lexical_class
+          one_of:
+          - personal
+          - possessive
+          - reflexive
+          - demonstrative
+          - interrogative
+          - relative
+          - invariant
+        - feature: has_function_subject
+          one_of:
+          - 'yes'
+      - key: function_object
+        label: 目的語
+        axes:
+          function: object
+        kind: construction
+        when:
+        - feature: lexical_class
+          one_of: &id001
+          - personal
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - reflexive
+          - invariant
+        - feature: has_function_object
+          one_of:
+          - 'yes'
+      - key: function_possessive
+        label: 所有
+        axes:
+          function: possessive
+        kind: construction
+        when:
+        - feature: lexical_class
+          one_of: *id001
+        - feature: has_function_possessive
+          one_of:
+          - 'yes'
+    det:
+      state: conditional
+      axes:
+        form:
+          label: 語形
+          values:
+            base: 不変
+      features:
+        lexical_class:
+          label: 語の種類
+          values:
+            personal: 人称
+            demonstrative: 指示
+            interrogative: 疑問
+            relative: 関係
+            possessive: 所有
+            reflexive: 再帰
+            invariant: 不変
+        has_base:
+          label: 語形 · 不変
+          values:
+            'yes': 形あり
+            'no': 形なし
+      slots:
+      - key: base
+        label: 不変
+        axes:
+          form: base
+        kind: synthetic
+        when:
+        - feature: lexical_class
+          one_of:
+          - demonstrative
+          - interrogative
+          - relative
+          - possessive
+          - invariant
+        - feature: has_base
+          one_of:
+          - 'yes'
+    num:
+      state: conditional
+      axes:
+        function:
+          label: 機能
+          values:
+            cardinal: 基数
+            ordinal: 序数
+      features:
+        lexical_class:
+          label: 語の種類
+          values:
+            personal: 人称
+            demonstrative: 指示
+            interrogative: 疑問
+            relative: 関係
+            possessive: 所有
+            reflexive: 再帰
+            invariant: 不変
+        number_type:
+          label: 数詞の種類
+          values:
+            cardinal: 基数
+            ordinal: 序数
+        has_cardinal:
+          label: 語形 · 基数
+          values:
+            'yes': 形あり
+            'no': 形なし
+        has_ordinal:
+          label: 語形 · 序数
+          values:
+            'yes': 形あり
+            'no': 形なし
+      slots:
+      - key: cardinal
+        label: 基数
+        axes:
+          function: cardinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - cardinal
+        - feature: has_cardinal
+          one_of:
+          - 'yes'
+      - key: ordinal
+        label: 序数
+        axes:
+          function: ordinal
+        kind: synthetic
+        when:
+        - feature: number_type
+          one_of:
+          - ordinal
+        - feature: has_ordinal
+          one_of:
+          - 'yes'

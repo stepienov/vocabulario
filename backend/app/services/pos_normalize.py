@@ -27,6 +27,7 @@ CANONICAL_POS_BUCKETS = frozenset(
         "phrase",
         "construction",
         "particle",
+        "num",
     }
 )
 
@@ -121,6 +122,16 @@ _POS_ALIASES: dict[str, str] = {
     "zamir": "pron",
     "đại từ": "pron",
     "det": "det",
+    "num": "num",
+    "numeral": "num",
+    "numerals": "num",
+    "number": "num",
+    "liczebnik": "num",
+    "числительное": "num",
+    "数詞": "num",
+    "数词": "num",
+    "수사": "num",
+    "عدد": "num",
     "determiner": "det",
     "article": "det",
     "przedimek": "det",
