@@ -55,8 +55,8 @@ Każdy etap to jeden mały PR. Tłumaczenie nie zmienia znaczenia: decyzje, kryt
 
 | Etap | Zakres | Rozmiar |
 |---|---|---|
-| 1 · Zasady i słownik | Reguła językowa w [zasady.md](../../../zasady.md) i `CONTRIBUTING.md` (dokumenty, komentarze w kodzie, commity i PR-y); słownik terminów w `docs/reference/` (termin polski, oryginał, kiedy zostaje w oryginale); kontrola w `ci_check.py` zgłaszająca utrzymywany dokument Markdown w innym języku, z listą wyjątków z sekcji „Co zostaje w oryginale” | S |
-| 2 · Tłumaczenie E-007 i plików angielskich | Wszystkie 16 dokumentów E-007, `e2e/README.md`, `.github/copilot-instructions.md`; po scaleniu otwartych PR-ów etapów 1–2 F-009, żeby uniknąć konfliktów w README F-009 i w audycie | M |
+| 1 · Zasady i słownik | Reguła językowa w [zasady.md](../../../zasady.md) i `CONTRIBUTING.md` (dokumenty, komentarze w kodzie, commity i PR-y); słownik terminów w `docs/reference/` (termin polski, oryginał, kiedy zostaje w oryginale). Kontrola w `ci_check.py` zgłaszająca utrzymywany dokument Markdown w innym języku, z listą wyjątków z sekcji „Co zostaje w oryginale”: rozszerza skrypt kontroli dokumentów z F-009 etap 1 (PR 1b), nie tworzy drugiego, więc wchodzi po jego scaleniu; reguła i słownik mogą wejść wcześniej osobnym PR | S |
+| 2 · Tłumaczenie E-007 i plików angielskich | 16 angielskich dokumentów E-007, `e2e/README.md`, `.github/copilot-instructions.md`, w tym wprost dopisana instrukcja „Komentarze review pisz po polsku” (samo tłumaczenie pliku nie zmienia języka odpowiedzi Copilota); po scaleniu otwartych PR-ów etapów 1–2 F-009, żeby uniknąć konfliktów w README F-009 i w audycie | M |
 | 3 · Ujednolicenie terminologii | Przegląd 99 dokumentów polskich pod kątem słownika, wykonywany razem z [F-009](../F-009-repository-cleanup/README.md) etap 3 (nagłówki, statusy, szablony), żeby każdy plik był zmieniany raz; zmiany mechaniczne przez `/batch` | M |
 
 ## Poza zakresem
@@ -68,11 +68,12 @@ Każdy etap to jeden mały PR. Tłumaczenie nie zmienia znaczenia: decyzje, kryt
 
 ## Kryteria akceptacji
 
-1. Kontrola językowa w `ci_check.py` przechodzi na `main`; w przypadkach testowych dokument Markdown po angielsku i po hiszpańsku jest zgłaszany, a teksty prawne z listy wyjątków nie.
+1. Kontrola językowa w `ci_check.py` przechodzi na `main`. Ocenia tylko utrzymywane dokumenty (ta sama lista co w kryterium 6 [F-009](../F-009-repository-cleanup/README.md)) i pomija bloki kodu, kod w linii oraz cytaty (`>`). Przypadki testowe: dokument po angielsku i po hiszpańsku jest zgłaszany; teksty prawne z listy wyjątków nie są; polski dokument z dużą ilością kodu, identyfikatorów i angielskich terminów nie jest zgłaszany.
 2. Poza wyjątkami z sekcji „Co zostaje w oryginale” żaden utrzymywany dokument nie jest w innym języku niż polski; wynik sprawdzenia jest zapisany w opisie PR etapu 2.
 3. Słownik terminów istnieje i jest linkowany z `zasady.md`; ręczna próbka 30 wystąpień kluczowych terminów w różnych epikach używa nazw ze słownika.
 4. Przetłumaczone dokumenty zachowują wszystkie linki i kotwice (kontrola linków z F-009 etap 1 przechodzi), a liczba decyzji, kryteriów akceptacji i wierszy tabel w każdym pliku jest taka sama jak przed tłumaczeniem.
 5. `CLAUDE.md` z F-001 powstaje po polsku.
+6. Reguła D-019 dla komentarzy w kodzie, commitów, PR-ów i review jest zapisana w `CONTRIBUTING.md` i w `CLAUDE.md`, szablon PR z [F-005](../F-005-delivery-workflow/README.md) jest po polsku, a instrukcje review dla Copilota i dla Claude w CI zawierają wprost polecenie pisania komentarzy po polsku. W pierwszym PR po etapie 2 przegląd Copilota jest po polsku; przegląd Claude w CI sprawdzamy w pierwszym PR po wdrożeniu F-005.
 
 ## Weryfikacja
 
@@ -85,10 +86,10 @@ Każdy PR zapisuje uruchomione kontrole i ich wynik. Przy etapie 2 recenzja por�
 | Po polsku jest wszystko, co czyta człowiek: dokumenty, kontekst AI, komentarze w kodzie, opisy commitów i PR-ów, komentarze review. W oryginale zostaje wszystko, co czyta maszyna lub narzędzie: identyfikatory, tokeny formalne, nazwy produktów (D-019) | Jedna prosta reguła bez przypadków granicznych; właściciel czyta i zatwierdza wszystko w swoim języku, a agentom język nie robi różnicy |
 | Decyzję otwieramy ponownie, gdy dołączy drugi stały współtwórca (jak D-018) | Angielski w kodzie jest standardem zespołów międzynarodowych; przy jednym opiekunie nie daje korzyści |
 
-Szablon PR z [F-005](../F-005-delivery-workflow/README.md) i instrukcje review w `CLAUDE.md` z [F-001](../F-001-repository-foundation/README.md) stosują tę regułę.
+Szablon PR i instrukcja review Claude w CI z [F-005](../F-005-delivery-workflow/README.md) oraz `CLAUDE.md` z [F-001](../F-001-repository-foundation/README.md) stosują tę regułę. Język dokumentów sprawdza automatyczna kontrola z etapu 1. Język commitów i komentarzy w kodzie pilnowany jest konwencją i przeglądem, bez automatycznej kontroli: krótki temat commita czy komentarz nie daje wiarygodnego wykrycia języka; powtarzające się odstępstwa zgłasza steward z [F-010](../F-010-repository-steward/README.md).
 
 ## Zależności
 
-- **Start:** brak dla etapu 1.
-- **Integracja:** etap 2 po scaleniu PR-ów F-009 etapów 1–2, które zmieniają README F-009 i audyt; kontrola językowa korzysta ze skryptu kontroli dokumentów z F-009 etap 1.
+- **Start:** reguła i słownik z etapu 1: brak zależności. Kontrola językowa z etapu 1: po scaleniu F-009 etap 1 (PR 1b z kontrolą linków i struktury dokumentów w `ci_check.py`), bo rozszerza ten skrypt.
+- **Integracja:** etap 2 po scaleniu PR-ów F-009 etapów 1–2, które zmieniają README F-009 i audyt.
 - **Następnie:** [F-001](../F-001-repository-foundation/README.md) pisze `CLAUDE.md` po polsku, po etapach 1–2; etap 3 łączy się z F-009 etap 3.
