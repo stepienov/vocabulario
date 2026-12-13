@@ -35,7 +35,7 @@ dependencies = [
 dev = [
     "pytest>=8.3.0",
     "pytest-asyncio>=0.24.0",
-    # Pinned: ci_check.py runs ruff, so a new release must not change the result silently.
+    # Przypięte: ci_check.py uruchamia ruff, więc nowe wydanie nie może po cichu zmienić wyniku.
     "ruff==0.17.6",
     # Only to build a legacy bcrypt hash in tests; the runtime has no bcrypt verifier.
     "passlib[bcrypt]>=1.7.4",
@@ -61,19 +61,19 @@ app = [
 ]
 
 [tool.ruff]
-# One configuration for backend/ and scripts/: ci_check.py passes it with --config.
+# Jedna konfiguracja dla backend/ i scripts/: ci_check.py przekazuje ją przez --config.
 line-length = 100
 target-version = "py312"
 
 [tool.ruff.lint]
-# Explicit rule set (E-007/F-009 stage 1). Deferred until E-006 (PR #17) is merged,
-# because the changes would touch its files: FAST002 (Annotated dependencies) and
-# I (import sorting). Reasons are recorded in the F-009 README.
+# Jawny zestaw reguł (E-007/F-009 etap 1). Do scalenia E-006 (PR #17) odłożone są
+# FAST002 (zależności przez Annotated) i I (sortowanie importów), bo zmieniłyby jego pliki.
+# Uzasadnienie jest w README F-009.
 select = ["E4", "E7", "E9", "F", "B", "UP", "ASYNC", "FAST"]
 ignore = ["FAST002"]
 
 [tool.ruff.lint.flake8-bugbear]
-# FastAPI declares dependencies and parameters as default values.
+# FastAPI deklaruje zależności i parametry jako wartości domyślne.
 extend-immutable-calls = [
     "fastapi.Depends",
     "fastapi.Query",
@@ -87,7 +87,7 @@ extend-immutable-calls = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-# The import order is deliberate: the environment is prepared before the app is imported.
+# Kolejność importów jest celowa: środowisko jest przygotowane przed importem aplikacji.
 "tests/conftest.py" = ["E402"]
 
 [tool.pytest.ini_options]

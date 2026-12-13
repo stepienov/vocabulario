@@ -37,7 +37,7 @@ class LlmUsageContext:
     lookup_event_id: UUID | None = None
 
 
-# LlmUsageContext is a frozen dataclass, so the shared default cannot be mutated.
+# LlmUsageContext to zamrożona dataclass, więc wspólnej wartości domyślnej nie da się zmienić.
 _usage_ctx: ContextVar[LlmUsageContext] = ContextVar(
     "llm_usage_ctx", default=LlmUsageContext()  # noqa: B039
 )
