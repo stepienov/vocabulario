@@ -24,7 +24,7 @@ W środowiskach z kontrolą aplikacji WDAC sam plik `railway.exe` może być blo
 
 ## Uwierzytelnienie
 
-Sekrety pozostają w lokalnym `.env` lub zatwierdzonym magazynie sekretów, nigdy w dokumentacji. [Szablon konfiguracji](../../.env.example) zawiera wyłącznie nazwy i przykładowe wartości.
+Sekrety pozostają w lokalnym `.env` lub zatwierdzonym magazynie sekretów, nigdy w dokumentacji. [Szablon konfiguracji](../../.env.example) zawiera wyłącznie nazwy i przykładowe wartości, a [konfiguracja wdrożenia](./konfiguracja-wdrozenia.md) mówi, które zmienne są wymagane.
 
 | Zmienna | Rodzaj dostępu |
 |---|---|
@@ -59,7 +59,7 @@ Składnia zależy od wersji CLI; w razie różnic użyj pomocy danej komendy. Lo
 Publiczny smoke:
 
 ```powershell
-Invoke-RestMethod https://vocabulario.up.railway.app/health
+Invoke-RestMethod https://vocabulario.io/health
 ```
 
 `/health` nie potwierdza pełnego działania usługi ani SHA wdrożonego kodu. Weryfikacja wdrożenia wymaga zestawienia commita z udanym deploymentem oraz oddzielnych testów funkcjonalnych.

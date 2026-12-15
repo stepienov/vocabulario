@@ -3,13 +3,13 @@
 
 # IP tego komputera w LAN — potrzebne tylko do testów na fizycznym telefonie.
 # Sprawdź: ipconfig (Windows) / ifconfig (macOS/Linux)
-api.device.host=192.168.1.54
+# Wpisz własny adres zamiast przykładu.
+api.device.host=<IP-tego-komputera>
 api.port=8000
 
 # Opcjonalnie (domyślnie 10.0.2.2):
 # api.emulator.host=10.0.2.2
 
 # NIE ustawiaj api.base.url na co dzień — Android Studio ma iść na lokalny BE.
-# APK dla testerów buduje się z:
-#   .\gradlew :app:assembleDebug "-Papi.base.url=https://vocabulario.up.railway.app/api/v1/"
-# api.base.url=https://vocabulario.up.railway.app/api/v1/
+# APK dla testerów to wyłącznie podpisana alfa: .\build-alpha.ps1 (docs/setup/wydanie-android.md).
+# api.base.url=https://vocabulario.io/api/v1/

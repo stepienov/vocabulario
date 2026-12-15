@@ -138,6 +138,7 @@ Approved:
 - **D-017** Claude writes specifications (epics, features, tasks) and bug reports through the skills in [F-003](./features/F-003-project-skills/README.md); only the owner sets `ready`. Small defects live in GitHub Issues, larger ones become a task or feature in the owning epic. Security-relevant defects are reported privately through GitHub security advisories, never as public issues; an exploitable one is fixed in the advisory's private fork and published with the deploy.
 - **D-018** One source of truth per kind of work: specifications and their status in `docs/epics/`, bugs and steward reports in GitHub Issues, work in progress in PRs. A GitHub Projects board is an automatically filled view over issues and PRs, not a second status register; PR titles keep the conventional-commit style and carry the task ID; accepted bugs use the `accepted` label, so `ready` keeps one meaning ([F-005](./features/F-005-delivery-workflow/README.md#work-tracking-decision-d-018)). Revisited when a second regular contributor joins.
 - **D-019** Everything a person reads is in Polish: maintained Markdown documents, AI context (`CLAUDE.md`, rules, skills, subagents), templates, new and changed code comments and docstrings, commit and PR descriptions and review comments. Everything a machine or tool reads stays as it is: identifiers, formal tokens (statuses, IDs, commit types), product names; the language versions of the legal texts are out of scope. This replaces the earlier choice of English for E-007; a glossary fixes the terms. Revisited when a second regular contributor joins ([F-012](./features/F-012-polish-documentation/README.md)).
+- **D-020** Testerzy dostają wyłącznie podpisaną alfę z `build-alpha.ps1`. Skrypt buildu debug dla testerów (`build-apk.ps1`) jest usunięty, a build debug służy tylko do pracy lokalnej. Skill `tester-apk` z [F-003](./features/F-003-project-skills/README.md) używa tej ścieżki ([F-009](./features/F-009-repository-cleanup/README.md#decisions)).
 
 Former questions Q-001 to Q-004 are resolved by D-007 to D-010. No question blocks the start of the rollout. The following decisions are deliberately deferred, each with an owner and the work it blocks:
 
@@ -145,7 +146,6 @@ Former questions Q-001 to Q-004 are resolved by D-007 to D-010. No question bloc
 |---|---|---|
 | Success thresholds | [F-008](./features/F-008-adoption-and-measurement/README.md) | The epic moving to `ready` |
 | Cost cap per workflow run | [F-008](./features/F-008-adoption-and-measurement/README.md), with [F-011](./features/F-011-multi-agent-workflows/README.md) | F-011 moving to `ready` |
-| The one tester APK path (debug build or separately signed alpha) | [F-009](./features/F-009-repository-cleanup/README.md) stage 2 | The `tester-apk` skill in [F-003](./features/F-003-project-skills/README.md) |
 | Sandboxing and devcontainer | [F-002](./features/F-002-guardrails-and-hooks/README.md) | The first unattended local run (`/batch`, workflows) |
 | Resuming F-006 and F-007 | Trigger in each feature (D-016) | Rollout stage 5 |
 

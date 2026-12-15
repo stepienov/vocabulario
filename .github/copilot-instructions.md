@@ -37,7 +37,7 @@ Android + FastAPI app for learning vocabulary. Prefer concrete, high-signal find
 
 ## Validation
 
-CI is `.github/workflows/ci.yml` → `python scripts/ci_check.py` (ruff, UI strings, LSP sync, backend pytest). Prefer suggesting that over inventing new check commands.
+CI is `.github/workflows/ci.yml` → `python scripts/ci_check.py` plus the Android job. The full command list is in `CONTRIBUTING.md`; prefer suggesting it over inventing new check commands.
 
 ## Comment style
 
