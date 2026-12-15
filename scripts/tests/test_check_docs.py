@@ -30,6 +30,13 @@ def test_github_slug_keeps_polish_letters_and_drops_punctuation():
     assert github_slug("Link [w tekście](./a.md)") == "link-w-tekście"
 
 
+def test_github_slug_strips_underscore_emphasis_but_keeps_literal_underscores():
+    assert github_slug("_Historia_") == "historia"
+    assert github_slug("__Ważne__ i _bardzo __ważne__ rzeczy_") == "ważne-i-bardzo-ważne-rzeczy"
+    assert github_slug("Pole snake_case i `_prywatne_`") == "pole-snake_case-i-_prywatne_"
+    assert github_slug(r"\_dosłownie\_") == "_dosłownie_"
+
+
 def test_heading_anchors_number_duplicates_and_skip_code_blocks():
     text = "# A\n## A\n```\n# B\n```\n<a id=\"własna\"></a>\n"
     assert heading_anchors(text) == {"a", "a-1", "własna"}
@@ -55,6 +62,11 @@ def test_links_resolve_directories_root_paths_and_ignore_code():
         ),
         "src/main.py": "",
     })
+    assert check_links(repo) == []
+
+
+def test_links_skip_external_targets_without_network():
+    repo = Repo({"docs/a.md": "[a](//example.com/docs) [b](https://x.io) [c](mailto:a@b.c)\n[d]: //example.com/x\n"})
     assert check_links(repo) == []
 
 

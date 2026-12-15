@@ -39,7 +39,10 @@ _HEADER_MAX_LINE = 10
 _INLINE_LINK = re.compile(r"!?\[(?:[^\[\]]|\[[^\[\]]*\])*\]\(\s*(<[^>]*>|[^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\s*\)")
 _REFERENCE_DEF = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(<[^>]*>|\S+)")
 _INLINE_CODE = re.compile(r"(`+).*?\1")
-_SCHEME = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
+# Link zewnętrzny: ze schematem (`https:`, `mailto:`) albo bez niego (`//example.com`).
+_EXTERNAL = re.compile(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)")
+# `_kursywa_` i `__pogrubienie__`; podkreślenie wewnątrz słowa (`snake_case`) to zwykły znak.
+_UNDERSCORE_EMPHASIS = re.compile(r"(?<!\w)(_{1,3})(?=\S)(.+?)(?<=\S)\1(?!\w)")
 _FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 _HEADING = re.compile(r"^\s{0,3}#{1,6}\s+(.*?)\s*#*\s*$")
 _HTML_ANCHOR = re.compile(r"<a\s+[^>]*(?:name|id)=[\"']([^\"']+)[\"']", re.I)
@@ -84,10 +87,23 @@ class Repo:
         return self._anchors[name]
 
 
+def _strip_underscore_emphasis(text: str) -> str:
+    """Usuwa `_` użyte jako wyróżnienie; zostawia je w kodzie i po `\\`."""
+    literal = "\0"
+    text = _INLINE_CODE.sub(lambda match: match.group().replace("_", literal), text)
+    text = text.replace("\\_", literal)
+    previous = None
+    while previous != text:  # wyróżnienia mogą być zagnieżdżone
+        previous = text
+        text = _UNDERSCORE_EMPHASIS.sub(r"\2", text)
+    return text.replace(literal, "_")
+
+
 def github_slug(heading: str) -> str:
     """Kotwica nagłówka liczona jak na GitHubie (bez sufiksu duplikatu)."""
     text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", heading)  # link → jego tekst
     text = re.sub(r"<[^>]+>", "", text)  # znaczniki HTML
+    text = _strip_underscore_emphasis(text)
     text = text.replace("`", "").replace("*", "")
     text = text.strip().lower()
     text = re.sub(r"[^\w\- ]", "", text)
@@ -155,7 +171,7 @@ def check_links(repo: Repo) -> list[str]:
     for source in repo.markdown():
         for number, raw in iter_links(repo.files[source]):
             target = raw[1:-1] if raw.startswith("<") else raw
-            if not target or _SCHEME.match(target):
+            if not target or _EXTERNAL.match(target):
                 continue  # link zewnętrzny albo mailto: — bez sieci
             path, _, fragment = target.partition("#")
             path = unquote(path)
@@ -191,7 +207,7 @@ def _split_row(line: str) -> list[str]:
 def _line_targets(parent: str, line: str) -> Iterator[str]:
     """Cele linków do całych dokumentów; link z kotwicą wskazuje sekcję, nie wpis indeksu."""
     for _, target in iter_links(line):
-        if target and "#" not in target and not _SCHEME.match(target):
+        if target and "#" not in target and not _EXTERNAL.match(target):
             yield resolve(parent, unquote(target))
 
 
