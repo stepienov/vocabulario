@@ -1,6 +1,6 @@
 # E-007/F-012 · Jeden język dokumentacji: polski
 
-**Status:** `draft` · **Epic:** [E-007](../../README.md) · **Decyzja:** D-019 · **Kolejność:** etapy 1–2 przed [F-001](../F-001-repository-foundation/README.md), etap 3 razem z [F-009](../F-009-repository-cleanup/README.md) etap 3
+**Status:** `in_progress` · **Epic:** [E-007](../../README.md) · **Decyzja:** D-019 · **Kolejność:** etapy 1–2 przed [F-001](../F-001-repository-foundation/README.md), etap 3 razem z [F-009](../F-009-repository-cleanup/README.md) etap 3
 
 ## Problem
 
@@ -55,7 +55,7 @@ Każdy etap to jeden mały PR. Tłumaczenie nie zmienia znaczenia: decyzje, kryt
 
 | Etap | Zakres | Rozmiar |
 |---|---|---|
-| 1 · Zasady i słownik | Reguła językowa w [zasady.md](../../../zasady.md) i `CONTRIBUTING.md` (dokumenty, komentarze w kodzie, commity i PR-y); słownik terminów w `docs/reference/` (termin polski, oryginał, kiedy zostaje w oryginale). Kontrola w `ci_check.py` zgłaszająca utrzymywany dokument Markdown w innym języku, z listą wyjątków z sekcji „Co zostaje w oryginale”: rozszerza skrypt kontroli dokumentów z F-009 etap 1 (PR 1b), nie tworzy drugiego, więc wchodzi po jego scaleniu; reguła i słownik mogą wejść wcześniej osobnym PR | S |
+| 1 · Zasady i słownik | W [PR #25](https://github.com/stepienov/vocabulario/pull/25), razem z kontrolą języka; 14 dokumentów czekających na etap 2 jest na liście `PENDING_TRANSLATION` w `scripts/check_docs.py`, a kontrola wymaga usunięcia z niej pliku po przetłumaczeniu. Reguła językowa w [zasady.md](../../../zasady.md) i `CONTRIBUTING.md` (dokumenty, komentarze w kodzie, commity i PR-y); słownik terminów w `docs/reference/` (termin polski, oryginał, kiedy zostaje w oryginale). Kontrola w `ci_check.py` zgłaszająca utrzymywany dokument Markdown w innym języku, z listą wyjątków z sekcji „Co zostaje w oryginale”: rozszerza skrypt kontroli dokumentów z F-009 etap 1 (PR 1b), nie tworzy drugiego, więc wchodzi po jego scaleniu; reguła i słownik mogą wejść wcześniej osobnym PR | S |
 | 2 · Tłumaczenie E-007 i plików angielskich | 16 angielskich dokumentów E-007, `e2e/README.md`, `.github/copilot-instructions.md`, w tym wprost dopisana instrukcja „Komentarze review pisz po polsku” (samo tłumaczenie pliku nie zmienia języka odpowiedzi Copilota); po scaleniu otwartych PR-ów etapów 1–2 F-009, żeby uniknąć konfliktów w README F-009 i w audycie | M |
 | 3 · Ujednolicenie terminologii | Przegląd 99 dokumentów polskich pod kątem słownika, wykonywany razem z [F-009](../F-009-repository-cleanup/README.md) etap 3 (nagłówki, statusy, szablony), żeby każdy plik był zmieniany raz; zmiany mechaniczne przez `/batch` | M |
 

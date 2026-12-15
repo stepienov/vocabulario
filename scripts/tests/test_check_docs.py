@@ -1,4 +1,4 @@
-from scripts.check_docs import Repo, check_epics, check_links, github_slug, heading_anchors
+from scripts.check_docs import Repo, check_epics, check_language, check_links, github_slug, heading_anchors
 
 EPIC = "docs/epics/E-001-x/README.md"
 FEATURE = "docs/epics/E-001-x/features/F-001-y/README.md"
@@ -110,3 +110,60 @@ def test_epics_ignore_section_links_and_prefer_table_rows():
     files[EPIC] += "\nZob. [sekcję](./features/F-001-y/README.md#zakres), `done`.\n"
     files[EPIC] += "W prozie [F-001](./features/F-001-y/README.md) bywa `draft`.\n"
     assert check_epics(Repo(files)) == []
+
+
+ENGLISH = (
+    "# Guide\n\nThis document describes how the application is started and which settings must be "
+    "changed before the first release. Every rule here applies to all contributors.\n"
+)
+SPANISH = (
+    "# Guía\n\nEste documento describe cómo se inicia la aplicación y qué ajustes deben cambiarse "
+    "antes de la primera versión. Todas las reglas se aplican a los colaboradores del proyecto.\n"
+)
+POLISH = (
+    "# Przewodnik\n\nDokument opisuje, jak uruchomić aplikację i które ustawienia trzeba zmienić "
+    "przed pierwszym wydaniem. Każda reguła dotyczy wszystkich osób pracujących nad projektem.\n"
+)
+
+
+def test_language_reports_english_and_spanish_documents():
+    repo = Repo({"docs/setup/a.md": ENGLISH, "docs/b.md": SPANISH, "docs/c.md": POLISH})
+    assert check_language(repo, frozenset()) == [
+        "docs/b.md: dokument nie jest po polsku (D-019, docs/epics/zasady.md)",
+        "docs/setup/a.md: dokument nie jest po polsku (D-019, docs/epics/zasady.md)",
+    ]
+
+
+def test_language_skips_legal_texts_sources_and_archive():
+    repo = Repo({
+        "docs/reference/dokumenty-prawne/terms.en.md": ENGLISH,
+        "docs/reference/dokumenty-prawne/terms.es.md": SPANISH,
+        "docs/epics/E-001-x/sources/audit.md": ENGLISH,
+        "docs/archive/audits/old.md": ENGLISH,
+    })
+    assert check_language(repo, frozenset()) == []
+    repo = Repo({"docs/reference/dokumenty-prawne/README.md": ENGLISH})
+    assert len(check_language(repo, frozenset())) == 1
+
+
+def test_language_accepts_polish_with_code_identifiers_and_english_terms():
+    text = (
+        "# Wdrożenie backendu\n\n"
+        "Worker pobiera job z kolejki i zapisuje wynik w cache; endpoint `GET /health/ready` "
+        "zwraca status dopiero po seedzie. Feature flag, prompt i timeout ustawia się w Railway.\n\n"
+        "> This quote from the official documentation is not translated and must be ignored here.\n\n"
+        "```\n" + "the worker is started with the following command and all of the options\n" * 20 + "```\n"
+    )
+    assert check_language(Repo({"docs/setup/a.md": text}), frozenset()) == []
+
+
+def test_language_does_not_judge_very_short_documents():
+    assert check_language(Repo({"docs/a.md": "# Read me first\n"}), frozenset()) == []
+
+
+def test_language_pending_list_must_shrink_after_translation():
+    repo = Repo({"a.md": ENGLISH, "b.md": POLISH})
+    assert check_language(repo, frozenset({"a.md", "b.md", "c.md"})) == [
+        "c.md: nie ma takiego pliku; usuń go z PENDING_TRANSLATION",
+        "b.md: dokument jest już po polsku; usuń go z PENDING_TRANSLATION",
+    ]

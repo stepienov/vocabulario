@@ -107,6 +107,16 @@ Przed `done`: wynik każdego AC, wykonane testy z wersją kodu/builda i środowi
 - Sprawdzalne kryteria ukończenia i dobrane testy.
 - Źródła/ustalenia oraz wynik weryfikacji. Nie kopiuj pełnej analizy do każdego taska.
 
+## Język
+
+Wszystko, co czyta człowiek, jest po polsku; wszystko, co czyta maszyna lub narzędzie, zostaje w oryginale (decyzja D-019, [E-007/F-012](./E-007-claude-code-workflow/features/F-012-polish-documentation/README.md)).
+
+- **Po polsku:** utrzymywane dokumenty, kontekst AI, szablony, nowe i zmieniane komentarze oraz docstringi, temat commita po typie i zakresie, opis PR i komentarze review. Istniejące angielskie komentarze zmieniamy dopiero przy edycji danego miejsca.
+- **W oryginale:** identyfikatory, nazwy plików, klucze konfiguracji, statusy, ID, typy commitów, nazwy produktów i cytaty z zewnętrznej dokumentacji, a także komunikaty logów i API, które dziś są po angielsku.
+- **Poza regułą:** wersje językowe tekstów prawnych (`dokumenty-prawne/*.{en,es,pl}.md`), teksty interfejsu aplikacji oraz dawne commity i opisy PR-ów.
+
+Nazwy pojęć bierzemy ze [słownika terminów](../reference/slownik-terminow.md). Język utrzymywanych dokumentów sprawdza `scripts/check_docs.py` w `ci_check.py`, poza `sources/` i `docs/archive/`. Komentarzy, commitów i PR-ów pilnuje review.
+
 ## Zasady dla istniejących materiałów
 
 - Stare `F-01…F-16` oznaczają ustalenia audytu bety, a `B-*` jego backlog. Nie zmieniamy ich znaczenia na nowe features.

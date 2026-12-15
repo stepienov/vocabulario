@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Kontrola dokumentacji: linki i kotwice w Markdown oraz statusy epików.
+"""Kontrola dokumentacji: linki i kotwice w Markdown, statusy epików i język.
 
-E-007/F-009 etap 1b. Sprawdza tylko pliki śledzone przez Git, bez sieci:
+E-007/F-009 etap 1b i E-007/F-012 etap 1. Sprawdza tylko pliki śledzone przez Git, bez sieci:
 - link względny prowadzi do śledzonego pliku albo katalogu, a kotwica do istniejącego
   nagłówka (lub `<a id>`) docelowego pliku Markdown;
 - każdy README epica i feature'a oraz każdy task ma w nagłówku `**Status:** `...``
   z listy w docs/epics/zasady.md i jest w indeksie rodzica: w tabeli z kolumną
   „Status” albo, gdy feature ma jeden task, w linii z linkiem i statusem (np. `**Task:**`);
-  status w indeksie zgadza się z nagłówkiem.
+  status w indeksie zgadza się z nagłówkiem;
+- utrzymywany dokument jest po polsku (D-019). Poza kontrolą są `sources/`, archiwum
+  i wersje językowe tekstów prawnych.
 """
 
 from __future__ import annotations
@@ -51,6 +53,40 @@ _EPIC_DOC = re.compile(r"^docs/epics/E-\d{3,}[^/]*/README\.md$")
 _FEATURE_DOC = re.compile(r"^docs/epics/E-\d{3,}[^/]*/features/F-\d{3,}[^/]*/README\.md$")
 _TASK_DOC = re.compile(r"^docs/epics/E-\d{3,}[^/]*/features/F-\d{3,}[^/]*/tasks/T-\d{3,}[^/]*\.md$")
 EPICS_INDEX = "docs/epics/README.md"
+
+# Datowane dowody i teksty prawne dla użytkowników; cała reszta Markdown jest utrzymywana.
+_LANGUAGE_EXEMPT = re.compile(
+    r"^docs/archive/|^docs/epics/E-\d{3,}[^/]*/(?:.*/)?sources/"
+    r"|^docs/reference/dokumenty-prawne/[^/]+\.(?:en|es|pl)\.md$"
+)
+_E007 = "docs/epics/E-007-claude-code-workflow/"
+# Dokumenty do przetłumaczenia w F-012 etap 2. Przetłumaczony plik trzeba stąd usunąć
+# (kontrola tego pilnuje); nowych plików nie dopisujemy.
+PENDING_TRANSLATION = frozenset({
+    ".github/copilot-instructions.md",
+    "e2e/README.md",
+    _E007 + "README.md",
+    _E007 + "features/F-001-repository-foundation/README.md",
+    _E007 + "features/F-002-guardrails-and-hooks/README.md",
+    _E007 + "features/F-003-project-skills/README.md",
+    _E007 + "features/F-004-specialised-subagents/README.md",
+    _E007 + "features/F-005-delivery-workflow/README.md",
+    _E007 + "features/F-006-project-mcp-server/README.md",
+    _E007 + "features/F-007-agent-sdk-tooling/README.md",
+    _E007 + "features/F-008-adoption-and-measurement/README.md",
+    _E007 + "features/F-009-repository-cleanup/README.md",
+    _E007 + "features/F-010-repository-steward/README.md",
+    _E007 + "features/F-011-multi-agent-workflows/README.md",
+})
+# Polskie słowa funkcyjne, których nie ma w angielskim ani hiszpańskim (dlatego bez „a”, „do”, „to”, „no”).
+_POLISH_WORDS = frozenset(
+    "się nie jest są oraz dla przez które który która że jako albo lub tylko gdy przed przy już "
+    "jeśli jego jej od ze z na po bez tym tego czy być może żeby także tej te jak".split()
+)
+_POLISH_LETTERS = frozenset("ąćęłńśźż")  # bez „ó”, które jest też w hiszpańskim
+# 13.12.2026: dokumenty polskie miały co najmniej 15% takich słów, obcojęzyczne najwyżej 2%.
+_MIN_POLISH_SHARE = 0.10
+_MIN_WORDS = 20  # krótszego tekstu nie da się wiarygodnie ocenić
 
 
 class Repo:
@@ -277,8 +313,44 @@ def check_epics(repo: Repo) -> list[str]:
     return errors
 
 
+def _prose_words(text: str) -> list[str]:
+    """Słowa z prozy: bez bloków kodu, kodu w linii, cytatów, celów linków i znaczników HTML."""
+    lines = (line for _, line in _prose_lines(text) if not line.lstrip().startswith(">"))
+    prose = _INLINE_CODE.sub(" ", "\n".join(lines))
+    prose = re.sub(r"\]\([^)]*\)", "]", prose)
+    prose = re.sub(r"https?://\S+|<[^>]+>", " ", prose)
+    return [word.lower() for word in re.findall(r"[^\W\d_]+", prose)]
+
+
+def is_polish(text: str) -> bool | None:
+    """None, gdy tekst jest za krótki, żeby ocenić język."""
+    words = _prose_words(text)
+    if len(words) < _MIN_WORDS:
+        return None
+    polish = sum(word in _POLISH_WORDS or not _POLISH_LETTERS.isdisjoint(word) for word in words)
+    return polish / len(words) >= _MIN_POLISH_SHARE
+
+
+def check_language(repo: Repo, pending: frozenset[str] = PENDING_TRANSLATION) -> list[str]:
+    errors = [
+        f"{name}: nie ma takiego pliku; usuń go z PENDING_TRANSLATION"
+        for name in sorted(pending)
+        if name not in repo.files
+    ]
+    for name in repo.markdown():
+        if _LANGUAGE_EXEMPT.search(name):
+            continue
+        polish = is_polish(repo.files[name])
+        if name in pending:
+            if polish:
+                errors.append(f"{name}: dokument jest już po polsku; usuń go z PENDING_TRANSLATION")
+        elif polish is False:
+            errors.append(f"{name}: dokument nie jest po polsku (D-019, docs/epics/zasady.md)")
+    return errors
+
+
 def run_checks(repo: Repo) -> list[str]:
-    return check_links(repo) + check_epics(repo)
+    return check_links(repo) + check_epics(repo) + check_language(repo)
 
 
 def main(argv: Iterable[str] | None = None) -> int:

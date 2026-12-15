@@ -38,6 +38,10 @@ Wyjątek dla publicznej alfy: `backend/app/public_web/downloads/Vocabulario-alph
 - Gdy przenosisz plik, aktualizuj linki, ścieżki w instrukcjach i indeks. Linki w Markdown powinny być względne wobec dokumentu.
 - Nie publikuj raportów z prawdziwymi kontami, identyfikatorami, treścią importów lub wynikami z produkcji. Do testów używaj danych syntetycznych i wydzielonego środowiska.
 
+## Język
+
+Dokumenty, nowe i zmieniane komentarze w kodzie, commity, PR-y i komentarze review piszemy po polsku. W oryginale zostają identyfikatory, statusy, ID, typy commitów i nazwy produktów. Przykład tematu commita: `fix(E-007/F-009): usuń tryb persist_words`. Pełna reguła i wyjątki są w [zasadach epików](docs/epics/zasady.md#język), a nazwy pojęć w [słowniku terminów](docs/reference/slownik-terminow.md).
+
 ## Sprawdzenia przed zmianą i przed publikacją
 
 W skonfigurowanym środowisku backendu uruchom bazową kontrolę repo:
