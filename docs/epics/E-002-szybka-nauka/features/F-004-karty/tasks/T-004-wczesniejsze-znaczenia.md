@@ -7,7 +7,7 @@
 
 > Zachowany kontrakt techniczny. Odwołania „task NN” w treści oznaczają stare numery z [mapy migracji](../../../../migracja.md), nie lokalne T-NNN. Nie uruchamiać ponownie bez sprawdzenia kodu i zlecenia. Migracja dokumentacji nie potwierdza testów ani wdrożenia.
 
-Dokument źródłowy: `docs/epics/E-002-szybka-nauka/sources/optymalizacja-requestow.md`, punkt 6a. Schemat: `docs/reference/wzbogacanie-karty-schemat.md` (wiersz „Same znaczenia” i sekcja 6a).
+Dokument źródłowy: `docs/epics/E-002-szybka-nauka/sources/optymalizacja-requestow.md`, punkt 6a. Schemat: `docs/reference/wzbogacanie-karty-schemat.md` (wiersz „Same znaczenia”). Decyzja 6a: `docs/epics/E-002-szybka-nauka/sources/wzbogacanie-karty-pomiary-2026-11.md`.
 
 ## Zakres
 

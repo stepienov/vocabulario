@@ -33,6 +33,7 @@ Zamknięcie wymaga potwierdzenia wszystkich przyjętych AC na określonej wersji
 - [Instrukcja realizacji i historyczny graf zależności](./sources/instrukcja-realizacji.md) — zachowane dawne numery 00–12.
 - [Decyzje, prompty i pomiary](./sources/optymalizacja-requestow.md) — źródło z listopada 2026, nie bieżący stan produkcji.
 - [Mapa starych numerów na pełne ID](../migracja.md#optymalizacja).
+- [Pomiary i decyzje wzbogacania karty](./sources/wzbogacanie-karty-pomiary-2026-11.md) — źródło z listopada 2026, wydzielone z kontraktu.
 - [Schemat wzbogacania](../../reference/wzbogacanie-karty-schemat.md) i [lookup](../../reference/lookup-zasady.md).
 
 Zależności techniczne w treści przeniesionych tasków pozostają niezmienione; stare numery są jednoznacznymi aliasami. Backend i Android mają osobne wydania. E-001 korzysta z tych kontraktów jako kontroli regresji.

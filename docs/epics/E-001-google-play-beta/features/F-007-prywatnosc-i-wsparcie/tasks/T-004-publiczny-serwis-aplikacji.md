@@ -94,7 +94,7 @@ Osobny publiczny serwis dla aplikacji, zamiast uznawania istniejącej witryny op
 
 Właściciel chce inną nazwę niż przedstawione początkowo propozycje i poda ją później. **Żadna konkretna nazwa ani końcówka nie jest wybrana.** Przed zakupem sprawdzić dostępność, zastrzeżenia/premium, cenę i możliwość odnowienia oraz ryzyko pomylenia z innym produktem/prawa do marki; żadnej domeny nie kupiono ani nie zarezerwowano.
 
-Punkt odniesienia cenowego z 17.11.2026: [publiczny cennik .app w Porkbun](https://porkbun.com/tld/app) pokazuje 8,75 USD za pierwszy rok w promocji oraz 14,93 USD za zwykłą rejestrację/odnowienie/transfer. To cena rozszerzenia dla zwykłej nazwy, nie oferta dla powyższego kandydata. Budżet opieramy na odnowieniu, nie samej promocji; końcowa cena, podatki/waluta i warunki wymagają sprawdzenia przy zakupie. .app wymaga działającego HTTPS.
+Punkt odniesienia cenowego z 17.11.2026: [publiczny cennik .app w Porkbun](https://porkbun.com/tld/app) podaje osobno cenę promocyjną pierwszego roku i wyższą cenę odnowienia. To cena rozszerzenia dla zwykłej nazwy, nie oferta dla powyższego kandydata. Budżet opieramy na odnowieniu, nie samej promocji; końcowa cena, podatki/waluta i warunki wymagają sprawdzenia przy zakupie. .app wymaga działającego HTTPS.
 
 Minimalny proponowany hosting: publiczne strony/formularze w obecnym FastAPI, szablony Jinja2 już są zależnością projektu, osobne od panelu administratora. Własna domena z poprawnym TLS kieruje na właściwy serwis; bez nowego frameworka, CMS i osobnej płatnej usługi tylko do dwóch formularzy. Korzystanie z istniejącego Railway nie gwarantuje zerowego kosztu dodatkowego ruchu — sprawdzić aktualny plan/rozliczenie i zaakceptować przed konfiguracją.
 

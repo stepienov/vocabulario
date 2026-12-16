@@ -35,13 +35,13 @@ Deduplikacja `(environment, alert_kind)`, start/zmiana ważności/recovery. Dla 
 
 ## Budżet infrastruktury
 
-Najpierw local/CI, staging tylko na okna testów, istniejący Railway backend+WWW, bez nowego hostingu marketingowego, darmowy monitoring. Infrastruktura dodatkowa możliwie 0, planowane maksimum **50 EUR/miesiąc**, osobno od AI i domeny.
+Najpierw local/CI, staging tylko na okna testów, istniejący Railway backend+WWW, bez nowego hostingu marketingowego, darmowy monitoring. Infrastruktura dodatkowa możliwie 0, z ustalonym limitem miesięcznym, osobno od AI i domeny. Kwoty limitu i progu ostrzegawczego trzyma właściciel w prywatnych notatkach (D-011).
 
-Przed włączeniem kosztów: spis istniejących zasobów/planów i pomiar RAM/CPU/egress/rozmiaru DB, prognoza kosztu staging i retencji, bucket PITR Railway (storage/egress) oraz podatek/kurs z buforem. Cel roboczy prognozy ≤40 EUR, pozostawiający 10 EUR na wahania; nie deklarować, że dolar równa się euro lub że abonament i zawarte kredyty liczą się podwójnie.
+Przed włączeniem kosztów: spis istniejących zasobów/planów i pomiar RAM/CPU/egress/rozmiaru DB, prognoza kosztu staging i retencji, bucket PITR Railway (storage/egress) oraz podatek/kurs z buforem. Cel roboczy prognozy to próg ostrzegawczy niższy od limitu, z zapasem na wahania; nie deklarować, że dolar równa się euro lub że abonament i zawarte kredyty liczą się podwójnie.
 
-[Railway](https://docs.railway.com/pricing/plans) publikuje m.in. Hobby 5 USD/Pro 20 USD z zawartym usage oraz opłaty RAM/CPU/volume/egress; to nie oferta zerowego dodatkowego kosztu. PITR nie ma osobnej opłaty, ale bucket WAL/kopii i egress są rozliczane. W kosztorysie podać przyjęte wielkości i datę/kurs, nie wymyśloną kwotę „wszystko za 0”.
+[Railway](https://docs.railway.com/pricing/plans) publikuje plany z abonamentem i zawartym usage oraz opłaty RAM/CPU/volume/egress; to nie oferta zerowego dodatkowego kosztu. PITR nie ma osobnej opłaty, ale bucket WAL/kopii i egress są rozliczane. W kosztorysie podać przyjęte wielkości i datę/kurs, nie wymyśloną kwotę „wszystko za 0”.
 
-Przy prognozie >40 EUR alarm, >50 EUR brak kolejnego kosztownego rozszerzenia/nowego środowiska bez decyzji. Nie wyłączać z dnia na dzień DB, backupu, usuwania lub przechowywania danych dla ratowania rachunku. Rozwiązanie pojemnościowe poza limitem wraca do właściciela jako konkretna oferta; nie obniża potajemnie RPO/retencji. Budżet jest kontrolą kosztu, nie magicznym nieprzekraczalnym limitem faktury platformy.
+Przy prognozie powyżej progu ostrzegawczego alarm, powyżej limitu brak kolejnego kosztownego rozszerzenia/nowego środowiska bez decyzji. Nie wyłączać z dnia na dzień DB, backupu, usuwania lub przechowywania danych dla ratowania rachunku. Rozwiązanie pojemnościowe poza limitem wraca do właściciela jako konkretna oferta; nie obniża potajemnie RPO/retencji. Budżet jest kontrolą kosztu, nie magicznym nieprzekraczalnym limitem faktury platformy.
 
 ## Budżet AI i dokupowanie — kontrakt
 

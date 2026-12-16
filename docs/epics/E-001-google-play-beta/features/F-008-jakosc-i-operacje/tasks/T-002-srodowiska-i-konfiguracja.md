@@ -5,7 +5,7 @@
 
 ## Rezultat i decyzje
 
-Testy nie dotykają kont testerów, a konfiguracja pozwala odróżnić błąd wdrożenia od błędnego hasła. Docelowy dodatkowy budżet infrastruktury: możliwie 0, najwyżej **50 EUR miesięcznie ponad obecne utrzymanie**, bez AI i domeny. To limit projektu, nie zgoda na zakup teraz. W becie są prawdziwe konta/postęp, zachowywane również przy późniejszej premierze.
+Testy nie dotykają kont testerów, a konfiguracja pozwala odróżnić błąd wdrożenia od błędnego hasła. Docelowy dodatkowy budżet infrastruktury: możliwie 0, najwyżej **ustalony limit miesięczny ponad obecne utrzymanie**, bez AI i domeny. To limit projektu, nie zgoda na zakup teraz. W becie są prawdziwe konta/postęp, zachowywane również przy późniejszej premierze.
 
 **Start:** kontrakty konfiguracji F-003/F-004/F-005. **Integracja:** [T-001 CI](./T-001-bramki-jakosci.md), [T-003 backup/restore](./T-003-backup-rejestr-i-odtwarzanie.md), [T-004 monitoring/koszty](./T-004-monitoring-koszty-i-incydenty.md), [release F-002/T-001](../../F-002-wydanie-play/tasks/T-001-release-i-aktualizacja.md).
 

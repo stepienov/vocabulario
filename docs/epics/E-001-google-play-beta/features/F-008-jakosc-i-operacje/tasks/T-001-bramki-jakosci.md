@@ -24,7 +24,7 @@ Test restore musi obejmować grace, skuteczne cofnięcie, rozpoczęty purge i co
 - Wskazać imienną rolę operatora (bez prywatnych danych w publicznym repo), monitorowany kanał oraz miarę pierwszej odpowiedzi **człowieka do 2 dni roboczych**. Incydenty bezpieczeństwa/prywatności mają osobne priorytety/terminy prawne i drogę eskalacji; nie deklarować dyżuru 24/7.
 - Raport treści wymaga rozszerzenia istniejącego panelu/obsługi, nie osobnego helpdesku/LLM. Test obejmuje offline/ACK, przekroczenie celu odpowiedzi, kontrolę dostępu i wcześniejszy purge konta.
 
-Decyzje końcowe: dodatkowa infrastruktura możliwie darmowa, projekt do 50 EUR/miesiąc; RPO 1 h/RTO 24 h od wykrycia, operator-właściciel/e-mail; kwoty WARN/HARD AI obowiązkowe dopiero przed startem, ręczne dokupienie nie przekracza HARD. Konkretne projekty mechanizmów są w T-002/T-003/T-004, nie wymagają kolejnej ankiety o parametry techniczne.
+Decyzje końcowe: dodatkowa infrastruktura możliwie darmowa, projekt w ustalonym limicie miesięcznym; RPO 1 h/RTO 24 h od wykrycia, operator-właściciel/e-mail; kwoty WARN/HARD AI obowiązkowe dopiero przed startem, ręczne dokupienie nie przekracza HARD. Konkretne projekty mechanizmów są w T-002/T-003/T-004, nie wymagają kolejnej ankiety o parametry techniczne.
 
 ## Stan kodu i najmniejsza rozbudowa CI
 

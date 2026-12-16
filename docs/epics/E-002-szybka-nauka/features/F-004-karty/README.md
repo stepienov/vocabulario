@@ -22,4 +22,4 @@
 
 Poza zakresem: uproszczenie modelu do jednego „gotowe”, przywrócenie pollingu i zmiana importu przy okazji.
 
-**Źródła / dowody:** [schemat karty](../../../../reference/wzbogacanie-karty-schemat.md), [prompty i decyzje](../../sources/optymalizacja-requestow.md). Szczególnie dawne taski 10/12 pozostają kontraktami; brak nowego potwierdzenia testów/wdrożenia.
+**Źródła / dowody:** [schemat karty](../../../../reference/wzbogacanie-karty-schemat.md), [prompty i decyzje](../../sources/optymalizacja-requestow.md), [pomiary i decyzja 6a](../../sources/wzbogacanie-karty-pomiary-2026-11.md). Szczególnie dawne taski 10/12 pozostają kontraktami; brak nowego potwierdzenia testów/wdrożenia.
