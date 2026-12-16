@@ -89,7 +89,7 @@ Thresholds are proposed here and confirmed in [E-007/F-008](./features/F-008-ado
 | E-007/F-009 | [Repository and documentation cleanup](./features/F-009-repository-cleanup/README.md) | `in_progress` |
 | E-007/F-010 | [Repository steward: recurring clarity and context review](./features/F-010-repository-steward/README.md) | `draft` |
 | E-007/F-011 | [Multi-agent workflows](./features/F-011-multi-agent-workflows/README.md) | `draft` |
-| E-007/F-012 | [Jeden język dokumentacji: polski](./features/F-012-polish-documentation/README.md) | `draft` |
+| E-007/F-012 | [Jeden język dokumentacji: polski](./features/F-012-polish-documentation/README.md) | `in_progress` |
 
 Feature numbers do not express order (see [zasady.md](../zasady.md)); the order is the rollout plan below.
 
