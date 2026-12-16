@@ -9,7 +9,7 @@
 
 Użytkownik sam zmienia adres konta już w pierwszej becie, po potwierdzeniu tożsamości i nowego adresu. Nie traci ID konta, postępu, profili ani biblioteki.
 
-**Decyzja z 17.11.2026:** zmieniamy adres aplikacji, nie Google. Podłączone Google pozostaje i loguje do tego samego ID, również dla Google-only. Jeśli hasło istnieje, po zakończeniu zmiany używa nowego adresu. Późniejsze logowanie Google nie nadpisuje adresu aplikacji ani nie potwierdza automatycznie innej skrzynki. Wspólny kontrakt i S-04/S-05/S-11/S-12: [polityka konta](../README.md#zatwierdzona-polityka-konta--17112026).
+**Decyzja z 17.11.2026:** zmieniamy adres aplikacji, nie Google. Podłączone Google pozostaje i loguje do tego samego ID, również dla Google-only. Jeśli hasło istnieje, po zakończeniu zmiany używa nowego adresu. Późniejsze logowanie Google nie nadpisuje adresu aplikacji ani nie potwierdza automatycznie innej skrzynki. Wspólny kontrakt i S-04/S-05/S-11/S-12: [polityka konta](../README.md#historyczna-polityka-konta--17112026).
 
 **Dalsze zatwierdzone reguły:** po skutecznym przełączeniu adresu odwołujemy wszystkie sesje aplikacji, także bieżącą; użytkownik loguje się ponownie, bez utraty outboxu. Dostęp do starej skrzynki nie jest wymagany, jeżeli użytkownik ponownie potwierdzi tożsamość hasłem lub podłączonym Google oraz potwierdzi nową skrzynkę. Przy zmianie potwierdzonego adresu na stary adres wysyłamy zawiadomienia o rozpoczęciu i zakończeniu; nie wymagamy kliknięcia. Przy korekcie niezweryfikowanego adresu ich nie wysyłamy. Sama otwarta sesja ani kontakt ze wsparciem nie zastępują dowodu tożsamości.
 

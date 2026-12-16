@@ -15,7 +15,7 @@ Dodać sekcję konta z e-mailem, weryfikacją, metodami logowania, zmianą hasł
 
 **Start integracji:** [E-001/F-003/T-002](../../F-003-sesja-i-offline/tasks/T-002-sesja-androida.md), [E-001/F-004/T-002](../../F-004-email-i-hasla/tasks/T-002-poczta-i-odzyskiwanie.md), [E-001/F-005/T-001](../../F-005-google/tasks/T-001-google-i-laczenie.md). **Akcja usunięcia:** po [E-001/F-006/T-002](./T-002-usuwanie-konta.md); linki pomocy/prywatności zgodne z E-001/F-007.
 
-**Metody logowania:** Google-only widzi osobne „Dodaj hasło” zgodnie z [E-001/F-004/T-005](../../F-004-email-i-hasla/tasks/T-005-dodanie-hasla.md), a nie formularz zmiany nieistniejącego hasła. Pokazać różnicę między adresem aplikacji i podłączonym Google, gdy są różne. W becie brak akcji odłączenia metod. Reguły i macierz stanów są w [F-004](../../F-004-email-i-hasla/README.md#zatwierdzona-polityka-konta--17112026).
+**Metody logowania:** Google-only widzi osobne „Dodaj hasło” zgodnie z [E-001/F-004/T-005](../../F-004-email-i-hasla/tasks/T-005-dodanie-hasla.md), a nie formularz zmiany nieistniejącego hasła. Pokazać różnicę między adresem aplikacji i podłączonym Google, gdy są różne. W becie brak akcji odłączenia metod. Reguły i macierz stanów są w [F-004](../../F-004-email-i-hasla/README.md#historyczna-polityka-konta--17112026).
 
 ## Stan kodu i wejście
 

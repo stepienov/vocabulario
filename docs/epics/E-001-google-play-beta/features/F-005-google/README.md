@@ -9,7 +9,7 @@
 - Pełna walidacja tożsamości/audience, bezpieczna jawna polityka łączenia.
 - Credential Manager pozostaje bazą; anulowanie i awaria dostawcy są różnymi stanami.
 - Nowe/powracające/Google-only/e-mail i wiele/brak kont przechodzą testy na podpisie Play.
-- Wspólny [kontrakt konta F-004](../F-004-email-i-hasla/README.md#zatwierdzona-polityka-konta--17112026): Google jest przypięte do stałej tożsamości, nie aktualnej równości e-maili. Zmiana adresu aplikacji zachowuje Google i nie jest cofana przy kolejnym Google loginie.
+- Wspólny [kontrakt konta F-004](../F-004-email-i-hasla/README.md#historyczna-polityka-konta--17112026): Google jest przypięte do stałej tożsamości, nie aktualnej równości e-maili. Zmiana adresu aplikacji zachowuje Google i nie jest cofana przy kolejnym Google loginie.
 - Google-only może dodać hasło w E-001/F-004/T-005. Odłączenie Google/hasła przez użytkownika jest poza zakresem bety.
 - Dołączenie Google dopuszcza różne adresy po potwierdzeniu obu tożsamości, bez zmiany adresu aplikacji i bez scalenia kont. Odwołuje pozostałe sesje, odnawia bieżącą i zleca zawiadomienie na adres aplikacji.
 - Niezweryfikowana zewnętrzna skrzynka konta Google wymaga naszego linku, jeśli Google nie jest wiarygodnym zarządcą tego adresu. Już potwierdzonego adresu aplikacji nie weryfikujemy ponownie.

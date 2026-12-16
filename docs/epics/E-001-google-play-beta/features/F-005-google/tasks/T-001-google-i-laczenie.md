@@ -11,7 +11,7 @@ Pełna walidacja tokena Google i wymaganej konfiguracji audience, właściwe tra
 
 ## Uzgodnione zachowanie i granice
 
-- Obowiązuje [polityka konta F-004](../../F-004-email-i-hasla/README.md#zatwierdzona-polityka-konta--17112026): zmiana adresu aplikacji nie odłącza Google. Wcześniej podłączone `sub` nadal prowadzi do tego samego ID i nie nadpisuje adresu aplikacji.
+- Obowiązuje [polityka konta F-004](../../F-004-email-i-hasla/README.md#historyczna-polityka-konta--17112026): zmiana adresu aplikacji nie odłącza Google. Wcześniej podłączone `sub` nadal prowadzi do tego samego ID i nie nadpisuje adresu aplikacji.
 - Przy braku powiązania `sub` sama równość e-maili nie wystarcza do dołączenia Google. Potrzebne jawne potwierdzenie własności istniejącego konta i nowej metody, bez scalenia dwóch istniejących kont.
 - Nie potwierdzać obecnego adresu aplikacji dowodem dotyczącym innej skrzynki Google.
 - Dostarczany tutaj wspólny mechanizm ponownej weryfikacji Google jest wykorzystywany przez [E-001/F-004/T-005](../../F-004-email-i-hasla/tasks/T-005-dodanie-hasla.md); tam jest właściciel dodania hasła, tutaj walidacji Google. Nie tworzyć dwóch konkurencyjnych procesów.
