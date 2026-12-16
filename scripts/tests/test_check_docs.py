@@ -157,6 +157,30 @@ def test_language_accepts_polish_with_code_identifiers_and_english_terms():
     assert check_language(Repo({"docs/setup/a.md": text}), frozenset()) == []
 
 
+def test_language_ignores_indented_code_and_fences_inside_lists():
+    command = "This document contains the command and all available options for the worker.\n"
+    indented = POLISH + "\n" + ("    " + command) * 10 + "\n" + ("\t" + command) * 10
+    fenced = POLISH + "\n1. Uruchom:\n\n    ```\n" + ("    " + command) * 20 + "    ```\n"
+    assert check_language(Repo({"a.md": indented, "b.md": fenced}), frozenset()) == []
+
+
+def test_language_still_counts_nested_list_text():
+    text = "# Guide\n\n- Start\n\n" + "    - This rule applies to all contributors of the project.\n" * 4
+    assert len(check_language(Repo({"a.md": text}), frozenset())) == 1
+
+
+def test_links_skip_indented_code_but_check_list_text_and_text_after_code():
+    text = (
+        "Tekst\n\n    [kod](./brak1.md)\n\n    [kod](./brak2.md)\n\n"
+        "- punkt\n\n    [lista](./brak3.md)\n\n    ```\n    [kod](./brak4.md)\n    ```\n\n"
+        "Akapit\n    [dalszy ciąg](./brak5.md)\n"
+    )
+    assert check_links(Repo({"a.md": text})) == [
+        "a.md:9: plik nie istnieje w repo: ./brak3.md",
+        "a.md:16: plik nie istnieje w repo: ./brak5.md",
+    ]
+
+
 def test_language_does_not_judge_very_short_documents():
     assert check_language(Repo({"docs/a.md": "# Read me first\n"}), frozenset()) == []
 
