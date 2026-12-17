@@ -1,78 +1,78 @@
-# E-007/F-009 · Repository and documentation cleanup
+# E-007/F-009 · Porządki w repozytorium i dokumentacji
 
-**Status:** `in_progress` · **Epic:** [E-007](../../README.md) · **Order:** stages 0–2 before [F-001](../F-001-repository-foundation/README.md); stages 3–5 in parallel with rollout stages 1–2 (decision D-005)
+**Status:** `in_progress` · **Epic:** [E-007](../../README.md) · **Kolejność:** etapy 0–2 przed [F-001](../F-001-repository-foundation/README.md); etapy 3–5 równolegle z etapami rolloutu 1–2 (decyzja D-005)
 
 ## Problem
 
-The [repository audit of 13 December 2026](../../sources/repository-audit-2026-12-13.md) found no secrets and a sound structure, but significant content drift: documentation that contradicts the code, code left behind by withdrawn features, duplicated helpers and scripts, and a few real defects. An agent working in this repository reads the outdated description or the dead code and treats it as current. Writing `CLAUDE.md` on top of this state would document the confusion.
+[Audyt repozytorium z 13 grudnia 2026](../../sources/repository-audit-2026-12-13.md) nie znalazł sekretów i potwierdził rozsądną strukturę, ale wykazał istotne rozjazdy treści: dokumentację sprzeczną z kodem, kod pozostawiony przez wycofane funkcje, zdublowane funkcje pomocnicze i skrypty oraz kilka prawdziwych błędów. Agent pracujący w tym repozytorium czyta nieaktualny opis albo martwy kod i traktuje go jako aktualny. Napisanie `CLAUDE.md` na takim stanie utrwaliłoby to zamieszanie.
 
-## Outcome
+## Rezultat
 
-The repository tells the truth: documentation matches the code, dead code and unused settings are gone, there is one way to do each routine task, and deterministic checks in CI stop the most common kinds of drift from returning. `CLAUDE.md` ([F-001](../F-001-repository-foundation/README.md)) is then written against a clean baseline.
+Repozytorium mówi prawdę: dokumentacja zgadza się z kodem, martwy kod i nieużywane ustawienia znikają, każde rutynowe zadanie da się wykonać w jeden sposób, a deterministyczne kontrole w CI nie pozwalają wrócić najczęstszym rodzajom rozjazdów. `CLAUDE.md` ([F-001](../F-001-repository-foundation/README.md)) powstaje potem na czystej bazie.
 
-## Stages
+## Etapy
 
-Each stage is one small PR. Stage numbers express order; behaviour changes are limited to the defects listed in stage 0.
+Każdy etap to jeden mały PR. Numery etapów wyrażają kolejność; zmiany zachowania ograniczają się do błędów wymienionych w etapie 0.
 
-| Stage | Scope | Audit sections | Size |
+| Etap | Zakres | Sekcje audytu | Rozmiar |
 |---|---|---|---|
-| 0 · Urgent fixes | Fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19) (merged 13 December 2026): import `api_error` in `sync.py`, fail-closed environment defaults, configuration removed from `/health`. The `persist_words` mode (D-013) and the personal reference in the E-001 README are removed in [PR #21](https://github.com/stepienov/vocabulario/pull/21), which completes stage 0. The E2E follow-up (clear error when `/dev/e2e-seed` returns 404 without `ENVIRONMENT`) is fixed in [PR #20](https://github.com/stepienov/vocabulario/pull/20), merged 13 December 2026 | 1.1–1.3, 1.7, 2 | S |
-| 1 · Quality checks | Split into two PRs. **1a** in [PR #22](https://github.com/stepienov/vocabulario/pull/22): explicit `ruff` configuration (FastAPI-aware, version pinned), safe auto-fixes and manual fixes, `ruff` over `backend/` and `scripts/` in `ci_check.py`; CI without `master`, with a concurrency group and a `changes` job that skips the Android job only for a known diff without Android inputs. **1b** w [PR #24](https://github.com/stepienov/vocabulario/pull/24): `scripts/check_docs.py` w `ci_check.py` sprawdza linki i kotwice we wszystkich śledzonych plikach Markdown oraz status w nagłówku każdego epica, feature'a i taska, jego wpis w indeksie rodzica i zgodność obu; test `backend/tests/test_env_example.py` pilnuje, by `.env.example` opisywał każde pole `Settings` i nie miał kluczy spoza listy wyjątków. Poprawione 11 zepsutych linków (3 do usuniętego `TokenRefresher.kt` teraz prowadzą do wersji pliku w historii, 8 kotwic do przemianowanej sekcji polityki konta; jej treść zostaje do etapu 3). `.env.example` uzupełniony o 25 brakujących ustawień, bez 4 nieczytanych kluczy (`SENTRY_DSN`, `FEATURE_*`) i z poprawną ścieżką do `docs/setup/railway-cli.md`. Deferred `ruff` rules: see [Deliberately kept or deferred](#deliberately-kept-or-deferred) | 1.6, 3 | S |
-| 2 · General documentation | Podzielony na dwa PR-y. **2a** w [PR #26](https://github.com/stepienov/vocabulario/pull/26): `docs/setup/konfiguracja-wdrozenia.md` jako jedyna lista zmiennych, pilnowana testem `backend/tests/test_deployment_docs.py`; jeden adres produkcji `vocabulario.io`; jedna ścieżka APK dla testerów (D-020); komendy CI tylko w `CONTRIBUTING.md`; uzupełnione indeksy; neutralne opisy telefonu, projektu Google Cloud i adresu LAN. **2b** w [PR #27](https://github.com/stepienov/vocabulario/pull/27): `docs/reference/wzbogacanie-karty-schemat.md` jest samym kontraktem porównanym z kodem, a pomiary, decyzje i rejestr zmian są w `sources/` epica E-002; kwoty budżetów i ceny dostawców usunięte z E-001 (D-011). Zakres całości: One complete deploy-variable table referenced from README and runbooks; one production hostname; one tester APK path; full CI command list in one place; complete `docs/README.md` and `scripts/README.md`; split `wzbogacanie-karty-schemat.md` into contract and dated evidence; neutral wording for device, cloud identifiers and LAN IP | 1.5, 2, 3 | S–M |
-| 3 · Epic documentation | Correct statuses (`cancelled` for withdrawn work; specification-only tasks reclassified or given evidence); fix links and the account policy section; remove outdated "code state" sections and line-number links; one header format and templates in `docs/epics/`; one banner for `sources/`; one verification pass that closes E-002; archive or condense the largest working logs; replace the Cursor-only canvas | 3 | M |
-| 4 · Dead code and dependencies | Remove dead backend features, prompts, settings, `redis`, `alembic` and the second migration entry point; remove or explicitly park unreachable Android screens; one lemma article set with a backend ↔ Android parity test; consolidate text helpers; remove `CardResponse.persisted` (always `true` since stage 0, D-013) together with `card.persisted` in Android | 1.4, 4 | M |
-| 5 · Structure | One backend launcher in `scripts/` using `uv`; move or retire root build scripts; fix `i18n_export_gaps.py` output path and `.gitignore`; rename the misnamed test script; "generated" header on `TenseUiLabels.kt`; document the single-replica assumption and the migration rule | 4 | S–M |
+| 0 · Pilne poprawki | Naprawione w [PR #19](https://github.com/stepienov/vocabulario/pull/19) (scalony 13 grudnia 2026): import `api_error` w `sync.py`, domyślne ustawienia środowiska w trybie fail-closed, konfiguracja usunięta z `/health`. Tryb `persist_words` (D-013) i osobiste odniesienie w README E-001 są usunięte w [PR #21](https://github.com/stepienov/vocabulario/pull/21), który zamyka etap 0. Dalsza poprawka E2E (czytelny błąd, gdy `/dev/e2e-seed` zwraca 404 bez `ENVIRONMENT`) jest w [PR #20](https://github.com/stepienov/vocabulario/pull/20), scalonym 13 grudnia 2026 | 1.1–1.3, 1.7, 2 | S |
+| 1 · Kontrole jakości | Podzielony na dwa PR-y. **1a** w [PR #22](https://github.com/stepienov/vocabulario/pull/22): jawna konfiguracja `ruff` (z regułami dla FastAPI, przypięta wersja), bezpieczne automatyczne i ręczne poprawki, `ruff` dla `backend/` i `scripts/` w `ci_check.py`; CI bez `master`, z grupą concurrency i jobem `changes`, który pomija job Androida tylko przy znanym diffie bez plików Androida. **1b** w [PR #24](https://github.com/stepienov/vocabulario/pull/24): `scripts/check_docs.py` w `ci_check.py` sprawdza linki i kotwice we wszystkich śledzonych plikach Markdown oraz status w nagłówku każdego epica, feature'a i taska, jego wpis w indeksie rodzica i zgodność obu; test `backend/tests/test_env_example.py` pilnuje, by `.env.example` opisywał każde pole `Settings` i nie miał kluczy spoza listy wyjątków. Poprawione 11 zepsutych linków (3 do usuniętego `TokenRefresher.kt` teraz prowadzą do wersji pliku w historii, 8 kotwic do przemianowanej sekcji polityki konta; jej treść zostaje do etapu 3). `.env.example` uzupełniony o 25 brakujących ustawień, bez 4 nieczytanych kluczy (`SENTRY_DSN`, `FEATURE_*`) i z poprawną ścieżką do `docs/setup/railway-cli.md`. Odłożone reguły `ruff`: zob. [Świadomie zostawione lub odłożone](#świadomie-zostawione-lub-odłożone) | 1.6, 3 | S |
+| 2 · Ogólna dokumentacja | Podzielony na dwa PR-y. **2a** w [PR #26](https://github.com/stepienov/vocabulario/pull/26): `docs/setup/konfiguracja-wdrozenia.md` jako jedyna lista zmiennych, pilnowana testem `backend/tests/test_deployment_docs.py`; jeden adres produkcji `vocabulario.io`; jedna ścieżka APK dla testerów (D-020); komendy CI tylko w `CONTRIBUTING.md`; uzupełnione indeksy; neutralne opisy telefonu, projektu Google Cloud i adresu LAN. **2b** w [PR #27](https://github.com/stepienov/vocabulario/pull/27): `docs/reference/wzbogacanie-karty-schemat.md` jest samym kontraktem porównanym z kodem, a pomiary, decyzje i rejestr zmian są w `sources/` epica E-002; kwoty budżetów i ceny dostawców usunięte z E-001 (D-011). Zakres całości: jedna pełna tabela zmiennych wdrożenia, do której odsyłają README i runbooki; jeden adres produkcji; jedna ścieżka APK dla testerów; pełna lista komend CI w jednym miejscu; kompletne `docs/README.md` i `scripts/README.md`; podział `wzbogacanie-karty-schemat.md` na kontrakt i datowane dowody; neutralne opisy urządzenia, identyfikatorów chmury i adresu IP w sieci LAN | 1.5, 2, 3 | S–M |
+| 3 · Dokumentacja epików | Poprawne statusy (`cancelled` dla wycofanej pracy; taski istniejące tylko jako specyfikacja przeklasyfikowane albo uzupełnione o dowody); poprawione linki i sekcja polityki konta; usunięte nieaktualne sekcje „stan kodu” i linki do numerów linii; jeden format nagłówka i szablony w `docs/epics/`; jeden baner dla `sources/`; jedna weryfikacja zamykająca E-002; archiwizacja albo skrócenie największych dzienników pracy; zastąpienie canvasu działającego tylko w Cursorze | 3 | M |
+| 4 · Martwy kod i zależności | Usunięcie martwych funkcji backendu, promptów, ustawień, `redis`, `alembic` i drugiego punktu wejścia migracji; usunięcie albo jawne odłożenie nieosiągalnych ekranów Androida; jeden zestaw rodzajników lematów z testem zgodności backend ↔ Android; scalenie funkcji pomocniczych do tekstu; usunięcie `CardResponse.persisted` (zawsze `true` od etapu 0, D-013) razem z `card.persisted` w Androidzie | 1.4, 4 | M |
+| 5 · Struktura | Jeden skrypt startowy backendu w `scripts/` przez `uv`; przeniesienie albo wycofanie skryptów buildu z katalogu głównego; poprawiona ścieżka wyniku `i18n_export_gaps.py` i `.gitignore`; zmiana nazwy źle nazwanego skryptu testowego; nagłówek „generated” w `TenseUiLabels.kt`; opisanie założenia o jednej replice i zasady migracji | 4 | S–M |
 
-Stages 3 and 4 use `/batch` for mechanical changes across many files (epic header normalisation, replacement of duplicated helpers), so each unit is a reviewable change.
+Etapy 3 i 4 używają `/batch` do mechanicznych zmian w wielu plikach (ujednolicenie nagłówków epików, zastąpienie zdublowanych funkcji pomocniczych), żeby każda jednostka była zmianą możliwą do review.
 
-Splitting the largest files (`learning.py`, `llm.py`, `HomeScreen.kt`, `HomeViewModel.kt`, `LearningRepository.kt`) is **not** part of this feature. It is effort L and needs its own task once the cleanup is done.
+Podział największych plików (`learning.py`, `llm.py`, `HomeScreen.kt`, `HomeViewModel.kt`, `LearningRepository.kt`) **nie** należy do tego feature'a. To praca o rozmiarze L i wymaga własnego taska po zakończeniu porządków.
 
-## Scope
+## Zakres
 
-- The six stages above, each as a separate PR with its own checks.
-- Updating every document affected by a change in the same PR.
+- Sześć powyższych etapów, każdy jako osobny PR z własnymi kontrolami.
+- Aktualizacja każdego dokumentu, którego dotyczy zmiana, w tym samym PR.
 
-## Out of scope
+## Poza zakresem
 
-- New product behaviour. Stage 0 fixes defects; it does not change features.
-- Production operations. Any configuration change on Railway is requested separately.
-- Rewriting Git history.
+- Nowe zachowanie produktu. Etap 0 naprawia błędy; nie zmienia funkcji.
+- Operacje na produkcji. Każda zmiana konfiguracji na Railway jest zlecana osobno.
+- Przepisywanie historii Git.
 
-## Acceptance criteria
+## Kryteria akceptacji
 
-1. Every finding in sections 1–4 of the audit is either fixed or recorded as deliberately kept, with a reason, in this README.
-2. `python scripts/ci_check.py` runs `ruff`, the Markdown link check, the epic structure check and the `.env.example` check, and CI runs them on every PR.
-3. A deployment that follows the documentation passes `/health/ready` on a staging configuration.
-4. A request to development routes returns 404 when `ENVIRONMENT` is unset.
-5. The backend ↔ Android article parity test exists and passes.
-6. No maintained document states a hostname, file, function or setting that does not exist (checked by the link check plus a manual sample of 30 references). Maintained documents are the root documents, `docs/setup/`, `docs/reference/`, `docs/testing/` and the epic, feature and task READMEs. Dated evidence in `sources/` and `archive/` intentionally describes earlier code ([zasady.md](../../../zasady.md)); it is exempt, but carries the dated banner from stage 3.
+1. Każde ustalenie z sekcji 1–4 audytu jest naprawione albo zapisane w tym README jako świadomie zostawione, z powodem.
+2. `python scripts/ci_check.py` uruchamia `ruff`, kontrolę linków Markdown, kontrolę struktury epików i kontrolę `.env.example`, a CI uruchamia je przy każdym PR.
+3. Wdrożenie wykonane według dokumentacji przechodzi `/health/ready` w konfiguracji staging.
+4. Żądanie do tras deweloperskich zwraca 404, gdy `ENVIRONMENT` nie jest ustawione.
+5. Test zgodności rodzajników backend ↔ Android istnieje i przechodzi.
+6. Żaden utrzymywany dokument nie podaje adresu, pliku, funkcji ani ustawienia, które nie istnieje (sprawdzane kontrolą linków i ręczną próbką 30 odwołań). Utrzymywane dokumenty to dokumenty w katalogu głównym, `docs/setup/`, `docs/reference/`, `docs/testing/` oraz README epików, feature'ów i tasków. Datowane dowody w `sources/` i `archive/` celowo opisują wcześniejszy kod ([zasady.md](../../../zasady.md)); są z tego wyłączone, ale mają datowany baner z etapu 3.
 
-## Verification
+## Weryfikacja
 
-Each stage PR records the commands it ran and their results. The final state is checked by re-running the audit areas in a fresh session and comparing with the baseline report.
+PR każdego etapu zapisuje uruchomione komendy i ich wyniki. Stan końcowy jest sprawdzany przez ponowne przejście obszarów audytu w nowej sesji i porównanie z raportem bazowym.
 
-## Deliberately kept or deferred
+## Świadomie zostawione lub odłożone
 
-Findings or checks that are intentionally not fixed yet, with the reason (acceptance criterion 1).
+Ustalenia lub kontrole, które celowo nie są jeszcze naprawione, z powodem (kryterium akceptacji 1).
 
-| Item | Reason | Resume when |
+| Pozycja | Powód | Wznowić, gdy |
 |---|---|---|
-| `ruff` rule `FAST002` (dependencies as `Annotated[...]`) | About 255 mechanical changes across routers, many in files changed by the open E-006 PR #17; a conflict-free rewrite needs that PR merged first | E-006 PR #17 is merged |
-| `ruff` rule set `I` (import sorting) | Reorders imports in 34 files, several of them changed by PR #17 | E-006 PR #17 is merged |
-| `ruff` `E402` in `backend/tests/conftest.py` | Kept by `per-file-ignores`: the test environment is configured before the application is imported, so the order is deliberate | Not planned |
-| `# noqa` on `B039` (`llm_usage.py`), `ASYNC230` (`restore_recovery.py`), `E402` (`scripts/check_alpha_apk.py`) | False positives with a reason next to each `noqa`: a frozen dataclass default, a one-off command-line tool, and an import after `sys.path` setup | Not planned |
+| Reguła `ruff` `FAST002` (zależności jako `Annotated[...]`) | Około 255 mechanicznych zmian w routerach, wiele w plikach zmienianych przez otwarty PR #17 z E-006; przepisanie bez konfliktów wymaga wcześniejszego scalenia tego PR | PR #17 z E-006 jest scalony |
+| Zestaw reguł `ruff` `I` (sortowanie importów) | Zmienia kolejność importów w 34 plikach, z których kilka zmienia PR #17 | PR #17 z E-006 jest scalony |
+| `ruff` `E402` w `backend/tests/conftest.py` | Zostawione przez `per-file-ignores`: środowisko testowe jest konfigurowane przed importem aplikacji, więc kolejność jest celowa | Nie planujemy |
+| `# noqa` dla `B039` (`llm_usage.py`), `ASYNC230` (`restore_recovery.py`), `E402` (`scripts/check_alpha_apk.py`) | Fałszywe alarmy z powodem przy każdym `noqa`: domyślna wartość zamrożonej dataclass, jednorazowe narzędzie wiersza poleceń i import po ustawieniu `sys.path` | Nie planujemy |
 
-## Decisions
+## Decyzje
 
-| ID | Decision | Stage |
+| ID | Decyzja | Etap |
 |---|---|---|
-| D-011 | Concrete budgets and supplier pricing are removed from public documents. Variable names and the mechanism (`AI_MONTHLY_WARN_USD`, `AI_MONTHLY_HARD_USD`) stay documented; values live in environment configuration and private notes | 2 |
-| D-012 | Unreachable Android screens (Learning, Profile, Packs) are deleted. History keeps them; parked epics describe product intent, not this code | 4 |
+| D-011 | Konkretne budżety i ceny dostawców są usuwane z dokumentów publicznych. Nazwy zmiennych i mechanizm (`AI_MONTHLY_WARN_USD`, `AI_MONTHLY_HARD_USD`) pozostają opisane; wartości są w konfiguracji środowiska i prywatnych notatkach | 2 |
+| D-012 | Nieosiągalne ekrany Androida (Learning, Profile, Packs) są usuwane. Historia je zachowuje; odłożone epiki opisują zamiar produktowy, a nie ten kod | 4 |
 | D-020 | Testerzy dostają wyłącznie podpisaną alfę (`build-alpha.ps1`); `build-apk.ps1` jest usunięty. Dwa skrypty zapisywały ten sam `dist/Vocabulario.apk`, a build debug ma publiczny klucz | 2 |
-| D-013 | The ephemeral `persist_words = false` mode is removed; cards are always persisted. Tests that rely on it are rewritten | 0 |
+| D-013 | Tymczasowy tryb `persist_words = false` jest usunięty; karty są zawsze zapisywane. Testy, które na nim polegają, są przepisane | 0 |
 
-## Dependencies
+## Zależności
 
-- **Start:** none.
-- **Followed by:** [F-001](../F-001-repository-foundation/README.md) starts after stage 2 and re-reviews `CLAUDE.md` when this feature is `done`; the checks from stage 1 become the deterministic base for [F-010](../F-010-repository-steward/README.md).
-- **Constraints:** E-006 work in progress (PR #17) touches inflection code; stage 4 coordinates with it to avoid conflicts.
+- **Start:** brak.
+- **Następnie:** [F-001](../F-001-repository-foundation/README.md) zaczyna się po etapie 2 i ponownie przegląda `CLAUDE.md`, gdy ten feature ma status `done`; kontrole z etapu 1 stają się deterministyczną podstawą dla [F-010](../F-010-repository-steward/README.md).
+- **Ograniczenia:** trwające prace nad E-006 (PR #17) dotykają kodu odmian; etap 4 jest z nimi uzgadniany, żeby uniknąć konfliktów.

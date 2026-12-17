@@ -1,58 +1,58 @@
-# E-007/F-011 · Multi-agent workflows
+# E-007/F-011 · Workflowy wieloagentowe
 
 **Status:** `draft` · **Epic:** [E-007](../../README.md)
 
 ## Problem
 
-Some work in this repository is too wide for one session and too structured to improvise each time. The [repository audit of 13 December 2026](../../sources/repository-audit-2026-12-13.md) needed five parallel reviewers and a verification pass; it was orchestrated by hand and cannot be repeated identically. E-006 work spans 16 languages with the same checks per language. Large mechanical changes (for example normalising headers across 92 epic documents) are error-prone when done file by file in one context.
+Część pracy w tym repozytorium jest za szeroka na jedną sesję i zbyt uporządkowana, żeby za każdym razem improwizować. [Audyt repozytorium z 13 grudnia 2026](../../sources/repository-audit-2026-12-13.md) wymagał pięciu równoległych recenzentów i weryfikacji; był orkiestrowany ręcznie i nie da się go powtórzyć identycznie. Prace nad E-006 obejmują 16 języków z tymi samymi kontrolami dla każdego języka. Duże mechaniczne zmiany (np. ujednolicenie nagłówków w 92 dokumentach epików) łatwo psują się, gdy są robione plik po pliku w jednym kontekście.
 
-## Outcome
+## Rezultat
 
-Repeatable multi-agent processes are saved in the repository as Claude Code workflows, with a clear rule for when to use a workflow, `/batch`, a subagent or a normal session.
+Powtarzalne procesy wieloagentowe są zapisane w repozytorium jako workflowy Claude Code, z jasną zasadą, kiedy używać workflow, `/batch`, subagenta albo zwykłej sesji.
 
-## Proposed workflows
+## Proponowane workflowy
 
-| Workflow | Fan-out | Output | Used by |
+| Workflow | Rozdzielenie pracy | Wynik | Kto używa |
 |---|---|---|---|
-| `repo-audit` | One reviewer per area (privacy, general docs, epic docs, backend, Android/scripts/CI), then verification of each finding | Dated audit report in the format of the 13 December audit | [F-010](../F-010-repository-steward/README.md) monthly deep run in a local owner session (security findings stay private); before closing an epic |
-| `language-audit` | One agent per language for a given part of speech or grid, then a consolidation step | Per-language findings for E-006 review | E-006 quality work |
-| `pr-deep-review` | One reviewer per changed area plus the matching [F-004](../F-004-specialised-subagents/README.md) subagents, then adversarial verification | Verified findings table for the PR | Large PRs before opening, as an alternative to Ultrareview |
+| `repo-audit` | Jeden recenzent na obszar (prywatność, ogólna dokumentacja, dokumentacja epików, backend, Android/skrypty/CI), potem weryfikacja każdego ustalenia | Datowany raport audytu w formacie audytu z 13 grudnia | Comiesięczne pogłębione uruchomienie z [F-010](../F-010-repository-steward/README.md) w lokalnej sesji właściciela (ustalenia dotyczące bezpieczeństwa pozostają prywatne); przed zamknięciem epica |
+| `language-audit` | Jeden agent na język dla danej części mowy lub siatki, potem krok scalający | Ustalenia dla każdego języka do review w E-006 | Prace nad jakością w E-006 |
+| `pr-deep-review` | Jeden recenzent na zmieniony obszar plus pasujące subagenty z [F-004](../F-004-specialised-subagents/README.md), potem krytyczna weryfikacja | Tabela zweryfikowanych ustaleń dla PR | Duże PR-y przed otwarciem, jako alternatywa dla Ultrareview |
 
-## When to use what
+## Kiedy czego używać
 
-| Situation | Tool |
+| Sytuacja | Narzędzie |
 |---|---|
-| One focused question or review | Subagent |
-| Many independent, structured checks with verification | Workflow |
-| One mechanical change applied to many files, each unit independently reviewable | `/batch` |
-| Normal feature work | One session with the [F-005](../F-005-delivery-workflow/README.md) loop |
+| Jedno konkretne pytanie albo review | Subagent |
+| Wiele niezależnych, uporządkowanych kontroli z weryfikacją | Workflow |
+| Jedna mechaniczna zmiana w wielu plikach, każda jednostka do osobnego review | `/batch` |
+| Zwykła praca nad feature'em | Jedna sesja z pętlą z [F-005](../F-005-delivery-workflow/README.md) |
 
-## Scope
+## Zakres
 
-- The three workflows above in `.claude/workflows/`, each with a short description of inputs, outputs and cost.
-- The decision table in the way-of-working guide ([F-008](../F-008-adoption-and-measurement/README.md)).
+- Trzy powyższe workflowy w `.claude/workflows/`, każdy z krótkim opisem wejścia, wyniku i kosztu.
+- Tabela decyzji w przewodniku po sposobie pracy ([F-008](../F-008-adoption-and-measurement/README.md)).
 
-## Out of scope
+## Poza zakresem
 
-- Workflows with write access to production or that open PRs without human review.
-- Running workflows on a schedule (scheduling is F-010).
+- Workflowy z prawem zapisu na produkcji albo otwierające PR-y bez review przez człowieka.
+- Uruchamianie workflowów według harmonogramu (harmonogram należy do F-010).
 
-## Acceptance criteria
+## Kryteria akceptacji
 
-1. `repo-audit` reproduces the structure of the 13 December audit on the current `main` and verifies every reported finding.
-2. `language-audit` runs for at least three languages and produces one consolidated report.
-3. Each workflow records its agent count and plan usage in the run output; a run stays within the cap agreed in F-008.
-4. The decision table is in the guide and is referenced from `CLAUDE.md`.
+1. `repo-audit` odtwarza strukturę audytu z 13 grudnia na aktualnym `main` i weryfikuje każde zgłoszone ustalenie.
+2. `language-audit` działa dla co najmniej trzech języków i tworzy jeden scalony raport.
+3. Każdy workflow zapisuje w wyniku uruchomienia liczbę agentów i wykorzystanie planu; uruchomienie mieści się w limicie uzgodnionym w F-008.
+4. Tabela decyzji jest w przewodniku i jest przywołana w `CLAUDE.md`.
 
-## Verification
+## Weryfikacja
 
-Links to one run of each workflow recorded in this README.
+Linki do jednego uruchomienia każdego workflow zapisane w tym README.
 
-## Open decisions
+## Otwarte decyzje
 
-None at `draft`. The cost cap per run is set together with the measures in F-008.
+Brak na etapie `draft`. Limit kosztu jednego uruchomienia jest ustalany razem z miarami w F-008.
 
-## Dependencies
+## Zależności
 
-- **Start:** [F-004](../F-004-specialised-subagents/README.md) (subagents reused by the workflows).
-- **Integration:** [F-010](../F-010-repository-steward/README.md) uses `repo-audit` for its monthly deep run.
+- **Start:** [F-004](../F-004-specialised-subagents/README.md) (subagenty używane przez workflowy).
+- **Integracja:** [F-010](../F-010-repository-steward/README.md) używa `repo-audit` do comiesięcznego pogłębionego uruchomienia.

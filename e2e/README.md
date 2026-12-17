@@ -1,48 +1,48 @@
-# E2E (Maestro) — quick start
+# E2E (Maestro): szybki start
 
-Current work: [E-001 · Google Play beta](../docs/epics/E-001-google-play-beta/README.md); acceptance scenarios: [A-01…A-24](../docs/epics/E-001-google-play-beta/sources/analiza-2026-11-17.md#10-macierz-testów-akceptacyjnych). Repository rules: [CONTRIBUTING](../CONTRIBUTING.md). Local/private historical notes are not required to run this suite.
+Bieżąca praca: [E-001 · beta w Google Play](../docs/epics/E-001-google-play-beta/README.md); scenariusze akceptacyjne: [A-01…A-24](../docs/epics/E-001-google-play-beta/sources/analiza-2026-11-17.md#10-macierz-testów-akceptacyjnych). Zasady repozytorium: [CONTRIBUTING](../CONTRIBUTING.md). Lokalne ani prywatne notatki historyczne nie są potrzebne do uruchomienia tych testów.
 
-## Setup
+## Przygotowanie
 
 1. Emulator + Maestro (`C:\maestro`) + JDK `C:\Java\jdk-17`
-2. Backend: `.\start-backend.ps1` (albo `scripts/start-backend.ps1`), with `ENVIRONMENT=development` in `.env`. Without it the backend uses production defaults and does not mount the `/api/v1/dev/*` routes the seed needs; the prepare script then stops with a clear error
-3. Optional for AI flows: `LLM_MOCK=true` in `.env`, restart backend
-4. Seed user + cards:
+2. Backend: `.\start-backend.ps1` (albo `scripts/start-backend.ps1`), z `ENVIRONMENT=development` w `.env`. Bez tego backend używa domyślnych ustawień produkcyjnych i nie montuje tras `/api/v1/dev/*`, których potrzebuje seed; skrypt przygotowania zatrzymuje się wtedy z czytelnym błędem
+3. Opcjonalnie dla przepływów z AI: `LLM_MOCK=true` w `.env`, restart backendu
+4. Seed użytkownika i kart:
 
 ```powershell
 .\scripts\e2e-prepare-backend.ps1
 ```
 
-## Run
+## Uruchomienie
 
 ```powershell
-# Core smoke gate (6 flows, ~4–6 min)
+# Podstawowa bramka smoke (6 przepływów, ~4–6 min)
 .\scripts\e2e-maestro.ps1
 
-# Full reachable coverage (auth/home/lists/practice/settings/…; slower)
+# Pełne pokrycie osiągalnego interfejsu (auth/home/lists/practice/settings/…; wolniej)
 .\scripts\e2e-maestro.ps1 -All
 
-# One family
+# Jedna rodzina testów
 .\scripts\e2e-maestro.ps1 -Tags settings
 .\scripts\e2e-maestro.ps1 -Tags regression
 ```
 
-If the emulator shows **“Vocabulario isn't responding”**, record the ANR and investigate the app/device logs; a successful rerun does not erase the failure. Prefer smoke for day-to-day; `-All` when the machine is free.
+Jeśli emulator pokaże **„Vocabulario isn't responding”**, zapisz ANR i sprawdź logi aplikacji i urządzenia; udane ponowne uruchomienie nie kasuje błędu. Na co dzień wystarczy smoke; `-All`, gdy komputer jest wolny.
 
-## Coverage (reachable UI)
+## Pokrycie (osiągalny interfejs)
 
-| Area | Flows | Tag |
+| Obszar | Przepływy | Tag |
 |---|---|---|
-| Auth | A-01, A-03, A-04, A-08, A-09, M-02 | smoke / regression |
+| Logowanie | A-01, A-03, A-04, A-08, A-09, M-02 | smoke / regression |
 | Onboarding | B-01 | regression |
-| Home chrome | C-01…C-03, E-03 | smoke / regression |
-| Search / add | E-01, E-07 | `ai-mock` (needs `LLM_MOCK`) |
-| Import | F-04 cancel; F-01 | regression / `ai-mock` |
-| Lists | H-01…H-04 | regression |
-| Practice | I-01, I-03, I-05, I-08 | regression (seed cards) |
-| Settings | J-01, J-02, J-04, J-05, J-10–13 | regression |
-| Languages | K-07 | regression |
+| Ramka ekranu głównego | C-01…C-03, E-03 | smoke / regression |
+| Wyszukiwanie / dodawanie | E-01, E-07 | `ai-mock` (wymaga `LLM_MOCK`) |
+| Import | F-04 anulowanie; F-01 | regression / `ai-mock` |
+| Listy | H-01…H-04 | regression |
+| Ćwiczenia | I-01, I-03, I-05, I-08 | regression (karty z seeda) |
+| Ustawienia | J-01, J-02, J-04, J-05, J-10–13 | regression |
+| Języki | K-07 | regression |
 
-**Out of scope for now:** orphan routes (Learning / Profile / Packs), Google Sign-In, SAF file picker, live OpenAI without mock.
+**Na razie poza zakresem:** osierocone trasy (Learning / Profile / Packs), logowanie przez Google, systemowy wybór pliku (SAF), prawdziwe OpenAI bez mocka.
 
-Selectors = Compose `testTag` as resource ids. Seed: `POST /api/v1/dev/e2e-seed`.
+Selektory = `testTag` z Compose jako resource id. Seed: `POST /api/v1/dev/e2e-seed`.
