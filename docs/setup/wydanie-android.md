@@ -4,7 +4,7 @@ Krótka instrukcja operatora. Nie zawiera kluczy ani haseł; klucz uploadu jest 
 
 ## Publiczna alpha przed Play
 
-**To jedyny APK dla testerów** (decyzja D-020 w [E-007](../epics/E-007-claude-code-workflow/README.md#decisions)). Buildu debug nie rozdajemy: ma wspólny, publiczny klucz i służy tylko do pracy lokalnej. Kto ma dotąd wersję debug, synchronizuje kolejki, instaluje alfę obok niej i loguje się na to samo konto; debug odinstalowuje dopiero po sprawdzeniu danych.
+**To jedyny APK dla testerów** (decyzja D-020 w [E-007](../epics/E-007-claude-code-workflow/README.md#decyzje)). Buildu debug nie rozdajemy: ma wspólny, publiczny klucz i służy tylko do pracy lokalnej. Kto ma dotąd wersję debug, synchronizuje kolejki, instaluje alfę obok niej i loguje się na to samo konto; debug odinstalowuje dopiero po sprawdzeniu danych.
 
 Alpha to osobna, wczesna wersja z możliwymi błędami, pobierana po wdrożeniu przez `https://vocabulario.io/download/alpha`. Link jest publiczny, a aplikacja łączy się z produkcyjnym API. Pakiet `io.vocabulario.alpha` i prywatny klucz alfy są niezależne od `io.vocabulario.app` i przyszłego podpisu Play. Alpha ma nazwę „Vocabulario Alpha” i nie aktualizuje instalacji debug ani przyszłej instalacji z Play. Przed przejściem zsynchronizuj kolejki offline; nie odinstalowuj starej aplikacji przed sprawdzeniem danych.
 
