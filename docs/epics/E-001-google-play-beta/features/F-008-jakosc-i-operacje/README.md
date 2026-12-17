@@ -13,7 +13,7 @@
 
 ## Zatwierdzony kierunek i podział
 
-Minimalny koszt, infrastruktura dodatkowa do 50 EUR/miesiąc, RPO 1 h i RTO 24 h od wykrycia, operator-właściciel i e-mail; S24 jako pierwszy fizyczny telefon. Kwoty WARN/HARD AI zostaną ustawione przed startem; dopuszczone ręczne dokupienie i wydatki powyżej WARN, nie ponad HARD. Bez nowego SDK analityki/automatycznych zakupów.
+Minimalny koszt, infrastruktura dodatkowa w ustalonym limicie miesięcznym, RPO 1 h i RTO 24 h od wykrycia, operator-właściciel i e-mail; S24 jako pierwszy fizyczny telefon. Kwoty WARN/HARD AI zostaną ustawione przed startem; dopuszczone ręczne dokupienie i wydatki powyżej WARN, nie ponad HARD. Bez nowego SDK analityki/automatycznych zakupów.
 
 | ID | Task | Status |
 |---|---|---|

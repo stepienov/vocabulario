@@ -204,13 +204,13 @@ Kolejność: właściciel wybiera i osobno zatwierdza zakup domeny → konfigura
 
 Konkretną nazwę właściciel poda później; dotychczasowe propozycje nie zostały wybrane. DPA/transfery, konfiguracja limitów i testy pozostają warunkami uruchomienia. Płatny plan nadal wymaga oddzielnej zgody.
 
-Stan sprawdzony **17.11.2026**, źródła poniżej. Ceny w USD z publicznych cenników; waluta rozliczenia, podatki i ostateczne warunki wymagają sprawdzenia przy aktywacji.
+Stan sprawdzony **17.11.2026**, źródła poniżej. Cen nie powtarzamy w repozytorium (D-011); cennik, walutę rozliczenia, podatki i ostateczne warunki trzeba sprawdzić przy aktywacji.
 
-| Wariant | Publiczny limit/cena | Ocena dla 5–30 testerów |
+| Wariant | Publiczny limit | Ocena dla 5–30 testerów |
 |---|---|---|
-| **Resend Free — kierunek zaakceptowany warunkowo** | 0 USD/mies., 3000 maili/mies., do 100/dzień; HTTP API, własne domeny, klucze idempotencji | Mały zakres integracji i zwykle wystarczający wolumen; limit dobowy jest realną bramką przy testach/retry/atakach |
-| Resend Pro, wyłącznie po osobnej zgodzie | Od 20 USD/mies. za 50 000 maili; nadwyżki według cennika | Nie uruchamiać „na zapas”; opcja, jeśli testy/dobowy ruch przekroczą Free |
-| Brevo Free — alternatywa | 0 USD, 300/dzień; oficjalny opis Free wskazuje branding dostawcy i kolejkę po przekroczeniu limitu | Większy limit dobowy, ale trzeba ocenić branding, obsługę opóźnionych linków i deduplikację transportu; nie implementujemy dwóch adapterów |
+| **Resend Free — kierunek zaakceptowany warunkowo** | Plan bezpłatny, 3000 maili/mies., do 100/dzień; HTTP API, własne domeny, klucze idempotencji | Mały zakres integracji i zwykle wystarczający wolumen; limit dobowy jest realną bramką przy testach/retry/atakach |
+| Resend Pro, wyłącznie po osobnej zgodzie | Plan płatny z większym limitem; nadwyżki według cennika | Nie uruchamiać „na zapas”; opcja, jeśli testy/dobowy ruch przekroczą Free |
+| Brevo Free — alternatywa | Plan bezpłatny, 300/dzień; oficjalny opis Free wskazuje branding dostawcy i kolejkę po przekroczeniu limitu | Większy limit dobowy, ale trzeba ocenić branding, obsługę opóźnionych linków i deduplikację transportu; nie implementujemy dwóch adapterów |
 
 Przykład budżetu, nie prognoza: 30 osób × 10 wiadomości = 300/miesiąc. Jednego dnia 30 rejestracji + po jednym resecie i po jednym zawiadomieniu o resecie to już 90 maili; resend i pozostałe zmiany mogą przekroczyć 100. QA etapami albo osobno zatwierdzony plan, nie obietnica nieograniczonej darmowej poczty.
 

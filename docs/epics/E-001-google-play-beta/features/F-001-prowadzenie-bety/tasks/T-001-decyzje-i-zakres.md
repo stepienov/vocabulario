@@ -79,7 +79,7 @@ F-007 rozdziela publiczny/prywatny cache i dane historyczne oraz warunkową allo
 
 | Zatwierdzona odpowiedź właściciela | Konsekwencja specyfikacji |
 |---|---|
-| Infrastruktura najtaniej, w razie potrzeby dodatkowo do 50 EUR/miesiąc | F-008/T-002/T-004: local/CI, staging na okna, kosztorys z buforem i brak automatycznych zakupów; AI/domena osobno |
+| Infrastruktura najtaniej, w razie potrzeby dodatkowo w ustalonym limicie miesięcznym | F-008/T-002/T-004: local/CI, staging na okna, kosztorys z buforem i brak automatycznych zakupów; AI/domena osobno |
 | AI kwotowo dopiero przed startem; ostrzeżenia i kontrolowane dokupienie | F-008/T-004: WARN + nieprzekraczalny admission HARD, wspólne rezerwacje, ręczne doładowanie nie podnosi HARD, brak kwoty blokuje start AI |
 | RPO ≤1 h, RTO ≤24 h od wykrycia | F-008/T-003: Railway PITR + kopie dzienne, retencja do ok. 30 dni, dziennik konta w bazie ze śladem w logach i obowiązkowa próba restore; bez 24/7 |
 | Operatorem właściciel, e-mail, minimalny monitoring; dostępny S24 | F-008/T-001/T-004: urządzenie i macierz emulatorów, niezależne alarmy; realny Android/kontakt do odczytu przy wykonaniu |

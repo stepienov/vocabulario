@@ -43,7 +43,7 @@ No API keys, tokens, private keys, real e-mail addresses or personal paths are p
 | Finding | Location | Recommended action |
 |---|---|---|
 | Personal reference to a family member's data in production | `docs/epics/E-001-google-play-beta/README.md:7` | Rephrase as "only maintainer-owned accounts"; done in [PR #21](https://github.com/stepienov/vocabulario/pull/21) |
-| Budgets and supplier pricing in public documents | E-001 README and tasks | Owner decides whether they stay public |
+| Budgets and supplier pricing in public documents | E-001 README and tasks | Owner decides whether they stay public; usunięte w [PR #27](https://github.com/stepienov/vocabulario/pull/27) (D-011) |
 | Cloud project identifier and reference device model | `docs/setup/wydanie-android.md`, `beta-bramki.md`, `README.md` | Replace with neutral wording; zrobione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) |
 | Real-looking private LAN IP in a template | `android/local.properties.example:6` | Use a placeholder; zrobione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) |
 | About 510 local agent checkpoint refs (`refs/agents/*`) containing early working states and the local home path | Local repository only, not on the remote | Never push them; delete locally when no longer needed |
@@ -60,7 +60,7 @@ No API keys, tokens, private keys, real e-mail addresses or personal paths are p
 - The quick start installs without dev dependencies, so `ci_check.py` cannot run as documented; Python and `uv` versions are not stated. *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a).*
 - `scripts/README.md` omits `check_alpha_apk.py`, `check_aab_16kb.py` and `compact_shared_card_content.py` (the last one writes to a database). *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a).*
 - `docs/README.md` does not list E-005, E-006 or E-007.
-- `docs/reference/wzbogacanie-karty-schemat.md` mixes the maintained contract with dated measurements, a changelog and "today" statements that are no longer true.
+- `docs/reference/wzbogacanie-karty-schemat.md` mixes the maintained contract with dated measurements, a changelog and "today" statements that are no longer true. *Naprawione w [PR #27](https://github.com/stepienov/vocabulario/pull/27) (F-009 etap 2b): kontrakt osobno, pomiary w `sources/` epica E-002.*
 - `.env.example` points to a non-existent path, advertises settings the code does not read and lacks required ones. *Naprawione w [PR #24](https://github.com/stepienov/vocabulario/pull/24) (F-009 etap 1b): poprawna ścieżka, wszystkie pola `Settings`, bez kluczy spoza `Settings` i listy wyjątków; test pilnuje zgodności. Pola `Settings`, których kod nie używa (sekcja 4), usuwa etap 4.*
 
 ### Epic documentation
