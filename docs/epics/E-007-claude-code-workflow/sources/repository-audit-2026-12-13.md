@@ -30,7 +30,7 @@ The problem is content drift. Much of the documentation was written before imple
 | 1.2 | `environment` defaults to `"development"` and `debug` to `True`; development routes are mounted when `environment == "development"` | `backend/app/core/config.py:37-38`, `backend/app/main.py:169` | If `ENVIRONMENT` is missing in a deployed environment, unauthenticated development routes go live, including one that deletes all learning data; `deployment_errors()` does not catch it | verified; fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19) |
 | 1.3 | `persist_words` defaults to `False` | `backend/app/core/config.py:129` | A deployment that omits the variable silently stops persisting cards | verified; fixed in [PR #21](https://github.com/stepienov/vocabulario/pull/21): the setting and the mode are removed (D-013) |
 | 1.4 | Lemma article sets differ between backend and Android: two Android copies lack `"l"` | `android/.../data/LemmaKeys.kt:3`, `android/.../data/imports/ImportModels.kt:183` vs `backend/app/core/lemma_keys.py` and `CardMembership.kt` | Different lemma keys on device and server for elided articles | verified |
-| 1.5 | The README deploy variable list is incomplete | `README.md:77-90` vs `Settings.deployment_errors()` | A deployment that follows the README fails `/health/ready` with 503 (missing e.g. `AUTH_RATE_LIMIT_KEY`, `SUPPORT_EMAIL`, mail and AI budget settings) | verified |
+| 1.5 | The README deploy variable list is incomplete | `README.md:77-90` vs `Settings.deployment_errors()` | A deployment that follows the README fails `/health/ready` with 503 (missing e.g. `AUTH_RATE_LIMIT_KEY`, `SUPPORT_EMAIL`, mail and AI budget settings) | verified; naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26): jedna lista zmiennych w `docs/setup/konfiguracja-wdrozenia.md`, zgodność z walidacją pilnuje test |
 | 1.6 | `ruff` is configured minimally and never runs in CI | `backend/pyproject.toml`, `scripts/ci_check.py` | 504 findings with current defaults (31 with classic `E4,E7,E9,F`); finding 1.1 was not caught | verified; fixed in [PR #22](https://github.com/stepienov/vocabulario/pull/22): explicit rule set, `ruff` in `ci_check.py`; deferred rules are listed in [F-009](../features/F-009-repository-cleanup/README.md#deliberately-kept-or-deferred) |
 | 1.7 | `GET /health` publicly returns `environment` and `persist_words` | `backend/app/main.py:178-184` | Unnecessary disclosure of configuration | reported; fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19) |
 
@@ -44,8 +44,8 @@ No API keys, tokens, private keys, real e-mail addresses or personal paths are p
 |---|---|---|
 | Personal reference to a family member's data in production | `docs/epics/E-001-google-play-beta/README.md:7` | Rephrase as "only maintainer-owned accounts"; done in [PR #21](https://github.com/stepienov/vocabulario/pull/21) |
 | Budgets and supplier pricing in public documents | E-001 README and tasks | Owner decides whether they stay public |
-| Cloud project identifier and reference device model | `docs/setup/wydanie-android.md`, `beta-bramki.md`, `README.md` | Replace with neutral wording |
-| Real-looking private LAN IP in a template | `android/local.properties.example:6` | Use a placeholder |
+| Cloud project identifier and reference device model | `docs/setup/wydanie-android.md`, `beta-bramki.md`, `README.md` | Replace with neutral wording; zrobione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) |
+| Real-looking private LAN IP in a template | `android/local.properties.example:6` | Use a placeholder; zrobione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) |
 | About 510 local agent checkpoint refs (`refs/agents/*`) containing early working states and the local home path | Local repository only, not on the remote | Never push them; delete locally when no longer needed |
 | Windows user name and a test account e-mail in deleted scripts | Pushed history | Accept; rewriting history is not justified |
 
@@ -53,12 +53,12 @@ No API keys, tokens, private keys, real e-mail addresses or personal paths are p
 
 ### General documentation
 
-- Two competing tester APK paths: `build-apk.ps1` (debug build, old production host) in `README.md` and `build-alpha.ps1` in `docs/setup/wydanie-android.md`; both write `dist/Vocabulario.apk`.
-- Two production hostnames in use across documents and templates (`vocabulario.io` and the Railway default host).
-- "16" and "17" interface languages used for the same fact (16 languages, 17 resource files including the default).
-- CI described incompletely in `README.md`, `CONTRIBUTING.md` and `.github/copilot-instructions.md`.
-- The quick start installs without dev dependencies, so `ci_check.py` cannot run as documented; Python and `uv` versions are not stated.
-- `scripts/README.md` omits `check_alpha_apk.py`, `check_aab_16kb.py` and `compact_shared_card_content.py` (the last one writes to a database).
+- Two competing tester APK paths: `build-apk.ps1` (debug build, old production host) in `README.md` and `build-alpha.ps1` in `docs/setup/wydanie-android.md`; both write `dist/Vocabulario.apk`. *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a): zostaje podpisana alfa, D-020.*
+- Two production hostnames in use across documents and templates (`vocabulario.io` and the Railway default host). *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a): `vocabulario.io`; stary adres zostaje w datowanych dowodach i danych testowych.*
+- "16" and "17" interface languages used for the same fact (16 languages, 17 resource files including the default). *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a): fakt zapisany w `scripts/README.md`.*
+- CI described incompletely in `README.md`, `CONTRIBUTING.md` and `.github/copilot-instructions.md`. *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a): jedna lista w `CONTRIBUTING.md`.*
+- The quick start installs without dev dependencies, so `ci_check.py` cannot run as documented; Python and `uv` versions are not stated. *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a).*
+- `scripts/README.md` omits `check_alpha_apk.py`, `check_aab_16kb.py` and `compact_shared_card_content.py` (the last one writes to a database). *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a).*
 - `docs/README.md` does not list E-005, E-006 or E-007.
 - `docs/reference/wzbogacanie-karty-schemat.md` mixes the maintained contract with dated measurements, a changelog and "today" statements that are no longer true.
 - `.env.example` points to a non-existent path, advertises settings the code does not read and lacks required ones. *Naprawione w [PR #24](https://github.com/stepienov/vocabulario/pull/24) (F-009 etap 1b): poprawna ścieżka, wszystkie pola `Settings`, bez kluczy spoza `Settings` i listy wyjątków; test pilnuje zgodności. Pola `Settings`, których kod nie używa (sekcja 4), usuwa etap 4.*

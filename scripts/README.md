@@ -8,7 +8,9 @@ Uruchamiaj z katalogu głównego repozytorium, w środowisku z odpowiednimi zale
 |---|---|
 | `ci_check.py` | Zbiorcza kontrola: ruff, napisy, LSP, dokumentacja, backend pytest |
 | `check_docs.py` | Odczyt: linki i kotwice w śledzonych plikach Markdown, statusy epików, feature'ów i tasków oraz ich wpisy w indeksach, język utrzymywanych dokumentów (polski) |
-| `check_ui_strings.py` | Odczyt i walidacja zasobów UI |
+| `check_ui_strings.py` | Odczyt i walidacja zasobów UI: 16 języków w 17 plikach `strings.xml` (domyślny `values/` jest po angielsku) |
+| `check_alpha_apk.py` | Odczyt: pakiet, certyfikat, adres API i wersja opublikowanej alfy; używa go `build-alpha.ps1` i CI |
+| `check_aab_16kb.py` | Odczyt: wyrównanie 16 KB bibliotek natywnych w AAB lub APK |
 | `lsp_sync.py` | Odczyt i kontrola zgodności kluczy LSP/Android |
 | `i18n_apply.py` | Zapis tłumaczeń z paczki do plików zasobów |
 | `i18n_export_gaps.py` | Eksport braków do lokalnego raportu |
@@ -31,5 +33,7 @@ Konfiguracja i ograniczenia: [E2E README](../e2e/README.md). Nie kieruj testów 
 ## Utrzymanie danych — nie jest częścią CI
 
 `backfill_word_families.py` służy do wyrównania rodzin słów. Domyślnie wykonuje dry-run; `--apply` zapisuje, `--prod` wybiera bazę produkcyjną. Uruchomienie wymaga osobnego zlecenia, sprawdzenia celu i kopii danych. Nie uruchamiaj „wszystkich skryptów” jako testu.
+
+`compact_shared_card_content.py` usuwa z kart kopie treści identyczne ze wspólnym wpisem. Łączy się z bazą z `DATABASE_URL`. Domyślnie wykonuje dry-run; zapis wymaga `--apply` i podania dokładnej nazwy bazy. Obowiązują te same warunki: osobne zlecenie, sprawdzenie celu i kopia danych.
 
 Jednorazowe probe/hammer/import/repair zostały wycofane z publikowanej zawartości. Lokalne kopie zachowano w ignorowanym `.local/legacy/`; to archiwum eksperymentów, nie wspierany interfejs narzędziowy. Nie są wymagane do budowania aplikacji ani uruchamiania CI.

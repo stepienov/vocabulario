@@ -44,20 +44,34 @@ Dokumenty, nowe i zmieniane komentarze w kodzie, commity, PR-y i komentarze revi
 
 ## Sprawdzenia przed zmianą i przed publikacją
 
-W skonfigurowanym środowisku backendu uruchom bazową kontrolę repo:
+To jedyna lista komend kontrolnych; inne dokumenty do niej linkują. Źródłem prawdy jest [workflow CI](.github/workflows/ci.yml).
+
+### Backend, skrypty i dokumentacja (job `check`)
+
+Potrzebne: Python 3.12, `uv` 0.13.10 (`python -m pip install uv==0.13.10`; gdy komendy `uv` nie ma w `PATH`, użyj `python -m uv`) i Node.js 22 (bez Node test strony usuwania konta zostanie pominięty). Z katalogu głównego repo:
 
 ```powershell
-python scripts\ci_check.py
+uv sync --frozen --project backend --extra dev
+$env:PYTHONIOENCODING = "utf-8"
+uv run --frozen --project backend --extra dev python scripts\ci_check.py
 ```
 
-Testy PostgreSQL wymagają osobnej lokalnej bazy `*_test` z `TEST_DATABASE_URL`; fixture wykonuje `TRUNCATE`. Test pominięty nie jest testem zaliczonym: CI ustawia `REQUIRE_PG_TESTS=1`, więc brak bazy albo pominięty test `pg` daje błąd. Ustaw tę flagę lokalnie, gdy zmieniasz kod korzystający z bazy.
+`start-backend.ps1` nie instaluje zależności `dev`, więc samo uruchomienie backendu nie wystarcza do kontroli.
 
-Przy zmianach Androida uruchom to samo co osobny job CI (JDK 17; lint przerywa build tylko na błędach, ostrzeżenia go nie blokują):
+`ci_check.py` uruchamia kolejno: `ruff` (`backend/`, `scripts/`), napisy UI, zgodność LSP, dokumentację (`check_docs.py`), testy skryptów i testy backendu.
+
+Testy PostgreSQL (`pg`) wymagają osobnej lokalnej bazy `*_test` z `TEST_DATABASE_URL`; fixture wykonuje `TRUNCATE`. Test pominięty nie jest testem zaliczonym: CI ustawia `REQUIRE_PG_TESTS=1`, więc brak bazy albo pominięty test `pg` daje błąd. Ustaw tę flagę lokalnie, gdy zmieniasz kod korzystający z bazy. Szczegóły: [kontrakt testów PostgreSQL](docs/epics/E-002-szybka-nauka/features/F-001-fundamenty/tasks/T-001-testy-postgresql.md).
+
+### Android (job `android`)
+
+Potrzebne JDK 17. Lint przerywa build tylko na błędach, ostrzeżenia go nie blokują.
 
 ```powershell
 cd android
-.\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+.\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest
 ```
+
+CI dodatkowo sprawdza opublikowaną alfę (`scripts/check_alpha_apk.py`), buduje testowy release z tymczasowym kluczem (`:app:lintRelease :app:bundleRelease`) i kontroluje wyrównanie 16 KB (`scripts/check_aab_16kb.py`). Lokalnie uruchom te kroki przy zmianie podpisu, buildu release lub bibliotek natywnych; parametry opisuje [wydanie Androida](docs/setup/wydanie-android.md#parametry-release). Job jest pomijany, gdy zmiana na pewno nie dotyczy Androida.
 
 Kontrole wydania (release/AAB, urządzenia) dobieramy według [planu bety](docs/epics/E-001-google-play-beta/sources/analiza-2026-11-17.md#10-macierz-testów-akceptacyjnych).
 

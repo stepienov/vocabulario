@@ -21,6 +21,7 @@ Nowy temat opisujemy jako epic z założeniami biznesowymi, dzielimy na features
 | Wspólne zasady | [CONTRIBUTING](../CONTRIBUTING.md) | Publikowanie, sekrety, dokumentacja i walidacja |
 | Narzędzia | [Katalog skryptów](../scripts/README.md) | Zastosowania i ryzyka |
 | Operacje | [Railway CLI](./setup/railway-cli.md) | Bezpieczna diagnostyka, nie aktualny stan deployu |
+| Wdrożenie | [Konfiguracja wdrożenia](./setup/konfiguracja-wdrozenia.md) | Jedyna pełna lista zmiennych środowiska i adres produkcji |
 | Operacje bety | [Alerty, limit AI, odtworzenie](./setup/operacje-beta.md) | Runbook operatora bez sekretów |
 | Wydanie Androida | [AAB, podpis, wymuszenie aktualizacji](./setup/wydanie-android.md) | Parametry release i procedura podniesienia minimum |
 | Bramki bety | [Internal → closed → rozszerzenie](./setup/beta-bramki.md) | Lista kontrolna i szablon wyniku |

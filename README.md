@@ -49,20 +49,14 @@ Dokumentacja: http://localhost:8000/docs
 
 1. Otwórz folder `android/` w **Android Studio**
 2. Poczekaj na sync Gradle
-3. Uruchom emulator (np. Galaxy_S24)
+3. Uruchom emulator
 4. Run ▶
 
 API wybierane automatycznie (Android Studio / Run ▶ = lokalny BE):
 - **emulator** → `http://10.0.2.2:8000`
 - **fizyczny telefon** → IP z `android/local.properties` (`api.device.host=…`)
 
-APK dla testerów (Railway) — z roota repo, ten sam podpis na obu komputerach:
-
-```powershell
-.\build-apk.ps1
-```
-
-Wynik: `dist\Vocabulario.apk`. Debug keystore jest w `android/keystore/debug.keystore` (wspólny w gicie).
+Build z Android Studio jest podpisany wspólnym kluczem debug z repo (`android/keystore/debug.keystore`) i służy tylko do pracy lokalnej. Testerzy dostają wyłącznie podpisaną alfę (`build-alpha.ps1`): [wydanie Androida](docs/setup/wydanie-android.md#publiczna-alpha-przed-play).
 
 Szablon: `android/local.properties.example`. Po zmianie hosta zrób Gradle Sync + reinstall appki.
 
@@ -74,33 +68,15 @@ Sekrety w pliku `.env` w katalogu głównym repo (nie commituj). Szablon: `.env.
 
 1. Nowy projekt + plugin **PostgreSQL**
 2. Serwis z tego repo, **Root Directory = `backend`**
-3. Zmienne (minimum):
+3. Zmienne według [konfiguracji wdrożenia](docs/setup/konfiguracja-wdrozenia.md). To jedyna pełna lista: wymagane, warunkowe i przełączniki.
 
-```
-ENVIRONMENT=production
-DEBUG=false
-JWT_SECRET=<losowy-długi-string, min. 32 znaki>
-AUTH_REFRESH_RETRY_KEY=<klucz Fernet, inny niż JWT_SECRET>
-OPENAI_API_KEY=sk-...
-LLM_PROVIDER=openai
-LLM_MOCK=false
-GOOGLE_OAUTH_CLIENT_ID=<web client ID>
-ALLOWED_ORIGINS=<puste albo publiczne https://… po przecinku>
-```
-
-`DATABASE_URL` i `PORT` ustawia Railway. Po deployu sprawdź `https://<twoja-domena>/health` (proces żyje) i `https://<twoja-domena>/health/ready` (konfiguracja, schemat i baza). Przy 503 log startu wymienia nazwy błędnych ustawień, bez ich wartości; reguły w [E-001/F-008/T-002](docs/epics/E-001-google-play-beta/features/F-008-jakosc-i-operacje/tasks/T-002-srodowiska-i-konfiguracja.md#postęp).
+Po wdrożeniu sprawdź `https://vocabulario.io/health` (proces działa) i `https://vocabulario.io/health/ready` (konfiguracja, schemat i baza). Przy 503 log startu wymienia nazwy błędnych ustawień, bez ich wartości.
 
 Status/logi i zasady operacji na produkcji: [Railway CLI](docs/setup/railway-cli.md). Zmiany produkcji wymagają osobnego zlecenia.
 
 ## Sprawdzenia
 
-W środowisku z zainstalowanymi zależnościami backendu:
-
-```powershell
-python scripts\ci_check.py
-```
-
-Komenda sprawdza napisy UI, spójność LSP i testy backendu. Testy oznaczone `pg` wymagają **oddzielnej lokalnej bazy** z `TEST_DATABASE_URL`, o nazwie kończącej się na `_test`; fixture czyści jej tabele. Lokalnie bez bazy są pomijane z ostrzeżeniem, a taki wynik nie potwierdza integracji z bazą. CI uruchamia PostgreSQL i ustawia `REQUIRE_PG_TESTS=1`: brak bazy albo pominięty test `pg` kończy się błędem. Tę samą flagę można ustawić lokalnie. Osobny job CI dla Androida uruchamia `testDebugUnitTest`, `lintDebug` i `assembleDebug` (komenda w [CONTRIBUTING](CONTRIBUTING.md)). Szczegóły: [kontrakt testów PostgreSQL](docs/epics/E-002-szybka-nauka/features/F-001-fundamenty/tasks/T-001-testy-postgresql.md) i [bramki jakości](docs/epics/E-001-google-play-beta/features/F-008-jakosc-i-operacje/tasks/T-001-bramki-jakosci.md).
+Pełna lista kontroli, tych samych co w CI, razem z przygotowaniem środowiska: [CONTRIBUTING](CONTRIBUTING.md#sprawdzenia-przed-zmianą-i-przed-publikacją).
 
 ## Struktura
 

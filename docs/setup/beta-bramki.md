@@ -4,8 +4,8 @@ Lista kontrolna operatora i szablon wyniku. Kontrakt: [E-001/F-001/T-002](../epi
 
 ## Gate A: internal (2–5 osób)
 
-- [ ] Nazwa, applicationId, domena i kontakty potwierdzone ([wydanie](./wydanie-android.md)); `OPERATOR_NAME`, `SUPPORT_EMAIL`, limity AI i `OPERATOR_ALERT_EMAIL` ustawione, `/health/ready` = 200 ([operacje](./operacje-beta.md)).
-- [ ] CI zielone, release z właściwego AAB, smoke na fizycznym S24, kontrola 16 KB (`scripts\check_aab_16kb.py`), podpis Play App Signing, App Links/HTTPS.
+- [ ] Nazwa, applicationId, domena i kontakty potwierdzone ([wydanie](./wydanie-android.md)); `OPERATOR_NAME`, `SUPPORT_EMAIL`, limity AI i `OPERATOR_ALERT_EMAIL` ustawione, `/health/ready` = 200 ([konfiguracja wdrożenia](./konfiguracja-wdrozenia.md)).
+- [ ] CI zielone, release z właściwego AAB, smoke test na fizycznym telefonie, kontrola 16 KB (`scripts\check_aab_16kb.py`), podpis Play App Signing, App Links/HTTPS.
 - [ ] Działają: zgłoszenia i prawa WWW, retencja, wyłączone raw logi (`LLM_STORE_PAYLOADS` nie `true`), pierwsza kopia i dziennik konta, alerty do operatora.
 - [ ] Instrukcja instalacji i znane ograniczenia wysłane prywatnie; sprawdzono przejście z debug (wyślij kolejki, potem nowa instalacja).
 - [ ] Krytyczny FAIL/BLOCKED: najpierw poprawka i powtórka, grupy nie rozszerzamy.

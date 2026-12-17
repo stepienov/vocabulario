@@ -4,6 +4,8 @@ Krótka instrukcja operatora. Nie zawiera kluczy ani haseł; klucz uploadu jest 
 
 ## Publiczna alpha przed Play
 
+**To jedyny APK dla testerów** (decyzja D-020 w [E-007](../epics/E-007-claude-code-workflow/README.md#decisions)). Buildu debug nie rozdajemy: ma wspólny, publiczny klucz i służy tylko do pracy lokalnej. Kto ma dotąd wersję debug, synchronizuje kolejki, instaluje alfę obok niej i loguje się na to samo konto; debug odinstalowuje dopiero po sprawdzeniu danych.
+
 Alpha to osobna, wczesna wersja z możliwymi błędami, pobierana po wdrożeniu przez `https://vocabulario.io/download/alpha`. Link jest publiczny, a aplikacja łączy się z produkcyjnym API. Pakiet `io.vocabulario.alpha` i prywatny klucz alfy są niezależne od `io.vocabulario.app` i przyszłego podpisu Play. Alpha ma nazwę „Vocabulario Alpha” i nie aktualizuje instalacji debug ani przyszłej instalacji z Play. Przed przejściem zsynchronizuj kolejki offline; nie odinstalowuj starej aplikacji przed sprawdzeniem danych.
 
 Klucz alfy jest lokalnie w ignorowanym `.local/alpha-signing/vocabulario-alpha.p12`. Hasło jest w `password.dpapi`, zaszyfrowane Windows DPAPI dla bieżącego konta Windows. Nie jest to kopia zapasowa: po utracie konta lub komputera nie da się go w ten sposób odszyfrować. **Zrób kopię klucza i hasła w osobnym bezpiecznym magazynie**; nie umieszczaj ich w Git, logach ani wiadomościach. Bez klucza i hasła nie podpiszesz aktualizacji alfy. Hasło można na tym samym koncie Windows skopiować bez wyświetlania, a następnie zapisać w menedżerze haseł i wyczyścić schowek:
@@ -60,16 +62,16 @@ CI buduje testowy AAB z tymczasowym kluczem, uruchamia lint release i sprawdza w
 - Bez kopii zapasowej i transferu danych (sesja, baza i kolejki są związane z kontem i urządzeniem).
 - Schemat bazy Room jest eksportowany do `android\app\schemas\` (podstawa pod testy migracji; same testy wymagają urządzenia).
 - Bazy Room w wersjach 1–5 nie są automatycznie usuwane: bez ścieżki migracji otwarcie bazy zakończy się błędem, a dane pozostaną na urządzeniu. Migracje 6–12 nadal wymagają weryfikacji na urządzeniu.
-- Minifikacja R8 jest wyłączona do czasu testu na urządzeniu; decyzja o jej włączeniu należy do właściciela po próbie na S24.
+- Minifikacja R8 jest wyłączona do czasu testu na urządzeniu; decyzja o jej włączeniu należy do właściciela po próbie na fizycznym telefonie.
 
 ## Logowanie Google (klienty OAuth)
 
-Projekt Google Cloud **Vocabulario** (`vocabulario-515311`), Platforma uwierzytelniania Google, odbiorcy: zewnętrzni, status **w wersji produkcyjnej** (tylko zakresy podstawowe, bez weryfikacji). Identyfikatory klientów są publiczne, to nie sekrety; tajny klucz klienta webowego nie jest używany (backend tylko sprawdza `aud` tokenu).
+Projekt Google Cloud aplikacji, Platforma uwierzytelniania Google, odbiorcy: zewnętrzni, status **w wersji produkcyjnej** (tylko zakresy podstawowe, bez weryfikacji). Identyfikatory klientów nie są sekretami, ale odczytujemy je z konsoli Google Cloud, nie z tego dokumentu; tajny klucz klienta webowego nie jest używany (backend tylko sprawdza `aud` tokenu).
 
-| Klient | Typ | Użycie |
-|---|---|---|
-| `480709179447-nf37u6tirtbbkjlisfabamm3fvrjg82l` | Aplikacja internetowa | `GOOGLE_OAUTH_CLIENT_ID` w Railway i `GOOGLE_WEB_CLIENT_ID` w `android\app\build.gradle.kts` (to ten sam ID, `serverClientId`). |
-| `480709179447-rc3kmqaeelc5aiq57l1lfu8i851f5jqd` | Android | Pakiet `com.vocabulario.app` + SHA-1 `android\keystore\debug.keystore` (build debug na S24). |
+| Klient | Użycie |
+|---|---|
+| Aplikacja internetowa | `GOOGLE_OAUTH_CLIENT_ID` w Railway i `GOOGLE_WEB_CLIENT_ID` w `android\app\build.gradle.kts` (to ten sam ID, `serverClientId`). |
+| Android (debug) | Pakiet `com.vocabulario.app` + SHA-1 `android\keystore\debug.keystore`. |
 
 Do zrobienia po pierwszym uploadzie do Play: dodać **drugi klient Android** dla pakietu `io.vocabulario.app` z SHA-1 z Play Console → Integralność aplikacji → certyfikat podpisywania aplikacji (Play App Signing), oraz osobno z SHA-1 klucza uploadu, jeśli testujesz lokalny build release. Bez tego logowanie Google w buildzie z Play zakończy się błędem.
 
