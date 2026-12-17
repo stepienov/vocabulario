@@ -45,7 +45,9 @@ _INLINE_CODE = re.compile(r"(`+).*?\1")
 _EXTERNAL = re.compile(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)")
 # `_kursywa_` i `__pogrubienie__`; podkreślenie wewnątrz słowa (`snake_case`) to zwykły znak.
 _UNDERSCORE_EMPHASIS = re.compile(r"(?<!\w)(_{1,3})(?=\S)(.+?)(?<=\S)\1(?!\w)")
-_FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
+_FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
+_LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d{1,9}[.)])\s+\S")
+_CODE_INDENT = re.compile(r"^(?: {4}| {0,3}\t)")
 _HEADING = re.compile(r"^\s{0,3}#{1,6}\s+(.*?)\s*#*\s*$")
 _HTML_ANCHOR = re.compile(r"<a\s+[^>]*(?:name|id)=[\"']([^\"']+)[\"']", re.I)
 
@@ -147,20 +149,40 @@ def github_slug(heading: str) -> str:
 
 
 def _prose_lines(text: str) -> Iterator[tuple[int, str]]:
-    """Linie poza blokami kodu."""
+    """Linie poza blokami kodu: ogrodzonymi (także w listach) i wciętymi.
+
+    Wcięcie wewnątrz listy to zwykle dalszy tekst punktu, więc blok wcięty rozpoznajemy
+    tylko poza listą i po pustej linii.
+    """
     fence: str | None = None
+    in_list = False
+    in_indented = False
+    after_blank = True
     for number, line in enumerate(text.splitlines(), 1):
         match = _FENCE.match(line)
-        if match:
-            marker = match.group(1)
-            if fence is None:
-                fence = marker
-                continue
-            if marker[0] == fence[0] and len(marker) >= len(fence):
+        if fence is not None:
+            if match and match.group(1)[0] == fence[0] and len(match.group(1)) >= len(fence):
                 fence = None
-                continue
-        if fence is None:
+                after_blank = False
+            continue
+        if not line.strip():
+            after_blank = True
             yield number, line
+            continue
+        if not in_list and (after_blank or in_indented) and _CODE_INDENT.match(line):
+            in_indented = True
+            after_blank = False
+            continue
+        in_indented = False
+        if _LIST_ITEM.match(line):
+            in_list = True
+        elif not line[0].isspace() and (after_blank or match or _HEADING.match(line)):
+            in_list = False  # tekst bez wcięcia po pustej linii, blok kodu albo nagłówek kończy listę
+        after_blank = False
+        if match and (in_list or not _CODE_INDENT.match(line)):
+            fence = match.group(1)
+            continue
+        yield number, line
 
 
 def heading_anchors(text: str) -> set[str]:

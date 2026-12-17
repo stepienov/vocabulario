@@ -21,7 +21,7 @@ Recurring procedures are versioned skills in `.claude/skills/`. They are invoked
 | `report-bug` | "this does not work", a crash, a wrong result | See [Bug reports](#bug-reports) | GitHub Issues, bug issue template from [F-001](../F-001-repository-foundation/README.md) |
 | `close-task` | Finishing a task | Run the required checks; record results, build version and environment as evidence; update status in the document and the parent index together; refuse `done` when a required check was skipped | `scripts/ci_check.py`, Gradle checks |
 | `ui-string` | Adding or changing a UI text | Add the key to every locale; translate or mark per the existing i18n tooling; run the string check | `scripts/i18n_*.py`, `scripts/check_ui_strings.py` |
-| `tester-apk` | Building the tester APK | Run the one tester build chosen in F-009 stage 2; verify package, version and signature with the verifier that matches that build; keep only `dist/Vocabulario.apk` | The tester build path and its verifier from [F-009](../F-009-repository-cleanup/README.md) stage 2. Today there are two paths: `build-apk.ps1` (debug keystore) and `build-alpha.ps1` (separately signed alpha); `scripts/check_alpha_apk.py` verifies only the alpha package and certificate |
+| `tester-apk` | Building the tester APK | Zbuduj podpisaną alfę przez `build-alpha.ps1` z nowym `versionCode`; skrypt sam sprawdza pakiet, wersję i certyfikat; w `dist/` zostaje tylko `Vocabulario.apk` | `build-alpha.ps1` i `scripts/check_alpha_apk.py`: jedyna ścieżka APK dla testerów ([D-020](../../README.md#decisions)), opis w [wydaniu Androida](../../../../setup/wydanie-android.md#publiczna-alpha-przed-play) |
 | `lsp-language` | Working on a language manifest or inflection grid | Load the manifest rules, validation script and E-006 grid conventions; run LSP sync and validation | `backend/app/lsp/`, `scripts/lsp_sync.py`, E-006 validation scripts once merged |
 
 Each skill has a concise `SKILL.md` (purpose, when to use, steps, definition of done) and keeps long reference material in supporting files next to it.
@@ -83,4 +83,4 @@ Each skill is used at least once on real E-006 work; the session outcome is reco
 
 - **Start:** [E-007/F-001](../F-001-repository-foundation/README.md).
 - **Integration:** [E-007/F-002](../F-002-guardrails-and-hooks/README.md) permissions must allow the commands the skills run.
-- **Inputs:** [E-007/F-009](../F-009-repository-cleanup/README.md) stage 2 (one tester APK path) for `tester-apk` and stage 5 (one backend launcher) for `local-api`.
+- **Inputs:** [E-007/F-009](../F-009-repository-cleanup/README.md) stage 2 (jedna ścieżka APK dla testerów, rozstrzygnięta w D-020) for `tester-apk` and stage 5 (one backend launcher) for `local-api`.
