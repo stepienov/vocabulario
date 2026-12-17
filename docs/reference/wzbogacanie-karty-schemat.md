@@ -43,7 +43,7 @@ Kolejność powrotów jest przykładowa, nie obowiązkowa:
 
 Serwer wzbogaca naraz najwyżej 3 karty (`_ENRICH_CONCURRENCY`), a jedno zadanie trwa najwyżej 120 s (`_ENRICH_TIMEOUT_S`).
 
-Powyższy przebieg dotyczy haseł (`entry_kind = lemma`). Zwroty, konstrukcje i zdania z importu (`vocabulario.adaptive.v1`) dostają znaczenia, zdania i zwroty w jednym wywołaniu `adaptive`, a potem słowa podobne. Nie mają powiązanych ani odmiany i przechodzą od razu do `ready`.
+Powyższy przebieg dotyczy haseł (`entry_kind = lemma`). Zwroty, konstrukcje i zdania z importu (`vocabulario.adaptive.v1`) dostają znaczenia, zdania i zwroty w jednym wywołaniu `adaptive`, a potem słowa podobne. Nie mają powiązanych ani odmiany. Gdy słów podobnych jest dość, przechodzą od razu do `ready`; w przeciwnym razie zostają `learnable` i dostają ponowienia jak hasła.
 
 ## Co jest na karcie
 
@@ -112,7 +112,7 @@ Modele podaje konfiguracja; wartości domyślne są w [config.py](../../backend/
 | Nauka padła także po ponowieniu | `prep_problem` | Znacznik problemu na kafelku i przycisk ponowienia | Użytkownik może ponowić ręcznie (`POST /api/v1/cards/{id}/retry-enrichment`) |
 | Padła trzecia ręczna próba | `failed` | Znacznik błędu na kafelku | Koniec prób |
 | Brakuje powiązanych, słów podobnych albo odmiany | `learnable` | Ćwiczenie działa. Kółka tylko w czasie odpytywania | Ponowienie co 15 minut. Dociągane są tylko braki, a słowa podobne także wtedy, gdy jest ich mniej niż 12. Karta nie trafia do `lexical_entries` |
-| Braki zostały po trzech próbach | `learnable` na stałe | Ćwiczenie działa, sekcje zostają puste | Koniec prób. Pierwszy przebieg liczy się jako próba, więc ponowienia są dwa (`enrichment_side_retries`, limit `_MAX_SIDE_RETRIES`) |
+| Limit ponowień wyczerpany | `learnable` na stałe | Ćwiczenie działa, sekcje zostają puste | Koniec prób, gdy `enrichment_side_retries` dojdzie do `_MAX_SIDE_RETRIES` (3). Hasło dostaje `learnable` jeszcze w trakcie pierwszego przebiegu, więc ten przebieg liczy się do limitu i ponowienia są dwa. Karta z importu (`adaptive`) dostaje `learnable` dopiero na końcu pierwszego przebiegu, więc ma trzy ponowienia |
 | Odmiana „nie dotyczy” | `ready` | Sekcja odmiany pusta, bez kółka | Nic, wynik końcowy |
 | Dostawca odmówił odpowiedzi | `failed`, a przy gotowej nauce `learnable` | Jak wyżej | Bez ponowień |
 | Wyczerpany limit AI | bez zmiany, `enrichment_error = waiting_budget` | Jak przed próbą | Karta czeka i nie traci prób. Wznawia ją maintenance, gdy limit ma znowu miejsce |
