@@ -67,12 +67,6 @@ _E007 = "docs/epics/E-007-claude-code-workflow/"
 PENDING_TRANSLATION = frozenset({
     ".github/copilot-instructions.md",
     "e2e/README.md",
-    _E007 + "README.md",
-    _E007 + "features/F-001-repository-foundation/README.md",
-    _E007 + "features/F-002-guardrails-and-hooks/README.md",
-    _E007 + "features/F-003-project-skills/README.md",
-    _E007 + "features/F-004-specialised-subagents/README.md",
-    _E007 + "features/F-005-delivery-workflow/README.md",
     _E007 + "features/F-006-project-mcp-server/README.md",
     _E007 + "features/F-007-agent-sdk-tooling/README.md",
     _E007 + "features/F-008-adoption-and-measurement/README.md",

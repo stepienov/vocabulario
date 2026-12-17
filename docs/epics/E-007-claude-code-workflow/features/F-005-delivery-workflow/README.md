@@ -1,108 +1,108 @@
-# E-007/F-005 · Delivery workflow and CI review
+# E-007/F-005 · Proces dostarczania zmian i review w CI
 
 **Status:** `draft` · **Epic:** [E-007](../../README.md)
 
 ## Problem
 
-There is no agreed sequence from task to merged PR when working with agents. Plans are not recorded, checks are run when remembered, parallel work collides in one working tree and the PR does not show how the change was verified.
+Nie ma uzgodnionej kolejności kroków od taska do scalonego PR przy pracy z agentami. Plany nie są zapisywane, kontrole są uruchamiane, gdy ktoś o nich pamięta, równoległa praca zderza się w jednej kopii roboczej, a PR nie pokazuje, jak zmiana została zweryfikowana.
 
-## Outcome
+## Rezultat
 
-Every change follows the same loop, and the PR carries the evidence.
+Każda zmiana przechodzi tę samą pętlę, a PR zawiera dowody.
 
-## The loop
+## Pętla
 
-| Step | How | Evidence |
+| Krok | Jak | Dowód |
 |---|---|---|
-| 1 · Plan | Start in plan mode. Read the task document (or the bug issue for a small defect) and the code; propose the approach, affected files and checks. The owner approves or corrects the plan. | Plan summary added to the task document or the PR description |
-| 2 · Isolate | Implement in a dedicated branch, using a worktree (`claude --worktree <name>`) when another session is active | Branch name follows the existing convention (`feat/`, `fix/`, `docs/` + epic ID) |
-| 3 · Implement | Small commits; skills from [F-003](../F-003-project-skills/README.md); context reset (`/clear`) between unrelated tasks | Commits with `Co-Authored-By` trailer for the agent |
-| 4 · Verify | Run `ci_check.py` and the Android checks that apply; a failing test first when fixing a bug; check server-rendered pages in a browser when `public_web` or `admin_ui` changes; a `/goal` condition states the task's definition of done | Command, result and environment in the PR; screenshots for page changes |
-| 5 · Review | `/simplify`, then the review matrix below; fix or justify each finding | Findings table in the PR: fixed / not applicable with reason |
-| 6 · PR | Open the PR with the template (or `/ship`); CI runs; Claude review in GitHub Actions comments on the diff; `/steward` watches CI, conflicts and comments | PR template filled in; CI green |
-| 7 · Merge | Human decision only | — |
+| 1 · Plan | Zacznij w trybie plan. Przeczytaj dokument taska (albo issue błędu przy małym błędzie) i kod; zaproponuj podejście, pliki, których dotyczy zmiana, i kontrole. Właściciel zatwierdza albo poprawia plan. | Podsumowanie planu dopisane do dokumentu taska albo opisu PR |
+| 2 · Izolacja | Implementuj na osobnej gałęzi, w worktree (`claude --worktree <name>`), gdy działa inna sesja | Nazwa gałęzi według istniejącej konwencji (`feat/`, `fix/`, `docs/` + ID epica) |
+| 3 · Implementacja | Małe commity; skille z [F-003](../F-003-project-skills/README.md); reset kontekstu (`/clear`) między niepowiązanymi taskami | Commity z trailerem `Co-Authored-By` dla agenta |
+| 4 · Weryfikacja | Uruchom `ci_check.py` i właściwe kontrole Androida; przy poprawce błędu najpierw nieprzechodzący test; sprawdź strony renderowane na serwerze w przeglądarce, gdy zmienia się `public_web` lub `admin_ui`; warunek `/goal` określa definicję ukończenia taska | Komenda, wynik i środowisko w PR; zrzuty ekranu przy zmianach stron |
+| 5 · Review | `/simplify`, potem macierz review poniżej; popraw albo uzasadnij każde ustalenie | Tabela ustaleń w PR: poprawione / nie dotyczy z powodem |
+| 6 · PR | Otwórz PR z szablonem (albo przez `/ship`); działa CI; review Claude w GitHub Actions komentuje diff; `/steward` pilnuje CI, konfliktów i komentarzy | Wypełniony szablon PR; zielone CI |
+| 7 · Scalenie | Wyłącznie decyzja człowieka | — |
 
-## Definition of done with `/goal`
+## Definicja ukończenia z `/goal`
 
-Each task session sets a `/goal` condition derived from the task's acceptance criteria, at minimum: required checks pass, evidence is recorded in the task document, and the status in the document matches the parent index. A separate evaluator model checks the condition after each turn, so "done" is not self-declared.
+Każda sesja taska ustawia warunek `/goal` wyprowadzony z kryteriów akceptacji taska, co najmniej: wymagane kontrole przechodzą, dowody są zapisane w dokumencie taska, a status w dokumencie zgadza się z indeksem rodzica. Osobny model oceniający sprawdza warunek po każdej turze, więc „gotowe” nie jest deklaracją samego agenta.
 
-## Review matrix
+## Macierz review
 
-| Change touches | Review |
+| Zmiana dotyczy | Review |
 |---|---|
-| Any code | `/code-review` and the matching [F-004](../F-004-specialised-subagents/README.md) subagents |
-| Authentication, accounts, account deletion, `public_web`, `admin_ui` | additionally `/security-review` |
-| LLM calls or prompts | additionally `llm-cost-reviewer` |
-| LSP manifests or inflection | additionally `lsp-linguist` |
-| Very large or cross-cutting PRs (for example F-009 stage 4, E-006 integration) | additionally Ultrareview or the `pr-deep-review` workflow ([F-011](../F-011-multi-agent-workflows/README.md)) |
-| Guardrail configuration: `.claude/settings.json`, `.claude/hooks/`, `.github/workflows/` | CI review: these files enforce the rules in [F-002](../F-002-guardrails-and-hooks/README.md) and are treated as code |
-| Documentation only, including skill and agent definitions | `docs-steward`; no CI review |
+| Dowolnego kodu | `/code-review` i pasujące subagenty z [F-004](../F-004-specialised-subagents/README.md) |
+| Uwierzytelniania, kont, usuwania kont, `public_web`, `admin_ui` | dodatkowo `/security-review` |
+| Wywołań LLM lub promptów | dodatkowo `llm-cost-reviewer` |
+| Manifestów LSP lub odmian | dodatkowo `lsp-linguist` |
+| Bardzo dużych albo przekrojowych PR-ów (np. F-009 etap 4, integracja E-006) | dodatkowo Ultrareview albo workflow `pr-deep-review` ([F-011](../F-011-multi-agent-workflows/README.md)) |
+| Konfiguracji zabezpieczeń: `.claude/settings.json`, `.claude/hooks/`, `.github/workflows/` | Review w CI: te pliki egzekwują zasady z [F-002](../F-002-guardrails-and-hooks/README.md) i są traktowane jak kod |
+| Tylko dokumentacji, łącznie z definicjami skilli i agentów | `docs-steward`; bez review w CI |
 
-## CI review
+## Review w CI
 
-- Install the Claude GitHub App and add a workflow that reviews PRs touching `backend/`, `android/`, `scripts/`, `.claude/settings.json`, `.claude/hooks/` or `.github/workflows/`.
-- Documentation-only PRs get no CI review by design. They are covered by `docs-steward` before the PR, by the deterministic checks from [F-009](../F-009-repository-cleanup/README.md) stage 1 on every PR, and by the weekly steward ([F-010](../F-010-repository-steward/README.md)).
-- The workflow reads `CLAUDE.md`, has read-only repository permissions plus PR comments, and runs with capped turns and a timeout.
-- **Fork PRs:** the automatic review runs only for PRs whose head branch is in this repository (`github.event.pull_request.head.repo.full_name == github.repository`). GitHub does not pass secrets to `pull_request` runs from forks, and `pull_request_target` is not used, because it would expose the credential to a run that could execute PR-owned code, hooks or settings. A fork PR is reviewed by the owner in a local session, from a trusted checkout.
-- The credential is stored in repository secrets and shared with [F-010](../F-010-repository-steward/README.md) (decision D-008): a Claude subscription OAuth token (`CLAUDE_CODE_OAUTH_TOKEN`, generated with `claude setup-token`, passed as `claude_code_oauth_token`). Runs have capped turns and a timeout.
-- Claude review replaces Copilot review (decision D-007); the Copilot instructions file is reduced to a pointer.
-- `@claude` mentions in issues and PRs are enabled for questions, analysis and review comments, with the same read-only permissions. The workflow runs only when the commenter is the repository owner: on a public repository anyone can open an issue, and an open trigger would spend the credential. Implementation from an issue (pushing a branch and opening a PR) is out of scope for the first version and happens in local sessions; a separate workflow with its own permissions (branch push only, never `main`, no merge, capped turns, owner-only trigger) is the trigger-based follow-up.
+- Zainstaluj aplikację Claude GitHub App i dodaj workflow, który robi review PR-ów dotykających `backend/`, `android/`, `scripts/`, `.claude/settings.json`, `.claude/hooks/` lub `.github/workflows/`.
+- PR-y zawierające tylko dokumentację celowo nie dostają review w CI. Obejmuje je `docs-steward` przed PR, deterministyczne kontrole z [F-009](../F-009-repository-cleanup/README.md) etap 1 przy każdym PR i cotygodniowy steward ([F-010](../F-010-repository-steward/README.md)).
+- Workflow czyta `CLAUDE.md`, ma uprawnienia do repozytorium tylko do odczytu plus komentarze w PR i działa z ograniczoną liczbą tur i limitem czasu.
+- **PR-y z forków:** automatyczne review działa tylko dla PR-ów, których gałąź źródłowa jest w tym repozytorium (`github.event.pull_request.head.repo.full_name == github.repository`). GitHub nie przekazuje sekretów do uruchomień `pull_request` z forków, a `pull_request_target` nie jest używany, bo wystawiłby poświadczenie uruchomieniu, które mogłoby wykonać kod, hooki lub ustawienia należące do PR. PR z forka sprawdza właściciel w lokalnej sesji, z zaufanej kopii roboczej.
+- Poświadczenie jest przechowywane w sekretach repozytorium i współdzielone z [F-010](../F-010-repository-steward/README.md) (decyzja D-008): token OAuth subskrypcji Claude (`CLAUDE_CODE_OAUTH_TOKEN`, wygenerowany przez `claude setup-token`, przekazywany jako `claude_code_oauth_token`). Uruchomienia mają ograniczoną liczbę tur i limit czasu.
+- Review Claude zastępuje review Copilota (decyzja D-007); plik instrukcji Copilota zostaje ograniczony do odesłania.
+- Wzmianki `@claude` w issues i PR-ach są włączone dla pytań, analiz i komentarzy review, z tymi samymi uprawnieniami tylko do odczytu. Workflow działa tylko wtedy, gdy komentującym jest właściciel repozytorium: w publicznym repozytorium każdy może otworzyć issue, a otwarty wyzwalacz zużywałby poświadczenie. Implementacja z issue (wypchnięcie gałęzi i otwarcie PR) jest poza zakresem pierwszej wersji i odbywa się w lokalnych sesjach; osobny workflow z własnymi uprawnieniami (tylko push gałęzi, nigdy `main`, bez scalania, ograniczona liczba tur, wyzwalacz tylko dla właściciela) to dalszy krok uruchamiany warunkiem.
 
-## Work tracking (decision D-018)
+## Śledzenie pracy (decyzja D-018)
 
-Each kind of work has one source of truth; nothing is tracked twice by hand.
+Każdy rodzaj pracy ma jedno źródło prawdy; nic nie jest śledzone ręcznie dwa razy.
 
-| Work | Source of truth | Status lives in |
+| Praca | Źródło prawdy | Gdzie jest status |
 |---|---|---|
-| Epics, features, tasks | `docs/epics/` | The document header and the parent index ([zasady.md](../../../zasady.md)) |
-| Bugs | GitHub Issues from the bug template | The issue; closed by the PR with `Fixes #N` |
-| Steward reports | GitHub Issues with the `steward` label | The issue ([F-010](../F-010-repository-steward/README.md)) |
-| Work in progress | Pull requests | The PR and its CI |
+| Epiki, feature'y, taski | `docs/epics/` | Nagłówek dokumentu i indeks rodzica ([zasady.md](../../../zasady.md)) |
+| Błędy | GitHub Issues z szablonu błędu | Issue; zamyka je PR z `Fixes #N` |
+| Raporty stewarda | GitHub Issues z etykietą `steward` | Issue ([F-010](../F-010-repository-steward/README.md)) |
+| Praca w toku | Pull requesty | PR i jego CI |
 
-A **GitHub Projects board** is a view over issues and PRs, filled by the board's built-in workflows rather than by hand:
+**Tablica GitHub Projects** jest widokiem na issues i PR-y, wypełnianym przez wbudowane workflowy tablicy, a nie ręcznie:
 
-| Column | Contents | Moved by |
+| Kolumna | Zawartość | Przesuwa |
 |---|---|---|
-| Backlog | New bug issues | Auto-add on issue creation |
-| Accepted | Bugs accepted for fixing (`accepted` label; not `ready`, which keeps its meaning from [zasady.md](../../../zasady.md)) | The owner (the acceptance decision) |
-| In progress | Issues with a linked PR | PR linked to the issue |
-| In review | Open PRs | Auto-add on PR creation |
-| Done | Closed issues, merged PRs | Issue closed, PR merged |
+| Backlog | Nowe issues błędów | Automatyczne dodanie przy utworzeniu issue |
+| Accepted | Błędy przyjęte do poprawy (etykieta `accepted`; nie `ready`, które zachowuje znaczenie z [zasady.md](../../../zasady.md)) | Właściciel (decyzja o przyjęciu) |
+| In progress | Issues z połączonym PR | Połączenie PR z issue |
+| In review | Otwarte PR-y | Automatyczne dodanie przy utworzeniu PR |
+| Done | Zamknięte issues, scalone PR-y | Zamknięcie issue, scalenie PR |
 
-Tasks from `docs/epics/` do not get board cards: the epic registry and feature indexes are their board, and a task appears on the board through its PR. PR titles keep the conventional-commit style used so far, `type(scope): summary`. A PR that delivers one task ends the title with its full ID, for example `feat(lsp): map Polish noun forms (E-006/F-005/T-002)`, and names it under "Linked task" in the PR template; an epic- or feature-level PR uses the ID as the scope, as in `docs(E-007): …`; a bug fix links its issue with `Fixes #N`. The board therefore shows all current work while plan status stays only in the repository.
+Taski z `docs/epics/` nie dostają kart na tablicy: rejestr epików i indeksy feature'ów są ich tablicą, a task pojawia się na tablicy przez swój PR. Tytuły PR-ów zachowują dotychczasowy styl conventional commits, `type(scope): summary`. PR, który dostarcza jeden task, kończy tytuł jego pełnym ID, np. `feat(lsp): mapuj formy polskich rzeczowników (E-006/F-005/T-002)`, i podaje je w sekcji „Powiązany task” szablonu PR; PR na poziomie epica lub feature'a używa ID jako zakresu, jak w `docs(E-007): …`; poprawka błędu łączy swoje issue przez `Fixes #N`. Tablica pokazuje więc całą bieżącą pracę, a status planu zostaje tylko w repozytorium.
 
-## PR template
+## Szablon PR
 
-`.github/pull_request_template.md` with sections: linked task (full ID), plan summary, checks run with results, review findings and their resolution, risks and rollback, and whether a deploy is involved (backend only).
+`.github/pull_request_template.md` z sekcjami: powiązany task (pełne ID), podsumowanie planu, uruchomione kontrole z wynikami, ustalenia z review i sposób ich rozwiązania, ryzyka i wycofanie zmiany oraz informacja, czy zmiana wymaga wdrożenia (tylko backend).
 
-## Scope
+## Zakres
 
-- The documented loop in `CLAUDE.md` (short) and in the way-of-working guide ([F-008](../F-008-adoption-and-measurement/README.md)).
-- PR template, GitHub Actions review workflow, `.gitignore` entry for worktrees.
-- The GitHub Projects board with its built-in workflows, the labels `bug`, `accepted` and `steward`, and the PR title convention.
+- Opisana pętla w `CLAUDE.md` (krótko) i w przewodniku po sposobie pracy ([F-008](../F-008-adoption-and-measurement/README.md)).
+- Szablon PR, workflow review w GitHub Actions, wpis w `.gitignore` dla worktree.
+- Tablica GitHub Projects z wbudowanymi workflowami, etykiety `bug`, `accepted` i `steward` oraz konwencja tytułów PR.
 
-## Out of scope
+## Poza zakresem
 
-- Automatic merging or auto-approval.
-- One tracking issue per task. With a single maintainer it would duplicate the status kept in the documents. Trigger to revisit: a second regular contributor; that change also requires updating the statuses in [zasady.md](../../../zasady.md).
-- Running agents against production.
+- Automatyczne scalanie lub automatyczne zatwierdzanie.
+- Jedno issue śledzące na każdy task. Przy jednym opiekunie dublowałoby status trzymany w dokumentach. Warunek ponownego rozpatrzenia: drugi stały współtwórca; ta zmiana wymaga też aktualizacji statusów w [zasady.md](../../../zasady.md).
+- Uruchamianie agentów na produkcji.
 
-## Acceptance criteria
+## Kryteria akceptacji
 
-1. One complete E-006 task is delivered through all seven steps, and its PR contains every evidence item.
-2. The CI review posts comments on a test PR, does not run for documentation-only PRs, and is skipped (not failed) for a PR from a fork.
-3. Two sessions can work in parallel worktrees without touching each other's files.
-4. The review workflow has no write permission to contents and cannot merge; an `@claude` comment from a non-owner account does not start a run.
-5. A PR touching account deletion shows a `/security-review` result in its findings table.
-6. A task session ends only after its `/goal` evaluator confirms the definition of done.
-7. On the board, a new bug issue appears in Backlog, moves to In progress when a PR links it and to Done when the PR is merged, without a manual move except Accepted.
+1. Jeden kompletny task E-006 jest dostarczony przez wszystkie siedem kroków, a jego PR zawiera każdy element dowodów.
+2. Review w CI publikuje komentarze w testowym PR, nie działa dla PR-ów zawierających tylko dokumentację i jest pomijane (a nie kończy się błędem) dla PR z forka.
+3. Dwie sesje mogą pracować równolegle w osobnych worktree bez dotykania swoich plików.
+4. Workflow review nie ma prawa zapisu do zawartości repozytorium i nie może scalać; komentarz `@claude` z konta innego niż właściciel nie uruchamia workflow.
+5. PR dotykający usuwania konta pokazuje wynik `/security-review` w tabeli ustaleń.
+6. Sesja taska kończy się dopiero, gdy jej model oceniający `/goal` potwierdzi definicję ukończenia.
+7. Na tablicy nowe issue błędu pojawia się w kolumnie Backlog, przechodzi do In progress, gdy połączy się z nim PR, i do Done po scaleniu PR, bez ręcznego przesuwania poza Accepted.
 
-## Verification
+## Weryfikacja
 
-Links to the pilot PR and the test PR recorded in this README.
+Linki do pilotażowego PR i testowego PR zapisane w tym README.
 
-## Dependencies
+## Zależności
 
 - **Start:** [E-007/F-001](../F-001-repository-foundation/README.md), [E-007/F-002](../F-002-guardrails-and-hooks/README.md).
-- **Integration:** [E-007/F-003](../F-003-project-skills/README.md), [E-007/F-004](../F-004-specialised-subagents/README.md).
-- **Decisions:** D-007 and D-008 in the [epic](../../README.md#decisions).
+- **Integracja:** [E-007/F-003](../F-003-project-skills/README.md), [E-007/F-004](../F-004-specialised-subagents/README.md).
+- **Decyzje:** D-007 i D-008 w [epicu](../../README.md#decyzje).

@@ -1,86 +1,86 @@
-# E-007/F-003 · Project skills
+# E-007/F-003 · Skille projektu
 
 **Status:** `draft` · **Epic:** [E-007](../../README.md)
 
 ## Problem
 
-Several multi-step procedures are repeated in almost every work session and explained again each time. When a step is forgotten, the result looks finished but is not: the emulator cannot reach the API, a locale is missing, or a task document breaks the numbering rules.
+Kilka wieloetapowych procedur powtarza się niemal w każdej sesji pracy i za każdym razem jest tłumaczonych od nowa. Gdy jakiś krok zostanie pominięty, wynik wygląda na skończony, ale nie jest: emulator nie łączy się z API, brakuje lokalizacji albo dokument taska łamie zasady numeracji.
 
-Writing specifications is the largest of these procedures. [zasady.md](../../../zasady.md) requires a lot before `ready`: value, scope, flows, UX, technical contracts with the current state of the code, decisions, dependencies, measurable acceptance criteria and verification. Today the maintainer writes epics, features and tasks by hand, although most of the content comes from reading the code and existing documents. Bugs have no defined path at all: there are no issues, and a single defect does not justify an epic or a feature.
+Największą z tych procedur jest pisanie specyfikacji. [zasady.md](../../../zasady.md) wymagają wiele przed `ready`: wartości, zakresu, przepływów, UX, kontraktów technicznych z aktualnym stanem kodu, decyzji, zależności, mierzalnych kryteriów akceptacji i weryfikacji. Dziś opiekun pisze epiki, feature'y i taski ręcznie, choć większość treści pochodzi z czytania kodu i istniejących dokumentów. Błędy nie mają w ogóle określonej drogi: nie ma issues, a pojedynczy błąd nie uzasadnia epica ani feature'a.
 
-## Outcome
+## Rezultat
 
-Recurring procedures are versioned skills in `.claude/skills/`. They are invoked by name or picked up automatically when the task matches, and they reuse the existing scripts instead of duplicating logic.
+Powtarzalne procedury są wersjonowanymi skillami w `.claude/skills/`. Wywołuje się je po nazwie albo uruchamiają się automatycznie, gdy zadanie pasuje, i korzystają z istniejących skryptów zamiast powielać logikę.
 
-## Proposed skills
+## Proponowane skille
 
-| Skill | Trigger | Steps | Reuses |
+| Skill | Wyzwalacz | Kroki | Korzysta z |
 |---|---|---|---|
-| `local-api` | "start the API", "I want to test on the emulator" | Start local PostgreSQL; start the API without stale code; set emulator port forwarding; confirm `/health` from the device side; report what is running and how to stop it | The single backend launcher from [F-009](../F-009-repository-cleanup/README.md) stage 5 (in `scripts/`, using `uv`), values from `CLAUDE.local.md` |
-| `new-epic`, `new-feature`, `new-task` | "I want …", a one-sentence idea, a steward finding or a bug that outgrew an issue | See [Specification skills](#specification-skills) | [zasady.md](../../../zasady.md), `docs-steward` from [F-004](../F-004-specialised-subagents/README.md) |
-| `report-bug` | "this does not work", a crash, a wrong result | See [Bug reports](#bug-reports) | GitHub Issues, bug issue template from [F-001](../F-001-repository-foundation/README.md) |
-| `close-task` | Finishing a task | Run the required checks; record results, build version and environment as evidence; update status in the document and the parent index together; refuse `done` when a required check was skipped | `scripts/ci_check.py`, Gradle checks |
-| `ui-string` | Adding or changing a UI text | Add the key to every locale; translate or mark per the existing i18n tooling; run the string check | `scripts/i18n_*.py`, `scripts/check_ui_strings.py` |
-| `tester-apk` | Building the tester APK | Zbuduj podpisaną alfę przez `build-alpha.ps1` z nowym `versionCode`; skrypt sam sprawdza pakiet, wersję i certyfikat; w `dist/` zostaje tylko `Vocabulario.apk` | `build-alpha.ps1` i `scripts/check_alpha_apk.py`: jedyna ścieżka APK dla testerów ([D-020](../../README.md#decisions)), opis w [wydaniu Androida](../../../../setup/wydanie-android.md#publiczna-alpha-przed-play) |
-| `lsp-language` | Working on a language manifest or inflection grid | Load the manifest rules, validation script and E-006 grid conventions; run LSP sync and validation | `backend/app/lsp/`, `scripts/lsp_sync.py`, E-006 validation scripts once merged |
+| `local-api` | „uruchom API”, „chcę testować na emulatorze” | Uruchom lokalny PostgreSQL; uruchom API bez nieaktualnego kodu; ustaw przekierowanie portów emulatora; potwierdź `/health` od strony urządzenia; zgłoś, co działa i jak to zatrzymać | Jeden skrypt startowy backendu z [F-009](../F-009-repository-cleanup/README.md) etap 5 (w `scripts/`, przez `uv`), wartości z `CLAUDE.local.md` |
+| `new-epic`, `new-feature`, `new-task` | „Chcę …”, pomysł w jednym zdaniu, ustalenie stewarda albo błąd, który przerósł issue | Zob. [Skille specyfikacji](#skille-specyfikacji) | [zasady.md](../../../zasady.md), `docs-steward` z [F-004](../F-004-specialised-subagents/README.md) |
+| `report-bug` | „to nie działa”, awaria, błędny wynik | Zob. [Zgłoszenia błędów](#zgłoszenia-błędów) | GitHub Issues, szablon issue błędu z [F-001](../F-001-repository-foundation/README.md) |
+| `close-task` | Kończenie taska | Uruchom wymagane kontrole; zapisz wyniki, wersję buildu i środowisko jako dowody; zaktualizuj status w dokumencie i indeksie rodzica razem; odmów `done`, gdy wymagana kontrola została pominięta | `scripts/ci_check.py`, kontrole Gradle |
+| `ui-string` | Dodanie lub zmiana tekstu interfejsu | Dodaj klucz w każdej lokalizacji; przetłumacz albo oznacz zgodnie z istniejącymi narzędziami i18n; uruchom kontrolę tekstów | `scripts/i18n_*.py`, `scripts/check_ui_strings.py` |
+| `tester-apk` | Budowanie APK dla testerów | Zbuduj podpisaną alfę przez `build-alpha.ps1` z nowym `versionCode`; skrypt sam sprawdza pakiet, wersję i certyfikat; w `dist/` zostaje tylko `Vocabulario.apk` | `build-alpha.ps1` i `scripts/check_alpha_apk.py`: jedyna ścieżka APK dla testerów ([D-020](../../README.md#decyzje)), opis w [wydaniu Androida](../../../../setup/wydanie-android.md#publiczna-alpha-przed-play) |
+| `lsp-language` | Praca nad manifestem języka albo siatką odmian | Wczytaj zasady manifestu, skrypt walidacji i konwencje siatek z E-006; uruchom synchronizację i walidację LSP | `backend/app/lsp/`, `scripts/lsp_sync.py`, skrypty walidacji E-006 po ich scaleniu |
 
-Each skill has a concise `SKILL.md` (purpose, when to use, steps, definition of done) and keeps long reference material in supporting files next to it.
+Każdy skill ma zwięzły `SKILL.md` (cel, kiedy używać, kroki, definicja ukończenia), a dłuższe materiały referencyjne trzyma w plikach pomocniczych obok.
 
-## Specification skills
+## Skille specyfikacji
 
-The three skills share one procedure file and differ only in the level and the template. From a short description they produce a complete document, not a skeleton:
+Trzy skille dzielą jeden plik procedury i różnią się tylko poziomem i szablonem. Z krótkiego opisu tworzą kompletny dokument, a nie szkielet:
 
-1. **Research.** In plan mode, read the code, the parent epic or feature, related epics and their decisions. Record the current state of the code, integration points and dependencies with full IDs.
-2. **Ask only owner questions.** Product behaviour, costs and commitments are the owner's decisions ([zasady.md](../../../zasady.md)); the skill asks about them as short multiple-choice questions. Technical choices are proposed by the skill, not asked.
-3. **Write.** After the owner answers, leave plan mode (switch to `acceptEdits`), because plan mode does not edit files. Find the next free ID, create the folder and file from the template, fill in every section required by [zasady.md](../../../zasady.md) (or mark it "not applicable" with a reason), add the row to the parent index and set `draft`. Unresolved questions are listed with an owner and the blocked task.
-4. **Review.** Run `docs-steward` on the new document and fix its findings.
-5. **Hand over.** Open a PR with the document. The owner reviews and sets `ready` (decision D-017); the skill never sets `ready` on its own specification.
+1. **Rozpoznanie.** W trybie plan przeczytaj kod, nadrzędny epic lub feature, powiązane epiki i ich decyzje. Zapisz aktualny stan kodu, punkty integracji i zależności z pełnymi ID.
+2. **Pytaj tylko o sprawy właściciela.** Zachowanie produktu, koszty i zobowiązania to decyzje właściciela ([zasady.md](../../../zasady.md)); skill pyta o nie krótkimi pytaniami wielokrotnego wyboru. Wybory techniczne skill proponuje, a nie o nie pyta.
+3. **Pisanie.** Gdy właściciel odpowie, wyjdź z trybu plan (przełącz na `acceptEdits`), bo tryb plan nie edytuje plików. Znajdź następne wolne ID, utwórz katalog i plik z szablonu, wypełnij każdą sekcję wymaganą przez [zasady.md](../../../zasady.md) (albo oznacz ją jako „nie dotyczy” z powodem), dodaj wiersz do indeksu rodzica i ustaw `draft`. Nierozstrzygnięte pytania są wypisane z właścicielem i blokowanym taskiem.
+4. **Review.** Uruchom `docs-steward` na nowym dokumencie i popraw jego ustalenia.
+5. **Przekazanie.** Otwórz PR z dokumentem. Właściciel robi review i ustawia `ready` (decyzja D-017); skill nigdy sam nie ustawia `ready` na swojej specyfikacji.
 
-`new-epic` also proposes the feature split; each feature is then written with `new-feature` in the same or a later session.
+`new-epic` proponuje też podział na feature'y; każdy feature jest potem pisany przez `new-feature` w tej samej albo późniejszej sesji.
 
-## Bug reports
+## Zgłoszenia błędów
 
-**Security first.** The repository is public. A security-relevant defect (authentication, accounts and account deletion, data exposure, secrets, `public_web`, `admin_ui`) is never filed as a public issue: `report-bug` routes it to a private GitHub security advisory (private vulnerability reporting, [F-001](../F-001-repository-foundation/README.md)). A neutral PR description does not hide the diff or the regression test, so the fix path depends on severity, decided by the owner in the advisory:
+**Najpierw bezpieczeństwo.** Repozytorium jest publiczne. Błąd istotny dla bezpieczeństwa (uwierzytelnianie, konta i usuwanie kont, ujawnienie danych, sekrety, `public_web`, `admin_ui`) nigdy nie jest zgłaszany jako publiczne issue: `report-bug` kieruje go do prywatnego GitHub security advisory (prywatne zgłaszanie podatności, [F-001](../F-001-repository-foundation/README.md)). Neutralny opis PR nie ukrywa diffu ani testu regresji, więc droga poprawki zależy od wagi błędu, o której właściciel decyduje w advisory:
 
-| Severity | Fix path |
+| Waga | Droga poprawki |
 |---|---|
-| Exploitable in a deployed version | The fix is developed and reviewed in the advisory's temporary private fork. The owner merges and deploys it, then publishes the advisory; nothing about the defect is public before the patched version runs |
-| Latent or low risk (not exploitable in the deployed configuration, as audit finding 1.2 was after the Railway check) | A normal PR with a neutral description; the advisory is closed with a link |
+| Możliwy do wykorzystania we wdrożonej wersji | Poprawka powstaje i przechodzi review w tymczasowym prywatnym forku advisory. Właściciel ją scala i wdraża, a potem publikuje advisory; nic o błędzie nie jest publiczne, zanim nie działa poprawiona wersja |
+| Ukryty albo o niskim ryzyku (niemożliwy do wykorzystania we wdrożonej konfiguracji, jak ustalenie audytu 1.2 po sprawdzeniu Railway) | Zwykły PR z neutralnym opisem; advisory jest zamykane z linkiem |
 
-For other defects, `report-bug` turns a description into a GitHub issue from the bug template: steps to reproduce, expected and actual behaviour, environment and app version, and evidence (log excerpt with personal data removed, screenshot). Before filing, it searches the code and existing issues, and adds the suspected location and any duplicate.
+Dla pozostałych błędów `report-bug` zamienia opis w GitHub issue z szablonu błędu: kroki odtworzenia, oczekiwane i faktyczne zachowanie, środowisko i wersja aplikacji oraz dowody (fragment logu bez danych osobowych, zrzut ekranu). Przed zgłoszeniem przeszukuje kod i istniejące issues, a potem dopisuje podejrzewane miejsce i ewentualny duplikat.
 
-| Bug size | Path |
+| Wielkość błędu | Droga |
 |---|---|
-| A defect with a clear, local fix | The issue is the specification. The fix follows the delivery loop in [F-005](../F-005-delivery-workflow/README.md): `fix/` branch, a failing test that reproduces it, the fix, PR linked with `Fixes #N`. The fix is made in a local Claude Code session; `@claude` in CI stays read-only ([F-005](../F-005-delivery-workflow/README.md#ci-review)) |
-| A defect that changes behaviour, needs a product decision or spans several areas | The skill proposes a task or feature in the owning epic and writes it with `new-task` or `new-feature`; the issue links to it |
+| Błąd z jasną, lokalną poprawką | Issue jest specyfikacją. Poprawka idzie pętlą dostarczania z [F-005](../F-005-delivery-workflow/README.md): gałąź `fix/`, nieprzechodzący test, który odtwarza błąd, poprawka, PR połączony przez `Fixes #N`. Poprawka powstaje w lokalnej sesji Claude Code; `@claude` w CI pozostaje tylko do odczytu ([F-005](../F-005-delivery-workflow/README.md#review-w-ci)) |
+| Błąd, który zmienia zachowanie, wymaga decyzji produktowej albo obejmuje kilka obszarów | Skill proponuje task lub feature w epiku, do którego błąd należy, i pisze go przez `new-task` albo `new-feature`; issue do niego linkuje |
 
-Bugs found during work on a task are fixed within that task when they are in its scope; otherwise they get an issue instead of growing the task.
+Błędy znalezione podczas pracy nad taskiem są poprawiane w tym tasku, jeśli mieszczą się w jego zakresie; w przeciwnym razie dostają issue, zamiast rozszerzać task.
 
-## Scope
+## Zakres
 
-- The skills above, starting with the specification skills, `report-bug`, `close-task` and `local-api`.
-- Removing the procedures from prompts and local notes once a skill covers them.
+- Powyższe skille, zaczynając od skilli specyfikacji, `report-bug`, `close-task` i `local-api`.
+- Usunięcie procedur z promptów i lokalnych notatek, gdy obejmie je skill.
 
-## Out of scope
+## Poza zakresem
 
-- New scripts with new behaviour. A skill that needs missing automation records the gap as a separate task.
+- Nowe skrypty z nowym zachowaniem. Skill, który potrzebuje brakującej automatyzacji, zapisuje tę lukę jako osobny task.
 
-## Acceptance criteria
+## Kryteria akceptacji
 
-1. Each skill appears in the `/` menu and runs end to end on the maintainer's machine.
-2. `local-api` ends with a request from the emulator visible in the API log, not just `/health` on the host.
-3. From a one-sentence description, `new-feature` produces a document that passes `docs-steward` against [zasady.md](../../../zasady.md) (ID, status, parent index row, relative links, every required section filled or marked not applicable), and every question it asked was an owner decision. Tested on two real requests.
-4. No specification skill sets `ready`; the PR leaves the status at `draft`.
-5. `report-bug` files an issue from the template with reproduction steps and a suspected code location; a seeded duplicate is detected; a seeded security defect goes to a private advisory, not a public issue, and the skill proposes the fix path for its severity.
-6. `close-task` refuses to mark `done` when a required check failed or was skipped, and says which one.
-7. No skill contains secrets or machine-specific values; those come from `CLAUDE.local.md`.
+1. Każdy skill pojawia się w menu `/` i działa od początku do końca na komputerze opiekuna.
+2. `local-api` kończy się żądaniem z emulatora widocznym w logu API, a nie samym `/health` na hoście.
+3. Z opisu w jednym zdaniu `new-feature` tworzy dokument, który przechodzi `docs-steward` względem [zasady.md](../../../zasady.md) (ID, status, wiersz w indeksie rodzica, linki względne, każda wymagana sekcja wypełniona albo oznaczona jako nie dotyczy), a każde zadane pytanie było decyzją właściciela. Sprawdzone na dwóch prawdziwych prośbach.
+4. Żaden skill specyfikacji nie ustawia `ready`; PR zostawia status `draft`.
+5. `report-bug` zgłasza issue z szablonu z krokami odtworzenia i podejrzewanym miejscem w kodzie; podstawiony duplikat zostaje wykryty; podstawiony błąd bezpieczeństwa trafia do prywatnego advisory, a nie do publicznego issue, a skill proponuje drogę poprawki odpowiednią do jego wagi.
+6. `close-task` odmawia oznaczenia `done`, gdy wymagana kontrola nie przeszła albo została pominięta, i mówi, która.
+7. Żaden skill nie zawiera sekretów ani wartości zależnych od komputera; te pochodzą z `CLAUDE.local.md`.
 
-## Verification
+## Weryfikacja
 
-Each skill is used at least once on real E-006 work; the session outcome is recorded in this README.
+Każdy skill jest użyty co najmniej raz przy prawdziwej pracy nad E-006; wynik sesji jest zapisany w tym README.
 
-## Dependencies
+## Zależności
 
 - **Start:** [E-007/F-001](../F-001-repository-foundation/README.md).
-- **Integration:** [E-007/F-002](../F-002-guardrails-and-hooks/README.md) permissions must allow the commands the skills run.
-- **Inputs:** [E-007/F-009](../F-009-repository-cleanup/README.md) stage 2 (jedna ścieżka APK dla testerów, rozstrzygnięta w D-020) for `tester-apk` and stage 5 (one backend launcher) for `local-api`.
+- **Integracja:** uprawnienia z [E-007/F-002](../F-002-guardrails-and-hooks/README.md) muszą dopuszczać komendy uruchamiane przez skille.
+- **Wejścia:** [E-007/F-009](../F-009-repository-cleanup/README.md) etap 2 (jedna ścieżka APK dla testerów, rozstrzygnięta w D-020) dla `tester-apk` i etap 5 (jeden skrypt startowy backendu) dla `local-api`.

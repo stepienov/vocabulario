@@ -14,7 +14,7 @@ The way of working is documented in one place, linked from the README, and its e
 
 1. **Way-of-working guide** in `docs/reference/agentic-workflow.md` (Polish, D-019): the loop from [F-005](../F-005-delivery-workflow/README.md), when to use which skill and subagent, how to manage context and parallel sessions, what agents are never allowed to do, and how to extend the setup.
 2. **README section** "How this project is developed" with the start date (13 December 2026) and a link to the guide.
-3. **Measurement**: the success measures from the [epic](../../README.md#success-measures) collected from PR descriptions, CI history, steward reports and Claude Code OpenTelemetry data (sessions, tokens, cost, tool acceptance) exported to a local collector, for four weeks.
+3. **Measurement**: the success measures from the [epic](../../README.md#miary-sukcesu) collected from PR descriptions, CI history, steward reports and Claude Code OpenTelemetry data (sessions, tokens, cost, tool acceptance) exported to a local collector, for four weeks.
    - The guide also records the model and effort policy, context practices (`/clear` between tasks, `/compact` with a focus, checkpoints and what `/rewind` does not revert) and the decision table from [F-011](../F-011-multi-agent-workflows/README.md).
    - After four weeks the measures may be published as a private dashboard artifact.
 4. **Retrospective** in `sources/retrospective-<date>.md`: what worked, what was removed, cost, and changes to the setup.
