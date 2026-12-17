@@ -4,7 +4,7 @@
 
 ## Problem
 
-[Audyt z 13 grudnia 2026](../../sources/repository-audit-2026-12-13.md) pokazał, jak repozytorium się rozjeżdża, gdy nikt tego nie pilnuje: dokumentacja napisana przed implementacją i nigdy nie zaktualizowana, kod po wycofanych funkcjach, zdublowane funkcje pomocnicze, nieaktualne instrukcje dla agentów. Jednorazowe porządki ([F-009](../F-009-repository-cleanup/README.md)) naprawiają dzisiejszy stan, ale te same siły działają przy każdej zmianie. Praca z agentami to pogarsza: agenci szybko produkują tekst i kod, a każdy nieaktualny fakt w repozytorium staje się błędnym kontekstem dla następnego agenta.
+[Audyt z 13 grudnia 2026](../../sources/repository-audit-2026-12-13.md) pokazał, jak repozytorium się rozjeżdża, gdy nikt tego nie pilnuje: dokumentacja napisana przed implementacją, której potem nikt nie zaktualizował, kod po wycofanych funkcjach, zdublowane funkcje pomocnicze, nieaktualne instrukcje dla agentów. Jednorazowe porządki ([F-009](../F-009-repository-cleanup/README.md)) naprawiają dzisiejszy stan, ale te same siły działają przy każdej zmianie. Praca z agentami to pogarsza: agenci szybko produkują tekst i kod, a każdy nieaktualny fakt w repozytorium staje się błędnym kontekstem dla następnego agenta.
 
 ## Rezultat
 

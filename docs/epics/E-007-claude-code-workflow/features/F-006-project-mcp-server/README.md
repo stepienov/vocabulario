@@ -2,7 +2,7 @@
 
 **Status:** `parked` · **Epic:** [E-007](../../README.md)
 
-> **Odłożony (decyzja D-016).** Zgodnie z D-015 potrzeba nie jest jeszcze udowodniona przy jednym opiekunie, a narzędzia odmian zależą od nie scalonego kodu E-006. **Warunek wznowienia:** kod odmian E-006 ([F-004](../../../E-006-odmiany-z-darmowych-zrodel/features/F-004-darmowe-zrodla/README.md), [F-005](../../../E-006-odmiany-z-darmowych-zrodel/features/F-005-mapowanie-form/README.md)) jest scalony, a w co najmniej dwóch taskach E-006 agenci źle odczytali manifest lub rejestr źródeł albo zużyli na ich czytanie dużą część kontekstu. Poniższy projekt zostaje zachowany, żeby prace mogły ruszyć bez nowej analizy.
+> **Odłożony (decyzja D-016).** Zgodnie z D-015 potrzeba nie jest jeszcze udowodniona przy jednym opiekunie, a narzędzia odmian zależą od niescalonego kodu E-006. **Warunek wznowienia:** kod odmian E-006 ([F-004](../../../E-006-odmiany-z-darmowych-zrodel/features/F-004-darmowe-zrodla/README.md), [F-005](../../../E-006-odmiany-z-darmowych-zrodel/features/F-005-mapowanie-form/README.md)) jest scalony, a w co najmniej dwóch taskach E-006 agenci źle odczytali manifest lub rejestr źródeł albo zużyli na ich czytanie dużą część kontekstu. Poniższy projekt zostaje zachowany, żeby prace mogły ruszyć bez nowej analizy.
 
 ## Problem
 
