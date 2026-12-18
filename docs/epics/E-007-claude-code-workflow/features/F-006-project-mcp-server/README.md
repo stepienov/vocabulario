@@ -1,56 +1,56 @@
-# E-007/F-006 · Project MCP server
+# E-007/F-006 · Serwer MCP projektu
 
 **Status:** `parked` · **Epic:** [E-007](../../README.md)
 
-> **Parked (decision D-016).** Under D-015 the need is not yet proven for a single maintainer, and the inflection tools depend on E-006 code that is not merged. **Trigger to resume:** the E-006 inflection code ([F-004](../../../E-006-odmiany-z-darmowych-zrodel/features/F-004-darmowe-zrodla/README.md), [F-005](../../../E-006-odmiany-z-darmowych-zrodel/features/F-005-mapowanie-form/README.md)) is merged, and in at least two E-006 tasks agents misread a manifest or the source registry, or spent a large part of the context reading them. The design below is kept so work can start without new analysis.
+> **Odłożony (decyzja D-016).** Zgodnie z D-015 potrzeba nie jest jeszcze udowodniona przy jednym opiekunie, a narzędzia odmian zależą od niescalonego kodu E-006. **Warunek wznowienia:** kod odmian E-006 ([F-004](../../../E-006-odmiany-z-darmowych-zrodel/features/F-004-darmowe-zrodla/README.md), [F-005](../../../E-006-odmiany-z-darmowych-zrodel/features/F-005-mapowanie-form/README.md)) jest scalony, a w co najmniej dwóch taskach E-006 agenci źle odczytali manifest lub rejestr źródeł albo zużyli na ich czytanie dużą część kontekstu. Poniższy projekt zostaje zachowany, żeby prace mogły ruszyć bez nowej analizy.
 
 ## Problem
 
-Agents answer project-specific questions by reading large YAML manifests, source registries and scripts, or by asking the maintainer to paste data. Typical questions during E-006: "which cases does the Polish noun grid require?", "which free source covers Italian adjectives and under which licence?", "what does the inflection index return for this lemma?". Reading raw files for each question wastes context and invites mistakes.
+Agenci odpowiadają na pytania specyficzne dla projektu, czytając duże manifesty YAML, rejestry źródeł i skrypty albo prosząc opiekuna o wklejenie danych. Typowe pytania podczas E-006: „jakich przypadków wymaga siatka polskiego rzeczownika?”, „które darmowe źródło obejmuje włoskie przymiotniki i na jakiej licencji?”, „co zwraca indeks odmian dla tego lematu?”. Czytanie surowych plików przy każdym pytaniu marnuje kontekst i sprzyja pomyłkom.
 
-## Outcome
+## Rezultat
 
-A small, read-only MCP server in the repository exposes project knowledge as typed tools. Agents call a tool and get a precise answer instead of reading files.
+Mały serwer MCP w repozytorium, działający tylko do odczytu, udostępnia wiedzę o projekcie jako typowane narzędzia. Agenci wywołują narzędzie i dostają precyzyjną odpowiedź zamiast czytać pliki.
 
-## Proposed tools
+## Proponowane narzędzia
 
-| Tool | Returns | Source |
+| Narzędzie | Zwraca | Źródło |
 |---|---|---|
-| `lsp_manifest(lang)` | Parts of speech, tenses, cases, numbers and genders declared for a language | `backend/app/lsp/<lang>/manifest.yaml` through the existing loader |
-| `inflection_grid(lang, pos)` | Required fields of the grid for a part of speech | LSP models and E-006 grid conventions |
-| `inflection_sources(lang)` | Free sources, coverage and licence notes | Inflection source registry delivered by E-006 and its source catalogue |
-| `inflection_lookup(lang, lemma, pos)` | Forms found in the local inflection index, with source | Local inflection index delivered by E-006 |
+| `lsp_manifest(lang)` | Części mowy, czasy, przypadki, liczby i rodzaje zadeklarowane dla języka | `backend/app/lsp/<lang>/manifest.yaml` przez istniejący loader |
+| `inflection_grid(lang, pos)` | Wymagane pola siatki dla części mowy | Modele LSP i konwencje siatek E-006 |
+| `inflection_sources(lang)` | Darmowe źródła, pokrycie i uwagi o licencji | Rejestr źródeł odmian dostarczony przez E-006 i jego katalog źródeł |
+| `inflection_lookup(lang, lemma, pos)` | Formy znalezione w lokalnym indeksie odmian, ze źródłem | Lokalny indeks odmian dostarczony przez E-006 |
 
-Design rules:
+Zasady projektu:
 
-- Python, reusing backend modules (`app.lsp` and the inflection modules delivered by E-006) so there is no second implementation of the rules.
-- Read-only. No tool writes files or data.
-- Repository data only: no tool connects to a database (decision D-009). Import jobs contain user content, so a database tool needs its own decision with an explicit data boundary.
-- Registered in a committed `.mcp.json` at project scope; configuration without secrets.
+- Python, z wykorzystaniem modułów backendu (`app.lsp` i modułów odmian dostarczonych przez E-006), żeby nie było drugiej implementacji reguł.
+- Tylko do odczytu. Żadne narzędzie nie zapisuje plików ani danych.
+- Tylko dane z repozytorium: żadne narzędzie nie łączy się z bazą danych (decyzja D-009). Joby importu zawierają treści użytkowników, więc narzędzie bazodanowe wymaga osobnej decyzji z jawną granicą danych.
+- Zarejestrowany w commitowanym `.mcp.json` w zakresie projektu; konfiguracja bez sekretów.
 
-## Scope
+## Zakres
 
-- The server, its registration and tests for each tool.
-- A short usage section in `CLAUDE.md`.
+- Serwer, jego rejestracja i testy każdego narzędzia.
+- Krótka sekcja o użyciu w `CLAUDE.md`.
 
-## Out of scope
+## Poza zakresem
 
-- Any connection to production.
-- Database access and user data. Data used in tests is synthetic.
+- Jakiekolwiek połączenie z produkcją.
+- Dostęp do bazy danych i danych użytkowników. Dane w testach są syntetyczne.
 
-## Acceptance criteria
+## Kryteria akceptacji
 
-1. `/mcp` shows the server connected in a fresh session.
-2. Asked "which cases does the Polish noun grid require?", the agent calls `lsp_manifest` or `inflection_grid` instead of reading the YAML.
-3. Each tool has a unit test with synthetic data; `ci_check.py` runs them.
-4. The server starts in under 3 seconds on the maintainer's machine.
+1. `/mcp` pokazuje połączony serwer w nowej sesji.
+2. Zapytany „jakich przypadków wymaga siatka polskiego rzeczownika?” agent wywołuje `lsp_manifest` albo `inflection_grid` zamiast czytać YAML.
+3. Każde narzędzie ma test jednostkowy na danych syntetycznych; `ci_check.py` je uruchamia.
+4. Serwer startuje w mniej niż 3 sekundy na komputerze opiekuna.
 
-## Verification
+## Weryfikacja
 
-Tests in CI, plus a recorded session for criteria 1 and 2.
+Testy w CI oraz zapisana sesja dla kryteriów 1 i 2.
 
-## Dependencies
+## Zależności
 
 - **Start:** [E-007/F-001](../F-001-repository-foundation/README.md).
-- **Inputs:** [E-006/F-004](../../../E-006-odmiany-z-darmowych-zrodel/features/F-004-darmowe-zrodla/README.md) and [E-006/F-005](../../../E-006-odmiany-z-darmowych-zrodel/features/F-005-mapowanie-form/README.md) for the inflection index and sources. The inflection tools start once that code is merged; the LSP tools can start now.
-- **Decisions:** D-009 (repository data only, no database access) and D-016 (parked with the trigger above).
+- **Wejścia:** [E-006/F-004](../../../E-006-odmiany-z-darmowych-zrodel/features/F-004-darmowe-zrodla/README.md) i [E-006/F-005](../../../E-006-odmiany-z-darmowych-zrodel/features/F-005-mapowanie-form/README.md) dla indeksu odmian i źródeł. Narzędzia odmian powstają po scaleniu tego kodu; narzędzia LSP mogą powstać od razu.
+- **Decyzje:** D-009 (tylko dane z repozytorium, bez dostępu do bazy danych) i D-016 (odłożony z powyższym warunkiem).

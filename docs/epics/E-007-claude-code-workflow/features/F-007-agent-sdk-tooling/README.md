@@ -1,49 +1,49 @@
-# E-007/F-007 · Claude Agent SDK developer tooling
+# E-007/F-007 · Narzędzia deweloperskie na Claude Agent SDK
 
 **Status:** `parked` · **Epic:** [E-007](../../README.md)
 
-> **Parked (decision D-016).** Under D-015 a separate SDK tool is not yet needed: the `language-audit` workflow in [F-011](../F-011-multi-agent-workflows/README.md) covers the primary use case interactively. **Trigger to resume:** F-006 is resumed, and the inflection audit must run headless (for example in CI) or repeatedly in a way the workflow does not cover. The design below is kept.
+> **Odłożony (decyzja D-016).** Zgodnie z D-015 osobne narzędzie na SDK nie jest jeszcze potrzebne: workflow `language-audit` z [F-011](../F-011-multi-agent-workflows/README.md) obsługuje główny przypadek użycia interaktywnie. **Warunek wznowienia:** F-006 zostaje wznowiony, a audyt odmian musi działać bez interakcji (np. w CI) albo powtarzalnie w sposób, którego workflow nie obsługuje. Poniższy projekt zostaje zachowany.
 
 ## Problem
 
-Some quality work is repetitive, long-running and well defined: auditing inflection output for many lemmas and 16 languages, checking that LSP manifests match the grid conventions, or triaging a batch of content reports. Doing it interactively costs maintainer time and context; doing it with ad-hoc scripts loses the reasoning an agent can add.
+Część pracy nad jakością jest powtarzalna, długotrwała i dobrze określona: audyt wyniku odmian dla wielu lematów i 16 języków, sprawdzenie, czy manifesty LSP zgadzają się z konwencjami siatek, albo wstępna ocena partii zgłoszeń dotyczących treści. Wykonywana interaktywnie kosztuje czas i kontekst opiekuna; wykonywana doraźnymi skryptami traci rozumowanie, które może dodać agent.
 
-## Outcome
+## Rezultat
 
-A small developer tool built on the Claude Agent SDK runs a defined audit as a headless agent, uses the project MCP server and subagents, and writes a reviewable report. A written decision records whether the SDK is worth keeping for further tooling.
+Małe narzędzie deweloperskie zbudowane na Claude Agent SDK uruchamia określony audyt jako agent bez interakcji, korzysta z serwera MCP projektu i subagentów i zapisuje raport, który można sprawdzić. Spisana decyzja ustala, czy SDK warto zachować do dalszych narzędzi.
 
-## Candidate use cases
+## Kandydackie przypadki użycia
 
-| Use case | Input | Output | Fit |
+| Przypadek użycia | Wejście | Wynik | Dopasowanie |
 |---|---|---|---|
-| Inflection quality audit (primary candidate) | Sample of lemmas per language and part of speech | Report of missing, extra or suspicious forms with source, for E-006 review | High: matches E-006 audit work and the planned AI arbitration |
-| LSP manifest consistency check | All manifests | Differences from the grid conventions | Medium: partly covered by existing scripts |
-| Content report triage | Exported synthetic reports | Proposed category and action per report | Low until beta has real volume |
+| Audyt jakości odmian (główny kandydat) | Próbka lematów dla każdego języka i części mowy | Raport brakujących, nadmiarowych lub podejrzanych form ze źródłem, do review w E-006 | Wysokie: pasuje do pracy audytowej E-006 i planowanego arbitrażu AI |
+| Kontrola spójności manifestów LSP | Wszystkie manifesty | Różnice względem konwencji siatek | Średnie: częściowo pokryte przez istniejące skrypty |
+| Wstępna ocena zgłoszeń dotyczących treści | Wyeksportowane syntetyczne zgłoszenia | Proponowana kategoria i działanie dla każdego zgłoszenia | Niskie, dopóki beta nie ma prawdziwej liczby zgłoszeń |
 
-## Design constraints
+## Ograniczenia projektu
 
-- Developer tool only. It is not part of the production backend and does not change the runtime LLM provider (OpenAI).
-- Runs locally or in CI on demand; never on a schedule against production data.
-- Uses the read-only [project MCP server](../F-006-project-mcp-server/README.md) and the [subagents](../F-004-specialised-subagents/README.md) where they fit.
-- Output is a Markdown report in an ignored results folder; findings worth keeping are copied by a human into the relevant epic's `sources/`.
-- Cost per run is logged and capped.
+- Tylko narzędzie deweloperskie. Nie jest częścią produkcyjnego backendu i nie zmienia dostawcy LLM używanego w działaniu aplikacji (OpenAI).
+- Działa lokalnie albo w CI na żądanie; nigdy według harmonogramu na danych produkcyjnych.
+- Korzysta z [serwera MCP projektu](../F-006-project-mcp-server/README.md) działającego tylko do odczytu i z [subagentów](../F-004-specialised-subagents/README.md) tam, gdzie pasują.
+- Wynikiem jest raport Markdown w ignorowanym katalogu wyników; ustalenia warte zachowania człowiek kopiuje do `sources/` właściwego epica.
+- Koszt każdego uruchomienia jest zapisywany i ograniczony limitem.
 
-## Scope
+## Zakres
 
-- One working tool for the primary candidate.
-- A decision note: keep, extend or drop the SDK for further tooling, with cost and quality evidence.
+- Jedno działające narzędzie dla głównego kandydata.
+- Notatka decyzyjna: zachować, rozszerzyć albo porzucić SDK przy dalszych narzędziach, z dowodami kosztu i jakości.
 
-## Out of scope
+## Poza zakresem
 
-- Production use, user data, automatic edits of manifests or card content.
+- Użycie produkcyjne, dane użytkowników, automatyczne zmiany manifestów lub treści kart.
 
-## Acceptance criteria
+## Kryteria akceptacji
 
-1. The tool audits a fixed synthetic sample for at least three languages and produces a report a human can act on.
-2. A run stays within the agreed cost cap and logs its cost.
-3. The decision note is stored in this epic's `sources/` with the run evidence.
+1. Narzędzie przeprowadza audyt stałej syntetycznej próbki dla co najmniej trzech języków i tworzy raport, na podstawie którego człowiek może działać.
+2. Uruchomienie mieści się w uzgodnionym limicie kosztu i zapisuje swój koszt.
+3. Notatka decyzyjna jest zapisana w `sources/` tego epica razem z dowodami z uruchomienia.
 
-## Dependencies
+## Zależności
 
-- **Start:** [E-007/F-006](../F-006-project-mcp-server/README.md) (at least the LSP tools).
-- **Decisions:** D-010 (Python, reuses backend modules) and D-016 (parked with the trigger above).
+- **Start:** [E-007/F-006](../F-006-project-mcp-server/README.md) (co najmniej narzędzia LSP).
+- **Decyzje:** D-010 (Python, wykorzystuje moduły backendu) i D-016 (odłożony z powyższym warunkiem).

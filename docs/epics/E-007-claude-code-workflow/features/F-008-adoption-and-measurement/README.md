@@ -1,40 +1,40 @@
-# E-007/F-008 · Adoption, documentation and measurement
+# E-007/F-008 · Adopcja, dokumentacja i pomiar
 
 **Status:** `draft` · **Epic:** [E-007](../../README.md)
 
 ## Problem
 
-Configuration alone does not change how work is done. Without a short guide the new tools are forgotten, and without measurement there is no way to tell whether the workflow helps or only adds ceremony.
+Sama konfiguracja nie zmienia sposobu pracy. Bez krótkiego przewodnika nowe narzędzia idą w zapomnienie, a bez pomiaru nie da się stwierdzić, czy proces pracy pomaga, czy tylko dodaje ceremonii.
 
-## Outcome
+## Rezultat
 
-The way of working is documented in one place, linked from the README, and its effect is measured over four weeks with a written retrospective.
+Sposób pracy jest opisany w jednym miejscu, podlinkowanym z README, a jego efekt jest mierzony przez cztery tygodnie i podsumowany spisaną retrospektywą.
 
-## Deliverables
+## Rezultaty prac
 
-1. **Way-of-working guide** in `docs/reference/agentic-workflow.md` (Polish, D-019): the loop from [F-005](../F-005-delivery-workflow/README.md), when to use which skill and subagent, how to manage context and parallel sessions, what agents are never allowed to do, and how to extend the setup.
-2. **README section** "How this project is developed" with the start date (13 December 2026) and a link to the guide.
-3. **Measurement**: the success measures from the [epic](../../README.md#miary-sukcesu) collected from PR descriptions, CI history, steward reports and Claude Code OpenTelemetry data (sessions, tokens, cost, tool acceptance) exported to a local collector, for four weeks.
-   - The guide also records the model and effort policy, context practices (`/clear` between tasks, `/compact` with a focus, checkpoints and what `/rewind` does not revert) and the decision table from [F-011](../F-011-multi-agent-workflows/README.md).
-   - After four weeks the measures may be published as a private dashboard artifact.
-4. **Retrospective** in `sources/retrospective-<date>.md`: what worked, what was removed, cost, and changes to the setup.
+1. **Przewodnik po sposobie pracy** w `docs/reference/agentic-workflow.md` (po polsku, D-019): pętla z [F-005](../F-005-delivery-workflow/README.md), kiedy używać którego skilla i subagenta, jak zarządzać kontekstem i równoległymi sesjami, czego agentom nigdy nie wolno robić i jak rozbudowywać konfigurację.
+2. **Sekcja w README** „Jak rozwijany jest ten projekt” z datą rozpoczęcia (13 grudnia 2026) i linkiem do przewodnika.
+3. **Pomiar**: miary sukcesu z [epica](../../README.md#miary-sukcesu) zbierane przez cztery tygodnie z opisów PR, historii CI, raportów stewarda i danych OpenTelemetry z Claude Code (sesje, tokeny, koszt, akceptacja narzędzi) eksportowanych do lokalnego kolektora.
+   - Przewodnik zapisuje też zasady doboru modelu i poziomu wysiłku, praktyki pracy z kontekstem (`/clear` między taskami, `/compact` ze wskazanym celem, punkty kontrolne i to, czego `/rewind` nie cofa) oraz tabelę decyzji z [F-011](../F-011-multi-agent-workflows/README.md).
+   - Po czterech tygodniach miary mogą zostać opublikowane jako prywatny artefakt z dashboardem.
+4. **Retrospektywa** w `sources/retrospective-<date>.md`: co zadziałało, co usunięto, koszt i zmiany w konfiguracji.
 
-## Scope
+## Zakres
 
-- The guide, the README section, the measurement sheet and the retrospective.
-- Confirming the success thresholds before the epic moves to `ready`.
+- Przewodnik, sekcja w README, arkusz pomiarów i retrospektywa.
+- Potwierdzenie progów sukcesu, zanim epic przejdzie do `ready`.
 
-## Out of scope
+## Poza zakresem
 
-- External publication of the guide.
+- Publikacja przewodnika na zewnątrz.
 
-## Acceptance criteria
+## Kryteria akceptacji
 
-1. The guide exists, is linked from the README and from `CLAUDE.md`, and matches the configuration in the repository.
-2. Every success measure has a recorded baseline and a four-week value, with OpenTelemetry as the source for usage and cost.
-3. The devcontainer trigger from [F-002](../F-002-guardrails-and-hooks/README.md) is reviewed and its outcome recorded.
-4. The retrospective lists at least one change made to the setup because of the data.
+1. Przewodnik istnieje, jest podlinkowany z README i z `CLAUDE.md` i zgadza się z konfiguracją w repozytorium.
+2. Każda miara sukcesu ma zapisany punkt wyjścia i wartość po czterech tygodniach, a źródłem danych o użyciu i koszcie jest OpenTelemetry.
+3. Warunek wprowadzenia devcontainera z [F-002](../F-002-guardrails-and-hooks/README.md) jest przejrzany, a wynik zapisany.
+4. Retrospektywa wymienia co najmniej jedną zmianę w konfiguracji wprowadzoną na podstawie danych.
 
-## Dependencies
+## Zależności
 
-- **Start:** the guide can start with [F-001](../F-001-repository-foundation/README.md); measurement starts when [F-005](../F-005-delivery-workflow/README.md) is in use.
+- **Start:** przewodnik może powstać razem z [F-001](../F-001-repository-foundation/README.md); pomiar zaczyna się, gdy [F-005](../F-005-delivery-workflow/README.md) jest w użyciu.

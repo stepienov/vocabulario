@@ -61,19 +61,9 @@ _LANGUAGE_EXEMPT = re.compile(
     r"^docs/archive/|^docs/epics/E-\d{3,}[^/]*/(?:.*/)?sources/"
     r"|^docs/reference/dokumenty-prawne/[^/]+\.(?:en|es|pl)\.md$"
 )
-_E007 = "docs/epics/E-007-claude-code-workflow/"
-# Dokumenty do przetłumaczenia w F-012 etap 2. Przetłumaczony plik trzeba stąd usunąć
-# (kontrola tego pilnuje); nowych plików nie dopisujemy.
-PENDING_TRANSLATION = frozenset({
-    ".github/copilot-instructions.md",
-    "e2e/README.md",
-    _E007 + "features/F-006-project-mcp-server/README.md",
-    _E007 + "features/F-007-agent-sdk-tooling/README.md",
-    _E007 + "features/F-008-adoption-and-measurement/README.md",
-    _E007 + "features/F-009-repository-cleanup/README.md",
-    _E007 + "features/F-010-repository-steward/README.md",
-    _E007 + "features/F-011-multi-agent-workflows/README.md",
-})
+# Dokumenty czekające na tłumaczenie. Od F-012 etap 2 lista jest pusta; przetłumaczony plik
+# trzeba stąd usunąć (kontrola tego pilnuje), a nowych plików nie dopisujemy.
+PENDING_TRANSLATION: frozenset[str] = frozenset()
 # Polskie słowa funkcyjne, których nie ma w angielskim ani hiszpańskim (dlatego bez „a”, „do”, „to”, „no”).
 _POLISH_WORDS = frozenset(
     "się nie jest są oraz dla przez które który która że jako albo lub tylko gdy przed przy już "
