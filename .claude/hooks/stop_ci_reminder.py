@@ -14,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from quality_common import STATE_FILE, project_root, run_quiet, state_dir  # noqa: E402
+from quality_common import marker_path, project_root, run_quiet  # noqa: E402
 
 SCOPES = ("backend", "scripts")
 CHECK = "PYTHONIOENCODING=utf-8 uv run --frozen --project backend --extra dev python scripts/ci_check.py"
@@ -49,10 +49,10 @@ def session_start(payload: dict) -> float:
 
 def marker_time(root: Path, session_id: str | None) -> float:
     try:
-        data = json.loads((state_dir(root) / STATE_FILE).read_text(encoding="utf-8"))
+        data = json.loads(marker_path(root, session_id).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return 0.0
-    return float((data.get(session_id or "?") or {}).get("time", 0.0))
+    return float(data.get("time", 0.0))
 
 
 def last_change(files: list[Path]) -> float:

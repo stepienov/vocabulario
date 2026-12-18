@@ -131,21 +131,29 @@ def test_strings_hook_is_silent_when_locales_are_complete(android, capsys):
 # Znacznik ci_check.py i hook Stop
 
 
-def _marker(root: Path) -> dict:
-    return json.loads((root / ".claude" / "state" / "ci-check.json").read_text(encoding="utf-8"))
+def _marker_file(root: Path, session: str) -> Path:
+    return root / ".claude" / "state" / "ci-check" / f"{session}.json"
 
 
 def test_marker_is_written_only_after_a_passing_check(project):
     command = "PYTHONIOENCODING=utf-8 backend/.venv/Scripts/python.exe scripts/ci_check.py"
     ci_marker.handle({"session_id": "s1", "tool_input": {"command": command},
                       "tool_response": {"stdout": "✗ FAILED: ruff", "stderr": ""}})
-    assert not (project / ".claude" / "state" / "ci-check.json").exists()
+    assert not _marker_file(project, "s1").exists()
     ci_marker.handle({"session_id": "s1", "tool_input": {"command": "echo All CI checks passed"},
                       "tool_response": {"stdout": "All CI checks passed"}})
-    assert not (project / ".claude" / "state" / "ci-check.json").exists()
+    assert not _marker_file(project, "s1").exists()
     ci_marker.handle({"session_id": "s1", "tool_input": {"command": command},
                       "tool_response": {"stdout": "...\nAll CI checks passed\n", "stderr": ""}})
-    assert _marker(project)["s1"]["time"] > 0
+    assert json.loads(_marker_file(project, "s1").read_text(encoding="utf-8"))["time"] > 0
+
+
+def test_markers_of_parallel_sessions_do_not_overwrite_each_other(project):
+    for session in ("a", "b"):
+        ci_marker.handle({"session_id": session, "tool_input": {"command": "python scripts/ci_check.py"},
+                          "tool_response": {"stdout": "All CI checks passed"}})
+    assert _marker_file(project, "a").exists() and _marker_file(project, "b").exists()
+    assert stop_ci.marker_time(project, "a") > 0 and stop_ci.marker_time(project, "b") > 0
 
 
 def test_marker_reads_head_without_git_like_git_does():
@@ -206,9 +214,11 @@ def test_settings_register_quality_hooks():
     rules = {h.get("if"): h["args"][-1].rsplit("/", 1)[-1] for group in post for h in group["hooks"]}
     for rule in ("Edit(backend/**/*.py)", "Write(backend/**/*.py)", "Edit(scripts/**/*.py)", "Write(scripts/**/*.py)"):
         assert rules[rule] == "post_ruff.py"
+    assert rules["Edit(**/res/values*/strings.xml)"] == "post_ui_strings.py"
     assert rules["Write(**/res/values*/strings.xml)"] == "post_ui_strings.py"
+    assert rules["Bash(*ci_check.py*)"] == "ci_marker.py"
     assert rules["PowerShell(*ci_check.py*)"] == "ci_marker.py"
     stop = settings["hooks"]["Stop"][0]["hooks"][0]
     assert stop["args"][-1].endswith("stop_ci_reminder.py") and stop["timeout"] <= 10
-    ignored = subprocess.run(["git", "check-ignore", "-q", ".claude/state/ci-check.json"], cwd=ROOT)
+    ignored = subprocess.run(["git", "check-ignore", "-q", ".claude/state/ci-check/s.json"], cwd=ROOT)
     assert ignored.returncode == 0

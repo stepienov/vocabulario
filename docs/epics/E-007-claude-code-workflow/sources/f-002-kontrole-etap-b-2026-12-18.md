@@ -10,14 +10,14 @@ Datowany zapis kontroli dla [E-007/F-002](../features/F-002-guardrails-and-hooks
 
 ## Testy
 
-`scripts/tests/test_claude_quality_hooks.py`: 14 testów zaliczonych. Sprawdzają:
+`scripts/tests/test_claude_quality_hooks.py`: 15 testów zaliczonych. Sprawdzają:
 
 - `ruff check --fix` usuwa nieużywany import po `Edit` i po `Write`, a reszta pliku (puste linie, niesformatowane `x  + 1`) zostaje;
 - błąd, którego `ruff` nie poprawia (`F821`), wraca do agenta;
 - czysty plik i plik spoza `backend/` i `scripts/` nie dają komunikatu ani zmiany;
 - brak `ruff` jest zgłaszany bez zmian w pliku;
 - nowy klucz w jednym `strings.xml` daje komunikat o brakujących lokalizacjach, a komplet lokalizacji nie daje żadnego;
-- znacznik powstaje tylko po udanym `ci_check.py`;
+- znacznik powstaje tylko po udanym `ci_check.py`, a znaczniki równoległych sesji się nie nadpisują;
 - `HEAD` odczytany z plików `.git` zgadza się z `git rev-parse HEAD`;
 - `Stop` blokuje raz przy zmianie w `scripts/` bez kontroli, przepuszcza przy `stop_hook_active`, po kontroli w tej samej sesji, przy zmianach tylko w `docs/` i przy zmianach starszych niż sesja, a znacznik innej sesji nie wystarcza;
 - rejestracja hooków w `settings.json` i ignorowanie `.claude/state/`.
@@ -53,4 +53,5 @@ Pierwszy pomiar `ci_marker.py` miał maksimum 207 ms przez `git rev-parse`; hook
 
 - `python -I` ignoruje `PYTHONIOENCODING`, więc `check_ui_strings.py` uruchomiony z hooka padał na polskich znakach w konsoli cp1252. Hook uruchamia go z `-X utf8`; wykrył to test.
 - Znacznik da się podrobić: wystarczy komenda z `ci_check.py`, której wynik zawiera „All CI checks passed”. To przypomnienie dla agenta, a nie zabezpieczenie; kontrolę wymusza CI.
+- Review Copilota w PR #37 (po dwóch nieudanych próbach po stronie Copilota) zgłosiło trzy uwagi, wszystkie przyjęte: wspólny plik znaczników mógł gubić wpisy równoległych sesji (teraz osobny plik na sesję w `.claude/state/ci-check/`, zapis przez atomową podmianę, znaczniki starsze niż 7 dni usuwane); komunikat hooka `strings.xml` pomijał wyjątki od wymogu tłumaczenia (`values`, `values-en`, `ALLOW_EN_COPY`); test rejestracji nie sprawdzał reguł `Edit` dla `strings.xml` i `Bash` dla znacznika.
 - Strażnik powłoki z etapu a odrzucił komendę testową z `"$(cat plik)"` w cudzysłowie, bo podział na części zostawił niedomknięty cudzysłów i samotne `*`, które wygląda jak glob wybierający `.env`. Fałszywy alarm zachowawczy; sesja dostała prompt przez stdin.

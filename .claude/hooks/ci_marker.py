@@ -6,6 +6,7 @@ Zapisuje dla sesji czas i `HEAD`; hook `Stop` porównuje z nim czas zmian w `bac
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import time
@@ -13,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from quality_common import STATE_FILE, project_root, run_quiet, state_dir  # noqa: E402
+from quality_common import MARKER_MAX_AGE, marker_path, project_root, run_quiet  # noqa: E402
 
 PASSED = "All CI checks passed"
 
@@ -65,17 +66,18 @@ def handle(payload: dict) -> None:
     if isinstance(response, dict) and response.get("interrupted"):
         return
     root = project_root(payload)
-    directory = state_dir(root)
-    directory.mkdir(parents=True, exist_ok=True)
-    path = directory / STATE_FILE
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        data = {}
-    data[payload.get("session_id") or "?"] = {"time": time.time(), "head": head(root)}
-    # najwyżej 20 ostatnich sesji
-    data = dict(sorted(data.items(), key=lambda kv: kv[1].get("time", 0))[-20:])
-    path.write_text(json.dumps(data, indent=1), encoding="utf-8")
+    path = marker_path(root, payload.get("session_id"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    now = time.time()
+    tmp = path.with_suffix(f".{os.getpid()}.tmp")
+    tmp.write_text(json.dumps({"time": now, "head": head(root)}), encoding="utf-8")
+    os.replace(tmp, path)  # atomowa podmiana
+    for old in path.parent.glob("*.json"):  # znaczniki starszych sesji
+        try:
+            if now - old.stat().st_mtime > MARKER_MAX_AGE:
+                old.unlink()
+        except OSError:
+            pass
 
 
 if __name__ == "__main__":

@@ -34,8 +34,9 @@ def handle(payload: dict) -> None:
     output = (proc.stdout + proc.stderr).strip()
     context(
         "PostToolUse",
-        f"`check_ui_strings.py` po zmianie `{rel}` zgłasza problemy; każdy klucz musi być we wszystkich "
-        f"17 lokalizacjach, przetłumaczony:\n{output[-3000:]}",
+        f"`check_ui_strings.py` po zmianie `{rel}` zgłasza problemy; popraw dokładnie to, co wymienia raport. "
+        "Każdy klucz musi istnieć we wszystkich 17 lokalizacjach; tekst przetłumaczony poza `values` i "
+        f"`values-en` oraz wyjątkami `ALLOW_EN_COPY` w `scripts/check_ui_strings.py`.\n{output[-3000:]}",
     )
 
 

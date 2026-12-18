@@ -8,11 +8,13 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
 HOOKS_DIR = Path(__file__).resolve().parent
-STATE_FILE = "ci-check.json"
+MARKERS_DIR = "ci-check"
+MARKER_MAX_AGE = 7 * 24 * 3600
 
 
 def project_root(payload: dict) -> Path:
@@ -30,6 +32,12 @@ def relative_posix(path: str, root: Path) -> str | None:
 
 def state_dir(root: Path) -> Path:
     return root / ".claude" / "state"
+
+
+def marker_path(root: Path, session_id: str | None) -> Path:
+    """Osobny plik znacznika na sesję, więc równoległe sesje nie nadpisują sobie wpisów."""
+    safe = re.sub(r"[^A-Za-z0-9_-]", "_", session_id or "brak-sesji")
+    return state_dir(root) / MARKERS_DIR / f"{safe}.json"
 
 
 def context(event: str, text: str) -> None:
