@@ -79,7 +79,7 @@ Progi są tu proponowane i potwierdzane w [E-007/F-008](./features/F-008-adoptio
 | Pełne ID | Feature | Status |
 |---|---|---|
 | E-007/F-001 | [Fundament repozytorium: kontekst i ustawienia](./features/F-001-repository-foundation/README.md) | `in_progress` |
-| E-007/F-002 | [Zabezpieczenia: uprawnienia i hooki](./features/F-002-guardrails-and-hooks/README.md) | `in_progress` |
+| E-007/F-002 | [Zabezpieczenia: uprawnienia i hooki](./features/F-002-guardrails-and-hooks/README.md) | `done` |
 | E-007/F-003 | [Skille projektu](./features/F-003-project-skills/README.md) | `draft` |
 | E-007/F-004 | [Wyspecjalizowane subagenty](./features/F-004-specialised-subagents/README.md) | `draft` |
 | E-007/F-005 | [Proces dostarczania zmian i review w CI](./features/F-005-delivery-workflow/README.md) | `draft` |

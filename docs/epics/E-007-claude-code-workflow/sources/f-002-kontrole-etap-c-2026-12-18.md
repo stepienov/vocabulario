@@ -52,12 +52,12 @@ Sesja testowa czekała 20 s (`sleep 20`), a w tym czasie `.claude/settings.local
 
 - Ustawienia projektu są wczytane: w każdej sesji testowej zadziałały hooki z `.claude/settings.json` (`SessionStart`, `PreToolUse`, `Stop`).
 - Narzędzie `PowerShell` jest na liście narzędzi każdej sesji testowej mimo zakazów dla `Bash` (tak samo w etapie a).
-- `/status` i `/hooks` to komendy interaktywne; w trybie `claude -p` nie działają (Git Bash zamienia je na ścieżki, a sesja bez interfejsu ich nie wykonuje). Sprawdza je właściciel w sesji interaktywnej: wynik niżej.
+- `/status` i `/hooks` to komendy interaktywne; w trybie `claude -p` nie działają (Git Bash zamienia je na ścieżki, a sesja bez interfejsu ich nie wykonuje). Sprawdził je właściciel w interaktywnej sesji tego etapu (Claude Code 2.1.345, `cwd` w katalogu głównym repozytorium).
 
 | Komenda | Oczekiwany wynik | Wynik |
 |---|---|---|
-| `/status` | Ustawienia projektu `.claude/settings.json` na liście źródeł | czeka na właściciela |
-| `/hooks` | `PreToolUse` (2), `PostToolUse` (8), `Stop`, `SessionStart`, `ConfigChange` | czeka na właściciela |
+| `/status` | Ustawienia projektu `.claude/settings.json` na liście źródeł | „Setting sources: User settings, Shared project settings” |
+| `/hooks` | `PreToolUse` (2), `PostToolUse` (8), `Stop`, `SessionStart`, `ConfigChange` | „13 hooks on 5 events”: `PreToolUse` 2, `PostToolUse` 8, `SessionStart` 1, `Stop` 1, `ConfigChange` 1 (matcher `project_settings\|local_settings`), wszystkie ze źródła `[Project]` |
 
 ## Przegląd całości F-002
 
@@ -68,11 +68,20 @@ Sesja testowa czekała 20 s (`sleep 20`), a w tym czasie `.claude/settings.local
 | 3 · `ruff check --fix` | zaliczone | [etap b](./f-002-kontrole-etap-b-2026-12-18.md) |
 | 4 · `strings.xml` | zaliczone | etap b |
 | 5 · czas | zaliczone | etap a (strażnicy), etap b, ten zapis |
-| 6 · `/status`, `/hooks`, `PowerShell` | `PowerShell` zaliczone; `/status` i `/hooks` czekają na właściciela | ten zapis |
+| 6 · `/status`, `/hooks`, `PowerShell` | zaliczone | ten zapis |
 | 7 · start sesji | zaliczone | ten zapis |
 | 8 · `bypassPermissions` | zaliczone | etap a |
 | 9 · Git, `--prod`, scalanie, sekrety | zaliczone | etap a |
 | 10 · testy strażników w CI | zaliczone | etap a i CI PR #36 |
 | 11 · push i PR według planu (D-021) | zaliczone | etap a |
+
+## Ustalenia w trakcie
+
+- Pierwsze CI PR #38 padło: test worktree robił commit w tymczasowym repozytorium, a na runnerze GitHuba Git nie ma autora. Test podaje autora sam (`-c user.name=… -c user.email=…`).
+- Review Copilota w PR #38 zgłosiło jedną uwagę, przyjętą: względny `gitdir` w pliku `.git` worktree (`git worktree add --relative-paths`) był liczony od katalogu procesu, a nie od katalogu worktree, co psuło też `HEAD` w `ci_marker.py`. `git_dir` liczy go teraz od katalogu worktree; test uruchamia hook z innego katalogu. Drugie review nie zgłosiło nic nowego.
+
+## Wynik
+
+Wszystkie 11 kryteriów F-002 spełnione; F-002 ma status `done`.
 
 Pozostałe ryzyka bez zmian: ścieżka obliczana w czasie działania powłoki (`cat "$F"`) i program czytający plik pośrednio nie są wykrywane przez strażnika powłoki (etap a); sandbox wchodzi z pierwszymi uruchomieniami bez nadzoru (decyzja odłożona w F-002).
