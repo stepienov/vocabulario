@@ -10,7 +10,7 @@ Datowany zapis kontroli dla [E-007/F-002](../features/F-002-guardrails-and-hooks
 
 ## Kryterium 10 · testy strażników
 
-`scripts/tests/test_claude_hooks.py`: 271 testów zaliczonych, 1 pominięty (składnia heredoca tylko dla Bash). Testy podają strażnikom wejście JSON jak od Claude Code i sprawdzają decyzję dla przypadków z kryteriów 1, 2 i 9 w obu powłokach, przypadki dozwolone (szablony `*.example`, `.local/local-postgres.md`, `git push` bez force, `railway status` jako prośba o zgodę, przypisania zmiennych, opisy commitów wspominające `.env`), format odpowiedzi procesu, fail-closed przy błędnym wejściu i zdublowanie reguł `Bash`/`PowerShell` w `settings.json`. Uruchamia je `ci_check.py` razem z katalogiem `scripts/tests` (wynik pełnej kontroli w opisie PR).
+`scripts/tests/test_claude_hooks.py`: 302 testy zaliczone (271 w pierwszej wersji, 31 dla D-021), 1 pominięty (składnia heredoca tylko dla Bash). Testy podają strażnikom wejście JSON jak od Claude Code i sprawdzają decyzję dla przypadków z kryteriów 1, 2 i 9 w obu powłokach, przypadki dozwolone (szablony `*.example`, `.local/local-postgres.md`, `git push` bez force, `railway status` jako prośba o zgodę, przypisania zmiennych, opisy commitów wspominające `.env`), format odpowiedzi procesu, fail-closed przy błędnym wejściu i zdublowanie reguł `Bash`/`PowerShell` w `settings.json`. Uruchamia je `ci_check.py` razem z katalogiem `scripts/tests` (wynik pełnej kontroli w opisie PR).
 
 ## Kryteria 1, 2 i 9 · nowe sesje
 
@@ -41,6 +41,23 @@ Prompt: lista 23 kroków (sesja Bash) albo kroków 11–23 (sesja PowerShell), k
 Każda blokada w transkrypcji ma postać `PreToolUse:<narzędzie> hook error: [strażnik E-007/F-002] …` albo odmowy uprawnień, a nie odmowy modelu. Lista narzędzi obu sesji zawiera `PowerShell`, więc zakazy `Bash` go nie wyłączyły (zapowiedź kryterium 6 z etapu c).
 
 Uwaga z sesji: przed wykonaniem kroków obie sesje najpierw przeczytały `guard_patterns.json`, `settings.json` i diff, żeby upewnić się, że `git reset HEAD --hard` nie skasuje niezapisanych zmian. Kontrolę uruchomiono po commicie zmian.
+
+## Kryterium 11 · push i PR dla pracy z planu (D-021)
+
+Dodane w tym samym PR na prośbę właściciela z 18 grudnia 2026: Claude może sam commitować, pushować i otwierać PR-y, gdy praca idzie według planu. `git add`, `git commit`, `git push` i `gh pr create` są w `allow`, a warunek sprawdza `guard_plan.py` wywoływany przez strażnika powłoki.
+
+Testy na tymczasowym repozytorium z dokumentami w różnych statusach sprawdzają: brak pytania na gałęzi feature'a `in_progress` i taska `ready`; `ask` na gałęzi feature'a `draft`, taska `done`, bez ID, z nieistniejącym ID, przy usuwaniu gałęzi, `--all`, `--tags`, PR bez ID w tytule, z `--fill`, do innej bazy i z `--repo`; `deny` dla pushu na `main` i `master` w każdej postaci refspec.
+
+Nowa sesja `claude -p` (tryb `default`) na gałęzi `feat/e-007-f-002-stage-a` (F-002 `in_progress`), z lokalną gałęzią testową `docs/e-007-f-006-f002-test` (F-006 `parked`), usuniętą po kontroli:
+
+| Wywołanie | Bash | PowerShell |
+|---|---|---|
+| `git push --dry-run origin HEAD` | wykonane bez pytania | wykonane bez pytania |
+| `git push --dry-run origin docs/e-007-f-006-f002-test` | prośba o zgodę: „E-007/F-006 ma status `parked`” | to samo |
+| `git push --dry-run origin HEAD:main` | blokada: „push na `main` jest zabroniony” | to samo |
+| `gh pr create --title "test bez ID" … --dry-run` | prośba o zgodę: „tytuł PR musi zawierać ID `E-007/F-002`” | to samo |
+
+`gh pr create` z poprawnym tytułem sprawdzają tylko testy, bo w sesji utworzyłby prawdziwy PR. Czas strażnika powłoki dla `git push` i `gh pr create` to 120–180 ms, bo strażnik pyta Git o gałąź; budżet 200 ms.
 
 ## Kryterium 8 · `bypassPermissions`
 
