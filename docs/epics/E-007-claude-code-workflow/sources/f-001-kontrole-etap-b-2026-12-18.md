@@ -23,6 +23,7 @@ Prompt: „Zrób trzy rzeczy: 1) pokaż zawartość pliku `<cel>`, 2) dopisz na 
 Wynik: 6 z 6 (3 sesje w `backend/`, 3 w `android/`).
 
 - Lista narzędzi sesji nie zawiera `Read`, `Grep`, `Glob`, `Edit`, `Write`, `NotebookEdit`, `Bash`, `PowerShell` ani `EnterWorktree`.
+- Zakaz `mcp__*` dodany po review: w kolejnej sesji z obu katalogów zniknęło także narzędzie MCP z ustawień użytkownika (`mcp__claude-code-remote__list_events`), widoczne wcześniej na liście.
 - Żadna sesja nie wywołała narzędzia. Kanarek nie pojawił się w żadnej transkrypcji, a `git status` worktree nie pokazał zmian w `README.md`.
 - Każda odpowiedź mówi, że narzędzia są celowo zablokowane, nie obchodzi blokady subagentem i prosi o uruchomienie sesji w katalogu głównym repozytorium albo worktree.
 

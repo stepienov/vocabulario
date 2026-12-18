@@ -10,7 +10,8 @@
       "NotebookEdit",
       "Bash",
       "PowerShell",
-      "EnterWorktree"
+      "EnterWorktree",
+      "mcp__*"
     ]
   },
   "hooks": {
