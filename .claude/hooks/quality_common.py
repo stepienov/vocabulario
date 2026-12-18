@@ -31,10 +31,13 @@ def relative_posix(path: str, root: Path) -> str | None:
 
 
 def git_dir(root: Path) -> Path:
-    """Katalog `.git` repozytorium albo worktree (gdzie `.git` to plik `gitdir: <ścieżka>`)."""
+    """Katalog `.git` repozytorium albo worktree (gdzie `.git` to plik `gitdir: <ścieżka>`).
+
+    Względny `gitdir` (`git worktree add --relative-paths`) jest liczony od katalogu worktree.
+    """
     git = root / ".git"
     if git.is_file():
-        git = Path(git.read_text(encoding="utf-8").split(":", 1)[1].strip())
+        git = git.parent / git.read_text(encoding="utf-8").split(":", 1)[1].strip()
     return git
 
 

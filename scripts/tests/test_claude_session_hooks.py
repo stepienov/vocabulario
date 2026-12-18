@@ -89,11 +89,22 @@ def test_missing_document_is_reported(repo, capsys):
 
 
 def test_branch_is_read_from_worktree_git_file(repo, tmp_path_factory, capsys):
-    _git(repo, "commit", "-q", "--allow-empty", "-m", "start")
+    _git(repo, "-c", "user.name=test", "-c", "user.email=test@example.invalid", "commit", "-q", "--allow-empty", "-m", "start")
     worktree = tmp_path_factory.mktemp("wt") / "wt"
     _git(repo, "worktree", "add", "-q", "-b", "feat/e-007-f-002-wt", str(worktree))
     assert (worktree / ".git").is_file()
     assert session_start.current_branch(worktree) == "feat/e-007-f-002-wt"
+
+
+def test_relative_gitdir_is_resolved_from_worktree(repo, tmp_path_factory, monkeypatch):
+    gitdir = repo / ".git" / "worktrees" / "rel"
+    gitdir.mkdir(parents=True)
+    (gitdir / "HEAD").write_text("ref: refs/heads/feat/e-007-f-002-rel\n", encoding="utf-8")
+    worktree = repo / "wt-rel"
+    worktree.mkdir()
+    (worktree / ".git").write_text("gitdir: ../.git/worktrees/rel\n", encoding="utf-8")
+    monkeypatch.chdir(tmp_path_factory.mktemp("inny"))  # względna ścieżka nie może zależeć od katalogu procesu
+    assert session_start.current_branch(worktree) == "feat/e-007-f-002-rel"
 
 
 def test_outside_git_prints_nothing(tmp_path, monkeypatch, capsys):
