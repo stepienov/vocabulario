@@ -49,7 +49,7 @@ Android (JDK 17, z `android/`): `.\gradlew.bat :app:testDebugUnitTest :app:lintD
 - Epic → feature → task ze stałymi ścieżkami i ID (np. `E-001/F-004/T-001`) według [zasady.md](docs/epics/zasady.md). Ukończenie zmienia status i dowody, nie ścieżkę; status w nagłówku i w indeksie rodzica zmieniamy razem.
 - Tylko właściciel ustawia `ready`; implementacja wymaga osobnego zlecenia.
 - Jedno źródło prawdy dla każdego rodzaju pracy (D-018): specyfikacje i ich status w `docs/epics/`, błędy w GitHub Issues, praca w toku w PR-ach.
-- Tytuł PR to conventional commit z ID taska, np. `fix(E-007/F-009): usuń tryb persist_words`, albo `Fixes #N` dla błędu z Issues.
+- Tytuł PR to conventional commit `typ(zakres): opis`. PR jednego taska kończy tytuł pełnym ID taska, np. `feat(lsp): mapuj formy polskich rzeczowników (E-006/F-005/T-002)`; PR feature'a lub epica używa ID jako zakresu, np. `docs(E-007/F-001): …`; poprawka błędu z Issues łączy je przez `Fixes #N`.
 - Błędy istotne dla bezpieczeństwa zgłaszamy prywatnie przez GitHub security advisories, nigdy jako publiczne issues.
 
 ## Sposób pracy
