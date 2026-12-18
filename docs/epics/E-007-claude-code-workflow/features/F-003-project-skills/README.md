@@ -89,7 +89,7 @@ Błędy znalezione podczas pracy nad taskiem są poprawiane w tym tasku, jeśli 
 
 ## Weryfikacja
 
-Kryteria 7 i 8 sprawdza deterministycznie test skilli. Każdy skill jest użyty co najmniej raz przy prawdziwej pracy w repozytorium, najlepiej nad E-006 (pilotaż, D-004); `report-bug` i `tester-apk` przy pierwszej prawdziwej okazji. Prompt, przebieg i wynik każdej sesji są zapisane w datowanym zapisie w [`sources/`](../../sources/) epica, a tabela etapów linkuje do niego.
+Kryteria 7 i 8 sprawdza deterministycznie test skilli. Każdy skill jest użyty co najmniej raz przy prawdziwej pracy w repozytorium, najlepiej nad E-006 (pilotaż, D-004); `report-bug` i `tester-apk` przy pierwszej prawdziwej okazji. Wymaganie dla implementacji: każdy etap zapisuje prompt, przebieg i wynik sesji w datowanym zapisie w [`sources/`](../../sources/) epica i dodaje link do niego w swoim wierszu tabeli etapów; bez tego linku etap nie jest zaliczony.
 
 ## Zależności
 
@@ -107,11 +107,11 @@ Każdy etap to jeden PR z własnymi kontrolami.
 | b · Narzędzia lokalne | `local-api`, `ui-string`, `tester-apk`; uwagi z użycia skilli etapu a | 1, 2, 7–9 | S–M |
 | c · Manifesty języków | `lsp-language`, po scaleniu skryptów walidacji E-006 | 1, 7, 8 | S |
 
-Etap c zależy od E-006. Jeśli po etapach a i b skrypty walidacji E-006 nie są scalone, właściciel decyduje, czy F-003 przechodzi do `done` z `lsp-language` jawnie wyłączonym do osobnego taska ([zasady.md](../../../zasady.md)).
+Etap c zależy od E-006, a kryterium 1 obejmuje `lsp-language`, więc bez etapu c F-003 nie przechodzi do `done`. Jeśli po etapach a i b skrypty walidacji E-006 nie są scalone, właściciel może zdecydować o wyłączeniu `lsp-language` do osobnego taska; wtedy ta sama zmiana usuwa go z zakresu, z tabeli skilli i z kryteriów, wpisuje uzasadnienie i link do nowego taska ([zasady.md](../../../zasady.md#statusy)), a dopiero potem F-003 może dostać `done`.
 
 ## Przegląd przed `ready`
 
-Przegląd z 18 grudnia 2026 porównał projekt z [dokumentacją skilli](https://code.claude.com/docs/en/skills.md), [uprawnień](https://code.claude.com/docs/en/permissions.md), [trybów uprawnień](https://code.claude.com/docs/en/permission-modes.md) i [worktree](https://code.claude.com/docs/en/worktrees.md) oraz z repozytorium na `main`.
+Przegląd z 18 grudnia 2026 porównał projekt z [dokumentacją skilli](https://code.claude.com/docs/en/skills.md), [uprawnień](https://code.claude.com/docs/en/permissions.md), [trybów uprawnień](https://code.claude.com/docs/en/permission-modes.md) i [worktree](https://code.claude.com/docs/en/worktrees.md) oraz z repozytorium na `main`; zmiany i ich uzasadnienie są w [PR #39](https://github.com/stepienov/vocabulario/pull/39).
 
-- Potwierdzone: skille w `.claude/skills/<nazwa>/SKILL.md` pojawiają się w menu `/` i są wczytywane także w sesji worktree; `disable-model-invocation` blokuje samodzielne uruchomienie przez Claude; zmiany w `SKILL.md` są widoczne w trwającej sesji; `allowed-tools` nie uchyla zakazów z ustawień; zalecany limit `SKILL.md` to 500 linii.
+- Potwierdzone w podlinkowanej dokumentacji: skille w `.claude/skills/<nazwa>/SKILL.md` pojawiają się w menu `/` i są wczytywane także w sesji worktree; `disable-model-invocation` blokuje samodzielne uruchomienie przez Claude; zmiany w `SKILL.md` są widoczne w trwającej sesji; reguły zakazu są sprawdzane przed pozwoleniami i pozwolenie nie robi wyjątku od zakazu, więc `allowed-tools` nie uchyla zakazów z ustawień (wniosek z kolejności reguł, do potwierdzenia w działającej sesji w etapie a); zalecany limit `SKILL.md` to 500 linii.
 - Poprawione w tym przeglądzie: zakaz wstrzykiwanych poleceń `` !`…` ``, które omijają strażników z F-002; wąskie `allowed-tools` i zgoda przed akcjami zewnętrznymi (`report-bug`, `tester-apk`); test frontmattera, bo Claude Code po cichu pomija nieznane pola; skill nie zmienia trybu plan sam, przejście daje zatwierdzenie planu; `docs-steward` z F-004 jako niezadeklarowana zależność, zastąpiona do czasu jego dostarczenia przez `check_docs.py` i listę wymagań; `local-api` używa dzisiejszego `start-backend.ps1` zamiast czekać na F-009 etap 5; `ui-string` nie woła płatnego `translate_ui_strings.py` bez prośby; `close-task` zgodny z wymaganiami dowodów i statusem `verification_required` z zasady.md; weryfikacja przy prawdziwej pracy w repozytorium z zapisem w `sources/`; podział na etapy.
