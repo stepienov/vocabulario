@@ -19,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from guard_common import is_allowed_template, is_protected, normalize, patterns, relative, run  # noqa: E402
+from guard_plan import PROTECTED_BRANCHES, check_branch, repo_state  # noqa: E402
 
 WRAPPERS = {"sudo", "env", "command", "exec", "time", "nohup", "npx", "bunx", "pnpx", "&", "call", "."}
 SHELL_INNER = {"bash", "sh", "zsh", "powershell", "pwsh", "cmd"}
@@ -130,10 +131,52 @@ def check_paths(tokens: list[str], payload: dict) -> Decision:
     return None
 
 
-def check_git(args: list[str]) -> Decision:
+PUSH_FLAGS_WITH_ARG = {"-o", "--push-option", "--repo", "--receive-pack", "--exec"}
+
+
+def check_push_plan(rest: list[str], cwd: str | None) -> Decision:
+    """Push bez pytania tylko dla zatwierdzonej pracy z planu i nigdy na `main` (D-021)."""
+    if flag_present(rest, {"--all", "--tags", "--delete", "--prune"}, "d"):
+        return "ask", "push wielu gałęzi, tagów albo usuwający gałąź wymaga potwierdzenia"
+    positional, i = [], 0
+    while i < len(rest):
+        arg = rest[i]
+        if arg in PUSH_FLAGS_WITH_ARG:
+            i += 2
+            continue
+        if not arg.startswith("-"):
+            positional.append(arg)
+        i += 1
+    refspecs = positional[1:]
+    state = repo_state(cwd)
+    if not state:
+        return "ask", "nie można ustalić repozytorium i gałęzi dla `git push`"
+    toplevel, current = state
+    sources = set()
+    for spec in refspecs:
+        src, _, dst = spec.partition(":")
+        if not src:
+            return "ask", f"refspec `{spec}` usuwa gałąź zdalną; wymaga potwierdzenia"
+        target = (dst or src).removeprefix("refs/heads/")
+        if target in PROTECTED_BRANCHES or (target == "HEAD" and current in PROTECTED_BRANCHES):
+            return "deny", f"push na `{target}` jest zabroniony; zmiany trafiają na main tylko przez PR"
+        if src != "HEAD":
+            sources.add(src.removeprefix("refs/heads/"))
+    if not refspecs and current in PROTECTED_BRANCHES:
+        return "deny", f"push z gałęzi `{current}` jest zabroniony; zmiany trafiają na main tylko przez PR"
+    for branch in sources or {current}:
+        ok, why = check_branch(toplevel, branch)
+        if not ok:
+            return "ask", f"push wymaga potwierdzenia: {why}"
+    return None
+
+
+def check_git(args: list[str], cwd: str | None = None) -> Decision:
     i = 0
     while i < len(args) and args[i].startswith("-"):
         flag = args[i].split("=", 1)[0]
+        if flag == "-C" and i + 1 < len(args):
+            cwd = str(Path(cwd or ".") / args[i + 1])
         i += 2 if flag in GIT_GLOBAL_WITH_ARG and "=" not in args[i] else 1
     if i >= len(args):
         return None
@@ -143,6 +186,7 @@ def check_git(args: list[str]) -> Decision:
             return "deny", "force push jest zabroniony bez uzgodnienia (AGENTS.md: nie przepisuj historii)"
         if any(a.startswith("+") for a in rest):
             return "deny", "push z `+refspec` to force push; zabroniony bez uzgodnienia"
+        return check_push_plan(rest, cwd)
     if sub == "reset" and "--hard" in rest:
         return "deny", "`git reset --hard` jest zabroniony bez uzgodnienia"
     if sub in ("filter-branch", "filter-repo"):
@@ -152,7 +196,7 @@ def check_git(args: list[str]) -> Decision:
     return None
 
 
-def check_gh(args: list[str], segment: str) -> Decision:
+def check_gh(args: list[str], segment: str, cwd: str | None = None) -> Decision:
     words = [a for a in args if not a.startswith("-")]
     if words[:2] == ["pr", "merge"]:
         return "deny", "agenci nigdy nie scalają PR-ów (D-003)"
@@ -162,6 +206,43 @@ def check_gh(args: list[str], segment: str) -> Decision:
         return "deny", "scalanie przez `gh api` jest zabronione (D-003)"
     if words[:1] in (["secret"], ["variable"]) and words[1:2] != ["list"]:
         return "deny", f"`gh {words[0]}` zmienia sekrety lub zmienne CI; zmienia je tylko właściciel"
+    if words[:2] == ["pr", "create"]:
+        return check_pr_create(args, cwd)
+    return None
+
+
+PR_CREATE_OPTIONS = {
+    "--title": "title", "-t": "title", "--base": "base", "-B": "base", "--head": "head", "-H": "head",
+    "--repo": "repo", "-R": "repo",
+}
+
+
+def check_pr_create(args: list[str], cwd: str | None) -> Decision:
+    """PR bez pytania tylko z gałęzi zatwierdzonej pracy, do `main`, z ID w tytule (D-021)."""
+    opts: dict[str, str] = {}
+    i = 0
+    while i < len(args):
+        arg = args[i]
+        name, eq, value = arg.partition("=")
+        if name in PR_CREATE_OPTIONS:
+            if not eq:
+                value = args[i + 1] if i + 1 < len(args) else ""
+                i += 1
+            opts[PR_CREATE_OPTIONS[name]] = value
+        i += 1
+    if opts.get("base", "main") != "main":
+        return "ask", f"PR do gałęzi `{opts['base']}` zamiast `main` wymaga potwierdzenia"
+    if "repo" in opts:
+        return "ask", "PR w repozytorium wskazanym przez `--repo` wymaga potwierdzenia"
+    state = repo_state(cwd)
+    if not state:
+        return "ask", "nie można ustalić repozytorium i gałęzi dla `gh pr create`"
+    toplevel, current = state
+    ok, why = check_branch(toplevel, opts.get("head", current))
+    if not ok:
+        return "ask", f"PR wymaga potwierdzenia: {why}"
+    if why not in opts.get("title", ""):
+        return "ask", f"tytuł PR musi zawierać ID `{why}` (konwencja z AGENTS.md); bez niego potrzebne potwierdzenie"
     return None
 
 
@@ -282,9 +363,9 @@ def check_segment(segment: str, payload: dict, depth: int = 0, powershell: bool 
                 for inner in segments(words[idx + 1], powershell=inner_ps):
                     found.extend(check_segment(inner, payload, depth + 1, inner_ps))
     if name == "git":
-        add(check_git(words[1:]))
+        add(check_git(words[1:], payload.get("cwd")))
     elif name == "gh":
-        add(check_gh(words[1:], segment))
+        add(check_gh(words[1:], segment, payload.get("cwd")))
     elif name == "railway":
         add(check_railway(words[1:]))
     elif name == "adb":

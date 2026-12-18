@@ -145,10 +145,6 @@
       "Bash(railway deployment list *)",
       "Bash(railway whoami)",
       "Bash(railway whoami *)",
-      "Bash(git push)",
-      "Bash(git push *)",
-      "Bash(gh pr create)",
-      "Bash(gh pr create *)",
       "PowerShell(railway status)",
       "PowerShell(railway status *)",
       "PowerShell(railway logs)",
@@ -156,11 +152,7 @@
       "PowerShell(railway deployment list)",
       "PowerShell(railway deployment list *)",
       "PowerShell(railway whoami)",
-      "PowerShell(railway whoami *)",
-      "PowerShell(git push)",
-      "PowerShell(git push *)",
-      "PowerShell(gh pr create)",
-      "PowerShell(gh pr create *)"
+      "PowerShell(railway whoami *)"
     ],
     "allow": [
       "Bash(uv run --frozen --project backend --extra dev python scripts\\ci_check.py)",
@@ -177,6 +169,12 @@
       "Bash(git log *)",
       "Bash(gh pr view *)",
       "Bash(gh pr checks *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(gh pr create)",
+      "Bash(gh pr create *)",
       "PowerShell(uv run --frozen --project backend --extra dev python scripts\\ci_check.py)",
       "PowerShell(uv run --frozen --project backend --extra dev python scripts/ci_check.py)",
       "PowerShell(python -m uv run --frozen --project backend --extra dev python scripts\\ci_check.py)",
@@ -190,7 +188,13 @@
       "PowerShell(git log)",
       "PowerShell(git log *)",
       "PowerShell(gh pr view *)",
-      "PowerShell(gh pr checks *)"
+      "PowerShell(gh pr checks *)",
+      "PowerShell(git add *)",
+      "PowerShell(git commit *)",
+      "PowerShell(git push)",
+      "PowerShell(git push *)",
+      "PowerShell(gh pr create)",
+      "PowerShell(gh pr create *)"
     ]
   },
   "hooks": {
@@ -202,7 +206,7 @@
             "type": "command",
             "command": "python",
             "args": [
-            "-I",
+              "-I",
               "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard_files.py"
             ],
             "timeout": 10,
@@ -217,7 +221,7 @@
             "type": "command",
             "command": "python",
             "args": [
-            "-I",
+              "-I",
               "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard_shell.py"
             ],
             "timeout": 10,

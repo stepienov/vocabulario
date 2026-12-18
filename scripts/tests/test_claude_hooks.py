@@ -214,8 +214,6 @@ ALLOWED_COMMANDS = [
     "cat .env.example",
     "cat .env.e2e.example",
     "cat .local/local-postgres.md",
-    "git push",
-    "git push -u origin feat/e-007-f-002-stage-a",
     "git status",
     "git diff --check",
     "git log --oneline -5",
@@ -223,7 +221,6 @@ ALLOWED_COMMANDS = [
     "git reset --soft HEAD~1",
     "gh pr view 35",
     "gh pr checks 35",
-    "gh pr create --title x --body y",
     "gh secret list",
     "railway --version",
     "python scripts/backfill_word_families.py",
@@ -330,6 +327,100 @@ def test_hook_fails_closed_on_invalid_input(name):
     assert out["hookSpecificOutput"]["permissionDecision"] == "deny"
 
 
+# D-021: push i PR bez pytania tylko dla zatwierdzonej pracy z planu
+
+
+def _git(repo: Path, *args: str) -> None:
+    subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True)
+
+
+@pytest.fixture(scope="module")
+def plan_repo(tmp_path_factory):
+    """Repozytorium z E-001 (F-001 `in_progress`, F-002 `draft`, F-001/T-001 `ready`)."""
+    tmp_path = tmp_path_factory.mktemp("plan")
+    epic = tmp_path / "docs" / "epics" / "E-001-x"
+    docs = {
+        epic / "README.md": "# E-001\n\n**Status:** `draft`\n",
+        epic / "features" / "F-001-a" / "README.md": "# F-001\n\n**Status:** `in_progress` · **Epic:** x\n",
+        epic / "features" / "F-002-b" / "README.md": "# F-002\n\n**Status:** `draft` · **Epic:** x\n",
+        epic / "features" / "F-001-a" / "tasks" / "T-001-z.md": "# T-001\n\n**Status:** `ready`\n",
+        epic / "features" / "F-001-a" / "tasks" / "T-002-y.md": "# T-002\n\n**Status:** `done`\n",
+    }
+    for path, text in docs.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    _git(tmp_path, "init", "-q", "-b", "main")
+    _git(tmp_path, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "add", ".")
+    _git(tmp_path, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "-m", "init")
+    return tmp_path
+
+
+def _plan(repo: Path, branch: str, command: str, tool: str = "Bash"):
+    _git(repo, "checkout", "-q", "-B", branch)
+    result = shell.decide({"tool_name": tool, "tool_input": {"command": command}, "cwd": str(repo)})
+    return result[0] if result else None
+
+
+@pytest.mark.parametrize("tool", ["Bash", "PowerShell"])
+@pytest.mark.parametrize(
+    "branch, command",
+    [
+        ("feat/e-001-f-001-etap-a", "git push"),
+        ("feat/e-001-f-001-etap-a", "git push -u origin feat/e-001-f-001-etap-a"),
+        ("fix/e-001-f-001-t-001-poprawka", "git push -u origin HEAD"),
+        ("docs/e-001-f-001", "git push origin docs/e-001-f-001:docs/e-001-f-001"),
+        ("feat/e-001-f-001-etap-a", 'gh pr create --title "feat(E-001/F-001): opis (etap a)" --body x'),
+        ("fix/e-001-f-001-t-001-x", "gh pr create --base main --title 'fix(lsp): opis (E-001/F-001/T-001)' -b x"),
+    ],
+)
+def test_push_and_pr_allowed_for_approved_plan_work(plan_repo, tool, branch, command):
+    assert _plan(plan_repo, branch, command, tool) is None
+
+
+@pytest.mark.parametrize(
+    "branch, command",
+    [
+        ("feat/e-001-f-002-etap-a", "git push"),
+        ("fix/e-001-f-001-t-002-x", "git push"),
+        ("docs/e-001-opis", "git push"),
+        ("feat/e-001-f-009-nie-ma", "git push"),
+        ("feat/bez-id", "git push -u origin feat/bez-id"),
+        ("feat/e-001-f-001-a", "git push origin feat/bez-id"),
+        ("feat/e-001-f-001-a", "git push origin :feat/stara"),
+        ("feat/e-001-f-001-a", "git push --delete origin feat/stara"),
+        ("feat/e-001-f-001-a", "git push --all"),
+        ("feat/e-001-f-001-a", "git push --tags"),
+        ("feat/e-001-f-002-a", "gh pr create --title 'feat(E-001/F-002): x' --body y"),
+        ("feat/e-001-f-001-a", "gh pr create --title 'feat: bez ID' --body y"),
+        ("feat/e-001-f-001-a", "gh pr create --fill"),
+        ("feat/e-001-f-001-a", "gh pr create --base develop --title 'feat(E-001/F-001): x'"),
+        ("feat/e-001-f-001-a", "gh pr create -R inny/repo --title 'feat(E-001/F-001): x'"),
+    ],
+)
+def test_push_and_pr_ask_outside_approved_plan(plan_repo, branch, command):
+    assert _plan(plan_repo, branch, command) == "ask"
+
+
+@pytest.mark.parametrize(
+    "branch, command",
+    [
+        ("main", "git push"),
+        ("main", "git push origin HEAD"),
+        ("feat/e-001-f-001-a", "git push origin main"),
+        ("feat/e-001-f-001-a", "git push origin HEAD:main"),
+        ("feat/e-001-f-001-a", "git push origin feat/e-001-f-001-a:refs/heads/main"),
+        ("feat/e-001-f-001-a", "git push origin HEAD:master"),
+    ],
+)
+def test_push_to_main_is_denied(plan_repo, branch, command):
+    assert _plan(plan_repo, branch, command) == "deny"
+
+
+def test_push_and_pr_ask_outside_a_repository(tmp_path):
+    payload = {"tool_name": "Bash", "tool_input": {"command": "git push"}, "cwd": str(tmp_path)}
+    assert shell.decide(payload)[0] == "ask"
+
+
 def test_settings_register_guards_fail_closed_and_mirror_shell_rules():
     settings = json.loads((ROOT / ".claude" / "settings.json").read_text(encoding="utf-8"))
     assert settings["permissions"]["disableBypassPermissionsMode"] == "disable"
@@ -342,5 +433,7 @@ def test_settings_register_guards_fail_closed_and_mirror_shell_rules():
         bash = {r[len("Bash(") :] for r in rules if r.startswith("Bash(")}
         pwsh = {r[len("PowerShell(") :] for r in rules if r.startswith("PowerShell(")}
         assert bash == pwsh, f"reguły {kind} dla Bash i PowerShell muszą być zdublowane"
+    for rule in ("git push *", "gh pr create *", "git commit *"):
+        assert f"Bash({rule})" in settings["permissions"]["allow"]
     deny = settings["permissions"]["deny"]
     assert deny.index("Read(**/.env.*)") < deny.index("Read(!**/.env*.example)")
