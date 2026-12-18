@@ -14,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from quality_common import MARKER_MAX_AGE, marker_path, project_root, run_quiet  # noqa: E402
+from quality_common import MARKER_MAX_AGE, git_dir, marker_path, project_root, run_quiet  # noqa: E402
 
 PASSED = "All CI checks passed"
 
@@ -27,9 +27,7 @@ def response_text(response) -> str:
 
 def head_from_files(root: Path) -> str | None:
     """`HEAD` odczytany z plików `.git` (także w worktree), bez uruchamiania `git`."""
-    git = root / ".git"
-    if git.is_file():  # worktree: `gitdir: <ścieżka>`
-        git = Path(git.read_text(encoding="utf-8").split(":", 1)[1].strip())
+    git = git_dir(root)
     value = (git / "HEAD").read_text(encoding="utf-8").strip()
     if not value.startswith("ref: "):
         return value
