@@ -13,7 +13,7 @@ body:
     attributes:
       label: Bezpieczeństwo
       options:
-        - label: Ten błąd nie dotyczy bezpieczeństwa (logowania, kont, cudzych danych, sekretów, panelu administratora).
+        - label: Ten błąd nie dotyczy bezpieczeństwa według listy w [SECURITY.md](https://github.com/stepienov/vocabulario/blob/main/SECURITY.md#co-jest-istotne-dla-bezpieczeństwa) (m.in. logowanie, tokeny, konta, cudze dane, sekrety, strona publiczna, panel administratora, limity kosztów AI). W razie wątpliwości zgłoś go prywatnie.
           required: true
   - type: dropdown
     id: area
