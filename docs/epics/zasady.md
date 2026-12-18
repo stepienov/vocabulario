@@ -117,6 +117,22 @@ Wszystko, co czyta człowiek, jest po polsku; wszystko, co czyta maszyna lub nar
 
 Nazwy pojęć bierzemy ze [słownika terminów](../reference/slownik-terminow.md). Język utrzymywanych dokumentów sprawdza `scripts/check_docs.py` w `ci_check.py`, poza `sources/` i `docs/archive/`. Komentarzy, commitów i PR-ów pilnuje review.
 
+## Błędy
+
+Błąd to zachowanie niezgodne z zatwierdzoną specyfikacją, dokumentacją albo oczywistym zamiarem; zmiana zatwierdzonego zachowania nie jest błędem, tylko nową specyfikacją. Każdy błąd ma jedno źródło prawdy (D-018).
+
+| Błąd | Droga |
+|---|---|
+| Istotny dla bezpieczeństwa | Prywatne GitHub security advisory według [SECURITY.md](../../SECURITY.md), nigdy publiczne issue. O drodze poprawki decyduje właściciel w advisory |
+| Z jasną, lokalną poprawką | GitHub issue z szablonu błędu (etykieta `bug`); issue jest jego specyfikacją |
+| Zmienia zachowanie, wymaga decyzji produktowej albo obejmuje kilka obszarów | Task lub feature w epiku, do którego błąd należy; issue linkuje do niego |
+| Znaleziony podczas pracy nad taskiem | Poprawka w tym tasku, jeśli mieści się w jego zakresie; inaczej osobne issue zamiast rozszerzania taska |
+
+- Właściciel przyjmuje błąd do poprawy etykietą `accepted`. Nie używamy do tego statusu `ready`, który dotyczy tylko specyfikacji.
+- Poprawka idzie na gałęzi `fix/` i zaczyna się od testu, który odtwarza błąd i bez poprawki nie przechodzi. Błąd samej dokumentacji nie wymaga testu, jeśli wychwytuje go kontrola z `ci_check.py` albo opis sprawdzenia w PR.
+- PR poprawki łączy issue przez `Fixes #N`, więc scalenie zamyka issue.
+- Raporty stewarda repozytorium to issues z etykietą `steward` ([E-007/F-010](./E-007-claude-code-workflow/features/F-010-repository-steward/README.md)); przyjęte ustalenia idą tą samą drogą co błędy.
+
 ## Zasady dla istniejących materiałów
 
 - Stare `F-01…F-16` oznaczają ustalenia audytu bety, a `B-*` jego backlog. Nie zmieniamy ich znaczenia na nowe features.

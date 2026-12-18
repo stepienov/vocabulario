@@ -19,6 +19,7 @@ Nowy temat opisujemy jako epic z założeniami biznesowymi, dzielimy na features
 | Dawne oznaczenia | [Mapa migracji](./epics/migracja.md) | B-*, taski 00–12 i E-01 → nowe pełne ID |
 | Start projektu | [README repozytorium](../README.md) | Uruchomienie lokalne, Android i backend |
 | Wspólne zasady | [CONTRIBUTING](../CONTRIBUTING.md) | Publikowanie, sekrety, dokumentacja i walidacja |
+| Bezpieczeństwo | [SECURITY](../SECURITY.md) | Prywatne zgłaszanie podatności; zwykłe błędy według [zasady.md](./epics/zasady.md#błędy) |
 | Narzędzia | [Katalog skryptów](../scripts/README.md) | Zastosowania i ryzyka |
 | Operacje | [Railway CLI](./setup/railway-cli.md) | Bezpieczna diagnostyka, nie aktualny stan deployu |
 | Wdrożenie | [Konfiguracja wdrożenia](./setup/konfiguracja-wdrozenia.md) | Jedyna pełna lista zmiennych środowiska i adres produkcji |
