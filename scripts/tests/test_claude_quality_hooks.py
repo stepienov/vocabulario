@@ -199,6 +199,7 @@ def test_stop_passes_after_a_check_and_for_docs_only_changes(repo, capsys):
     assert result and result["decision"] == "block"
 
 
+@pytest.mark.skipif(not hasattr(os.stat(__file__), "st_birthtime"), reason="system bez czasu utworzenia pliku")
 def test_stop_ignores_changes_older_than_the_session(repo, capsys, tmp_path_factory):
     (repo / "scripts" / "a.py").write_text("x = 3\n", encoding="utf-8")
     old = time.time() - 3600
@@ -206,6 +207,14 @@ def test_stop_ignores_changes_older_than_the_session(repo, capsys, tmp_path_fact
     transcript = tmp_path_factory.mktemp("t") / "sesja.jsonl"
     transcript.write_text("", encoding="utf-8")
     assert _stop(capsys, transcript_path=str(transcript)) is None
+
+
+def test_session_start_does_not_fall_back_to_ctime(monkeypatch, tmp_path):
+    class Stat:  # jak na Linuksie: bez st_birthtime, ctime zmienia się przy dopisie
+        st_ctime = time.time()
+
+    monkeypatch.setattr(stop_ci.Path, "stat", lambda self: Stat())
+    assert stop_ci.session_start({"transcript_path": str(tmp_path / "t.jsonl")}) == 0.0
 
 
 def test_settings_register_quality_hooks():

@@ -38,13 +38,17 @@ def changed_files(root: Path) -> list[Path]:
 
 
 def session_start(payload: dict) -> float:
-    """Czas startu sesji z pliku transkrypcji; bez niego każda zmiana liczy się jako zmiana tej sesji."""
+    """Czas utworzenia pliku transkrypcji; bez niego każda zmiana liczy się jako zmiana tej sesji.
+
+    Tylko `st_birthtime` (Windows, macOS): `st_ctime` na Linuksie zmienia się przy każdym dopisie
+    do transkrypcji, więc przepuszczałby zakończenie bez kontroli.
+    """
     transcript = payload.get("transcript_path")
     try:
         stat = Path(transcript).stat()
     except (OSError, TypeError):
         return 0.0
-    return getattr(stat, "st_birthtime", stat.st_ctime)
+    return float(getattr(stat, "st_birthtime", 0.0) or 0.0)
 
 
 def marker_time(root: Path, session_id: str | None) -> float:
