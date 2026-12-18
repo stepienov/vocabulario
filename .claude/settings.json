@@ -229,6 +229,113 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "if": "Edit(backend/**/*.py)",
+            "type": "command",
+            "command": "python",
+            "args": [
+              "-I",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/post_ruff.py"
+            ],
+            "timeout": 20
+          },
+          {
+            "if": "Edit(scripts/**/*.py)",
+            "type": "command",
+            "command": "python",
+            "args": [
+              "-I",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/post_ruff.py"
+            ],
+            "timeout": 20
+          },
+          {
+            "if": "Write(backend/**/*.py)",
+            "type": "command",
+            "command": "python",
+            "args": [
+              "-I",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/post_ruff.py"
+            ],
+            "timeout": 20
+          },
+          {
+            "if": "Write(scripts/**/*.py)",
+            "type": "command",
+            "command": "python",
+            "args": [
+              "-I",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/post_ruff.py"
+            ],
+            "timeout": 20
+          },
+          {
+            "if": "Edit(**/res/values*/strings.xml)",
+            "type": "command",
+            "command": "python",
+            "args": [
+              "-I",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/post_ui_strings.py"
+            ],
+            "timeout": 30
+          },
+          {
+            "if": "Write(**/res/values*/strings.xml)",
+            "type": "command",
+            "command": "python",
+            "args": [
+              "-I",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/post_ui_strings.py"
+            ],
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "if": "Bash(*ci_check.py*)",
+            "type": "command",
+            "command": "python",
+            "args": [
+              "-I",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/ci_marker.py"
+            ],
+            "timeout": 10
+          },
+          {
+            "if": "PowerShell(*ci_check.py*)",
+            "type": "command",
+            "command": "python",
+            "args": [
+              "-I",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/ci_marker.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "-I",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/stop_ci_reminder.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
     ]
   },
   "enabledPlugins": {
