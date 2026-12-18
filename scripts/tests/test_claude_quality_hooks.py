@@ -148,6 +148,11 @@ def test_marker_is_written_only_after_a_passing_check(project):
     assert _marker(project)["s1"]["time"] > 0
 
 
+def test_marker_reads_head_without_git_like_git_does():
+    expected = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    assert ci_marker.head_from_files(ROOT) == expected
+
+
 @pytest.fixture
 def repo(tmp_path, monkeypatch):
     for name in ("scripts/a.py", "docs/a.md"):

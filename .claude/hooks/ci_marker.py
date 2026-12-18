@@ -24,7 +24,32 @@ def response_text(response) -> str:
     return str(response or "")
 
 
+def head_from_files(root: Path) -> str | None:
+    """`HEAD` odczytany z plików `.git` (także w worktree), bez uruchamiania `git`."""
+    git = root / ".git"
+    if git.is_file():  # worktree: `gitdir: <ścieżka>`
+        git = Path(git.read_text(encoding="utf-8").split(":", 1)[1].strip())
+    value = (git / "HEAD").read_text(encoding="utf-8").strip()
+    if not value.startswith("ref: "):
+        return value
+    ref = value[5:]
+    common = git
+    if (git / "commondir").is_file():
+        common = (git / (git / "commondir").read_text(encoding="utf-8").strip()).resolve()
+    for base in (git, common):
+        if (base / ref).is_file():
+            return (base / ref).read_text(encoding="utf-8").strip()
+    for line in (common / "packed-refs").read_text(encoding="utf-8").splitlines():
+        if line.endswith(" " + ref):
+            return line.split()[0]
+    return None
+
+
 def head(root: Path) -> str | None:
+    try:
+        return head_from_files(root)
+    except (OSError, IndexError):
+        pass
     try:
         proc = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, timeout=3, cwd=root)
     except (OSError, subprocess.SubprocessError):

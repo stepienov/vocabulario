@@ -176,3 +176,4 @@ Epic ma status `done`, gdy każdy feature ma status `done` albo jest jawnie wył
 - [Kontrole F-001 etap a z 18 grudnia 2026](./sources/f-001-kontrole-etap-a-2026-12-18.md)
 - [Kontrole F-001 etap b z 18 grudnia 2026](./sources/f-001-kontrole-etap-b-2026-12-18.md)
 - [Kontrole F-002 etap a z 18 grudnia 2026](./sources/f-002-kontrole-etap-a-2026-12-18.md)
+- [Kontrole F-002 etap b z 18 grudnia 2026](./sources/f-002-kontrole-etap-b-2026-12-18.md)
