@@ -246,14 +246,15 @@ def check_secret_env(segment: str, tokens: list[str]) -> Decision:
             if re.match(r"\s*=(?!=)", segment[match.end() :]):
                 continue  # przypisanie lokalnej wartości, nie odczyt
             return "deny", "komenda może wypisać sekret ze zmiennych środowiska"
-    head = [t for t in tokens if not re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", t)]
-    while head and tool_name(head[0]) == "sudo":
+    head = list(tokens)
+    while head and (tool_name(head[0]) == "sudo" or re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", head[0])):
         head = head[1:]
     if head and tool_name(head[0]) in patterns()["secret_env_commands"]:
         name = tool_name(head[0])
-        args = [a for a in head[1:] if "=" not in a]
-        if (name in ("env", "printenv") and all(a.startswith("-") for a in args)) or (
-            name in ("set", "export", "declare", "compgen") and (not args or args[0] in ("-p", "-x", "-e", "-v"))
+        args = head[1:]
+        plain = [a for a in args if "=" not in a]
+        if (name in ("env", "printenv") and all(a.startswith("-") for a in plain)) or (
+            name in ("set", "export", "declare", "compgen") and (not args or args in (["-p"], ["-x"]))
         ):
             return "deny", f"`{name}` wypisuje zmienne środowiska, w tym sekrety"
     return None
