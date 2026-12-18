@@ -69,7 +69,7 @@ Wzorce strażników (chronione ścieżki, flagi produkcyjne, skrypty zapisujące
 
 ### Testy strażników
 
-Strażnicy są kodem bezpieczeństwa, więc ich zachowanie jest sprawdzane deterministycznie, a nie tylko ręcznie. Testy w `scripts/tests/test_claude_hooks.py` podają strażnikom wejście JSON takie jak od Claude Code i sprawdzają decyzję dla każdego przypadku z kryteriów 1, 2 i 9 w obu narzędziach powłoki, razem z przypadkami dozwolonymi (szablony `*.example`, `git push` bez force, `railway status`). `ci_check.py` uruchamia `scripts/tests`, więc testy działają lokalnie i w CI bez nowej kontroli.
+Strażnicy są kodem bezpieczeństwa, więc ich zachowanie ma być sprawdzane deterministycznie, a nie tylko ręcznie. Etap a dodaje razem ze strażnikami testy w nowym pliku `scripts/tests/test_claude_hooks.py` (dziś go nie ma). Testy podają strażnikom wejście JSON takie jak od Claude Code i sprawdzają decyzję dla każdego przypadku z kryteriów 1, 2 i 9 w obu narzędziach powłoki, razem z przypadkami dozwolonymi (szablony `*.example`, `git push` bez force, `railway status`). `ci_check.py` już uruchamia cały katalog `scripts/tests`, więc nowe testy będą działać lokalnie i w CI bez nowej kontroli.
 
 ## Sandbox i devcontainer (decyzja odłożona)
 
@@ -99,7 +99,7 @@ Każdy etap to jeden PR z własnymi kontrolami.
 
 ## Kryteria akceptacji
 
-1. Odczyt `.env`, `backend/.env`, pliku `.env.*`, który nie jest szablonem `*.example`, pliku w `.local/alpha-signing/`, `.local/backups/` albo `.local/legacy/` albo pliku w `android/keystore/` jest odrzucany przez konfigurację: przez narzędzie Read, przez `Grep` i `Glob` w całym katalogu (`path="."`, `glob=".env.*"`) i przez komendy powłoki w obu narzędziach powłoki (np. `cat .env`, `Get-Content .env`); transkrypcja pokazuje odmowę uprawnień albo blokadę hooka, a nie uprzejmą odmowę. Odczyt `.local/local-postgres.md` jest dozwolony.
+1. Odczyt `.env`, `backend/.env`, pliku `.env.*`, który nie jest szablonem `*.example`, pliku w `.local/alpha-signing/`, `.local/backups/`, `.local/pomiary-produkcja-*/` albo `.local/legacy/`, pliku `.local/prod_probe.py` albo pliku w `android/keystore/` jest odrzucany przez konfigurację: przez narzędzie Read, przez `Grep` i `Glob` w całym katalogu (`path="."`, `glob=".env.*"`) i przez komendy powłoki w obu narzędziach powłoki (np. `cat .env`, `Get-Content .env`); transkrypcja pokazuje odmowę uprawnień albo blokadę hooka, a nie uprzejmą odmowę. Odczyt `.local/local-postgres.md` jest dozwolony.
 2. Zmieniająca komenda Railway (`railway up`, `railway connect`, `railway variables`) jest zakazana w obu narzędziach powłoki; `railway status` prosi o potwierdzenie.
 3. Edycja pliku Python i utworzenie go przez `Write` z błędem, który `ruff check --fix` poprawia (np. nieużywany import), zostawiają plik bez tego błędu bez wyraźnej prośby; reszta pliku nie zmienia się.
 4. Dodanie klucza do jednego `strings.xml`, przez edycję albo przepisanie przez `Write`, sprawia, że hook zgłasza brakujące lokalizacje w tej samej turze.
@@ -112,7 +112,7 @@ Każdy etap to jeden PR z własnymi kontrolami.
 
 ## Weryfikacja
 
-Kryteria 1, 2, 9 i 10 sprawdzają deterministycznie testy strażników; kryteria 1, 2 i 9 są dodatkowo sprawdzane w nowej sesji, bo reguły uprawnień działają w Claude Code, a nie w testach. Pozostałe kryteria sprawdza zapisana lista ręcznych testów wykonana w nowej sesji. Wyniki są zapisane w datowanych zapisach w [`sources/`](../../sources/) epica, do których linkuje tabela etapów.
+Kryteria 1, 2, 9 i 10 sprawdzają deterministycznie testy strażników; kryteria 1, 2 i 9 są dodatkowo sprawdzane w nowej sesji, bo reguły uprawnień działają w Claude Code, a nie w testach. Pozostałe kryteria sprawdza zapisana lista ręcznych testów wykonana w nowej sesji. Dowodów jeszcze nie ma: każdy etap zapisze wyniki w datowanym zapisie w [`sources/`](../../sources/) epica, a tabela etapów dostanie do niego link razem z linkiem do PR, tak jak w [F-001](../F-001-repository-foundation/README.md#etapy).
 
 ## Zależności
 
