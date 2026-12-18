@@ -51,7 +51,7 @@ def plan_id(branch: str) -> str | None:
     return "/".join(parts)
 
 
-def _status(path: Path) -> str | None:
+def doc_status(path: Path) -> str | None:
     match = STATUS_RX.search(path.read_text(encoding="utf-8"))
     return match.group(1) if match else None
 
@@ -61,6 +61,23 @@ def _one(base: Path, pattern: str) -> Path | None:
     return found[0] if len(found) == 1 else None
 
 
+def plan_doc(toplevel: str, ident: str) -> tuple[Path | None, str]:
+    """Najbardziej szczegółowy dokument ID w `docs/epics/`; zwraca (ścieżka, opis braku)."""
+    parts = ident.split("/")
+    doc = _one(Path(toplevel) / "docs" / "epics", f"{parts[0]}-*/README.md")
+    if not doc:
+        return None, f"brak dokumentu {parts[0]} w docs/epics"
+    if len(parts) > 1:
+        doc = _one(doc.parent / "features", f"{parts[1]}-*/README.md")
+        if not doc:
+            return None, f"brak dokumentu {'/'.join(parts[:2])} w docs/epics"
+    if len(parts) > 2:
+        doc = _one(doc.parent / "tasks", f"{parts[2]}-*.md")
+        if not doc:
+            return None, f"brak dokumentu {ident} w docs/epics"
+    return doc, ""
+
+
 def check_branch(toplevel: str, branch: str) -> tuple[bool, str]:
     """Czy gałąź należy do zatwierdzonej pracy z planu; zwraca (wynik, wyjaśnienie)."""
     if branch in PROTECTED_BRANCHES:
@@ -68,20 +85,10 @@ def check_branch(toplevel: str, branch: str) -> tuple[bool, str]:
     ident = plan_id(branch)
     if not ident:
         return False, f"gałąź `{branch}` nie ma typu i ID z planu w nazwie (np. `feat/e-007-f-002-opis`)"
-    parts = ident.split("/")
-    epic_dir = _one(Path(toplevel) / "docs" / "epics", f"{parts[0]}-*/README.md")
-    if not epic_dir:
-        return False, f"brak dokumentu {parts[0]} w docs/epics"
-    doc = epic_dir
-    if len(parts) > 1:
-        doc = _one(epic_dir.parent / "features", f"{parts[1]}-*/README.md")
-        if not doc:
-            return False, f"brak dokumentu {'/'.join(parts[:2])} w docs/epics"
-    if len(parts) > 2:
-        doc = _one(doc.parent / "tasks", f"{parts[2]}-*.md")
-        if not doc:
-            return False, f"brak dokumentu {ident} w docs/epics"
-    status = _status(doc)
+    doc, missing = plan_doc(toplevel, ident)
+    if not doc:
+        return False, missing
+    status = doc_status(doc)
     if status not in APPROVED:
         return False, f"{ident} ma status `{status}`; bez pytania wolno pushować tylko pracę `ready` albo `in_progress`"
     return True, ident

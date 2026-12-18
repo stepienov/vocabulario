@@ -30,6 +30,14 @@ def relative_posix(path: str, root: Path) -> str | None:
     return rel.as_posix()
 
 
+def git_dir(root: Path) -> Path:
+    """Katalog `.git` repozytorium albo worktree (gdzie `.git` to plik `gitdir: <ścieżka>`)."""
+    git = root / ".git"
+    if git.is_file():
+        git = Path(git.read_text(encoding="utf-8").split(":", 1)[1].strip())
+    return git
+
+
 def state_dir(root: Path) -> Path:
     return root / ".claude" / "state"
 

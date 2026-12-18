@@ -94,3 +94,29 @@ Nie dodawaj plików ignorowanych przez `git add -f`, nie uruchamiaj produkcyjnyc
 - **Kotlin:** pobierz paczkę serwera dla swojego systemu ze [strony wydań kotlin-lsp](https://github.com/Kotlin/kotlin-lsp/releases), sprawdź sumę SHA-256 z opublikowaną i rozpakuj. Plugin uruchamia komendę `kotlin-lsp`. Na Windows dodaj do `PATH` katalog z plikiem `kotlin-lsp.cmd` (jest przestarzały, ale działa, a ostrzeżenie trafia tylko na stderr). Na macOS i Linux użyj skryptu `kotlin-lsp` z paczki albo `brew install JetBrains/utils/kotlin-lsp`. Na 18 grudnia 2026 serwer daje w tym projekcie symbole pliku i podpowiedzi, ale nie odwołania między plikami.
 
 Serwer indeksuje projekt po starcie, więc pierwsze `findReferences` może zwrócić tylko definicję. Sesję zaczynaj w katalogu głównym repozytorium: sesja uruchomiona w `backend/` lub `android/` ma celowo zablokowane narzędzia do plików i powłoki (`backend/.claude/settings.json`, `android/.claude/settings.json`).
+
+## Powiadomienie, gdy Claude Code czeka
+
+Sygnał, że agent czeka na zgodę albo odpowiedź, to preferencja osobista, więc nie ma go w ustawieniach projektu ([E-007/F-002](docs/epics/E-007-claude-code-workflow/features/F-002-guardrails-and-hooks/README.md)). Kto go chce, dopisuje hook `Notification` do własnych ustawień użytkownika (`~/.claude/settings.json`). Przykład dla Windows, krótki dźwięk:
+
+```json
+{
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "permission_prompt|idle_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell",
+            "args": ["-NoProfile", "-Command", "[console]::beep(880,300)"],
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Na macOS zamiast tego `"command": "osascript"` z `"args": ["-e", "display notification \"Claude Code czeka\""]`, a na Linuksie `"command": "notify-send"` z `"args": ["Claude Code czeka"]`.
