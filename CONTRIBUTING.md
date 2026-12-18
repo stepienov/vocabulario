@@ -85,3 +85,12 @@ git diff --cached --name-status
 ```
 
 Nie dodawaj plików ignorowanych przez `git add -f`, nie uruchamiaj produkcyjnych skryptów w celu „sprawdzenia” repo. Commit/push, deploy, operacje na produkcji i przepisywanie historii wymagają osobnego uzgodnienia.
+
+## Serwery języka dla Claude Code
+
+`.claude/settings.json` włącza oficjalne pluginy `pyright-lsp` i `kotlin-lsp`. Dzięki nim agent szuka definicji i odwołań przez narzędzie `LSP` zamiast przeszukiwać tekst. Pluginy uruchamiają serwer języka z `PATH`, więc trzeba go zainstalować na każdym komputerze. Bez niego plugin tylko zgłasza błąd startu, a reszta działa.
+
+- **Python:** `npm install -g pyright` (Node.js 22 jest już potrzebny do kontroli). Plugin uruchamia `pyright-langserver`. `pyrightconfig.json` w katalogu głównym wskazuje venv `backend/.venv` i katalog `backend/` jako korzeń importów `app.*`. Typy są wyłączone (`typeCheckingMode: off`), bo pyright służy do nawigacji, a nie jako kontrola CI.
+- **Kotlin:** pobierz paczkę serwera dla swojego systemu ze [strony wydań kotlin-lsp](https://github.com/Kotlin/kotlin-lsp/releases), sprawdź sumę SHA-256 z opublikowaną i rozpakuj. Plugin uruchamia komendę `kotlin-lsp`. Na Windows dodaj do `PATH` katalog z plikiem `kotlin-lsp.cmd` (jest przestarzały, ale działa, a ostrzeżenie trafia tylko na stderr). Na macOS i Linux użyj skryptu `kotlin-lsp` z paczki albo `brew install JetBrains/utils/kotlin-lsp`. Na 18 grudnia 2026 serwer daje w tym projekcie symbole pliku i podpowiedzi, ale nie odwołania między plikami.
+
+Serwer indeksuje projekt po starcie, więc pierwsze `findReferences` może zwrócić tylko definicję. Sesję zaczynaj w katalogu głównym repozytorium: sesja uruchomiona w `backend/` lub `android/` ma celowo zablokowane narzędzia do plików i powłoki (`backend/.claude/settings.json`, `android/.claude/settings.json`).

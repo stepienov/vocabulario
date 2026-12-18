@@ -1,0 +1,28 @@
+{
+  "include": [
+    "backend",
+    "scripts"
+  ],
+  "exclude": [
+    "**/.venv",
+    "**/node_modules",
+    "**/__pycache__",
+    "android",
+    ".local"
+  ],
+  "venvPath": "backend",
+  "venv": ".venv",
+  "executionEnvironments": [
+    {
+      "root": "backend"
+    },
+    {
+      "root": "scripts",
+      "extraPaths": [
+        "backend",
+        "."
+      ]
+    }
+  ],
+  "typeCheckingMode": "off"
+}
