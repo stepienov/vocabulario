@@ -29,6 +29,6 @@ Obsługujemy tylko bieżącą wersję backendu wdrożoną na `vocabulario.io` i 
 Opiekun ocenia zgłoszenie w advisory i decyduje o wadze błędu:
 
 - **Błąd możliwy do wykorzystania we wdrożonej wersji:** poprawka powstaje i przechodzi review w tymczasowym prywatnym forku advisory. Advisory jest publikowane dopiero po wdrożeniu poprawionej wersji.
-- **Pozostałe błędy bezpieczeństwa:** poprawka idzie zwykłym PR z neutralnym opisem. Advisory jest publikowane po jej scaleniu.
+- **Błąd ukryty albo o niskim ryzyku** (niemożliwy do wykorzystania we wdrożonej konfiguracji): poprawka idzie zwykłym PR z neutralnym opisem, a advisory jest zamykane z linkiem do tego PR.
 
 Zwykłe błędy, które nie dotyczą bezpieczeństwa, zgłaszaj jako [GitHub issue z szablonu błędu](https://github.com/stepienov/vocabulario/issues/new?template=bug.yml). Droga błędu w repozytorium jest opisana w [zasady.md](docs/epics/zasady.md#błędy).
