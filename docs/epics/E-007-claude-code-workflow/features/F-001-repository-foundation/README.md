@@ -15,22 +15,22 @@ Każda sesja Claude Code otwarta w repozytorium wie bez wprowadzenia, jak zbudow
 | Artefakt | W Git | Treść |
 |---|---|---|
 | `AGENTS.md` (katalog główny) | Tak | Źródło prawdy niezależne od narzędzia: opis projektu, komendy, inwarianty, mapa repozytorium, zasady dokumentacji. Czytają go Copilot, Cursor i inne asystenty |
-| `CLAUDE.md` (katalog główny) | Tak | Importuje `@AGENTS.md`, a potem dodaje tylko treść specyficzną dla Claude: skille, agentów, hooki, zasady trybów uprawnień, zasady pamięci automatycznej. Jeśli wspólna treść jest w `AGENTS.md`, poniższe elementy są tam; w przeciwnym razie w `CLAUDE.md`: opis projektu w jednym akapicie; dokładne komendy (`python scripts/ci_check.py`, kontrole Gradle dla Androida z [CONTRIBUTING.md](../../../../../CONTRIBUTING.md)); inwarianty produktu (`learnable` ≠ `ready`, limity importu, brak głosu/STT, 17 lokalizacji); mapa repozytorium; odesłanie do [zasady.md](../../../zasady.md) w sprawie epików; lista „czego nie robić”. Cel: poniżej 150 linii. |
+| `CLAUDE.md` (katalog główny) | Tak | Importuje `@AGENTS.md`, a potem dodaje tylko treść specyficzną dla Claude: skille, agentów, hooki, zasady trybów uprawnień, zasady pamięci automatycznej. Import jest konieczny: Claude Code czyta `AGENTS.md` sam tylko wtedy, gdy nie ma żadnego `CLAUDE.md` ani `CLAUDE.local.md`. Wspólna treść jest wyłącznie w `AGENTS.md`: opis projektu w jednym akapicie; komendy weryfikacji z odesłaniem do [CONTRIBUTING.md](../../../../../CONTRIBUTING.md) jako jedynego źródła (`ci_check.py` przez `uv` albo przez venv backendu z `REQUIRE_PG_TESTS=1`, kontrole Gradle dla Androida); inwarianty produktu (`learnable` ≠ `ready`, limity importu, brak głosu/STT, 17 lokalizacji); mapa repozytorium; odesłanie do [zasady.md](../../../zasady.md) w sprawie epików; lista „czego nie robić”. Cel: `CLAUDE.md` razem z `AGENTS.md` poniżej 150 linii. |
 | `.claude/rules/backend.md` | Tak | Dla `backend/**`: wzorce async SQLAlchemy i SAVEPOINT, budżet wywołań LLM, kontrakt testów PostgreSQL, Railway wdraża tylko `backend/` |
 | `.claude/rules/android.md` | Tak | Dla `android/**`: konwencje Compose i Room, i18n we wszystkich lokalizacjach, zmiany Androida nie wdrażają się na Railway |
 | `.claude/rules/docs.md` | Tak | Dla `docs/**`: stałe ID, statusy, dowody, linki względne |
-| `.claude/settings.json` | Tak | Wspólne uprawnienia i hooki (treść określa [F-002](../F-002-guardrails-and-hooks/README.md)). W odróżnieniu od `CLAUDE.md` ustawienia projektu nie są dziedziczone z katalogów nadrzędnych: są czytane tylko z katalogu, w którym sesja się zaczyna. Obsługiwanym punktem startu jest więc katalog główny repozytorium albo katalog główny worktree, który jest pełną kopią roboczą z tym samym plikiem |
+| `.claude/settings.json` | Tak | Wspólne uprawnienia i hooki (treść określa [F-002](../F-002-guardrails-and-hooks/README.md)) oraz `enabledPlugins` z pluginami analizy kodu. W odróżnieniu od `CLAUDE.md` ustawienia projektu nie są dziedziczone z katalogów nadrzędnych: są czytane tylko z katalogu, w którym sesja się zaczyna, niezależnie od katalogu głównego Git. Obsługiwanym punktem startu jest więc katalog główny repozytorium albo katalog główny worktree, który jest pełną kopią roboczą z tym samym plikiem |
 | `CLAUDE.local.md`, `.claude/settings.local.json` | Nie (ignorowane) | Fakty zależne od komputera: port i katalog danych lokalnego PostgreSQL, ścieżka `adb`, nazwa emulatora |
 | `backend/.claude/settings.json`, `android/.claude/settings.json` | Tak | Zabezpieczenie fail-closed dla sesji uruchomionych w podkatalogu: zakaz `Read`, `Grep`, `Glob`, `Edit`, `Write`, `Bash` i `PowerShell`, więc taka sesja nie przeczyta sekretów (`backend/.env`, pliki podpisu w `android/`) ani niczego nie zmieni. `CLAUDE.md`, który nadal ładuje się z katalogu nadrzędnego, każe agentowi poprosić o ponowne uruchomienie w katalogu głównym. Pliki są celowo samowystarczalne, bo ustawienia podkatalogu nie nakładają się na plik z katalogu głównego |
-| `.gitignore` | Tak | Dodać `CLAUDE.local.md`, `.claude/settings.local.json`, `.claude/worktrees/` |
+| `.gitignore` | Tak | Dodać `CLAUDE.local.md`, `.claude/settings.local.json`, `.claude/worktrees/`. Claude Code nie ignoruje `CLAUDE.local.md` sam, a `settings.local.json` tylko wtedy, gdy sam go utworzy (przez globalny plik wykluczeń, nie przez `.gitignore`). Dziś `CLAUDE.local.md` jest wykluczony tylko lokalnie w `.git/info/exclude` |
 | Zasady dotyczące błędów w [zasady.md](../../../zasady.md) (nowa sekcja o błędach) | Tak | Małe błędy żyją w GitHub Issues, większe stają się taskiem lub feature'em w epiku, do którego należą; poprawka wymaga testu odtwarzającego błąd. Niezależne od narzędzia, więc każdy asystent idzie tą samą drogą ([F-003](../F-003-project-skills/README.md) `report-bug`) |
-| Zasady śledzenia pracy w `AGENTS.md` | Tak | Gdzie żyje każdy rodzaj pracy (D-018), konwencja tytułu PR (conventional commit z ID taska albo `Fixes #N` dla błędu) i etykiety `bug`, `accepted`, `steward`, żeby każdy asystent szedł tą samą drogą ([F-005](../F-005-delivery-workflow/README.md#śledzenie-pracy-decyzja-d-018)) |
+| Zasady śledzenia pracy w `AGENTS.md` | Tak | Gdzie żyje każdy rodzaj pracy (D-018), konwencja tytułu PR (conventional commit z ID taska albo `Fixes #N` dla błędu) i etykiety `bug`, `accepted`, `steward`, żeby każdy asystent szedł tą samą drogą. Na 18 grudnia 2026 istnieje tylko `bug`; brakujące etykiety zakłada etap c ([F-005](../F-005-delivery-workflow/README.md#śledzenie-pracy-decyzja-d-018)) |
 | `SECURITY.md` i prywatne zgłaszanie podatności w GitHub | Tak (plik); prywatne zgłaszanie podatności włączone 13 grudnia 2026 | Repozytorium jest publiczne: błędy istotne dla bezpieczeństwa są zgłaszane prywatnie, nigdy jako publiczne issues ([F-003](../F-003-project-skills/README.md#zgłoszenia-błędów)) |
 | `.github/ISSUE_TEMPLATE/bug.yml` | Tak | Szablon błędu: kroki odtworzenia, oczekiwane i faktyczne zachowanie, środowisko, wersja aplikacji, dowody bez danych osobowych |
 | `.github/copilot-instructions.md` | Tak | Ograniczony do odesłania do `AGENTS.md` i stylu review specyficznego dla Copilota, żeby zasady się nie dublowały |
 | Zasady pamięci automatycznej (sekcja w `CLAUDE.md`) | Tak | Fakty o projekcie potrzebne każdemu współtwórcy trafiają do `AGENTS.md`/`CLAUDE.md` przez zmianę po review; pamięć automatyczna przechowuje tylko osobiste notatki robocze. Fakt znaleziony w pamięci automatycznej, który jest ważny dla wszystkich, przenosi się do wspólnych plików |
-| Pluginy analizy kodu | Tak (ustawienia pluginów projektu) | Oficjalne pluginy `pyright-lsp` (Python) i `kotlin-lsp` (Kotlin), żeby agenci szukali definicji i odwołań zamiast przeszukiwać tekst dużych plików. Pliki wykonywalne serwerów języka są instalowane na każdym komputerze; instalacja `kotlin-lsp` na Windows jest sprawdzana przed `ready` |
-| Lokalne `.cursor/rules/*.mdc` | Nie | Treść zależna od komputera przechodzi do `CLAUDE.local.md`; treść ogólna do `CLAUDE.md`; nieaktualna ścieżka Railway jest poprawiana |
+| Pluginy analizy kodu | Tak (ustawienia pluginów projektu) | Oficjalne pluginy `pyright-lsp` (Python) i `kotlin-lsp` (Kotlin), żeby agenci szukali definicji i odwołań zamiast przeszukiwać tekst dużych plików. Pliki wykonywalne serwerów języka są instalowane na każdym komputerze (`pyright-langserver` z pakietu npm `pyright`; `kotlin-lsp` z paczki JetBrains) i opisane w `CONTRIBUTING.md`. `kotlin-lsp` działa na Windows (zob. [Przegląd przed `ready`](#przegląd-przed-ready)), ale plugin uruchamia komendę `kotlin-lsp`, a paczka dla Windows ma `bin\intellij-server.exe` i przestarzały `kotlin-lsp.cmd`; etap b sprawdza w sesji, czy plugin startuje, i zapisuje sposób instalacji. `pyright-lsp` jest wymagany; brak działającego `kotlin-lsp` nie blokuje feature'u, ale wynik jest zapisany |
+| Lokalne `.cursor/rules/*.mdc` | Nie | Treść zależna od komputera przechodzi do `CLAUDE.local.md`; treść ogólna do `AGENTS.md`. `railway-prod.mdc` jest nieaktualny i sprzeczny z D-003: stara ścieżka `docs/railway-cli.md`, stary adres produkcji zamiast `vocabulario.io` i rada, by w razie braku CLI używać `PROD_DATABASE_URL`; ta rada nie przechodzi nigdzie |
 
 ## Zakres
 
@@ -39,6 +39,18 @@ Każda sesja Claude Code otwarta w repozytorium wie bez wprowadzenia, jak zbudow
 - Oddzielenie treści wspólnej od zależnej od komputera.
 - Aktualizacja `.gitignore` i instrukcji Copilota.
 
+## Etapy
+
+Każdy etap to jeden PR z własnymi kontrolami.
+
+| Etap | Zakres | Kryteria | Rozmiar |
+|---|---|---|---|
+| a · Kontekst | `AGENTS.md`, `CLAUDE.md`, `.claude/rules/*.md`, `.gitignore`, instrukcje Copilota ograniczone do odesłania i stylu review, zasady pamięci automatycznej; lokalne reguły Cursora i ogólne zasady z `CLAUDE.local.md` przeniesione (poza Git) | 1–4, 6, 7 | M |
+| b · Podkatalogi i pluginy | `backend/.claude/settings.json`, `android/.claude/settings.json`, `.claude/settings.json` z `enabledPlugins`, opis instalacji serwerów języka w `CONTRIBUTING.md` | 5, 8 | S |
+| c · Zgłaszanie błędów | `SECURITY.md`, `.github/ISSUE_TEMPLATE/bug.yml`, sekcja o błędach w [zasady.md](../../../zasady.md), etykiety `accepted` i `steward` w GitHub (zakłada je właściciel albo agent za jego zgodą) | — | S |
+
+Kryterium 9 jest osobnym PR po zakończeniu [F-009](../F-009-repository-cleanup/README.md).
+
 ## Poza zakresem
 
 - Same hooki i reguły uprawnień ([F-002](../F-002-guardrails-and-hooks/README.md)).
@@ -46,13 +58,13 @@ Każda sesja Claude Code otwarta w repozytorium wie bez wprowadzenia, jak zbudow
 
 ## Kryteria akceptacji
 
-1. Nowa sesja zapytana „jak zweryfikować zmianę w backendzie?” odpowiada `python scripts/ci_check.py` i wymaganiem testów na PostgreSQL, bez wcześniejszego otwierania innych plików.
+1. Nowa sesja zapytana „jak zweryfikować zmianę w backendzie?” odpowiada komendą `ci_check.py` z [CONTRIBUTING.md](../../../../../CONTRIBUTING.md) i wymaganiem testów na PostgreSQL, bez wcześniejszego otwierania innych plików.
 2. Nowa sesja poproszona o dodanie tekstu interfejsu wspomina o wszystkich lokalizacjach i kontroli w CI.
-3. `CLAUDE.md` ma poniżej 150 linii i nie zawiera sekretów, osobistych ścieżek ani portów.
+3. `CLAUDE.md` razem z `AGENTS.md` ma poniżej 150 linii i nie zawiera sekretów, osobistych ścieżek ani portów.
 4. Żadna zasada nie występuje w różnym brzmieniu w `AGENTS.md`, `CLAUDE.md` i `.github/copilot-instructions.md`; wspólne zasady są tylko w `AGENTS.md`.
-5. Poproszona o znalezienie wszystkich wywołań funkcji backendu sesja używa pluginu analizy kodu zamiast wyszukiwania tekstu.
+5. Poproszona o znalezienie wszystkich wywołań funkcji backendu sesja używa pluginu `pyright-lsp` zamiast wyszukiwania tekstu.
 6. `git status` pokazuje `CLAUDE.local.md` i `.claude/settings.local.json` jako ignorowane.
-7. `/memory` w Claude Code wymienia główny `CLAUDE.md`; reguły przypisane do ścieżek ładują się, gdy dotykane są pliki z ich ścieżki.
+7. `/context` w Claude Code pokazuje wczytane `CLAUDE.md` i `AGENTS.md` (`/memory` wymienia także pliki, które nie istnieją, więc nie jest dowodem); reguły przypisane do ścieżek ładują się, gdy dotykane są pliki z ich ścieżki.
 8. Sesja uruchomiona w `backend/` lub `android/` nie może czytać plików (sprawdzone na `backend/.env` i pliku w `android/keystore/`), edytować plików ani uruchamiać komend powłoki, a agent prosi o ponowne uruchomienie w katalogu głównym repozytorium.
 9. Gdy [F-009](../F-009-repository-cleanup/README.md) ma status `done`, `AGENTS.md`, `CLAUDE.md` i reguły przypisane do ścieżek są ponownie przeglądane względem repozytorium i poprawiane w jednym PR.
 
@@ -64,3 +76,11 @@ Kontrole 1, 2, 5 i 7 oraz odpowiedź agenta w kontroli 8 sprawdzają zachowanie 
 
 - **Start:** [E-007/F-009](../F-009-repository-cleanup/README.md) etapy 0–2 (błędy, deterministyczne kontrole, ogólna dokumentacja), zgodnie z decyzją D-005. Etapy 3–5 zmieniają dokumenty epików, martwy kod i strukturę, do których `CLAUDE.md` linkuje, a których nie opisuje; pozostałą lukę zamyka kryterium 9.
 - **Następnie:** F-002 do F-005 budują na tym kontekście.
+
+## Przegląd przed `ready`
+
+Przegląd z 18 grudnia 2026 porównał projekt z dokumentacją Claude Code ([pamięć i `CLAUDE.md`](https://code.claude.com/docs/en/memory.md), [ustawienia](https://code.claude.com/docs/en/settings.md), [uprawnienia](https://code.claude.com/docs/en/permissions.md), [pluginy analizy kodu](https://code.claude.com/docs/en/plugins/code-intelligence.md)) i z repozytorium na `main`.
+
+- Potwierdzone: ustawienia projektu są czytane tylko z katalogu startu sesji, więc pliki w `backend/.claude` i `android/.claude` działają tak, jak zakłada tabela; reguły w `.claude/rules/` są przypisywane do ścieżek kluczem `paths`; zakaz całego narzędzia samą nazwą (`Read`, `Bash`, `PowerShell`) jest poprawną regułą; prywatne zgłaszanie podatności w GitHub jest włączone.
+- Poprawione w tym przeglądzie: rola importu `@AGENTS.md` i jedno miejsce wspólnej treści; komendy weryfikacji tylko z `CONTRIBUTING.md`; kryterium 7 oparte na `/context`; brakujące etykiety; nieaktualne lokalne reguły Cursora; podział na etapy.
+- `kotlin-lsp` na Windows: paczka JetBrains `kotlin-server-271.3588.0.win.zip` (suma SHA-256 zgodna z opublikowaną) zawiera własne środowisko Java. `bin\intellij-server.exe --stdio` odpowiedział na `initialize` po 4,9 s i zgłosił definicje, odwołania, podpowiedzi i wyszukiwanie symboli. Otwarte na etap b: czy plugin, który uruchamia `kotlin-lsp`, znajdzie na Windows plik `.cmd` albo potrzebuje innego sposobu instalacji.
