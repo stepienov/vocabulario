@@ -1,86 +1,88 @@
-# Claude Code capability map · 13 December 2026
+# Mapa możliwości Claude Code · 13 grudnia 2026
 
-Dated evidence for [E-007](../README.md). Every Claude Code capability listed in the official documentation map (https://code.claude.com/docs/en/claude_code_docs_map.md, checked 13 December 2026) is assessed against a **real need of this project**, found in the code, the documentation or the [repository audit](./repository-audit-2026-12-13.md).
+> Tłumaczenie z 18 grudnia 2026 (E-007/F-012, D-019) dokumentu z 13 grudnia 2026; treść, daty i ustalenia bez zmian.
 
-**Adoption rule (decision D-015):** a capability is adopted only when it solves a named problem in this repository. Capabilities without a current need are recorded with the condition under which they would become useful, or with the reason they are not used. Using a feature for its own sake is not a reason.
+Datowany dowód dla [E-007](../README.md). Każda możliwość Claude Code wymieniona w oficjalnej mapie dokumentacji (https://code.claude.com/docs/en/claude_code_docs_map.md, sprawdzonej 13 grudnia 2026) jest oceniona względem **realnej potrzeby tego projektu**, znalezionej w kodzie, dokumentacji albo [audycie repozytorium](./repository-audit-2026-12-13.md).
 
-Legend: **adopted** (planned in the named feature) · **later** (condition stated) · **not used** (reason stated).
+**Zasada przyjmowania (decyzja D-015):** możliwość jest przyjmowana tylko wtedy, gdy rozwiązuje nazwany problem w tym repozytorium. Możliwości bez bieżącej potrzeby są zapisane z warunkiem, przy którym stałyby się przydatne, albo z powodem, dla którego ich nie używamy. Używanie funkcji dla niej samej nie jest powodem.
 
-## Context and memory
+Legenda: **przyjęte** (zaplanowane we wskazanym feature'ze) · **później** (z podanym warunkiem) · **nieużywane** (z podanym powodem).
 
-| Capability | Decision | Feature | Need or reason |
+## Kontekst i pamięć
+
+| Możliwość | Decyzja | Feature | Potrzeba lub powód |
 |---|---|---|---|
-| `CLAUDE.md`, `.claude/rules/` with `paths:`, `CLAUDE.local.md` | adopted | [F-001](../features/F-001-repository-foundation/README.md) | Agents start without project knowledge; machine-specific facts must stay out of Git |
-| `AGENTS.md` as the tool-neutral source, imported by `CLAUDE.md` with `@AGENTS.md` | adopted | F-001 | Copilot, Cursor and Claude rules are duplicated today; one shared file removes the drift |
-| Auto memory policy | adopted | F-001 | Without a rule, project knowledge splits between auto memory and `CLAUDE.md` |
-| `/init` | adopted | F-001 | Starting point for `CLAUDE.md`, reviewed against the cleaned repository |
-| `/doctor prompt-audit` | adopted | [F-010](../features/F-010-repository-steward/README.md) | Built-in audit of instruction files; the steward uses it instead of re-implementing it |
-| Checkpoints and `/rewind`, `/compact`, `/clear`, `/context` | adopted | [F-008](../features/F-008-adoption-and-measurement/README.md) | Working practice, documented in the guide, including what rewind does not revert (Bash changes) |
-| Output styles | not used | — | Personal preference, not project configuration |
+| `CLAUDE.md`, `.claude/rules/` z `paths:`, `CLAUDE.local.md` | przyjęte | [F-001](../features/F-001-repository-foundation/README.md) | Agenci zaczynają bez wiedzy o projekcie; fakty zależne od komputera muszą zostać poza Git |
+| `AGENTS.md` jako źródło niezależne od narzędzia, importowane przez `CLAUDE.md` przez `@AGENTS.md` | przyjęte | F-001 | Zasady Copilota, Cursora i Claude są dziś zdublowane; jeden wspólny plik usuwa rozjazdy |
+| Zasady pamięci automatycznej | przyjęte | F-001 | Bez zasady wiedza o projekcie rozdziela się między pamięć automatyczną i `CLAUDE.md` |
+| `/init` | przyjęte | F-001 | Punkt wyjścia dla `CLAUDE.md`, przeglądany względem uporządkowanego repozytorium |
+| `/doctor prompt-audit` | przyjęte | [F-010](../features/F-010-repository-steward/README.md) | Wbudowany audyt plików instrukcji; steward go używa zamiast implementować go od nowa |
+| Punkty kontrolne i `/rewind`, `/compact`, `/clear`, `/context` | przyjęte | [F-008](../features/F-008-adoption-and-measurement/README.md) | Praktyka pracy opisana w przewodniku, łącznie z tym, czego rewind nie cofa (zmiany z Bash) |
+| Style wyjścia | nieużywane | — | Osobista preferencja, nie konfiguracja projektu |
 
-## Control and safety
+## Kontrola i bezpieczeństwo
 
-| Capability | Decision | Feature | Need or reason |
+| Możliwość | Decyzja | Feature | Potrzeba lub powód |
 |---|---|---|---|
-| Permission rules (`allow` / `ask` / `deny`) | adopted | [F-002](../features/F-002-guardrails-and-hooks/README.md) | Hard rules (secrets, production, history) exist only as prose today |
-| Permission mode policy (`plan`, `acceptEdits`, `auto`, `dontAsk`; never `bypassPermissions`) | adopted | F-002 | Mode choice must be a stated rule, not a per-session guess |
-| Hooks: `PreToolUse`, `PostToolUse`, `Stop` | adopted | F-002 | Formatting, locale check, secret and production blocks, completion reminder |
-| Hooks: `SessionStart`, `Notification`, `ConfigChange` | adopted | F-002 | Epic/task context from the branch name and a warning on `main`; desktop notification when the agent waits; record of settings changes |
-| Other hook events (35 in total) | not used | — | No current problem they solve |
-| Sandboxing | later | F-002 | Not available on native Windows; revisited together with a devcontainer |
-| Devcontainer | later | F-002 | Needed when `/batch` or workflows run unattended on this machine, and for CI parity (PostgreSQL, JDK 17) |
-| Managed and server-managed settings | not used | — | Organisation feature; single-maintainer project |
+| Reguły uprawnień (`allow` / `ask` / `deny`) | przyjęte | [F-002](../features/F-002-guardrails-and-hooks/README.md) | Twarde zasady (sekrety, produkcja, historia) istnieją dziś tylko jako proza |
+| Zasady trybów uprawnień (`plan`, `acceptEdits`, `auto`, `dontAsk`; nigdy `bypassPermissions`) | przyjęte | F-002 | Wybór trybu musi być zapisaną zasadą, a nie zgadywaniem w każdej sesji |
+| Hooki: `PreToolUse`, `PostToolUse`, `Stop` | przyjęte | F-002 | Formatowanie, kontrola lokalizacji, blokady sekretów i produkcji, przypomnienie przed ukończeniem |
+| Hooki: `SessionStart`, `Notification`, `ConfigChange` | przyjęte | F-002 | Kontekst epica/taska z nazwy gałęzi i ostrzeżenie na `main`; powiadomienie systemowe, gdy agent czeka; zapis zmian ustawień |
+| Pozostałe zdarzenia hooków (35 łącznie) | nieużywane | — | Nie rozwiązują żadnego bieżącego problemu |
+| Sandbox | później | F-002 | Niedostępny na natywnym Windows; do ponownej oceny razem z devcontainerem |
+| Devcontainer | później | F-002 | Potrzebny, gdy `/batch` albo workflowy działają bez nadzoru na tym komputerze, i dla zgodności z CI (PostgreSQL, JDK 17) |
+| Ustawienia zarządzane i zarządzane z serwera | nieużywane | — | Funkcja dla organizacji; projekt z jednym opiekunem |
 
-## Extensibility
+## Rozszerzalność
 
-| Capability | Decision | Feature | Need or reason |
+| Możliwość | Decyzja | Feature | Potrzeba lub powód |
 |---|---|---|---|
-| Skills | adopted | [F-003](../features/F-003-project-skills/README.md) | Recurring procedures are re-explained in every session, including writing specifications and bug reports by hand |
-| Subagents | adopted | [F-004](../features/F-004-specialised-subagents/README.md) | Domain review (LLM cost, invariants, LSP grids, Android, docs) |
-| Model per subagent | adopted | F-004 | Search on a small model, review on a mid model, architecture on the largest; protects plan limits |
-| MCP (project server, `.mcp.json`) | later | [F-006](../features/F-006-project-mcp-server/README.md) | LSP manifests and inflection data are read from raw files today, but the need is not yet measured and the inflection code is not merged; parked with a trigger (D-016) |
-| Code intelligence (LSP) plugins for Python and Kotlin | adopted | F-001 | About 39,000 lines in each language and files of 2,000–3,000 lines; definition and reference lookup is more precise than text search. Official plugins: `pyright-lsp` and `kotlin-lsp` |
-| Plugins and marketplaces | later | — | Useful when a second repository reuses the same skills and agents; one repository is served by `.claude/` |
-| Plugin evals | later | — | Together with a plugin; until then skills and agents are tested with seeded branches (F-004, F-010) |
-| Agent teams | not used | — | Experimental; subagents and workflows cover the need |
-| Status line, keybindings | not used | — | Personal configuration outside the repository |
+| Skille | przyjęte | [F-003](../features/F-003-project-skills/README.md) | Powtarzalne procedury są tłumaczone od nowa w każdej sesji, łącznie z ręcznym pisaniem specyfikacji i zgłoszeń błędów |
+| Subagenty | przyjęte | [F-004](../features/F-004-specialised-subagents/README.md) | Review dziedzinowe (koszt LLM, inwarianty, siatki LSP, Android, dokumentacja) |
+| Model dla każdego subagenta | przyjęte | F-004 | Wyszukiwanie na małym modelu, review na średnim, architektura na największym; chroni limity planu |
+| MCP (serwer projektu, `.mcp.json`) | później | [F-006](../features/F-006-project-mcp-server/README.md) | Manifesty LSP i dane odmian są dziś czytane z surowych plików, ale potrzeba nie jest jeszcze zmierzona, a kod odmian nie jest scalony; odłożone z warunkiem wznowienia (D-016) |
+| Pluginy analizy kodu (LSP) dla Pythona i Kotlina | przyjęte | F-001 | Około 39 000 linii w każdym języku i pliki po 2000–3000 linii; wyszukiwanie definicji i odwołań jest dokładniejsze niż wyszukiwanie tekstu. Oficjalne pluginy: `pyright-lsp` i `kotlin-lsp` |
+| Pluginy i marketplace'y | później | — | Przydatne, gdy drugie repozytorium użyje tych samych skilli i agentów; jedno repozytorium obsługuje `.claude/` |
+| Ewaluacje pluginów | później | — | Razem z pluginem; do tego czasu skille i agenci są testowani na podstawionych gałęziach (F-004, F-010) |
+| Zespoły agentów | nieużywane | — | Funkcja eksperymentalna; subagenty i workflowy pokrywają potrzebę |
+| Linia statusu, skróty klawiszowe | nieużywane | — | Osobista konfiguracja poza repozytorium |
 
-## Workflows
+## Workflowy
 
-| Capability | Decision | Feature | Need or reason |
+| Możliwość | Decyzja | Feature | Potrzeba lub powód |
 |---|---|---|---|
-| Plan mode | adopted | [F-005](../features/F-005-delivery-workflow/README.md) | Specification-first rule in [zasady.md](../../zasady.md) |
-| Worktrees | adopted | F-005 | Parallel sessions must not share a working tree |
-| `/goal` | adopted | F-005 | Task definition of done checked by a separate evaluator: checks pass, evidence recorded, status consistent |
-| Dynamic workflows (saved in `.claude/workflows/`) | adopted | [F-011](../features/F-011-multi-agent-workflows/README.md) | The 13 December audit was a five-agent fan-out with verification; the E-006 audit covers 16 languages |
-| `/batch` | adopted | [F-009](../features/F-009-repository-cleanup/README.md) | Mechanical changes across many files: epic header normalisation (92 files), duplicated helper replacement |
-| Headless mode (`-p`) | adopted | F-005, F-010 | CI review and scheduled steward runs |
-| Agent SDK | later | [F-007](../features/F-007-agent-sdk-tooling/README.md) | Headless inflection quality audit as a developer tool; the `language-audit` workflow covers the need interactively until a headless run is required (D-016) |
-| `/loop` | not used | — | Session-bound; recurring runs belong in CI (F-010) |
-| Background sessions, cross-session messaging | not used | — | No parallel long-running sessions that need coordination |
+| Tryb plan | przyjęte | [F-005](../features/F-005-delivery-workflow/README.md) | Zasada „najpierw specyfikacja” z [zasady.md](../../zasady.md) |
+| Worktree | przyjęte | F-005 | Równoległe sesje nie mogą dzielić jednej kopii roboczej |
+| `/goal` | przyjęte | F-005 | Definicję ukończenia taska sprawdza osobny model oceniający: kontrole przechodzą, dowody zapisane, status spójny |
+| Dynamiczne workflowy (zapisane w `.claude/workflows/`) | przyjęte | [F-011](../features/F-011-multi-agent-workflows/README.md) | Audyt z 13 grudnia był rozdzieleniem pracy na pięciu agentów z weryfikacją; audyt E-006 obejmuje 16 języków |
+| `/batch` | przyjęte | [F-009](../features/F-009-repository-cleanup/README.md) | Mechaniczne zmiany w wielu plikach: ujednolicenie nagłówków epików (92 pliki), zastąpienie zdublowanych funkcji pomocniczych |
+| Tryb bez interakcji (`-p`) | przyjęte | F-005, F-010 | Review w CI i uruchomienia stewarda według harmonogramu |
+| Agent SDK | później | [F-007](../features/F-007-agent-sdk-tooling/README.md) | Audyt jakości odmian bez interakcji jako narzędzie deweloperskie; workflow `language-audit` pokrywa potrzebę interaktywnie, dopóki nie jest potrzebne uruchomienie bez interakcji (D-016) |
+| `/loop` | nieużywane | — | Związany z sesją; cykliczne uruchomienia należą do CI (F-010) |
+| Sesje w tle, wiadomości między sesjami | nieużywane | — | Nie ma równoległych, długotrwałych sesji wymagających koordynacji |
 
-## Review and quality
+## Review i jakość
 
-| Capability | Decision | Feature | Need or reason |
+| Możliwość | Decyzja | Feature | Potrzeba lub powód |
 |---|---|---|---|
-| `/code-review` | adopted | F-005 | Every code PR |
-| `/security-review` | adopted | F-005 | PRs touching authentication, accounts, account deletion or `public_web` (a large, security-sensitive part of the backend) |
-| `/simplify` | adopted | F-005 | After implementation, before review |
-| Ultrareview (`/code-review ultra`) | adopted | F-005 | Reserved for the largest PRs (F-009 stage 4, E-006 integration); limited free runs |
-| `/ship`, `/steward` | adopted | F-005 | Watching a PR through a 30-minute Android CI job, conflicts and review comments |
-| GitHub Actions, `@claude` in issues and PRs | adopted | F-005, F-010 | PR review in CI; steward issues can be handed to an agent with one comment |
-| Code Review GitHub app, PR Steward, Claude Approvals | not used | — | Team and Enterprise plans; covered by GitHub Actions and `/steward` |
+| `/code-review` | przyjęte | F-005 | Każdy PR z kodem |
+| `/security-review` | przyjęte | F-005 | PR-y dotykające uwierzytelniania, kont, usuwania kont lub `public_web` (duża, wrażliwa na bezpieczeństwo część backendu) |
+| `/simplify` | przyjęte | F-005 | Po implementacji, przed review |
+| Ultrareview (`/code-review ultra`) | przyjęte | F-005 | Zarezerwowane dla największych PR-ów (F-009 etap 4, integracja E-006); ograniczona liczba darmowych uruchomień |
+| `/ship`, `/steward` | przyjęte | F-005 | Pilnowanie PR przez 30-minutowy job Androida w CI, konflikty i komentarze z review |
+| GitHub Actions, `@claude` w issues i PR-ach | przyjęte | F-005, F-010 | Review PR w CI; issue stewarda można przekazać agentowi jednym komentarzem |
+| Aplikacja Code Review dla GitHub, PR Steward, Claude Approvals | nieużywane | — | Plany Team i Enterprise; pokryte przez GitHub Actions i `/steward` |
 
-## Cloud, surfaces and operations
+## Chmura, interfejsy i operacje
 
-| Capability | Decision | Feature | Need or reason |
+| Możliwość | Decyzja | Feature | Potrzeba lub powód |
 |---|---|---|---|
-| OpenTelemetry monitoring | adopted | F-008 | Success measures need real session, token, cost and tool-acceptance data; exported to a local collector |
-| Model and effort policy, fast mode | adopted | F-004, F-008 | Deliberate use of plan limits |
-| Browser verification of server-rendered pages | adopted | F-005 | Legal pages, account deletion flow and admin panel must be seen, not only tested |
-| Artifacts | later | F-008 | Dashboard of the success measures after four weeks of data |
-| Channels | later | — | CI events into a session; `/steward` covers it today |
-| Cloud scheduled tasks (`/schedule`) | not used | — | Research preview tied to a personal account and not visible in the repository; F-010 uses GitHub Actions |
-| Remote Control, mobile, desktop app, IDE extensions | not used | — | Personal working surfaces; mentioned in the guide only |
-| Computer use | not used | — | Android UI flows are covered by Maestro |
-| Amazon Bedrock, Google Cloud, Microsoft Foundry, ZDR, HIPAA | not used | — | Not relevant to this project |
+| Monitoring przez OpenTelemetry | przyjęte | F-008 | Miary sukcesu wymagają prawdziwych danych o sesjach, tokenach, koszcie i akceptacji narzędzi; eksport do lokalnego kolektora |
+| Zasady doboru modelu i poziomu wysiłku, tryb fast | przyjęte | F-004, F-008 | Świadome korzystanie z limitów planu |
+| Sprawdzanie w przeglądarce stron renderowanych na serwerze | przyjęte | F-005 | Strony prawne, proces usuwania konta i panel administracyjny trzeba zobaczyć, a nie tylko przetestować |
+| Artefakty | później | F-008 | Dashboard miar sukcesu po czterech tygodniach danych |
+| Kanały | później | — | Zdarzenia CI do sesji; dziś pokrywa to `/steward` |
+| Zadania harmonogramu w chmurze (`/schedule`) | nieużywane | — | Research preview powiązany z kontem osobistym i niewidoczny w repozytorium; F-010 używa GitHub Actions |
+| Remote Control, aplikacja mobilna, aplikacja desktopowa, rozszerzenia IDE | nieużywane | — | Osobiste środowiska pracy; tylko wzmianka w przewodniku |
+| Computer use | nieużywane | — | Przepływy interfejsu Androida pokrywa Maestro |
+| Amazon Bedrock, Google Cloud, Microsoft Foundry, ZDR, HIPAA | nieużywane | — | Nie dotyczą tego projektu |

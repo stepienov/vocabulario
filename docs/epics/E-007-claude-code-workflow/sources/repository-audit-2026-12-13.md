@@ -1,124 +1,126 @@
-# Repository audit · 13 December 2026
+# Audyt repozytorium · 13 grudnia 2026
 
-Dated evidence for [E-007](../README.md). Not a backlog: the work it triggers is planned in [E-007/F-009](../features/F-009-repository-cleanup/README.md), and keeping the repository in this state is [E-007/F-010](../features/F-010-repository-steward/README.md).
+> Tłumaczenie z 18 grudnia 2026 (E-007/F-012, D-019) dokumentu z 13 grudnia 2026; treść, daty, ustalenia i późniejsze dopiski o poprawkach bez zmian.
 
-## Method
+Datowany dowód dla [E-007](../README.md). To nie jest backlog: praca, którą wywołuje, jest zaplanowana w [E-007/F-009](../features/F-009-repository-cleanup/README.md), a utrzymanie repozytorium w tym stanie to [E-007/F-010](../features/F-010-repository-steward/README.md).
 
-Read-only audit of `main` plus the E-007 documents, run as five parallel review agents with one area each, followed by manual verification of the most important findings in the code.
+## Metoda
 
-| Area | Scope |
+Audyt tylko do odczytu gałęzi `main` i dokumentów E-007, przeprowadzony przez pięciu równoległych agentów review, każdy z jednym obszarem, a potem ręczna weryfikacja najważniejszych ustaleń w kodzie.
+
+| Obszar | Zakres |
 |---|---|
-| Privacy and hygiene | All 749 tracked files, `.gitignore`, bounded scan of Git history |
-| General documentation | 29 Markdown files outside `docs/epics/`, checked against code and configuration |
-| Epic documentation | 92 Markdown files in `docs/epics/` (about 9,900 lines); about 150 file paths, 80 endpoints and 519 identifiers compared with the code |
-| Backend | `backend/app` (128 files, about 39,000 lines) and `backend/tests` (78 files, 661 tests); `ruff` run read-only |
-| Android, scripts, root, CI | `android/app/src/main` (155 files, about 39,500 lines), `scripts/`, `infra/`, `.railway/`, `.github/workflows/`, `e2e/` |
+| Prywatność i higiena | Wszystkie 749 śledzonych plików, `.gitignore`, ograniczone przeszukanie historii Git |
+| Ogólna dokumentacja | 29 plików Markdown poza `docs/epics/`, sprawdzonych względem kodu i konfiguracji |
+| Dokumentacja epików | 92 pliki Markdown w `docs/epics/` (około 9900 linii); około 150 ścieżek plików, 80 endpointów i 519 identyfikatorów porównanych z kodem |
+| Backend | `backend/app` (128 plików, około 39 000 linii) i `backend/tests` (78 plików, 661 testów); `ruff` uruchomiony tylko do odczytu |
+| Android, skrypty, katalog główny, CI | `android/app/src/main` (155 plików, około 39 500 linii), `scripts/`, `infra/`, `.railway/`, `.github/workflows/`, `e2e/` |
 
-Findings marked **verified** were re-checked by hand after the agents reported them.
+Ustalenia oznaczone **verified** zostały ponownie sprawdzone ręcznie po zgłoszeniu przez agentów.
 
-## Summary
+## Podsumowanie
 
-The structure is sound. No secrets are tracked or present in pushed history, general documentation has no broken links, epic numbering and status indexes are consistent, and the code has one TODO and no leftover debug output.
+Struktura jest rozsądna. Żadne sekrety nie są śledzone ani obecne w wypchniętej historii, ogólna dokumentacja nie ma zepsutych linków, numeracja epików i indeksy statusów są spójne, a kod ma jedno TODO i żadnych pozostałości wyjść debugowych.
 
-The problem is content drift. Much of the documentation was written before implementation and never brought back in line with the code, and code from withdrawn features was left behind. For agent-assisted work this is the most harmful combination: an agent reads an outdated description or dead code and treats it as current.
+Problemem są rozjazdy treści. Duża część dokumentacji powstała przed implementacją i nigdy nie została uzgodniona z kodem, a kod wycofanych funkcji pozostał w repozytorium. Przy pracy z agentami to najbardziej szkodliwe połączenie: agent czyta nieaktualny opis albo martwy kod i traktuje go jako aktualny.
 
-## 1. Defects and risks
+## 1. Błędy i ryzyka
 
-| # | Finding | Location | Impact | Status |
+| # | Ustalenie | Miejsce | Skutek | Status |
 |---|---|---|---|---|
-| 1.1 | `api_error` is used but not imported | `backend/app/api/v1/sync.py:350` | A `LookupError` produces HTTP 500 instead of the intended 503 | verified; fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19) |
-| 1.2 | `environment` defaults to `"development"` and `debug` to `True`; development routes are mounted when `environment == "development"` | `backend/app/core/config.py:37-38`, `backend/app/main.py:169` | If `ENVIRONMENT` is missing in a deployed environment, unauthenticated development routes go live, including one that deletes all learning data; `deployment_errors()` does not catch it | verified; fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19) |
-| 1.3 | `persist_words` defaults to `False` | `backend/app/core/config.py:129` | A deployment that omits the variable silently stops persisting cards | verified; fixed in [PR #21](https://github.com/stepienov/vocabulario/pull/21): the setting and the mode are removed (D-013) |
-| 1.4 | Lemma article sets differ between backend and Android: two Android copies lack `"l"` | `android/.../data/LemmaKeys.kt:3`, `android/.../data/imports/ImportModels.kt:183` vs `backend/app/core/lemma_keys.py` and `CardMembership.kt` | Different lemma keys on device and server for elided articles | verified |
-| 1.5 | The README deploy variable list is incomplete | `README.md:77-90` vs `Settings.deployment_errors()` | A deployment that follows the README fails `/health/ready` with 503 (missing e.g. `AUTH_RATE_LIMIT_KEY`, `SUPPORT_EMAIL`, mail and AI budget settings) | verified; naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26): jedna lista zmiennych w `docs/setup/konfiguracja-wdrozenia.md`, zgodność z walidacją pilnuje test |
-| 1.6 | `ruff` is configured minimally and never runs in CI | `backend/pyproject.toml`, `scripts/ci_check.py` | 504 findings with current defaults (31 with classic `E4,E7,E9,F`); finding 1.1 was not caught | verified; fixed in [PR #22](https://github.com/stepienov/vocabulario/pull/22): explicit rule set, `ruff` in `ci_check.py`; deferred rules are listed in [F-009](../features/F-009-repository-cleanup/README.md#świadomie-zostawione-lub-odłożone) |
-| 1.7 | `GET /health` publicly returns `environment` and `persist_words` | `backend/app/main.py:178-184` | Unnecessary disclosure of configuration | reported; fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19) |
+| 1.1 | `api_error` jest używane, ale nie zaimportowane | `backend/app/api/v1/sync.py:350` | `LookupError` daje HTTP 500 zamiast zamierzonego 503 | verified; naprawione w [PR #19](https://github.com/stepienov/vocabulario/pull/19) |
+| 1.2 | `environment` ma domyślnie `"development"`, a `debug` `True`; trasy deweloperskie są montowane, gdy `environment == "development"` | `backend/app/core/config.py:37-38`, `backend/app/main.py:169` | Jeśli we wdrożonym środowisku brakuje `ENVIRONMENT`, trasy deweloperskie bez uwierzytelniania stają się dostępne, łącznie z trasą usuwającą wszystkie dane nauki; `deployment_errors()` tego nie wyłapuje | verified; naprawione w [PR #19](https://github.com/stepienov/vocabulario/pull/19) |
+| 1.3 | `persist_words` ma domyślnie `False` | `backend/app/core/config.py:129` | Wdrożenie, które pominie zmienną, po cichu przestaje zapisywać karty | verified; naprawione w [PR #21](https://github.com/stepienov/vocabulario/pull/21): ustawienie i tryb są usunięte (D-013) |
+| 1.4 | Zestawy rodzajników lematów różnią się między backendem a Androidem: dwóm kopiom w Androidzie brakuje `"l"` | `android/.../data/LemmaKeys.kt:3`, `android/.../data/imports/ImportModels.kt:183` względem `backend/app/core/lemma_keys.py` i `CardMembership.kt` | Różne klucze lematów na urządzeniu i na serwerze dla rodzajników z elizją (skróconych przed apostrofem) | verified |
+| 1.5 | Lista zmiennych wdrożenia w README jest niekompletna | `README.md:77-90` względem `Settings.deployment_errors()` | Wdrożenie według README nie przechodzi `/health/ready` i zwraca 503 (brakuje np. `AUTH_RATE_LIMIT_KEY`, `SUPPORT_EMAIL`, ustawień poczty i budżetu AI) | verified; naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26): jedna lista zmiennych w `docs/setup/konfiguracja-wdrozenia.md`, zgodność z walidacją pilnuje test |
+| 1.6 | `ruff` jest skonfigurowany minimalnie i nigdy nie działa w CI | `backend/pyproject.toml`, `scripts/ci_check.py` | 504 ustalenia przy obecnych ustawieniach domyślnych (31 przy klasycznym `E4,E7,E9,F`); ustalenie 1.1 nie zostało wyłapane | verified; naprawione w [PR #22](https://github.com/stepienov/vocabulario/pull/22): jawny zestaw reguł, `ruff` w `ci_check.py`; odłożone reguły są wymienione w [F-009](../features/F-009-repository-cleanup/README.md#świadomie-zostawione-lub-odłożone) |
+| 1.7 | `GET /health` publicznie zwraca `environment` i `persist_words` | `backend/app/main.py:178-184` | Niepotrzebne ujawnienie konfiguracji | reported; naprawione w [PR #19](https://github.com/stepienov/vocabulario/pull/19) |
 
-**Follow-up, 13 December 2026.** Findings 1.1, 1.2 and 1.7 are fixed in [PR #19](https://github.com/stepienov/vocabulario/pull/19), merged and deployed to production on 13 December 2026: settings fail closed (`production`, `debug=false`) when `ENVIRONMENT` is missing, `/health` returns only the status, and `sync.py` imports `api_error`. A read-only check of the Railway services showed `ENVIRONMENT` set explicitly in `production` and `staging`, and the development routes returning 404 in both, so finding 1.2 was a latent risk, not an exposed one.
+**Dalsze kroki, 13 grudnia 2026.** Ustalenia 1.1, 1.2 i 1.7 są naprawione w [PR #19](https://github.com/stepienov/vocabulario/pull/19), scalonym i wdrożonym na produkcję 13 grudnia 2026: przy braku `ENVIRONMENT` ustawienia działają w trybie fail-closed (`production`, `debug=false`), `/health` zwraca tylko status, a `sync.py` importuje `api_error`. Sprawdzenie usług Railway w trybie tylko do odczytu pokazało, że `ENVIRONMENT` jest jawnie ustawione w `production` i `staging`, a trasy deweloperskie zwracają 404 w obu, więc ustalenie 1.2 było ukrytym ryzykiem, a nie faktyczną ekspozycją.
 
-## 2. Privacy
+## 2. Prywatność
 
-No API keys, tokens, private keys, real e-mail addresses or personal paths are present in tracked files. Pushed history was scanned for common secret formats with no hits.
+W śledzonych plikach nie ma kluczy API, tokenów, kluczy prywatnych, prawdziwych adresów e-mail ani osobistych ścieżek. Wypchniętą historię przeszukano pod kątem typowych formatów sekretów bez trafień.
 
-| Finding | Location | Recommended action |
+| Ustalenie | Miejsce | Zalecane działanie |
 |---|---|---|
-| Personal reference to a family member's data in production | `docs/epics/E-001-google-play-beta/README.md:7` | Rephrase as "only maintainer-owned accounts"; done in [PR #21](https://github.com/stepienov/vocabulario/pull/21) |
-| Budgets and supplier pricing in public documents | E-001 README and tasks | Owner decides whether they stay public; usunięte w [PR #27](https://github.com/stepienov/vocabulario/pull/27) (D-011) |
-| Cloud project identifier and reference device model | `docs/setup/wydanie-android.md`, `beta-bramki.md`, `README.md` | Replace with neutral wording; zrobione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) |
-| Real-looking private LAN IP in a template | `android/local.properties.example:6` | Use a placeholder; zrobione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) |
-| About 510 local agent checkpoint refs (`refs/agents/*`) containing early working states and the local home path | Local repository only, not on the remote | Never push them; delete locally when no longer needed |
-| Windows user name and a test account e-mail in deleted scripts | Pushed history | Accept; rewriting history is not justified |
+| Osobiste odniesienie do danych członka rodziny na produkcji | `docs/epics/E-001-google-play-beta/README.md:7` | Przeformułować na „tylko konta należące do opiekuna”; zrobione w [PR #21](https://github.com/stepienov/vocabulario/pull/21) |
+| Budżety i ceny dostawców w dokumentach publicznych | README i taski E-001 | Właściciel decyduje, czy zostają publiczne; usunięte w [PR #27](https://github.com/stepienov/vocabulario/pull/27) (D-011) |
+| Identyfikator projektu w chmurze i model urządzenia referencyjnego | `docs/setup/wydanie-android.md`, `beta-bramki.md`, `README.md` | Zastąpić neutralnym opisem; zrobione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) |
+| Wyglądający na prawdziwy prywatny adres IP w sieci LAN w szablonie | `android/local.properties.example:6` | Użyć symbolu zastępczego; zrobione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) |
+| Około 510 lokalnych referencji punktów kontrolnych agentów (`refs/agents/*`) z wczesnymi stanami pracy i lokalną ścieżką katalogu domowego | Tylko lokalne repozytorium, nie ma ich na zdalnym | Nigdy ich nie wypychać; usunąć lokalnie, gdy przestaną być potrzebne |
+| Nazwa użytkownika Windows i adres e-mail konta testowego w usuniętych skryptach | Wypchnięta historia | Zaakceptować; przepisywanie historii nie jest uzasadnione |
 
-## 3. Documentation that does not match the code
+## 3. Dokumentacja niezgodna z kodem
 
-### General documentation
+### Ogólna dokumentacja
 
-- Two competing tester APK paths: `build-apk.ps1` (debug build, old production host) in `README.md` and `build-alpha.ps1` in `docs/setup/wydanie-android.md`; both write `dist/Vocabulario.apk`. *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a): zostaje podpisana alfa, D-020.*
-- Two production hostnames in use across documents and templates (`vocabulario.io` and the Railway default host). *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a): `vocabulario.io`; stary adres zostaje w datowanych dowodach i danych testowych.*
-- "16" and "17" interface languages used for the same fact (16 languages, 17 resource files including the default). *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a): fakt zapisany w `scripts/README.md`.*
-- CI described incompletely in `README.md`, `CONTRIBUTING.md` and `.github/copilot-instructions.md`. *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a): jedna lista w `CONTRIBUTING.md`.*
-- The quick start installs without dev dependencies, so `ci_check.py` cannot run as documented; Python and `uv` versions are not stated. *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a).*
-- `scripts/README.md` omits `check_alpha_apk.py`, `check_aab_16kb.py` and `compact_shared_card_content.py` (the last one writes to a database). *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a).*
-- `docs/README.md` does not list E-005, E-006 or E-007.
-- `docs/reference/wzbogacanie-karty-schemat.md` mixes the maintained contract with dated measurements, a changelog and "today" statements that are no longer true. *Naprawione w [PR #27](https://github.com/stepienov/vocabulario/pull/27) (F-009 etap 2b): kontrakt osobno, pomiary w `sources/` epica E-002.*
-- `.env.example` points to a non-existent path, advertises settings the code does not read and lacks required ones. *Naprawione w [PR #24](https://github.com/stepienov/vocabulario/pull/24) (F-009 etap 1b): poprawna ścieżka, wszystkie pola `Settings`, bez kluczy spoza `Settings` i listy wyjątków; test pilnuje zgodności. Pola `Settings`, których kod nie używa (sekcja 4), usuwa etap 4.*
+- Dwie konkurencyjne ścieżki APK dla testerów: `build-apk.ps1` (build debug, stary adres produkcji) w `README.md` i `build-alpha.ps1` w `docs/setup/wydanie-android.md`; obie zapisują `dist/Vocabulario.apk`. *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a): zostaje podpisana alfa, D-020.*
+- Dwa adresy produkcji używane w dokumentach i szablonach (`vocabulario.io` i domyślny adres Railway). *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a): `vocabulario.io`; stary adres zostaje w datowanych dowodach i danych testowych.*
+- „16” i „17” języków interfejsu używane dla tego samego faktu (16 języków, 17 plików zasobów łącznie z domyślnym). *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a): fakt zapisany w `scripts/README.md`.*
+- CI opisane niekompletnie w `README.md`, `CONTRIBUTING.md` i `.github/copilot-instructions.md`. *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a): jedna lista w `CONTRIBUTING.md`.*
+- Szybki start instaluje bez zależności deweloperskich, więc `ci_check.py` nie da się uruchomić zgodnie z opisem; wersje Pythona i `uv` nie są podane. *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a).*
+- `scripts/README.md` pomija `check_alpha_apk.py`, `check_aab_16kb.py` i `compact_shared_card_content.py` (ostatni zapisuje do bazy danych). *Naprawione w [PR #26](https://github.com/stepienov/vocabulario/pull/26) (F-009 etap 2a).*
+- `docs/README.md` nie wymienia E-005, E-006 ani E-007.
+- `docs/reference/wzbogacanie-karty-schemat.md` miesza utrzymywany kontrakt z datowanymi pomiarami, rejestrem zmian i stwierdzeniami „dziś”, które przestały być prawdziwe. *Naprawione w [PR #27](https://github.com/stepienov/vocabulario/pull/27) (F-009 etap 2b): kontrakt osobno, pomiary w `sources/` epica E-002.*
+- `.env.example` wskazuje nieistniejącą ścieżkę, opisuje ustawienia, których kod nie czyta, i nie ma wymaganych. *Naprawione w [PR #24](https://github.com/stepienov/vocabulario/pull/24) (F-009 etap 1b): poprawna ścieżka, wszystkie pola `Settings`, bez kluczy spoza `Settings` i listy wyjątków; test pilnuje zgodności. Pola `Settings`, których kod nie używa (sekcja 4), usuwa etap 4.*
 
-### Epic documentation
+### Dokumentacja epików
 
-At least 14 confirmed factual errors about the code, for example:
+Co najmniej 14 potwierdzonych błędów faktycznych dotyczących kodu, na przykład:
 
-| Document | States | Code |
+| Dokument | Twierdzi | Kod |
 |---|---|---|
-| E-001/F-004/T-001 | Password hashing with bcrypt, minimum 8 characters | Argon2, minimum 15 characters (`backend/app/core/passwords.py`) |
-| E-001/F-005/T-001 | Google sign-in without a nonce | Nonce is set |
-| E-001/F-003 tasks | Gates `require_identity` / `require_study_access`; file `TokenRefresher.kt` | Neither exists; the code uses `get_verified_user`; the file was replaced. *Linki do pliku prowadzą od [PR #24](https://github.com/stepienov/vocabulario/pull/24) do jego wersji w historii; opis zostaje do etapu 3* |
-| E-002/F-001/T-002 | Edit `backend/railway.toml` | File removed; configuration is in `.railway/railway.ts` |
-| E-002 sources | Full system prompts | Differ from the prompts in `backend/app/ai/prompts/v1.py` |
+| E-001/F-004/T-001 | Hashowanie haseł przez bcrypt, minimum 8 znaków | Argon2, minimum 15 znaków (`backend/app/core/passwords.py`) |
+| E-001/F-005/T-001 | Logowanie przez Google bez nonce | Nonce jest ustawiany |
+| Taski E-001/F-003 | Bramki `require_identity` / `require_study_access`; plik `TokenRefresher.kt` | Żadne nie istnieje; kod używa `get_verified_user`; plik został zastąpiony. *Linki do pliku prowadzą od [PR #24](https://github.com/stepienov/vocabulario/pull/24) do jego wersji w historii; opis zostaje do etapu 3* |
+| E-002/F-001/T-002 | Edytuj `backend/railway.toml` | Plik usunięty; konfiguracja jest w `.railway/railway.ts` |
+| Źródła E-002 | Pełne prompty systemowe | Różnią się od promptów w `backend/app/ai/prompts/v1.py` |
 
-Other epic findings:
+Pozostałe ustalenia dotyczące epików:
 
-- Eight links point to an anchor of the account policy section, which has since been renamed "historical" and still describes the withdrawn e-mail change. *Kotwice poprawione w [PR #24](https://github.com/stepienov/vocabulario/pull/24), a `check_docs.py` zgłasza odtąd każdy zepsuty link; treść sekcji zostaje do etapu 3.*
-- Status misuse: the withdrawn e-mail change task is `done` instead of `cancelled`; three specification-only tasks are `done` without implementation evidence.
-- Two header formats across epics; several sources still call the beta analysis "the current plan", against [zasady.md](../../zasady.md).
-- E-005 describes merged code as "this branch".
-- E-002 has 13 tasks in `verification_required` with no evidence recorded.
-- Size: E-001 and E-002 hold 72% of the epic documentation; the largest source file is a 1,279-line working log.
-- A Cursor-only `.tsx` canvas in E-004 sources.
+- Osiem linków wskazuje kotwicę sekcji polityki konta, której nazwę zmieniono potem na „historyczną” i która nadal opisuje wycofaną zmianę adresu e-mail. *Kotwice poprawione w [PR #24](https://github.com/stepienov/vocabulario/pull/24), a `check_docs.py` zgłasza odtąd każdy zepsuty link; treść sekcji zostaje do etapu 3.*
+- Niewłaściwe statusy: wycofany task zmiany adresu e-mail ma `done` zamiast `cancelled`; trzy taski istniejące tylko jako specyfikacja mają `done` bez dowodów implementacji.
+- Dwa formaty nagłówków w epikach; kilka źródeł nadal nazywa analizę bety „bieżącym planem”, wbrew [zasady.md](../../zasady.md).
+- E-005 opisuje scalony kod jako „tę gałąź”.
+- E-002 ma 13 tasków w `verification_required` bez zapisanych dowodów.
+- Rozmiar: E-001 i E-002 to 72% dokumentacji epików; największy plik źródłowy to dziennik pracy o długości 1279 linii.
+- Canvas `.tsx` działający tylko w Cursorze w źródłach E-004.
 
-## 4. Dead code, duplication and structure
+## 4. Martwy kod, dublowanie i struktura
 
 ### Backend
 
-- Dead features, roughly 1,500–2,000 lines: the e-mail change service and its schemas, `services/import_ai.py` with its prompts and schema, `_verify_ready_lemmas` with the `import_verify` prompt (contradicting the documented "no `import_verify`" invariant), about ten functions in `services/lookup_candidates.py`, `lsp/tense_labels.py`, unused prompts, and a push stub for a Google API that no longer exists.
-- Unused settings and dependencies: `redis_url` and the `redis` package, `alembic`, `llm_provider`, `llm_rate_limit_per_minute`, `llm_max_retries`, two unused OAuth settings, and a second migration entry point.
-- Duplicated helpers: leading-article stripping in five places, text normalisation in four, the language-pair key built by hand in several modules.
-- Confusing names: two `enrichment` modules, two `schemas` packages, "LSP" meaning Language Spec Package.
-- Large files: `api/v1/learning.py` (1,738 lines, router with business logic), `services/llm.py` (1,476 lines, including a large mock in production code).
-- Model names hard-coded in prompts override the model settings.
-- In-process job deduplication assumes a single replica; the assumption is not documented.
-- Tests import helpers from other test modules; `test_email_change.py` tests a different feature; no direct tests for `services/srs.py` and `services/import_urls.py`.
+- Martwe funkcje, około 1500–2000 linii: usługa zmiany adresu e-mail i jej schematy, `services/import_ai.py` z promptami i schematem, `_verify_ready_lemmas` z promptem `import_verify` (sprzeczne z opisanym inwariantem „bez `import_verify`”), około dziesięciu funkcji w `services/lookup_candidates.py`, `lsp/tense_labels.py`, nieużywane prompty i zaślepka push dla API Google, które już nie istnieje.
+- Nieużywane ustawienia i zależności: `redis_url` i pakiet `redis`, `alembic`, `llm_provider`, `llm_rate_limit_per_minute`, `llm_max_retries`, dwa nieużywane ustawienia OAuth i drugi punkt wejścia migracji.
+- Zdublowane funkcje pomocnicze: usuwanie rodzajnika z początku w pięciu miejscach, normalizacja tekstu w czterech, klucz pary języków budowany ręcznie w kilku modułach.
+- Mylące nazwy: dwa moduły `enrichment`, dwa pakiety `schemas`, „LSP” oznaczające Language Spec Package.
+- Duże pliki: `api/v1/learning.py` (1738 linii, router z logiką biznesową), `services/llm.py` (1476 linii, w tym duży mock w kodzie produkcyjnym).
+- Nazwy modeli wpisane na stałe w promptach nadpisują ustawienia modeli.
+- Deduplikacja jobów w procesie zakłada jedną replikę; to założenie nie jest opisane.
+- Testy importują funkcje pomocnicze z innych modułów testowych; `test_email_change.py` testuje inną funkcję; brak bezpośrednich testów `services/srs.py` i `services/import_urls.py`.
 
 ### Android
 
-- About 840 lines of unreachable screens (Learning, Profile, Packs) and an unused callback.
-- Four files over 2,000 lines (`HomeScreen.kt`, `TenseUiLabels.kt`, `HomeViewModel.kt`, `LearningRepository.kt`).
-- `TenseUiLabels.kt` is generated by `scripts/lsp_fill_ui_labels.py` but has no "generated" header.
-- No Gradle version catalog; versions repeated across build files.
+- Około 840 linii nieosiągalnych ekranów (Learning, Profile, Packs) i nieużywany callback.
+- Cztery pliki powyżej 2000 linii (`HomeScreen.kt`, `TenseUiLabels.kt`, `HomeViewModel.kt`, `LearningRepository.kt`).
+- `TenseUiLabels.kt` jest generowany przez `scripts/lsp_fill_ui_labels.py`, ale nie ma nagłówka „generated”.
+- Brak katalogu wersji Gradle; wersje powtarzają się w plikach buildu.
 
-### Root, scripts and CI
+### Katalog główny, skrypty i CI
 
-- Two backend launchers and two install methods (`pip install -e .` vs `uv sync`).
-- `scripts/i18n_export_gaps.py` writes into `docs/` to a path `.gitignore` does not cover; stale entries in `.gitignore`.
-- A script named `*_test.py` that is not a test.
-- CI triggers on a non-existent `master` branch, has no concurrency group and no path filters, so a documentation-only change runs the full Android job. Fixed in [PR #22](https://github.com/stepienov/vocabulario/pull/22).
-- Redis is started by `infra/docker-compose.yml` but unused.
+- Dwa skrypty startowe backendu i dwa sposoby instalacji (`pip install -e .` i `uv sync`).
+- `scripts/i18n_export_gaps.py` zapisuje do `docs/` pod ścieżką, której `.gitignore` nie obejmuje; nieaktualne wpisy w `.gitignore`.
+- Skrypt o nazwie `*_test.py`, który nie jest testem.
+- CI uruchamia się dla nieistniejącej gałęzi `master`, nie ma grupy concurrency ani filtrów ścieżek, więc zmiana samej dokumentacji uruchamia pełny job Androida. Naprawione w [PR #22](https://github.com/stepienov/vocabulario/pull/22).
+- Redis jest uruchamiany przez `infra/docker-compose.yml`, ale nieużywany.
 
-### Agent instructions
+### Instrukcje dla agentów
 
-- `.github/copilot-instructions.md` describes CI and the enrichment pipeline incompletely.
-- Local Cursor rules reference files that no longer exist.
-- No shared `CLAUDE.md` or `AGENTS.md` yet ([E-007/F-001](../features/F-001-repository-foundation/README.md)).
+- `.github/copilot-instructions.md` opisuje CI i proces wzbogacania kart niekompletnie.
+- Lokalne reguły Cursora odwołują się do plików, które już nie istnieją.
+- Nie ma jeszcze wspólnego `CLAUDE.md` ani `AGENTS.md` ([E-007/F-001](../features/F-001-repository-foundation/README.md)).
 
-## 5. Recommended order
+## 5. Zalecana kolejność
 
-Cleanup comes before writing `CLAUDE.md`, so that the context describes a clean repository. The plan, scope and acceptance criteria are in [E-007/F-009](../features/F-009-repository-cleanup/README.md). Preventing a return to this state is [E-007/F-010](../features/F-010-repository-steward/README.md).
+Porządki są przed napisaniem `CLAUDE.md`, żeby kontekst opisywał czyste repozytorium. Plan, zakres i kryteria akceptacji są w [E-007/F-009](../features/F-009-repository-cleanup/README.md). Zapobieganie powrotowi do tego stanu to [E-007/F-010](../features/F-010-repository-steward/README.md).
