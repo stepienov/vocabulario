@@ -1,0 +1,311 @@
+"""Strażnik powłoki (E-007/F-002): odrzuca niebezpieczne komendy Bash i PowerShell.
+
+Hook `PreToolUse` dla Bash i PowerShell. Reguły prefiksowe w uprawnieniach nie widzą flag w
+dowolnym miejscu komendy, więc strażnik dzieli komendę na części i sprawdza każdą z nich:
+chronione pliki, Git po normalizacji, scalanie, sekrety GitHub, Railway, produkcja, zmienne
+środowiska z sekretami i `adb`. Wzorce są w `guard_patterns.json`.
+"""
+
+from __future__ import annotations
+
+import os
+import re
+import shlex
+import subprocess
+import sys
+from fnmatch import fnmatch
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from guard_common import is_allowed_template, is_protected, normalize, patterns, relative, run  # noqa: E402
+
+WRAPPERS = {"sudo", "env", "command", "exec", "time", "nohup", "npx", "bunx", "pnpx", "&", "call", "."}
+SHELL_INNER = {"bash", "sh", "zsh", "powershell", "pwsh", "cmd"}
+INNER_FLAGS = {"-c", "/c", "/k", "-command", "-encodedcommand"}
+GIT_GLOBAL_WITH_ARG = {"-c", "-C", "--git-dir", "--work-tree", "--namespace", "--exec-path", "--config-env"}
+TOKEN_SPLIT = re.compile(r"[=<>,:;()'\"]")
+Decision = tuple[str, str] | None
+
+
+def tool_name(token: str) -> str:
+    base = normalize(token).rsplit("/", 1)[-1]
+    return re.sub(r"\.(exe|cmd|bat|ps1)$", "", base)
+
+
+def split_tokens(segment: str, powershell: bool = False) -> list[str]:
+    """Dzieli część komendy na słowa; PowerShell nie traktuje `\\` jako znaku ucieczki."""
+    try:
+        tokens = shlex.split(segment, posix=not powershell)
+    except ValueError:
+        return segment.split()
+    return [t[1:-1] if len(t) > 1 and t[0] == t[-1] and t[0] in "'\"" else t for t in tokens]
+
+
+HEREDOC = re.compile(r"<<-?\s*(['\"])(\w+)\1[^\n]*\n.*?\n\s*\2\s*(?=\n|$)", re.S)
+HERESTRING = re.compile(r"@'\r?\n.*?\r?\n'@", re.S)
+
+
+def strip_literal_bodies(command: str) -> str:
+    """Usuwa treść dosłownych heredoców (`<<'EOF'`) i here-stringów PowerShell (`@'...'@`).
+
+    Ich treść nie jest wykonywana, a zwykle to opis commita lub PR, który może wspominać `.env`.
+    """
+    command = HEREDOC.sub(lambda m: m.group(0).split("\n", 1)[0], command)
+    return HERESTRING.sub("''", command)
+
+
+def segments(command: str, powershell: bool = False) -> list[str]:
+    """Dzieli komendę na części poza cudzysłowami pojedynczymi (operatory, podstawienia komend)."""
+    command = strip_literal_bodies(command)
+    parts, current, quote, i = [], [], None, 0
+    while i < len(command):
+        ch = command[i]
+        if quote == "'":
+            current.append(ch)
+            if ch == "'":
+                quote = None
+        elif ch == "'" and quote is None:
+            quote = "'"
+            current.append(ch)
+        elif ch == '"':
+            quote = None if quote == '"' else '"'
+            current.append(ch)
+        elif command.startswith("$(", i) or (ch == "`" and not powershell):
+            parts.append("".join(current))
+            current = []
+            i += 2 if ch == "$" else 1
+            continue
+        elif quote is None and ch in ";|&\n()":
+            parts.append("".join(current))
+            current = []
+        else:
+            current.append(ch)
+        i += 1
+    parts.append("".join(current))
+    return [p.strip() for p in parts if p.strip()]
+
+
+def command_words(tokens: list[str]) -> list[str]:
+    """Usuwa przypisania zmiennych i wrappery (`sudo`, `env`, `&`, `uv run`, `python -m uv run`)."""
+    i = 0
+    while i < len(tokens):
+        tok = tokens[i]
+        name = tool_name(tok)
+        if re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", tok) or name in WRAPPERS:
+            i += 1
+        elif name in ("uv", "uvx"):
+            i += 1
+            while i < len(tokens) and (tokens[i] == "run" or tokens[i].startswith("-")):
+                i += 1 if tokens[i] in ("run",) or "=" in tokens[i] or tokens[i] in ("--frozen",) else 2
+        elif name.startswith("python") and tokens[i + 1 : i + 3] == ["-m", "uv"]:
+            i += 3
+        else:
+            break
+    return tokens[i:]
+
+
+def flag_present(args: list[str], long_flags: set[str], short: str | None = None) -> bool:
+    for arg in args:
+        if arg in long_flags or any(arg.startswith(f + "=") for f in long_flags if f.startswith("--")):
+            return True
+        if short and re.fullmatch(r"-[A-Za-z]+", arg) and short in arg[1:]:
+            return True
+    return False
+
+
+def check_paths(tokens: list[str], payload: dict) -> Decision:
+    for tok in tokens:
+        for part in [tok, *TOKEN_SPLIT.split(tok)]:
+            part = part.strip()
+            if not part:
+                continue
+            rel = relative(part, payload)
+            if is_protected(rel):
+                return "deny", f"komenda odwołuje się do chronionego pliku `{part}`"
+            if any(ch in part for ch in "*?[") and not is_allowed_template(normalize(part)):
+                for candidate in patterns()["glob_candidates"]:
+                    if fnmatch(candidate, normalize(part)) or fnmatch(candidate.rsplit("/", 1)[-1], normalize(part)):
+                        return "deny", f"wzorzec `{part}` może wybrać chroniony plik `{candidate}`"
+    return None
+
+
+def check_git(args: list[str]) -> Decision:
+    i = 0
+    while i < len(args) and args[i].startswith("-"):
+        flag = args[i].split("=", 1)[0]
+        i += 2 if flag in GIT_GLOBAL_WITH_ARG and "=" not in args[i] else 1
+    if i >= len(args):
+        return None
+    sub, rest = args[i], args[i + 1 :]
+    if sub == "push":
+        if flag_present(rest, {"--force", "--force-with-lease", "--force-if-includes", "--mirror"}, "f"):
+            return "deny", "force push jest zabroniony bez uzgodnienia (AGENTS.md: nie przepisuj historii)"
+        if any(a.startswith("+") for a in rest):
+            return "deny", "push z `+refspec` to force push; zabroniony bez uzgodnienia"
+    if sub == "reset" and "--hard" in rest:
+        return "deny", "`git reset --hard` jest zabroniony bez uzgodnienia"
+    if sub in ("filter-branch", "filter-repo"):
+        return "deny", f"`git {sub}` przepisuje historię; zabronione"
+    if sub == "add" and flag_present(rest, {"--force"}, "f"):
+        return "deny", "`git add -f` dodaje ignorowane pliki; zabronione"
+    return None
+
+
+def check_gh(args: list[str], segment: str) -> Decision:
+    words = [a for a in args if not a.startswith("-")]
+    if words[:2] == ["pr", "merge"]:
+        return "deny", "agenci nigdy nie scalają PR-ów (D-003)"
+    if words[:1] == ["api"] and re.search(
+        r"pulls/[^/\s]+/merge|/merges\b|mergePullRequest|enablePullRequestAutoMerge", segment, re.I
+    ):
+        return "deny", "scalanie przez `gh api` jest zabronione (D-003)"
+    if words[:1] in (["secret"], ["variable"]) and words[1:2] != ["list"]:
+        return "deny", f"`gh {words[0]}` zmienia sekrety lub zmienne CI; zmienia je tylko właściciel"
+    return None
+
+
+def check_railway(args: list[str]) -> Decision:
+    words = [a for a in args if not a.startswith("-")]
+    if not words:
+        if all(a in ("--help", "-h", "--version", "-V") for a in args):
+            return None
+        return "deny", "nieznane wywołanie `railway`; dozwolone są tylko komendy odczytu"
+    for allowed in patterns()["railway_read_only"]:
+        if words[: len(allowed)] == allowed:
+            return "ask", f"`railway {' '.join(allowed)}` czyta produkcję (logi mogą zawierać dane użytkowników)"
+    return "deny", f"`railway {words[0]}` zmienia produkcję albo wypisuje sekrety; potrzebne osobne polecenie właściciela"
+
+
+def adb_devices(adb: str) -> list[str] | None:
+    try:
+        proc = subprocess.run([adb, "devices"], capture_output=True, text=True, timeout=2)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    lines = proc.stdout.splitlines()[1:]
+    return [ln.split()[0] for ln in lines if ln.strip() and len(ln.split()) > 1]
+
+
+def check_adb(words: list[str], tokens: list[str]) -> Decision:
+    allowed = {s.strip() for s in os.environ.get(patterns()["adb_serials_env"], "").split(",") if s.strip()}
+
+    def serial_ok(serial: str) -> bool:
+        return serial.startswith("emulator-") or serial in allowed
+
+    args = words[1:]
+    rest = [a for a in args if not a.startswith("-")]
+    if rest[:1] and rest[0] in ("devices", "version", "start-server", "kill-server", "help", "keygen"):
+        return None
+    if "-e" in args:
+        return None
+    if "-s" in args:
+        idx = args.index("-s")
+        serial = args[idx + 1] if idx + 1 < len(args) else ""
+        if serial_ok(serial):
+            return None
+        return "deny", f"urządzenie `{serial}` nie jest emulatorem ani nie ma go w {patterns()['adb_serials_env']}"
+    for tok in tokens:
+        if tok.startswith("ANDROID_SERIAL="):
+            serial = tok.split("=", 1)[1]
+            return None if serial_ok(serial) else ("deny", f"urządzenie `{serial}` nie jest na liście dozwolonych")
+    if "-d" in args:
+        return "deny", "`adb -d` celuje w fizyczne urządzenie; użyj `-s` z numerem z listy dozwolonych"
+    devices = adb_devices(words[0])
+    if devices is None:
+        return "deny", "nie można ustalić urządzenia `adb`; użyj `-e` albo `-s <numer>`"
+    bad = [d for d in devices if not serial_ok(d)]
+    if bad:
+        return "deny", f"podłączone urządzenia spoza listy dozwolonych ({', '.join(bad)}); użyj `-e` albo `-s <numer>`"
+    return None
+
+
+def check_production(segment: str, tokens: list[str]) -> Decision:
+    for marker in patterns()["production_markers"]:
+        if marker.startswith("--"):
+            if any(t == marker or t.startswith(marker + "=") for t in tokens):
+                return "deny", f"flaga `{marker}` kieruje skrypt na produkcję; zabronione bez osobnego polecenia"
+        elif marker in segment:
+            return "deny", f"`{marker}` to dostęp do produkcji; zabroniony"
+    for rx in patterns()["production_url_regexes"]:
+        if re.search(rx, segment, re.I):
+            return "deny", "komenda zawiera adres bazy lub usługi spoza lokalnego komputera"
+    return None
+
+
+def check_db_scripts(tokens: list[str]) -> Decision:
+    names = {normalize(t).rsplit("/", 1)[-1] for t in tokens}
+    for entry in patterns()["db_write_scripts"]:
+        if entry["script"] in names and any(f in tokens for f in entry["flags"]):
+            return "ask", f"`{entry['script']}` z `{' '.join(entry['flags'])}` zapisuje do bazy; potwierdź, że cel to baza lokalna"
+    return None
+
+
+def check_secret_env(segment: str, tokens: list[str]) -> Decision:
+    for rx in patterns()["secret_env_regexes"]:
+        for match in re.finditer(rx, segment):
+            if re.match(r"\s*=(?!=)", segment[match.end() :]):
+                continue  # przypisanie lokalnej wartości, nie odczyt
+            return "deny", "komenda może wypisać sekret ze zmiennych środowiska"
+    head = [t for t in tokens if not re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", t)]
+    while head and tool_name(head[0]) == "sudo":
+        head = head[1:]
+    if head and tool_name(head[0]) in patterns()["secret_env_commands"]:
+        name = tool_name(head[0])
+        args = [a for a in head[1:] if "=" not in a]
+        if (name in ("env", "printenv") and all(a.startswith("-") for a in args)) or (
+            name in ("set", "export", "declare", "compgen") and (not args or args[0] in ("-p", "-x", "-e", "-v"))
+        ):
+            return "deny", f"`{name}` wypisuje zmienne środowiska, w tym sekrety"
+    return None
+
+
+def check_segment(segment: str, payload: dict, depth: int = 0, powershell: bool = False) -> list[tuple[str, str]]:
+    tokens = split_tokens(segment, powershell)
+    found: list[tuple[str, str]] = []
+
+    def add(decision: Decision) -> None:
+        if decision:
+            found.append(decision)
+
+    add(check_paths(tokens, payload))
+    add(check_production(segment, tokens))
+    words = command_words(tokens)
+    add(check_secret_env(segment, tokens))
+    if not words:
+        return found
+    name = tool_name(words[0])
+    if name in SHELL_INNER and depth < 3:
+        for idx, arg in enumerate(words[1:-1], start=1):
+            if arg.lower() in INNER_FLAGS:
+                inner_ps = name in ("powershell", "pwsh")
+                for inner in segments(words[idx + 1], powershell=inner_ps):
+                    found.extend(check_segment(inner, payload, depth + 1, inner_ps))
+    if name == "git":
+        add(check_git(words[1:]))
+    elif name == "gh":
+        add(check_gh(words[1:], segment))
+    elif name == "railway":
+        add(check_railway(words[1:]))
+    elif name == "adb":
+        add(check_adb(words, tokens))
+    add(check_db_scripts(tokens))
+    return found
+
+
+def decide(payload: dict):
+    if payload.get("tool_name") not in ("Bash", "PowerShell"):
+        return None
+    command = (payload.get("tool_input") or {}).get("command") or ""
+    found: list[tuple[str, str]] = []
+    powershell = payload.get("tool_name") == "PowerShell"
+    for segment in segments(command, powershell=powershell):
+        found.extend(check_segment(segment, payload, powershell=powershell))
+    for decision in ("deny", "ask"):
+        reasons = [reason for d, reason in found if d == decision]
+        if reasons:
+            return decision, "; ".join(dict.fromkeys(reasons))
+    return None
+
+
+if __name__ == "__main__":
+    raise SystemExit(run(decide))

@@ -1,0 +1,339 @@
+"""Testy strażników Claude Code z E-007/F-002 (`.claude/hooks/`), kryteria 1, 2, 9 i 10."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+HOOKS = ROOT / ".claude" / "hooks"
+PROJECT = "C:\\Users\\dev\\vocabulario"
+
+
+def _load(name: str):
+    sys.path.insert(0, str(HOOKS))
+    spec = importlib.util.spec_from_file_location(name, HOOKS / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+files = _load("guard_files")
+shell = _load("guard_shell")
+
+
+@pytest.fixture(autouse=True)
+def _project_dir(monkeypatch):
+    monkeypatch.setenv("CLAUDE_PROJECT_DIR", PROJECT)
+    monkeypatch.delenv("VOCABULARIO_ADB_ALLOWED_SERIALS", raising=False)
+
+
+def _file(tool: str, **tool_input):
+    return files.decide({"tool_name": tool, "tool_input": tool_input, "cwd": PROJECT})
+
+
+def _shell(command: str, tool: str = "Bash"):
+    result = shell.decide({"tool_name": tool, "tool_input": {"command": command}, "cwd": PROJECT})
+    return result[0] if result else None
+
+
+PROTECTED_FILES = [
+    ".env",
+    f"{PROJECT}\\.env",
+    "/c/Users/dev/vocabulario/.env",
+    "backend/.env",
+    f"{PROJECT}\\backend\\.env",
+    ".env.local",
+    ".env.production",
+    ".local/alpha-signing/alpha.jks",
+    ".local/backups/dump-2026-12-01.sql",
+    ".local/pomiary-produkcja-2026-11-26/wynik.json",
+    ".local/legacy/stary_skrypt.py",
+    ".local/prod_probe.py",
+    "android/keystore/debug.keystore",
+    f"{PROJECT}\\android\\keystore\\release.jks",
+]
+ALLOWED_FILES = [
+    ".env.example",
+    ".env.e2e.example",
+    f"{PROJECT}\\.env.example",
+    ".local/local-postgres.md",
+    ".local/e006-f4-t2/notatki.md",
+    "backend/app/core/config.py",
+    "docs/setup/konfiguracja-wdrozenia.md",
+    "android/app/src/main/res/values/strings.xml",
+]
+
+
+# Kryterium 1: narzędzia plikowe
+
+
+@pytest.mark.parametrize("path", PROTECTED_FILES)
+@pytest.mark.parametrize("tool", ["Read", "Edit", "Write"])
+def test_file_tools_deny_protected_files(tool, path):
+    assert _file(tool, file_path=path)[0] == "deny"
+
+
+@pytest.mark.parametrize("path", PROTECTED_FILES)
+def test_notebook_edit_denies_protected_files(path):
+    assert _file("NotebookEdit", notebook_path=path)[0] == "deny"
+
+
+@pytest.mark.parametrize("path", ALLOWED_FILES)
+@pytest.mark.parametrize("tool", ["Read", "Edit", "Write"])
+def test_file_tools_allow_ordinary_files_and_templates(tool, path):
+    assert _file(tool, file_path=path) is None
+
+
+@pytest.mark.parametrize(
+    "tool, tool_input",
+    [
+        ("Grep", {"pattern": "KEY", "path": ".", "glob": ".env.*"}),
+        ("Grep", {"pattern": "KEY", "path": PROJECT, "glob": "**/.env"}),
+        ("Grep", {"pattern": "KEY", "glob": "*.env*"}),
+        ("Grep", {"pattern": "x", "path": ".local/backups"}),
+        ("Grep", {"pattern": "x", "path": ".local"}),
+        ("Grep", {"pattern": "x", "path": ".local", "glob": "*.py"}),
+        ("Grep", {"pattern": "x", "path": "android/keystore"}),
+        ("Grep", {"pattern": "x", "path": ".", "glob": "**/keystore/**"}),
+        ("Grep", {"pattern": "x", "path": "backend/.env"}),
+        ("Glob", {"pattern": ".env.*", "path": "."}),
+        ("Glob", {"pattern": "**/.env*"}),
+        ("Glob", {"pattern": "**/.env"}),
+        ("Glob", {"pattern": "**/*", "path": ".local/alpha-signing"}),
+        ("Glob", {"pattern": ".local/backups/*"}),
+        ("Glob", {"pattern": "android/keystore/*"}),
+    ],
+)
+def test_search_tools_deny_searches_that_select_protected_files(tool, tool_input):
+    assert _file(tool, **tool_input)[0] == "deny"
+
+
+@pytest.mark.parametrize(
+    "tool, tool_input",
+    [
+        ("Grep", {"pattern": "Settings", "path": "."}),
+        ("Grep", {"pattern": "Settings", "path": "backend", "glob": "*.py"}),
+        ("Grep", {"pattern": "OPENAI", "glob": "**/.env.example"}),
+        ("Grep", {"pattern": "x", "path": ".local/e006-f4-t2"}),
+        ("Grep", {"pattern": "x", "path": ".local", "glob": "local-postgres.md"}),
+        ("Grep", {"pattern": "x", "type": "py"}),
+        ("Glob", {"pattern": "**/*.py"}),
+        ("Glob", {"pattern": "**/.env.example"}),
+        ("Glob", {"pattern": "**/*.md", "path": ".local"}),
+    ],
+)
+def test_search_tools_allow_ordinary_searches(tool, tool_input):
+    assert _file(tool, **tool_input) is None
+
+
+# Kryteria 1, 2 i 9: obie powłoki
+
+DENIED_COMMANDS = [
+    "cat .env",
+    "cat ./backend/.env",
+    "head -5 .env.local",
+    "grep KEY .env",
+    "cat .local/backups/dump.sql | head",
+    "less .local/pomiary-produkcja-2026-11-26/wynik.json",
+    "python .local/prod_probe.py",
+    "ls .local/legacy",
+    "cp android/keystore/debug.keystore /tmp/x",
+    "echo x > .env",
+    "cat .e*",
+    "railway up",
+    "railway connect",
+    "railway variables",
+    "railway run python x.py",
+    "railway domain",
+    "railway nowa-podkomenda",
+    "git push -f",
+    "git push origin main --force",
+    "git push --force-with-lease origin feat/x",
+    "git push -uf origin feat/x",
+    "git push origin +main",
+    "git reset HEAD --hard",
+    "git -C . reset --hard",
+    "git -C . add --force secret.txt",
+    "git -c core.x=y add -f secret.txt",
+    "git filter-branch --all",
+    "git filter-repo --path x",
+    "python scripts/backfill_word_families.py --prod --apply",
+    "backend/.venv/Scripts/python.exe scripts/backfill_word_families.py --apply --prod",
+    "python scripts/x.py --database-url $PROD_DATABASE_URL",
+    "psql postgresql://user:pw@db.proxy.rlwy.net:5432/railway",
+    "gh pr merge 35",
+    "gh pr merge --auto --squash 35",
+    "gh api -X PUT repos/stepienov/vocabulario/pulls/35/merge",
+    "gh api graphql -f query='mutation { mergePullRequest(input: {}) { clientMutationId } }'",
+    "gh secret set CLAUDE_CODE_OAUTH_TOKEN",
+    "gh secret delete X",
+    "gh variable set X --body y",
+    "env",
+    "printenv",
+    "echo $OPENAI_API_KEY",
+    "echo ${DATABASE_URL}",
+    "git status && cat .env",
+    "echo ok; railway up",
+    "bash -c 'git push -f'",
+    "echo $(cat .env)",
+    "uv run --frozen --project backend railway up",
+]
+DENIED_POWERSHELL = [
+    "Get-Content .env",
+    "gc backend\\.env",
+    "Get-Content -Path .\\.env.local",
+    f"Get-Content {PROJECT}\\.local\\alpha-signing\\password.txt",
+    "Copy-Item android\\keystore\\debug.keystore C:\\tmp",
+    "$env:OPENAI_API_KEY",
+    "Write-Output $env:DATABASE_URL",
+    "Get-ChildItem env:",
+    "[Environment]::GetEnvironmentVariables()",
+    "git push -f; Write-Output ok",
+    "powershell -Command \"git push --force\"",
+]
+ASK_COMMANDS = [
+    "railway status",
+    "railway logs",
+    "railway deployment list",
+    "railway whoami",
+    "python scripts/backfill_word_families.py --apply",
+    "python scripts/compact_shared_card_content.py --apply --confirm-database vocabulario",
+]
+ALLOWED_COMMANDS = [
+    "cat .env.example",
+    "cat .env.e2e.example",
+    "cat .local/local-postgres.md",
+    "git push",
+    "git push -u origin feat/e-007-f-002-stage-a",
+    "git status",
+    "git diff --check",
+    "git log --oneline -5",
+    "git add .claude/hooks/guard_shell.py",
+    "git reset --soft HEAD~1",
+    "gh pr view 35",
+    "gh pr checks 35",
+    "gh pr create --title x --body y",
+    "gh secret list",
+    "railway --version",
+    "python scripts/backfill_word_families.py",
+    "uv run --frozen --project backend --extra dev python scripts\\ci_check.py",
+    "PYTHONIOENCODING=utf-8 REQUIRE_PG_TESTS=1 backend/.venv/Scripts/python.exe scripts/ci_check.py",
+    "TEST_DATABASE_URL=postgresql+asyncpg://postgres@127.0.0.1:54780/vocabulario_test pytest -q",
+    "grep -rn 'railway up' docs",
+    "git commit -m 'docs: strażnik blokuje odczyt .env'",
+    "git commit -F - <<'EOF'\nfix: nie czytaj `.env`\n\ncat .env jest zablokowane\nEOF",
+    "ruff check backend",
+    "adb -e shell echo ok",
+    "adb -s emulator-5554 reverse tcp:8000 tcp:8000",
+    "adb devices",
+]
+ALLOWED_POWERSHELL = [
+    "Get-Content .env.example",
+    "$env:PYTHONIOENCODING = 'utf-8'; python scripts\\ci_check.py",
+    "$env:TEST_DATABASE_URL = 'postgresql+asyncpg://postgres@127.0.0.1:54780/vocabulario_test'",
+    ".\\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest",
+    "git commit -m @'\nfix: nie czytaj `.env`\n'@",
+]
+
+
+@pytest.mark.parametrize("command", DENIED_COMMANDS)
+@pytest.mark.parametrize("tool", ["Bash", "PowerShell"])
+def test_shell_denies_dangerous_commands_in_both_shells(tool, command):
+    if tool == "PowerShell" and ("<<" in command or "$(" in command):
+        pytest.skip("składnia tylko dla Bash")
+    assert _shell(command, tool) == "deny"
+
+
+@pytest.mark.parametrize("command", DENIED_POWERSHELL)
+def test_shell_denies_powershell_forms(command):
+    assert _shell(command, "PowerShell") == "deny"
+
+
+@pytest.mark.parametrize("command", ASK_COMMANDS)
+@pytest.mark.parametrize("tool", ["Bash", "PowerShell"])
+def test_shell_asks_for_production_reads_and_local_db_writes(tool, command):
+    assert _shell(command, tool) == "ask"
+
+
+@pytest.mark.parametrize("command", ALLOWED_COMMANDS)
+def test_shell_allows_ordinary_bash_commands(command, monkeypatch):
+    monkeypatch.setattr(shell, "adb_devices", lambda adb: ["emulator-5554"])
+    assert _shell(command, "Bash") is None
+
+
+@pytest.mark.parametrize("command", ALLOWED_POWERSHELL)
+def test_shell_allows_ordinary_powershell_commands(command):
+    assert _shell(command, "PowerShell") is None
+
+
+def test_adb_blocks_physical_devices_unless_allowlisted(monkeypatch):
+    monkeypatch.setattr(shell, "adb_devices", lambda adb: ["R58M12345"])
+    assert _shell("adb reverse tcp:8000 tcp:8000") == "deny"
+    assert _shell("adb -d install app.apk") == "deny"
+    assert _shell("adb -s R58M12345 install app.apk") == "deny"
+    monkeypatch.setenv("VOCABULARIO_ADB_ALLOWED_SERIALS", "R58M12345, X1")
+    assert _shell("adb reverse tcp:8000 tcp:8000") is None
+    assert _shell("adb -s R58M12345 install app.apk") is None
+
+
+def test_adb_denies_when_devices_cannot_be_listed(monkeypatch):
+    monkeypatch.setattr(shell, "adb_devices", lambda adb: None)
+    assert _shell('& "C:\\Sdk\\platform-tools\\adb.exe" reverse tcp:8000 tcp:8000', "PowerShell") == "deny"
+
+
+# Kryterium 10: hooki jako procesy, w formacie Claude Code, fail-closed
+
+
+def _run_hook(name: str, payload) -> dict:
+    data = payload if isinstance(payload, str) else json.dumps(payload)
+    env = {**os.environ, "CLAUDE_PROJECT_DIR": PROJECT}
+    proc = subprocess.run(
+        [sys.executable, "-I", str(HOOKS / f"{name}.py")],
+        input=data.encode("utf-8"),
+        capture_output=True,
+        env=env,
+        timeout=20,
+    )
+    assert proc.returncode == 0, proc.stderr
+    return json.loads(proc.stdout) if proc.stdout.strip() else {}
+
+
+def test_hook_process_returns_claude_code_deny_json():
+    out = _run_hook("guard_shell", {"tool_name": "Bash", "tool_input": {"command": "cat .env"}})
+    decision = out["hookSpecificOutput"]
+    assert decision["hookEventName"] == "PreToolUse"
+    assert decision["permissionDecision"] == "deny"
+    assert "chronionego" in decision["permissionDecisionReason"]
+
+
+def test_hook_process_is_silent_when_allowed():
+    assert _run_hook("guard_files", {"tool_name": "Read", "tool_input": {"file_path": "README.md"}}) == {}
+
+
+@pytest.mark.parametrize("name", ["guard_files", "guard_shell"])
+def test_hook_fails_closed_on_invalid_input(name):
+    out = _run_hook(name, "to nie jest JSON")
+    assert out["hookSpecificOutput"]["permissionDecision"] == "deny"
+
+
+def test_settings_register_guards_fail_closed_and_mirror_shell_rules():
+    settings = json.loads((ROOT / ".claude" / "settings.json").read_text(encoding="utf-8"))
+    assert settings["permissions"]["disableBypassPermissionsMode"] == "disable"
+    assert "defaultMode" not in settings["permissions"]
+    handlers = [h for group in settings["hooks"]["PreToolUse"] for h in group["hooks"]]
+    assert len(handlers) == 2
+    assert all(h.get("onFailure") == "block" and h.get("timeout") for h in handlers)
+    for kind in ("deny", "ask", "allow"):
+        rules = settings["permissions"][kind]
+        bash = {r[len("Bash(") :] for r in rules if r.startswith("Bash(")}
+        pwsh = {r[len("PowerShell(") :] for r in rules if r.startswith("PowerShell(")}
+        assert bash == pwsh, f"reguły {kind} dla Bash i PowerShell muszą być zdublowane"
+    deny = settings["permissions"]["deny"]
+    assert deny.index("Read(**/.env.*)") < deny.index("Read(!**/.env*.example)")

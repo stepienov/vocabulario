@@ -36,4 +36,6 @@ Konfiguracja i ograniczenia: [E2E README](../e2e/README.md). Nie kieruj testów 
 
 `compact_shared_card_content.py` usuwa z kart kopie treści identyczne ze wspólnym wpisem. Łączy się z bazą z `DATABASE_URL`. Domyślnie wykonuje dry-run; zapis wymaga `--apply` i podania dokładnej nazwy bazy. Obowiązują te same warunki: osobne zlecenie, sprawdzenie celu i kopia danych.
 
+Nowy skrypt, który może zapisać do bazy albo sięgnąć do produkcji, dopisz też do `db_write_scripts` lub `production_markers` w [`.claude/hooks/guard_patterns.json`](../.claude/hooks/guard_patterns.json), żeby strażnik powłoki Claude Code pytał o potwierdzenie albo go blokował (E-007/F-002).
+
 Jednorazowe probe/hammer/import/repair zostały wycofane z publikowanej zawartości. Lokalne kopie zachowano w ignorowanym `.local/legacy/`; to archiwum eksperymentów, nie wspierany interfejs narzędziowy. Nie są wymagane do budowania aplikacji ani uruchamiania CI.

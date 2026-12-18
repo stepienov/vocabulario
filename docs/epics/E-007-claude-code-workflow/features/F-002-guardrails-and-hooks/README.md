@@ -1,6 +1,6 @@
 # E-007/F-002 · Zabezpieczenia: uprawnienia i hooki
 
-**Status:** `draft` · **Epic:** [E-007](../../README.md)
+**Status:** `in_progress` · **Epic:** [E-007](../../README.md)
 
 ## Problem
 
@@ -93,7 +93,7 @@ Każdy etap to jeden PR z własnymi kontrolami.
 
 | Etap | Zakres | Kryteria | Rozmiar |
 |---|---|---|---|
-| a · Strażnicy | Reguły uprawnień, `disableBypassPermissionsMode`, strażnik plików i strażnik powłoki z plikiem wzorców, testy strażników, sekcja w `CLAUDE.md` | 1, 2, 8, 9, 10 | M |
+| a · Strażnicy | W PR etapu a; testy strażników i kontrole w nowej sesji zapisane w [kontrolach etapu a](../../sources/f-002-kontrole-etap-a-2026-12-18.md). Reguły uprawnień, `disableBypassPermissionsMode`, strażnik plików i strażnik powłoki z plikiem wzorców, testy strażników, sekcja w `CLAUDE.md` | 1, 2, 8, 9, 10 | M |
 | b · Hooki jakości | `ruff check --fix` i `check_ui_strings.py` po edycji, znacznik kontroli i hook `Stop`, `.claude/state/` w `.gitignore` | 3, 4, 5 (dla tych hooków) | S |
 | c · Sesja | `SessionStart`, `ConfigChange`, przykład `Notification` w `CONTRIBUTING.md`; przegląd całości | 5 (dla tych hooków), 6, 7 | S |
 
