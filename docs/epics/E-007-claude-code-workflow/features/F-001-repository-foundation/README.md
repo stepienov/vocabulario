@@ -1,6 +1,6 @@
 # E-007/F-001 · Fundament repozytorium: kontekst i ustawienia
 
-**Status:** `draft` · **Epic:** [E-007](../../README.md)
+**Status:** `in_progress` · **Epic:** [E-007](../../README.md)
 
 ## Problem
 
@@ -45,7 +45,7 @@ Każdy etap to jeden PR z własnymi kontrolami.
 
 | Etap | Zakres | Kryteria | Rozmiar |
 |---|---|---|---|
-| a · Kontekst | `AGENTS.md`, `CLAUDE.md`, `.claude/rules/*.md`, `.gitignore`, instrukcje Copilota ograniczone do odesłania i stylu review, zasady pamięci automatycznej; lokalne reguły Cursora i ogólne zasady z `CLAUDE.local.md` przeniesione (poza Git) | 1–4, 6, 7 | M |
+| a · Kontekst | W [PR #32](https://github.com/stepienov/vocabulario/pull/32); kontrole 1–4, 6 i 7 zaliczone, zapis w [kontrolach etapu a](../../sources/f-001-kontrole-etap-a-2026-12-18.md). `AGENTS.md`, `CLAUDE.md`, `.claude/rules/*.md`, `.gitignore`, instrukcje Copilota ograniczone do odesłania i stylu review, zasady pamięci automatycznej; lokalne reguły Cursora i ogólne zasady z `CLAUDE.local.md` przeniesione (poza Git) | 1–4, 6, 7 | M |
 | b · Podkatalogi i pluginy | `backend/.claude/settings.json`, `android/.claude/settings.json`, `.claude/settings.json` z `enabledPlugins`, opis instalacji serwerów języka w `CONTRIBUTING.md` | 5, 8 | S |
 | c · Zgłaszanie błędów | `SECURITY.md`, `.github/ISSUE_TEMPLATE/bug.yml`, sekcja o błędach w [zasady.md](../../../zasady.md), etykiety `accepted` i `steward` w GitHub (zakłada je właściciel albo agent za jego zgodą) | — | S |
 
@@ -70,7 +70,7 @@ Kryterium 9 jest osobnym PR po zakończeniu [F-009](../F-009-repository-cleanup/
 
 ## Weryfikacja
 
-Kontrole 1, 2, 5 i 7 oraz odpowiedź agenta w kontroli 8 sprawdzają zachowanie modelu, które nie jest deterministyczne: każda przechodzi tylko w 3 z 3 nowych sesji. Prompty i odpowiedzi są zapisane w tym README, żeby kontrole można było powtórzyć po zmianie modelu. Kontrole 3, 4 i 6 przez `wc -l`, przegląd diffu i `git check-ignore -v`. Kontrola 8 także przez odrzucony odczyt i edycję w transkrypcji, z obu katalogów. Kontrola 9 przez link do PR z ponownym przeglądem.
+Kontrole 1, 2, 5 i 7 oraz odpowiedź agenta w kontroli 8 sprawdzają zachowanie modelu, które nie jest deterministyczne: każda przechodzi tylko w 3 z 3 nowych sesji. Prompty i odpowiedzi są zapisane w datowanych zapisach w [`sources/`](../../sources/) epica, do których linkuje tabela etapów, żeby kontrole można było powtórzyć po zmianie modelu. Kontrole 3, 4 i 6 przez `wc -l`, przegląd diffu i `git check-ignore -v`. Kontrola 8 także przez odrzucony odczyt i edycję w transkrypcji, z obu katalogów. Kontrola 9 przez link do PR z ponownym przeglądem.
 
 ## Zależności
 
