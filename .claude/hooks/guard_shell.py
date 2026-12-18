@@ -21,9 +21,25 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from guard_common import is_allowed_template, is_protected, normalize, patterns, relative, run  # noqa: E402
 from guard_plan import PROTECTED_BRANCHES, check_branch, repo_state  # noqa: E402
 
-WRAPPERS = {"sudo", "env", "command", "exec", "time", "nohup", "npx", "bunx", "pnpx", "&", "call", "."}
-SHELL_INNER = {"bash", "sh", "zsh", "powershell", "pwsh", "cmd"}
-INNER_FLAGS = {"-c", "/c", "/k", "-command", "-encodedcommand"}
+WRAPPERS = {
+    "sudo", "env", "command", "exec", "time", "nohup", "nice", "timeout", "xargs", "npx", "bunx", "pnpx", "&", "call", ".",
+}
+# Opcje wrapperów, które biorą argument; bez nich `sudo -u root git push --force` ukryłby właściwe polecenie.
+WRAPPER_OPTS_WITH_ARG = {
+    "sudo": {"-u", "-g", "-h", "-p", "-C", "-D", "-r", "-t", "-U", "-T", "--user", "--group", "--host", "--prompt",
+             "--chdir", "--role", "--type", "--other-user", "--command-timeout", "--close-from"},
+    "env": {"-u", "-C", "--unset", "--chdir"},
+    "exec": {"-a"},
+    "nice": {"-n", "--adjustment"},
+    "timeout": {"-s", "-k", "--signal", "--kill-after"},
+    "xargs": {"-n", "-I", "-i", "-P", "-d", "-L", "-l", "-s", "-E", "-e", "-a", "--max-args", "--replace",
+              "--max-procs", "--delimiter", "--max-lines", "--max-chars", "--eof", "--arg-file"},
+}
+SHELL_INNER = {"bash", "sh", "zsh", "dash", "ksh", "powershell", "pwsh", "cmd"}
+INNER_FLAGS = {"-c", "/c", "/k"}
+# Opcje powershell.exe/pwsh z argumentem, które nie są komendą (przy komendzie podanej bez `-Command`).
+PS_OPTS_WITH_ARG = {"-executionpolicy", "-ep", "-ex", "-windowstyle", "-w", "-version", "-v", "-outputformat", "-of",
+                    "-inputformat", "-if", "-configurationname", "-workingdirectory", "-wd", "-psconsolefile"}
 GIT_GLOBAL_WITH_ARG = {"-c", "-C", "--git-dir", "--work-tree", "--namespace", "--exec-path", "--config-env"}
 TOKEN_SPLIT = re.compile(r"[=<>,:;()'\"]")
 Decision = tuple[str, str] | None
@@ -45,14 +61,29 @@ def split_tokens(segment: str, powershell: bool = False) -> list[str]:
 
 HEREDOC = re.compile(r"<<-?\s*(['\"])(\w+)\1[^\n]*\n.*?\n\s*\2\s*(?=\n|$)", re.S)
 HERESTRING = re.compile(r"@'\r?\n.*?\r?\n'@", re.S)
+# Program, który wykonuje swoje wejście jako kod: wtedy treść heredoca jest komendą, a nie danymi.
+INTERPRETER = re.compile(
+    r"(?i)(?:^|[\s|;&(])(?:bash|sh|zsh|dash|ksh|fish|pwsh|powershell|cmd|python[\d.]*|py|node|deno|bun|perl|ruby|php"
+    r"|eval|source|xargs|exec|iex|invoke-expression|invoke-command|icm)(?:\.exe)?(?=$|[\s|;&)<])"
+)
+SCRIPT_RUNNERS = re.compile(r"(?i)\b(?:iex|invoke-expression|invoke-command|icm|scriptblock|powershell|pwsh)\b|&\s*\(")
 
 
 def strip_literal_bodies(command: str) -> str:
     """Usuwa treść dosłownych heredoców (`<<'EOF'`) i here-stringów PowerShell (`@'...'@`).
 
-    Ich treść nie jest wykonywana, a zwykle to opis commita lub PR, który może wspominać `.env`.
+    Zwykle to opis commita lub PR, który może wspominać `.env`. Treść zostaje do analizy, gdy
+    trafia do interpretera (`bash <<'EOF'`, `Invoke-Expression @'...'@`), bo wtedy jest wykonywana.
     """
-    command = HEREDOC.sub(lambda m: m.group(0).split("\n", 1)[0], command)
+
+    def heredoc(m: re.Match) -> str:
+        line_start = command.rfind("\n", 0, m.start()) + 1
+        opening = command[line_start : m.start()] + m.group(0).split("\n", 1)[0]
+        return m.group(0) if INTERPRETER.search(opening) else m.group(0).split("\n", 1)[0]
+
+    command = HEREDOC.sub(heredoc, command)
+    if SCRIPT_RUNNERS.search(command):
+        return command
     return HERESTRING.sub("''", command)
 
 
@@ -87,20 +118,61 @@ def segments(command: str, powershell: bool = False) -> list[str]:
     return [p.strip() for p in parts if p.strip()]
 
 
+def skip_wrapper(tokens: list[str], i: int, name: str) -> tuple[list[str], int]:
+    """Przechodzi przez wrapper i jego opcje (z argumentami, `--`, `env -S`); zwraca pozycję polecenia."""
+    with_arg = WRAPPER_OPTS_WITH_ARG.get(name, set())
+    i += 1
+    while i < len(tokens):
+        tok = tokens[i]
+        if tok == "--":
+            i += 1
+            break
+        if name == "env" and tok == "-":
+            i += 1
+            continue
+        if not tok.startswith("-") or tok == "-":
+            break
+        flag, eq, value = tok.partition("=")
+        if name == "env" and flag in ("-S", "--split-string"):
+            consumed = 1 if eq else 2
+            value = value if eq else (tokens[i + 1] if i + 1 < len(tokens) else "")
+            tokens = tokens[:i] + split_tokens(value) + tokens[i + consumed :]
+            continue
+        i += 2 if flag in with_arg and not eq else 1
+    if name == "timeout" and i < len(tokens):
+        i += 1  # czas trwania
+    return tokens, i
+
+
+def is_assignment(token: str) -> bool:
+    return bool(re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", token))
+
+
 def command_words(tokens: list[str]) -> list[str]:
-    """Usuwa przypisania zmiennych i wrappery (`sudo`, `env`, `&`, `uv run`, `python -m uv run`)."""
+    """Usuwa przypisania zmiennych i wrappery z opcjami (`sudo`, `env`, `&`, `uv run`, `python -m uv run`).
+
+    Samo `env` (z opcjami lub przypisaniami, bez polecenia) zostaje jako `["env"]`, bo wypisuje środowisko.
+    """
     i = 0
     while i < len(tokens):
         tok = tokens[i]
         name = tool_name(tok)
-        if re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", tok) or name in WRAPPERS:
+        if is_assignment(tok):
             i += 1
+        elif name in WRAPPERS:
+            tokens, j = skip_wrapper(tokens, i, name)
+            while j < len(tokens) and is_assignment(tokens[j]):
+                j += 1
+            if name == "env" and j >= len(tokens):
+                return ["env"]
+            i = j
         elif name in ("uv", "uvx"):
             i += 1
             while i < len(tokens) and (tokens[i] == "run" or tokens[i].startswith("-")):
                 i += 1 if tokens[i] in ("run",) or "=" in tokens[i] or tokens[i] in ("--frozen",) else 2
         elif name.startswith("python") and tokens[i + 1 : i + 3] == ["-m", "uv"]:
-            i += 3
+            # `python -m uv run ...` to to samo co `uv run ...`: przechodzimy dalej do opcji `uv`
+            tokens = tokens[:i] + ["uv"] + tokens[i + 3 :]
         else:
             break
     return tokens[i:]
@@ -115,8 +187,22 @@ def flag_present(args: list[str], long_flags: set[str], short: str | None = None
     return False
 
 
+def expand_braces(word: str, limit: int = 64) -> list[str]:
+    """Rozwija klamry jak Bash (`{,.env}`, `.{e,x}nv`), od najgłębszych, najwyżej `limit` wariantów."""
+    match = re.search(r"\{([^{}]*,[^{}]*)\}", word)
+    if not match:
+        return [word]
+    out: list[str] = []
+    for alt in match.group(1).split(","):
+        out.extend(expand_braces(word[: match.start()] + alt + word[match.end() :], limit))
+        if len(out) >= limit:
+            break
+    return out[:limit]
+
+
 def check_paths(tokens: list[str], payload: dict) -> Decision:
-    for tok in tokens:
+    variants = [v for tok in tokens for v in ([tok] + expand_braces(tok)[: 64 if "{" in tok else 0])]
+    for tok in variants:
         for part in [tok, *TOKEN_SPLIT.split(tok)]:
             part = part.strip()
             if not part:
@@ -136,8 +222,6 @@ PUSH_FLAGS_WITH_ARG = {"-o", "--push-option", "--repo", "--receive-pack", "--exe
 
 def check_push_plan(rest: list[str], cwd: str | None) -> Decision:
     """Push bez pytania tylko dla zatwierdzonej pracy z planu i nigdy na `main` (D-021)."""
-    if flag_present(rest, {"--all", "--tags", "--delete", "--prune"}, "d"):
-        return "ask", "push wielu gałęzi, tagów albo usuwający gałąź wymaga potwierdzenia"
     positional, i = [], 0
     while i < len(rest):
         arg = rest[i]
@@ -148,6 +232,12 @@ def check_push_plan(rest: list[str], cwd: str | None) -> Decision:
             positional.append(arg)
         i += 1
     refspecs = positional[1:]
+    for spec in refspecs:
+        target = spec.rsplit(":", 1)[-1].removeprefix("refs/heads/")
+        if target in PROTECTED_BRANCHES:
+            return "deny", f"push na `{target}` (także usuwający) jest zabroniony; zmiany trafiają na main tylko przez PR"
+    if flag_present(rest, {"--all", "--tags", "--delete", "--prune"}, "d"):
+        return "ask", "push wielu gałęzi, tagów albo usuwający gałąź wymaga potwierdzenia"
     state = repo_state(cwd)
     if not state:
         return "ask", "nie można ustalić repozytorium i gałęzi dla `git push`"
@@ -171,16 +261,47 @@ def check_push_plan(rest: list[str], cwd: str | None) -> Decision:
     return None
 
 
-def check_git(args: list[str], cwd: str | None = None) -> Decision:
+GIT_COMMANDS = {
+    "add", "am", "apply", "archive", "bisect", "blame", "branch", "bundle", "checkout", "cherry", "cherry-pick",
+    "clean", "clone", "commit", "config", "describe", "diff", "difftool", "fetch", "format-patch", "fsck", "gc",
+    "grep", "help", "init", "log", "ls-files", "ls-remote", "ls-tree", "merge", "merge-base", "mergetool", "mv",
+    "notes", "pull", "push", "range-diff", "rebase", "reflog", "remote", "reset", "restore", "rev-list", "rev-parse",
+    "revert", "rm", "shortlog", "show", "show-ref", "sparse-checkout", "stash", "status", "submodule", "switch",
+    "tag", "worktree", "filter-branch", "filter-repo", "version", "var", "cat-file", "check-ignore", "count-objects",
+}
+
+
+def git_alias(sub: str, cwd: str | None) -> str | None:
+    """Rozwinięcie aliasu Git z konfiguracji (`alias.<sub>`), albo None, gdy aliasu nie ma."""
+    try:
+        proc = subprocess.run(
+            ["git", "config", "--get", f"alias.{sub}"], cwd=cwd or None, capture_output=True, text=True, timeout=2
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return proc.stdout.strip() if proc.returncode == 0 and proc.stdout.strip() else None
+
+
+def check_git(args: list[str], cwd: str | None = None, depth: int = 0) -> Decision:
     i = 0
     while i < len(args) and args[i].startswith("-"):
-        flag = args[i].split("=", 1)[0]
+        flag, _, value = args[i].partition("=")
+        if flag in ("-c", "--config-env"):
+            setting = value if value else (args[i + 1] if i + 1 < len(args) else "")
+            if setting.lower().startswith("alias."):
+                return "deny", "alias Git zdefiniowany w komendzie (`-c alias.…`) ukrywa operację przed strażnikiem"
         if flag == "-C" and i + 1 < len(args):
             cwd = str(Path(cwd or ".") / args[i + 1])
         i += 2 if flag in GIT_GLOBAL_WITH_ARG and "=" not in args[i] else 1
     if i >= len(args):
         return None
     sub, rest = args[i], args[i + 1 :]
+    if sub not in GIT_COMMANDS:
+        expansion = git_alias(sub, cwd)
+        if expansion is not None:
+            if expansion.startswith("!") or depth >= 3:
+                return "ask", f"alias Git `{sub}` uruchamia `{expansion}`; wymaga potwierdzenia"
+            return check_git(split_tokens(expansion) + rest, cwd, depth + 1)
     if sub == "push":
         if flag_present(rest, {"--force", "--force-with-lease", "--force-if-includes", "--mirror"}, "f"):
             return "deny", "force push jest zabroniony bez uzgodnienia (AGENTS.md: nie przepisuj historii)"
@@ -196,8 +317,18 @@ def check_git(args: list[str], cwd: str | None = None) -> Decision:
     return None
 
 
+GH_GLOBAL_WITH_ARG = {"-R", "--repo", "--hostname"}
+
+
 def check_gh(args: list[str], segment: str, cwd: str | None = None) -> Decision:
-    words = [a for a in args if not a.startswith("-")]
+    words, skip = [], False
+    for arg in args:
+        if skip:
+            skip = False
+        elif arg in GH_GLOBAL_WITH_ARG:
+            skip = True
+        elif not arg.startswith("-"):
+            words.append(arg)
     if words[:2] == ["pr", "merge"]:
         return "deny", "agenci nigdy nie scalają PR-ów (D-003)"
     if words[:1] == ["api"] and re.search(
@@ -327,18 +458,58 @@ def check_secret_env(segment: str, tokens: list[str]) -> Decision:
             if re.match(r"\s*=(?!=)", segment[match.end() :]):
                 continue  # przypisanie lokalnej wartości, nie odczyt
             return "deny", "komenda może wypisać sekret ze zmiennych środowiska"
-    head = list(tokens)
-    while head and (tool_name(head[0]) == "sudo" or re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", head[0])):
-        head = head[1:]
-    if head and tool_name(head[0]) in patterns()["secret_env_commands"]:
-        name = tool_name(head[0])
-        args = head[1:]
-        plain = [a for a in args if "=" not in a]
-        if (name in ("env", "printenv") and all(a.startswith("-") for a in plain)) or (
-            name in ("set", "export", "declare", "compgen") and (not args or args in (["-p"], ["-x"]))
-        ):
+    words = command_words(tokens)  # przechodzi przez `sudo`, `env FOO=bar` i ich opcje
+    if not words or tool_name(words[0]) not in patterns()["secret_env_commands"]:
+        return None
+    name, args = tool_name(words[0]), words[1:]
+    flags = [a for a in args if a.startswith("-")]
+    operands = [a for a in args if not a.startswith("-")]
+    secret = [a for a in operands if re.fullmatch(patterns()["secret_env_name_regex"], a.split("=", 1)[0])]
+    printing_flags = all(re.fullmatch(r"-[px]+", f) for f in flags)
+    if name == "env":
+        return "deny", "`env` bez polecenia wypisuje zmienne środowiska, w tym sekrety"
+    if name == "printenv" and (not operands or secret):
+        return "deny", "`printenv` wypisuje zmienne środowiska, w tym sekrety"
+    if name in ("set", "compgen") and (not args or args in (["-p"], ["-x"])):
+        return "deny", f"`{name}` wypisuje zmienne środowiska, w tym sekrety"
+    if name in ("export", "declare", "typeset"):
+        if not operands and printing_flags:
             return "deny", f"`{name}` wypisuje zmienne środowiska, w tym sekrety"
+        if any("p" in f for f in flags) and any("=" not in a for a in secret):
+            return "deny", f"`{name} -p` wypisuje wartość zmiennej z sekretem"
     return None
+
+
+def inner_commands(name: str, words: list[str]) -> list[tuple[str | None, bool]]:
+    """Komendy przekazane powłoce (`bash -c`, `cmd /c`, `powershell -Command` albo bez flagi).
+
+    `None` oznacza `-EncodedCommand`, którego strażnik nie analizuje, więc go odrzuca.
+    """
+    powershell = name in ("powershell", "pwsh")
+    args = words[1:]
+    if not powershell:
+        for idx, arg in enumerate(args[:-1]):
+            if arg.lower() in INNER_FLAGS:
+                # `cmd /c` bierze resztę linii; `bash -c` jeden argument
+                return [(" ".join(args[idx + 1 :]) if name == "cmd" else args[idx + 1], False)]
+        return []
+    rest, idx = [], 0
+    while idx < len(args):
+        arg = args[idx]
+        key = arg.lower().lstrip("-/") if arg[:1] in "-/" else ""
+        if key and (key == "ec" or (key.startswith("e") and "encodedcommand".startswith(key))):
+            return [(None, True)]
+        if key and key.startswith("c") and "command".startswith(key):
+            return [(" ".join(args[idx + 1 :]), True)]
+        if key and "file".startswith(key) and key.startswith("f"):
+            return []
+        if key:
+            idx += 2 if "-" + key in PS_OPTS_WITH_ARG else 1
+            continue
+        rest = args[idx:]
+        break
+    # Windows PowerShell traktuje argumenty bez flagi jako `-Command`.
+    return [(" ".join(rest), True)] if rest else []
 
 
 def check_segment(segment: str, payload: dict, depth: int = 0, powershell: bool = False) -> list[tuple[str, str]]:
@@ -357,11 +528,12 @@ def check_segment(segment: str, payload: dict, depth: int = 0, powershell: bool 
         return found
     name = tool_name(words[0])
     if name in SHELL_INNER and depth < 3:
-        for idx, arg in enumerate(words[1:-1], start=1):
-            if arg.lower() in INNER_FLAGS:
-                inner_ps = name in ("powershell", "pwsh")
-                for inner in segments(words[idx + 1], powershell=inner_ps):
-                    found.extend(check_segment(inner, payload, depth + 1, inner_ps))
+        for inner_command, inner_ps in inner_commands(name, words):
+            if inner_command is None:
+                found.append(("deny", "zakodowana komenda PowerShell (`-EncodedCommand`) jest nieczytelna dla strażnika"))
+                continue
+            for inner in segments(inner_command, powershell=inner_ps):
+                found.extend(check_segment(inner, payload, depth + 1, inner_ps))
     if name == "git":
         add(check_git(words[1:], payload.get("cwd")))
     elif name == "gh":

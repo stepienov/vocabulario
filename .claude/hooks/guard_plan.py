@@ -43,6 +43,8 @@ def plan_id(branch: str) -> str | None:
     if not match:
         return None
     epic, feature, task = match.groups()
+    if task and not feature:
+        return None  # `e-001-t-001` bez feature'a to niejednoznaczne ID, nie zatwierdzona praca
     parts = [f"E-{epic}"] + ([f"F-{feature}"] if feature else []) + ([f"T-{task}"] if task and feature else [])
     return "/".join(parts)
 

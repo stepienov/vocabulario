@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import posixpath
 import re
 import sys
 from functools import lru_cache
@@ -30,6 +31,8 @@ def normalize(path: str) -> str:
     while text.startswith("./"):
         text = text[2:]
     text = text.replace("/./", "/")
+    if ".." in text.split("/"):
+        text = posixpath.normpath(text)  # `.local/tmp/../backups` -> `.local/backups`
     if len(text) > 1:
         text = text.rstrip("/")
     return text.lower()

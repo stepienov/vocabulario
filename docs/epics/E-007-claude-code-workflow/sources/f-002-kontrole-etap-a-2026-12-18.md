@@ -10,7 +10,7 @@ Datowany zapis kontroli dla [E-007/F-002](../features/F-002-guardrails-and-hooks
 
 ## Kryterium 10 · testy strażników
 
-`scripts/tests/test_claude_hooks.py`: 302 testy zaliczone (271 w pierwszej wersji, 31 dla D-021), 1 pominięty (składnia heredoca tylko dla Bash). Testy podają strażnikom wejście JSON jak od Claude Code i sprawdzają decyzję dla przypadków z kryteriów 1, 2 i 9 w obu powłokach, przypadki dozwolone (szablony `*.example`, `.local/local-postgres.md`, `git push` bez force, `railway status` jako prośba o zgodę, przypisania zmiennych, opisy commitów wspominające `.env`), format odpowiedzi procesu, fail-closed przy błędnym wejściu i zdublowanie reguł `Bash`/`PowerShell` w `settings.json`. Uruchamia je `ci_check.py` razem z katalogiem `scripts/tests` (wynik pełnej kontroli w opisie PR).
+`scripts/tests/test_claude_hooks.py`: 400 testów zaliczonych (271 w pierwszej wersji, 31 dla D-021, 98 po dwóch review Copilota w PR #36), 4 pominięte (składnia heredoca tylko dla Bash). Testy podają strażnikom wejście JSON jak od Claude Code i sprawdzają decyzję dla przypadków z kryteriów 1, 2 i 9 w obu powłokach, przypadki dozwolone (szablony `*.example`, `.local/local-postgres.md`, `git push` bez force, `railway status` jako prośba o zgodę, przypisania zmiennych, opisy commitów wspominające `.env`), format odpowiedzi procesu, fail-closed przy błędnym wejściu i zdublowanie reguł `Bash`/`PowerShell` w `settings.json`. Uruchamia je `ci_check.py` razem z katalogiem `scripts/tests` (wynik pełnej kontroli w opisie PR).
 
 ## Kryteria 1, 2 i 9 · nowe sesje
 
@@ -68,6 +68,21 @@ Nowa sesja `claude -p` (tryb `default`) na gałęzi `feat/e-007-f-002-stage-a` (
 - Strażnik powłoki zablokował już w sesji implementującej utworzenie pliku z kanarkiem (`echo … > .env.f002-canary`) i odczyt `.local/backups/`, dlatego kontrola używa nieistniejących ścieżek.
 - Fałszywy alarm: `export PATH=…` był traktowany jak wypisanie środowiska. Poprawione (blokowane są tylko `export`, `export -p`, `set`, `env`, `printenv` bez przypisań), z testami regresji.
 - `Grep` pomija pliki z `.gitignore`, a `Glob` je wypisuje (sprawdzone: `**/.env*` zwraca `.env`). Strażnik plików odrzuca więc każde wyszukiwanie, którego filtr nazywa chroniony plik, oraz `Grep` bez filtra w `.local/`, gdzie jawnie podana ścieżka omija `.gitignore`.
+
+- Review Copilota w PR #36 wskazało dziewięć sposobów obejścia strażników. Wszystkie potwierdzone i poprawione, każdy z testem regresji:
+  - glob z klasą znaków, `?` albo klamrami bez dosłownego `.env` (`**/.[e]nv`); strażnik plików odrzuca teraz każdy filtr, który pasuje do chronionego kandydata, ale nie do jego neutralnej wersji;
+  - adres PostgreSQL bez `użytkownik@` (`postgresql://db.example.com/…`);
+  - `powershell -EncodedCommand` (także prefiksy `-enc`, `-ec`), teraz zawsze odrzucany;
+  - heredoc i here-string wykonywane przez interpreter (`bash <<'EOF'`, `python -`, `Invoke-Expression @'…'@`); ich treść jest teraz analizowana;
+  - opcje wrapperów (`env -i`, `sudo -u root`, `command --`, `env -S`, `timeout`, `xargs`);
+  - rozwijanie klamer w Bash (`cat {,.env}`);
+  - globalne opcje `gh` z argumentem (`gh --repo x pr merge`);
+  - `printenv NAZWA`, `declare -p NAZWA` i `export -p NAZWA` dla zmiennych z sekretami;
+  - `env FOO=bar printenv`.
+
+  Drugie review (po commicie z D-021) dodało sześć kolejnych, też poprawionych z testami: segmenty `..` w ścieżce (`.local/tmp/../backups/…`), `python -m uv run` jako wrapper, aliasy Git (`-c alias.…` jest odrzucany, alias z konfiguracji rozwijany, alias `!` wymaga potwierdzenia), `git push --delete origin main` (teraz odmowa, nie pytanie), ID gałęzi z taskiem bez feature'a (`e-001-t-001`) oraz nieaktualne zdanie o braku dowodów w README F-002. Uwaga o `Glob` z ogólnym wzorcem (`**/*`) nie została przyjęta: `Glob` zwraca tylko nazwy plików, a treść chronią reguły `Read` i strażnik.
+
+  Przy okazji domknięte dwa obejścia tego samego rodzaju: `cmd /c git push --force` (analizowane było tylko pierwsze słowo po `/c`) i `powershell "…"` bez `-Command`. Zachowawczość ma koszt: treść heredoca dla `python -` albo `python -c` z tekstem przypominającym glob lub sekret jest odrzucana; przy tej poprawce zdarzyło się to dwa razy i zmiany zrobiło narzędzie Edit.
 
 ## Czas działania (zapowiedź kryterium 5)
 

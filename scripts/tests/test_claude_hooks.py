@@ -58,6 +58,8 @@ PROTECTED_FILES = [
     ".local/prod_probe.py",
     "android/keystore/debug.keystore",
     f"{PROJECT}\\android\\keystore\\release.jks",
+    ".local/tmp/../backups/dump.sql",
+    "backend/x/../.env",
 ]
 ALLOWED_FILES = [
     ".env.example",
@@ -109,6 +111,13 @@ def test_file_tools_allow_ordinary_files_and_templates(tool, path):
         ("Glob", {"pattern": "**/*", "path": ".local/alpha-signing"}),
         ("Glob", {"pattern": ".local/backups/*"}),
         ("Glob", {"pattern": "android/keystore/*"}),
+        # review PR #36: klasy znaków, `?`, klamry i niepełne nazwy bez dosłownego `.env`
+        ("Glob", {"pattern": "**/.[e]nv"}),
+        ("Grep", {"pattern": "KEY", "glob": "**/.[e]nv"}),
+        ("Glob", {"pattern": "**/.e?v"}),
+        ("Glob", {"pattern": "**/.{e,x}nv"}),
+        ("Grep", {"pattern": "KEY", "glob": ".e*"}),
+        ("Glob", {"pattern": "**/k[e]ystore/*"}),
     ],
 )
 def test_search_tools_deny_searches_that_select_protected_files(tool, tool_input):
@@ -127,6 +136,10 @@ def test_search_tools_deny_searches_that_select_protected_files(tool, tool_input
         ("Glob", {"pattern": "**/*.py"}),
         ("Glob", {"pattern": "**/.env.example"}),
         ("Glob", {"pattern": "**/*.md", "path": ".local"}),
+        ("Glob", {"pattern": "**/*.{py,kt}"}),
+        ("Grep", {"pattern": "x", "glob": "*.[kK]t"}),
+        ("Glob", {"pattern": "android/**"}),
+        ("Glob", {"pattern": "backend/**"}),
     ],
 )
 def test_search_tools_allow_ordinary_searches(tool, tool_input):
@@ -188,6 +201,37 @@ DENIED_COMMANDS = [
     "bash -c 'git push -f'",
     "echo $(cat .env)",
     "uv run --frozen --project backend railway up",
+    # review PR #36
+    "psql postgresql://db.example.com:5432/railway",
+    "psql postgres://user@10.0.0.5/db",
+    "bash <<'EOF'\ncat .env\nEOF",
+    "python - <<'EOF'\nprint(open('.env').read())\nEOF",
+    "cat <<'EOF' | sh\ngit push --force\nEOF",
+    "env -i railway up",
+    "sudo -u root git push --force",
+    "command -- gh pr merge 35",
+    "env -S 'railway up'",
+    "timeout 10 railway up",
+    "echo 35 | xargs -n 1 gh pr merge",
+    "cat {,.env}",
+    "cat .{,env}",
+    "cat backend/.{e,x}nv",
+    "gh --repo owner/repo pr merge 35",
+    "gh -R owner/repo secret set X",
+    "gh pr -R owner/repo merge 35",
+    "printenv DATABASE_URL",
+    "declare -p DATABASE_URL",
+    "export -p OPENAI_API_KEY",
+    "env FOO=bar printenv",
+    "sudo env FOO=bar printenv",
+    "env FOO=bar",
+    "cmd /c git push --force",
+    # drugie review PR #36
+    "cat .local/tmp/../backups/dump.sql",
+    "python -m uv run railway up",
+    "python -m uv run --project backend gh pr merge 35",
+    "git -c alias.p=push p --force",
+    "git -c alias.x='!cat secret' x",
 ]
 DENIED_POWERSHELL = [
     "Get-Content .env",
@@ -201,6 +245,13 @@ DENIED_POWERSHELL = [
     "[Environment]::GetEnvironmentVariables()",
     "git push -f; Write-Output ok",
     "powershell -Command \"git push --force\"",
+    # review PR #36: -EncodedCommand (z prefiksami) i komenda bez -Command
+    "powershell -EncodedCommand RwBlAHQALQBDAG8AbgB0AGUAbgB0ACAALgBlAG4AdgA=",
+    "pwsh -enc RwBlAHQALQBDAG8AbgB0AGUAbgB0ACAALgBlAG4AdgA=",
+    "powershell -ec abc",
+    "powershell -NoProfile \"git push --force\"",
+    "pwsh -NoProfile -c \"git push --force\"",
+    "Invoke-Expression @'\nGet-Content .env\n'@",
 ]
 ASK_COMMANDS = [
     "railway status",
@@ -237,6 +288,18 @@ ALLOWED_COMMANDS = [
     "adb -e shell echo ok",
     "adb -s emulator-5554 reverse tcp:8000 tcp:8000",
     "adb devices",
+    "psql postgresql://localhost/vocabulario",
+    "psql postgresql:///vocabulario",
+    "psql postgres://postgres:pw@localhost:5432/vocabulario",
+    "printenv PATH",
+    "export DATABASE_URL=postgresql://postgres@127.0.0.1:54780/vocabulario",
+    "declare -p PATH",
+    "env PYTHONIOENCODING=utf-8 python scripts/ci_check.py",
+    "sudo -u postgres psql -c 'select 1'",
+    "gh --repo stepienov/vocabulario pr view 36",
+    "echo {a,b}.txt",
+    "gh pr comment 36 --body-file - <<'EOF'\ncat .env jest zablokowane\nEOF",
+    "cmd /c echo ok",
 ]
 ALLOWED_POWERSHELL = [
     "Get-Content .env.example",
@@ -244,6 +307,8 @@ ALLOWED_POWERSHELL = [
     "$env:TEST_DATABASE_URL = 'postgresql+asyncpg://postgres@127.0.0.1:54780/vocabulario_test'",
     ".\\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest",
     "git commit -m @'\nfix: nie czytaj `.env`\n'@",
+    "powershell -NoProfile -File scripts\\x.ps1",
+    "powershell -ExecutionPolicy Bypass -Command \"Write-Output ok\"",
 ]
 
 
@@ -410,10 +475,33 @@ def test_push_and_pr_ask_outside_approved_plan(plan_repo, branch, command):
         ("feat/e-001-f-001-a", "git push origin HEAD:main"),
         ("feat/e-001-f-001-a", "git push origin feat/e-001-f-001-a:refs/heads/main"),
         ("feat/e-001-f-001-a", "git push origin HEAD:master"),
+        ("feat/e-001-f-001-a", "git push --delete origin main"),
+        ("feat/e-001-f-001-a", "git push origin :main"),
+        ("feat/e-001-f-001-a", "git push -d origin refs/heads/main"),
     ],
 )
 def test_push_to_main_is_denied(plan_repo, branch, command):
     assert _plan(plan_repo, branch, command) == "deny"
+
+
+def test_git_aliases_from_config_are_expanded(plan_repo):
+    _git(plan_repo, "config", "alias.pf", "push --force")
+    _git(plan_repo, "config", "alias.pm", "push origin main")
+    _git(plan_repo, "config", "alias.sh", "!echo x")
+    try:
+        assert _plan(plan_repo, "feat/e-001-f-001-a", "git pf") == "deny"
+        assert _plan(plan_repo, "feat/e-001-f-001-a", "git pm") == "deny"
+        assert _plan(plan_repo, "feat/e-001-f-001-a", "git sh") == "ask"
+        assert _plan(plan_repo, "feat/e-001-f-001-a", "git status") is None
+    finally:
+        for alias in ("pf", "pm", "sh"):
+            _git(plan_repo, "config", "--unset", f"alias.{alias}")
+
+
+def test_task_id_without_feature_is_not_a_plan_id():
+    plan = sys.modules["guard_plan"]
+    assert plan.plan_id("feat/e-001-t-001-x") is None
+    assert plan.plan_id("feat/e-001-f-001-t-001-x") == "E-001/F-001/T-001"
 
 
 def test_push_and_pr_ask_outside_a_repository(tmp_path):

@@ -113,7 +113,7 @@ Każdy etap to jeden PR z własnymi kontrolami.
 
 ## Weryfikacja
 
-Kryteria 1, 2, 9, 10 i 11 sprawdzają deterministycznie testy strażników; kryteria 1, 2, 9 i 11 są dodatkowo sprawdzane w nowej sesji, bo reguły uprawnień działają w Claude Code, a nie w testach. Pozostałe kryteria sprawdza zapisana lista ręcznych testów wykonana w nowej sesji. Dowodów jeszcze nie ma: każdy etap zapisze wyniki w datowanym zapisie w [`sources/`](../../sources/) epica, a tabela etapów dostanie do niego link razem z linkiem do PR, tak jak w [F-001](../F-001-repository-foundation/README.md#etapy).
+Kryteria 1, 2, 9, 10 i 11 sprawdzają deterministycznie testy strażników; kryteria 1, 2, 9 i 11 są dodatkowo sprawdzane w nowej sesji, bo reguły uprawnień działają w Claude Code, a nie w testach. Pozostałe kryteria sprawdza zapisana lista ręcznych testów wykonana w nowej sesji. Każdy etap zapisuje wyniki w datowanym zapisie w [`sources/`](../../sources/) epica, a tabela etapów linkuje go razem z PR, tak jak w [F-001](../F-001-repository-foundation/README.md#etapy). Etap a: [kontrole etapu a](../../sources/f-002-kontrole-etap-a-2026-12-18.md); dla etapów b i c dowodów jeszcze nie ma.
 
 ## Zależności
 

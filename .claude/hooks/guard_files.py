@@ -62,25 +62,36 @@ def glob_to_regex(glob: str) -> re.Pattern:
     return re.compile(out + "$")
 
 
+def decoy(candidate: str) -> str:
+    """Kandydat z chronionymi nazwami zamienionymi na neutralne (`.env` → `.zzz`, `keystore` → `zzzzzzzz`)."""
+    for lit in patterns()["protected_name_literals"]:
+        candidate = candidate.replace(lit, re.sub(r"[A-Za-z0-9]", "z", lit))
+    return candidate
+
+
 def glob_hits_protected(glob: str, base: str, require_literal: bool = True) -> bool:
     """Czy filtr glob w katalogu `base` może wybrać chroniony plik.
 
-    Przy `require_literal` wzorzec musi też nazywać chroniony plik wprost: ogólny wzorzec
-    (np. `**/*.py`) poza kontenerem chronionych katalogów nie jest odrzucany, bo `Grep`
-    pomija pliki z `.gitignore`, a `Glob` zwraca tylko nazwy.
+    Przy `require_literal` odrzucany jest tylko wzorzec wycelowany w chroniony plik: zawiera
+    jego nazwę wprost albo pasuje do kandydata, ale nie do jego neutralnej wersji (`.[e]nv`,
+    `.e?v`, `.{e,x}nv`). Ogólny wzorzec (np. `**/*.py`) poza kontenerem chronionych katalogów
+    przechodzi, bo `Grep` pomija pliki z `.gitignore`, a `Glob` zwraca tylko nazwy.
     """
     pattern = normalize(glob)
     if not pattern or is_allowed_template(pattern):
         return False
-    if require_literal and not any(lit in pattern for lit in patterns()["protected_name_literals"]):
-        return False
+    literal = any(lit in pattern for lit in patterns()["protected_name_literals"])
     rx = glob_to_regex(pattern)
+
+    def hits(path: str) -> bool:
+        return bool(rx.match(path) or ("/" not in pattern and rx.match(path.rsplit("/", 1)[-1])))
+
     for candidate in patterns()["glob_candidates"]:
         if base:
             if not candidate.startswith(base + "/"):
                 continue
             candidate = candidate[len(base) + 1 :]
-        if rx.match(candidate) or ("/" not in pattern and rx.match(candidate.rsplit("/", 1)[-1])):
+        if hits(candidate) and (not require_literal or literal or not hits(decoy(candidate))):
             return True
     return False
 

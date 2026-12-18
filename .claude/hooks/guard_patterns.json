@@ -46,7 +46,7 @@
   "production_url_regexes": [
     "\\.railway\\.internal",
     "\\.proxy\\.rlwy\\.net",
-    "postgres(ql)?(\\+asyncpg)?://[^\\s'\"]*@(?!(127\\.0\\.0\\.1|localhost|\\[::1\\])[:/])"
+    "postgres(ql)?(\\+[a-z0-9]+)?://(?:[^\\s'\"/@]*@|(?![^\\s'\"/]*@))(?!(127\\.0\\.0\\.1|localhost|\\[::1\\])(?:[:/?\\s'\"]|$))[^\\s'\"/?]"
   ],
   "db_write_scripts": [
     {
@@ -69,13 +69,15 @@
     "(?i)(Get-ChildItem|gci|ls|dir|Get-Item|gi)\\s+(-Path\\s+)?env:",
     "(?i)(-c|-e|-Command)\\s+.*(os\\.environ|os\\.getenv|process\\.env)"
   ],
+  "secret_env_name_regex": "(?i)[A-Z0-9_]*(SECRET|TOKEN|KEY|PASSWORD|DATABASE_URL)[A-Z0-9_]*",
   "secret_env_commands": [
     "env",
     "printenv",
     "set",
     "export",
     "declare",
-    "compgen"
+    "compgen",
+    "typeset"
   ],
   "adb_serials_env": "VOCABULARIO_ADB_ALLOWED_SERIALS",
   "glob_candidates": [
