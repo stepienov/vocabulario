@@ -52,6 +52,7 @@ captures/
 CLAUDE.local.md
 .claude/settings.local.json
 .claude/worktrees/
+.claude/state/
 
 # IDE / OS / Cursor
 .idea/

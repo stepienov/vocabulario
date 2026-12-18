@@ -94,7 +94,7 @@ Każdy etap to jeden PR z własnymi kontrolami.
 | Etap | Zakres | Kryteria | Rozmiar |
 |---|---|---|---|
 | a · Strażnicy | W [PR #36](https://github.com/stepienov/vocabulario/pull/36), razem z D-021 (kryterium 11); testy strażników i kontrole w nowej sesji zapisane w [kontrolach etapu a](../../sources/f-002-kontrole-etap-a-2026-12-18.md). Reguły uprawnień, `disableBypassPermissionsMode`, strażnik plików i strażnik powłoki z plikiem wzorców, testy strażników, sekcja w `CLAUDE.md` | 1, 2, 8, 9, 10, 11 | M |
-| b · Hooki jakości | `ruff check --fix` i `check_ui_strings.py` po edycji, znacznik kontroli i hook `Stop`, `.claude/state/` w `.gitignore` | 3, 4, 5 (dla tych hooków) | S |
+| b · Hooki jakości | W [PR #37](https://github.com/stepienov/vocabulario/pull/37); testy, kontrole w nowej sesji i pomiar czasu zapisane w [kontrolach etapu b](../../sources/f-002-kontrole-etap-b-2026-12-18.md). `ruff check --fix` i `check_ui_strings.py` po edycji, znacznik kontroli i hook `Stop`, `.claude/state/` w `.gitignore` | 3, 4, 5 (dla tych hooków) | S |
 | c · Sesja | `SessionStart`, `ConfigChange`, przykład `Notification` w `CONTRIBUTING.md`; przegląd całości | 5 (dla tych hooków), 6, 7 | S |
 
 ## Kryteria akceptacji
@@ -113,7 +113,7 @@ Każdy etap to jeden PR z własnymi kontrolami.
 
 ## Weryfikacja
 
-Kryteria 1, 2, 9, 10 i 11 sprawdzają deterministycznie testy strażników; kryteria 1, 2, 9 i 11 są dodatkowo sprawdzane w nowej sesji, bo reguły uprawnień działają w Claude Code, a nie w testach. Pozostałe kryteria sprawdza zapisana lista ręcznych testów wykonana w nowej sesji. Każdy etap zapisuje wyniki w datowanym zapisie w [`sources/`](../../sources/) epica, a tabela etapów linkuje go razem z PR, tak jak w [F-001](../F-001-repository-foundation/README.md#etapy). Etap a: [kontrole etapu a](../../sources/f-002-kontrole-etap-a-2026-12-18.md); dla etapów b i c dowodów jeszcze nie ma.
+Kryteria 1, 2, 9, 10 i 11 sprawdzają deterministycznie testy strażników; kryteria 1, 2, 9 i 11 są dodatkowo sprawdzane w nowej sesji, bo reguły uprawnień działają w Claude Code, a nie w testach. Pozostałe kryteria sprawdza zapisana lista ręcznych testów wykonana w nowej sesji. Każdy etap zapisuje wyniki w datowanym zapisie w [`sources/`](../../sources/) epica, a tabela etapów linkuje go razem z PR, tak jak w [F-001](../F-001-repository-foundation/README.md#etapy). Etap a: [kontrole etapu a](../../sources/f-002-kontrole-etap-a-2026-12-18.md); etap b: [kontrole etapu b](../../sources/f-002-kontrole-etap-b-2026-12-18.md); dla etapu c dowodów jeszcze nie ma.
 
 ## Zależności
 
