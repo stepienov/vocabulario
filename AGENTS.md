@@ -50,7 +50,8 @@ Android (JDK 17, z `android/`): `.\gradlew.bat :app:testDebugUnitTest :app:lintD
 - Tylko właściciel ustawia `ready`; implementacja wymaga osobnego zlecenia.
 - Jedno źródło prawdy dla każdego rodzaju pracy (D-018): specyfikacje i ich status w `docs/epics/`, błędy w GitHub Issues, praca w toku w PR-ach.
 - Tytuł PR to conventional commit `typ(zakres): opis`. PR jednego taska kończy tytuł pełnym ID taska, np. `feat(lsp): mapuj formy polskich rzeczowników (E-006/F-005/T-002)`; PR feature'a lub epica używa ID jako zakresu, np. `docs(E-007/F-001): …`; poprawka błędu z Issues łączy je przez `Fixes #N`.
-- Błędy istotne dla bezpieczeństwa zgłaszamy prywatnie przez GitHub security advisories, nigdy jako publiczne issues.
+- Droga błędu: [zasady.md](docs/epics/zasady.md#błędy). Etykiety issues: `bug` (zgłoszony błąd), `accepted` (przyjęty przez właściciela do poprawy), `steward` (raport stewarda repozytorium).
+- Błędy istotne dla bezpieczeństwa zgłaszamy prywatnie przez GitHub security advisories według [SECURITY.md](SECURITY.md), nigdy jako publiczne issues.
 
 ## Sposób pracy
 

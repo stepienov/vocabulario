@@ -10,6 +10,7 @@ To bieżący kierunek pracy, z założeniami biznesowymi, features, zadaniami i 
 - [Rejestr epików](docs/epics/README.md) i [zasady numeracji](docs/epics/zasady.md) — stały układ epic → feature → task; po zakończeniu zmienia się status, nie lokalizacja.
 - [Mapa dokumentacji](docs/README.md) — aktualne instrukcje, referencje i archiwum.
 - [Zasady pracy i publikowania](CONTRIBUTING.md) — co trafia do Git, jak aktualizować dokumentację.
+- [Bezpieczeństwo](SECURITY.md) — jak prywatnie zgłosić podatność.
 - [Katalog skryptów](scripts/README.md) — kontrole CI, narzędzia i operacje utrzymaniowe.
 - [E2E](e2e/README.md) — konfiguracja i uruchamianie Maestro.
 

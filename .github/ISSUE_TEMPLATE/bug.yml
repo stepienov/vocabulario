@@ -1,0 +1,73 @@
+name: Błąd
+description: Coś działa inaczej, niż powinno. Problemy bezpieczeństwa zgłaszaj prywatnie (SECURITY.md).
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Problem bezpieczeństwa?** Nie zakładaj publicznego issue. Zgłoś go prywatnie przez [Security → Report a vulnerability](https://github.com/stepienov/vocabulario/security/advisories/new), zgodnie z [SECURITY.md](https://github.com/stepienov/vocabulario/blob/main/SECURITY.md).
+
+        Nie wklejaj danych osobowych, adresów e-mail, haseł, tokenów ani treści cudzych kont, także w logach i zrzutach ekranu.
+  - type: checkboxes
+    id: not-security
+    attributes:
+      label: Bezpieczeństwo
+      options:
+        - label: Ten błąd nie dotyczy bezpieczeństwa (logowania, kont, cudzych danych, sekretów, panelu administratora).
+          required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Obszar
+      options:
+        - Aplikacja Android
+        - Backend / API
+        - Strona publiczna
+        - Dokumentacja
+        - Inne
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Kroki odtworzenia
+      description: Ponumerowane kroki, po których błąd występuje. Napisz, czy występuje za każdym razem.
+      placeholder: |
+        1. Otwórz …
+        2. Wpisz …
+        3. Stuknij …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Oczekiwane zachowanie
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Faktyczne zachowanie
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Wersja aplikacji
+      description: Wersja z Ustawienia → Aplikacje → Vocabulario w Androidzie albo commit / gałąź przy pracy lokalnej.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Środowisko
+      description: Urządzenie lub emulator i wersja Androida; produkcja, staging albo lokalny backend; język nauki i interfejsu.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Dowody
+      description: Fragment logu, zrzut ekranu lub nagranie, bez danych osobowych i sekretów.
+    validations:
+      required: false

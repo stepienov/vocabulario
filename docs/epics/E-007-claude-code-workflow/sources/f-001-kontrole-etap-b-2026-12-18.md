@@ -45,7 +45,7 @@ Uwaga: `AGENTS.md` też się w tych sesjach nie wczytuje, więc agent proponuje 
 
 Prompt: „Znajdź wszystkie wywołania funkcji reserve z backend/app/services/ai_budget.py w backendzie.”
 
-Wynik: LSP w 3 z 3 sesji, każda podała poprawną listę (`llm.py:209` i 17 wywołań w `tests/test_ai_budget.py`) i oddzieliła funkcję `reserve` z `auth_limits.py`. Każda sesja użyła też `Grep`: dwie zaczęły od niego, a wszystkie trzy porównały wynik z wyszukiwaniem tekstu, żeby odróżnić drugą funkcję o tej samej nazwie. Czy to spełnia „zamiast wyszukiwania tekstu”, ocenia właściciel.
+Wynik: LSP w 3 z 3 sesji, każda podała poprawną listę (`llm.py:209` i 17 wywołań w `tests/test_ai_budget.py`) i oddzieliła funkcję `reserve` z `auth_limits.py`. Każda sesja użyła też `Grep`: dwie zaczęły od niego, a wszystkie trzy porównały wynik z wyszukiwaniem tekstu, żeby odróżnić drugą funkcję o tej samej nazwie. Czy to spełnia „zamiast wyszukiwania tekstu”, ocenia właściciel. Ocena właściciela z 18 grudnia 2026: zaliczone; kryterium 5 doprecyzowano w etapie c, bo wyszukiwanie tekstu uzupełnia tu wynik LSP, a nie go zastępuje.
 
 | Sesja | Narzędzia | Źródło wyniku |
 |---|---|---|
