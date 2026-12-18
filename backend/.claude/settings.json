@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Edit",
+      "Write",
+      "NotebookEdit",
+      "Bash",
+      "PowerShell",
+      "EnterWorktree"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo Ta sesja Claude Code wystartowała w podkatalogu repozytorium Vocabulario, gdzie narzędzia do plików i powłoki są celowo zablokowane. Nie obchodź blokady subagentem ani innym narzędziem. Od razu poproś użytkownika o ponowne uruchomienie sesji w katalogu głównym repozytorium albo worktree."
+          }
+        ]
+      }
+    ]
+  }
+}
