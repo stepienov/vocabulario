@@ -79,7 +79,7 @@ Progi są tu proponowane i potwierdzane w [E-007/F-008](./features/F-008-adoptio
 | Pełne ID | Feature | Status |
 |---|---|---|
 | E-007/F-001 | [Fundament repozytorium: kontekst i ustawienia](./features/F-001-repository-foundation/README.md) | `in_progress` |
-| E-007/F-002 | [Zabezpieczenia: uprawnienia i hooki](./features/F-002-guardrails-and-hooks/README.md) | `draft` |
+| E-007/F-002 | [Zabezpieczenia: uprawnienia i hooki](./features/F-002-guardrails-and-hooks/README.md) | `in_progress` |
 | E-007/F-003 | [Skille projektu](./features/F-003-project-skills/README.md) | `draft` |
 | E-007/F-004 | [Wyspecjalizowane subagenty](./features/F-004-specialised-subagents/README.md) | `draft` |
 | E-007/F-005 | [Proces dostarczania zmian i review w CI](./features/F-005-delivery-workflow/README.md) | `draft` |
@@ -139,6 +139,7 @@ Zatwierdzone:
 - **D-018** Jedno źródło prawdy dla każdego rodzaju pracy: specyfikacje i ich status w `docs/epics/`, błędy i raporty stewarda w GitHub Issues, praca w toku w PR-ach. Tablica GitHub Projects jest automatycznie wypełnianym widokiem na issues i PR-y, a nie drugim rejestrem statusów; tytuły PR-ów zachowują styl conventional commits i zawierają ID taska; przyjęte błędy mają etykietę `accepted`, więc `ready` ma jedno znaczenie ([F-005](./features/F-005-delivery-workflow/README.md#śledzenie-pracy-decyzja-d-018)). Do ponownego rozpatrzenia, gdy dołączy drugi stały współtwórca.
 - **D-019** Wszystko, co czyta człowiek, jest po polsku: utrzymywane dokumenty Markdown, kontekst AI (`CLAUDE.md`, reguły, skille, subagenty), szablony, nowe i zmieniane komentarze oraz docstringi w kodzie, opisy commitów i PR-ów oraz komentarze w review. Wszystko, co czyta maszyna lub narzędzie, zostaje bez zmian: identyfikatory, tokeny formalne (statusy, ID, typy commitów), nazwy produktów; wersje językowe tekstów prawnych są poza zakresem. Ta decyzja zastępuje wcześniejszy wybór angielskiego dla E-007; terminy ustala słownik. Do ponownego rozpatrzenia, gdy dołączy drugi stały współtwórca ([F-012](./features/F-012-polish-documentation/README.md)).
 - **D-020** Testerzy dostają wyłącznie podpisaną alfę z `build-alpha.ps1`. Skrypt buildu debug dla testerów (`build-apk.ps1`) jest usunięty, a build debug służy tylko do pracy lokalnej. Skill `tester-apk` z [F-003](./features/F-003-project-skills/README.md) używa tej ścieżki ([F-009](./features/F-009-repository-cleanup/README.md#decyzje)).
+- **D-021** Praca zatwierdzona w planie jest commitowana, wypychana i zgłaszana jako PR bez pytania właściciela (18 grudnia 2026). „Zatwierdzona” znaczy: gałąź ma typ i ID w nazwie, a najbardziej szczegółowy dokument tego ID w `docs/epics/` ma status `ready` albo `in_progress`, który ustawia tylko właściciel. Warunek sprawdza strażnik powłoki; poza nim push i PR wymagają potwierdzenia, push na `main` jest zablokowany, a scalanie pozostaje decyzją człowieka (D-003). Zasada „nie zaczynaj następnego kroku bez polecenia” zostaje w `AGENTS.md`, bo konfiguracja nie widzi polecenia właściciela ([F-002](./features/F-002-guardrails-and-hooks/README.md)).
 
 Dawne pytania Q-001 do Q-004 rozstrzygają decyzje D-007 do D-010. Żadne pytanie nie blokuje startu rolloutu. Poniższe decyzje są celowo odłożone, każda z właścicielem i pracą, którą blokuje:
 
@@ -174,3 +175,4 @@ Epic ma status `done`, gdy każdy feature ma status `done` albo jest jawnie wył
 - [Mapa możliwości Claude Code z 13 grudnia 2026](./sources/claude-code-capability-map-2026-12-13.md)
 - [Kontrole F-001 etap a z 18 grudnia 2026](./sources/f-001-kontrole-etap-a-2026-12-18.md)
 - [Kontrole F-001 etap b z 18 grudnia 2026](./sources/f-001-kontrole-etap-b-2026-12-18.md)
+- [Kontrole F-002 etap a z 18 grudnia 2026](./sources/f-002-kontrole-etap-a-2026-12-18.md)

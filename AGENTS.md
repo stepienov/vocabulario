@@ -59,6 +59,7 @@ Android (JDK 17, z `android/`): `.\gradlew.bat :app:testDebugUnitTest :app:lintD
 2. Gałąź z typem i ID w nazwie (np. `docs/e-007-f-001-stage-a`), z aktualnego `main`; tylko zakres jednego kroku, bez refaktoryzacji „przy okazji”.
 3. Dokumentację aktualizujemy w tym samym PR: wiersz etapu w README feature'a, status w nagłówku i w indeksie rodzica, dowody w `sources/`.
 4. Przed PR uruchom kontrole z [CONTRIBUTING.md](CONTRIBUTING.md); wynik i ryzyka wpisz do opisu PR.
+   Commit, push i PR dla pracy zatwierdzonej w planie (gałąź z ID, dokument `ready` albo `in_progress`) robisz bez pytania; poza tym pytasz (D-021).
 5. Uwagi z review: oceń, popraw, odpowiedz w wątku z numerem commita.
 6. Gdy w katalogu repo pracuje inna sesja na innej gałęzi, nie przełączaj jej: pracuj w osobnym worktree z `origin/main`.
 7. Materiały lokalne, surowe logi i eksperymenty trzymaj w ignorowanym `.local/`.

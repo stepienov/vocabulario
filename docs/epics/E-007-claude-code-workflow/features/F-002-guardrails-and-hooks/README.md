@@ -1,6 +1,6 @@
 # E-007/F-002 · Zabezpieczenia: uprawnienia i hooki
 
-**Status:** `draft` · **Epic:** [E-007](../../README.md)
+**Status:** `in_progress` · **Epic:** [E-007](../../README.md)
 
 ## Problem
 
@@ -27,7 +27,7 @@ Na Windows z Git Bash każda reguła zakazu dla `Bash` bez reguły zakazu dla `P
 | `git push --force`, `git push -f`, `git push --force-with-lease`, `git reset --hard`, `git filter-branch`, `git filter-repo`, `git add -f`, `git add --force` | `deny` | Bez przepisywania historii i dodawania ignorowanych plików bez zgody. Inne formy (flaga po nazwie gałęzi, `+refspec`) wyłapuje strażnik powłoki |
 | `gh pr merge` (także `--auto`), wywołania `gh api` do `repos/*/pulls/*/merge` | `deny` | Decyzja D-003: agenci nigdy nie scalają. Deterministyczna reguła, a nie prompt ani decyzja klasyfikatora trybu auto. W CI token workflow nie ma `contents: write` ([F-005](../F-005-delivery-workflow/README.md)) |
 | `gh secret set`, `gh secret delete`, `gh variable set`, `gh variable delete` | `deny` | Sekrety CI (w tym `CLAUDE_CODE_OAUTH_TOKEN` z D-008) zmienia tylko właściciel |
-| `git push`, `gh pr create` | `ask` | Działania widoczne na zewnątrz pozostają potwierdzane |
+| `git add`, `git commit`, `git push`, `gh pr create` | `allow`, z warunkiem w strażniku powłoki | Decyzja D-021: praca zatwierdzona w planie jest commitowana, wypychana i zgłaszana jako PR bez pytania. Strażnik zwraca `ask`, gdy gałąź nie ma typu i ID w nazwie, gdy najbardziej szczegółowy dokument tego ID w `docs/epics/` nie ma statusu `ready` ani `in_progress`, gdy push usuwa gałąź albo wysyła wiele gałęzi lub tagi, gdy PR nie idzie do `main` albo jego tytuł nie zawiera ID; push na `main` odrzuca (`deny`) |
 | Komenda kontroli z [CONTRIBUTING.md](../../../../../CONTRIBUTING.md) (`uv run --frozen --project backend --extra dev python scripts\ci_check.py` i jej postać z `python -m uv`); `ruff check`; `.\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest` (z `android/`); `git status`, `git diff`, `git log`; `gh pr view`, `gh pr checks` | `allow` | Bezpieczne, częste komendy weryfikacyjne. Uruchomienie przez lokalny venv jest faktem o komputerze, więc jego reguła `allow` należy do ignorowanego `.claude/settings.local.json` |
 
 Reguły zakazu Read i Edit obejmują wbudowane narzędzia plikowe i komendy plikowe, które Claude Code rozpoznaje w komendzie powłoki (`cat`, `head`, `tail`, `sed`, `tee`, przekierowania). Według dokumentacji reguły powłoki nie są granicą bezpieczeństwa i nie zatrzymują programu, który czyta plik pośrednio, np. skryptu w Pythonie. Strażnik powłoki zawęża tę lukę; pozostałe ryzyko jest akceptowane w sesjach lokalnych pod nadzorem i zamykane przez sandbox, gdy zaczną się uruchomienia bez nadzoru (zob. niżej).
@@ -93,7 +93,7 @@ Każdy etap to jeden PR z własnymi kontrolami.
 
 | Etap | Zakres | Kryteria | Rozmiar |
 |---|---|---|---|
-| a · Strażnicy | Reguły uprawnień, `disableBypassPermissionsMode`, strażnik plików i strażnik powłoki z plikiem wzorców, testy strażników, sekcja w `CLAUDE.md` | 1, 2, 8, 9, 10 | M |
+| a · Strażnicy | W [PR #36](https://github.com/stepienov/vocabulario/pull/36), razem z D-021 (kryterium 11); testy strażników i kontrole w nowej sesji zapisane w [kontrolach etapu a](../../sources/f-002-kontrole-etap-a-2026-12-18.md). Reguły uprawnień, `disableBypassPermissionsMode`, strażnik plików i strażnik powłoki z plikiem wzorców, testy strażników, sekcja w `CLAUDE.md` | 1, 2, 8, 9, 10, 11 | M |
 | b · Hooki jakości | `ruff check --fix` i `check_ui_strings.py` po edycji, znacznik kontroli i hook `Stop`, `.claude/state/` w `.gitignore` | 3, 4, 5 (dla tych hooków) | S |
 | c · Sesja | `SessionStart`, `ConfigChange`, przykład `Notification` w `CONTRIBUTING.md`; przegląd całości | 5 (dla tych hooków), 6, 7 | S |
 
@@ -109,10 +109,11 @@ Każdy etap to jeden PR z własnymi kontrolami.
 8. Zasady trybów uprawnień są w `CLAUDE.md`, żaden plik projektu nie włącza `bypassPermissions`, a próba przejścia w ten tryb jest odrzucana przez `disableBypassPermissionsMode`.
 9. `git push -f`, `git push origin main --force`, `git reset HEAD --hard`, `git -C . add --force <file>`, `python scripts/backfill_word_families.py --prod --apply`, `gh pr merge --auto`, wywołanie scalania przez `gh api` i `gh secret set` są blokowane w obu narzędziach powłoki; odczyt `.env.example` i `.env.e2e.example` jest dozwolony.
 10. Testy strażników przechodzą w `ci_check.py` lokalnie i w CI.
+11. `git push` i `gh pr create` z ID w tytule nie pytają o zgodę na gałęzi pracy `ready` albo `in_progress` (np. `feat/e-007-f-002-stage-a`); pytają na gałęzi bez ID, na gałęzi pracy w innym statusie i przy PR bez ID w tytule; push na `main` jest odrzucany w obu narzędziach powłoki (D-021).
 
 ## Weryfikacja
 
-Kryteria 1, 2, 9 i 10 sprawdzają deterministycznie testy strażników; kryteria 1, 2 i 9 są dodatkowo sprawdzane w nowej sesji, bo reguły uprawnień działają w Claude Code, a nie w testach. Pozostałe kryteria sprawdza zapisana lista ręcznych testów wykonana w nowej sesji. Dowodów jeszcze nie ma: każdy etap zapisze wyniki w datowanym zapisie w [`sources/`](../../sources/) epica, a tabela etapów dostanie do niego link razem z linkiem do PR, tak jak w [F-001](../F-001-repository-foundation/README.md#etapy).
+Kryteria 1, 2, 9, 10 i 11 sprawdzają deterministycznie testy strażników; kryteria 1, 2, 9 i 11 są dodatkowo sprawdzane w nowej sesji, bo reguły uprawnień działają w Claude Code, a nie w testach. Pozostałe kryteria sprawdza zapisana lista ręcznych testów wykonana w nowej sesji. Każdy etap zapisuje wyniki w datowanym zapisie w [`sources/`](../../sources/) epica, a tabela etapów linkuje go razem z PR, tak jak w [F-001](../F-001-repository-foundation/README.md#etapy). Etap a: [kontrole etapu a](../../sources/f-002-kontrole-etap-a-2026-12-18.md); dla etapów b i c dowodów jeszcze nie ma.
 
 ## Zależności
 

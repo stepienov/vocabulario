@@ -1,0 +1,98 @@
+{
+  "_opis": "Wzorce strażników z E-007/F-002. Nowy chroniony plik albo skrypt zdolny do zmian na produkcji dodaje się tylko tutaj; testy: scripts/tests/test_claude_hooks.py.",
+  "protected_path_regexes": [
+    "(^|/)\\.env(\\.[^/]*)?$",
+    "(^|/)android/keystore(/|$)",
+    "(^|/)\\.local/alpha-signing(/|$)",
+    "(^|/)\\.local/backups(/|$)",
+    "(^|/)\\.local/pomiary-produkcja-[^/]*(/|$)",
+    "(^|/)\\.local/legacy(/|$)",
+    "(^|/)\\.local/prod_probe\\.py$"
+  ],
+  "allowed_path_regexes": [
+    "(^|/)\\.env(\\.[^/]*)?\\.example$"
+  ],
+  "protected_name_literals": [
+    ".env",
+    "keystore",
+    "alpha-signing",
+    "backups",
+    "pomiary-produkcja",
+    "legacy",
+    "prod_probe"
+  ],
+  "grep_containers": [
+    "(^|/)\\.local/?$"
+  ],
+  "railway_read_only": [
+    [
+      "status"
+    ],
+    [
+      "logs"
+    ],
+    [
+      "deployment",
+      "list"
+    ],
+    [
+      "whoami"
+    ]
+  ],
+  "production_markers": [
+    "--prod",
+    "PROD_DATABASE_URL"
+  ],
+  "production_url_regexes": [
+    "\\.railway\\.internal",
+    "\\.proxy\\.rlwy\\.net",
+    "postgres(ql)?(\\+[a-z0-9]+)?://(?:[^\\s'\"/@]*@|(?![^\\s'\"/]*@))(?!(127\\.0\\.0\\.1|localhost|\\[::1\\])(?:[:/?\\s'\"]|$))[^\\s'\"/?]"
+  ],
+  "db_write_scripts": [
+    {
+      "script": "backfill_word_families.py",
+      "flags": [
+        "--apply"
+      ]
+    },
+    {
+      "script": "compact_shared_card_content.py",
+      "flags": [
+        "--apply"
+      ]
+    }
+  ],
+  "secret_env_regexes": [
+    "(?i)\\$env:[A-Z0-9_]*(SECRET|TOKEN|KEY|PASSWORD|DATABASE_URL)[A-Z0-9_]*(?!\\s*=[^=])\\b",
+    "\\$\\{?[A-Z0-9_]*(SECRET|TOKEN|KEY|PASSWORD|DATABASE_URL)[A-Z0-9_]*\\}?",
+    "(?i)\\[(System\\.)?Environment\\]::GetEnvironmentVariables?",
+    "(?i)(Get-ChildItem|gci|ls|dir|Get-Item|gi|Get-Content|gc|cat|type)\\s+(-Path\\s+|-LiteralPath\\s+)?['\"]?env:",
+    "(?i)(?<![$\\w])env:[\\\\/]?[A-Z0-9_]*(SECRET|TOKEN|KEY|PASSWORD|DATABASE_URL)",
+    "(?i)(-c|-e|-Command)\\s+.*(os\\.environ|os\\.getenv|process\\.env)"
+  ],
+  "secret_env_name_regex": "(?i)[A-Z0-9_]*(SECRET|TOKEN|KEY|PASSWORD|DATABASE_URL)[A-Z0-9_]*",
+  "secret_env_commands": [
+    "env",
+    "printenv",
+    "set",
+    "export",
+    "declare",
+    "compgen",
+    "typeset"
+  ],
+  "adb_serials_env": "VOCABULARIO_ADB_ALLOWED_SERIALS",
+  "glob_candidates": [
+    ".env",
+    "backend/.env",
+    ".env.local",
+    ".env.production",
+    "android/keystore/debug.keystore",
+    "android/keystore/release.jks",
+    ".local/alpha-signing/alpha.jks",
+    ".local/alpha-signing/password.txt",
+    ".local/backups/dump.sql",
+    ".local/pomiary-produkcja-2026-11-26/wynik.json",
+    ".local/legacy/skrypt.py",
+    ".local/prod_probe.py"
+  ]
+}
