@@ -10,7 +10,7 @@ Datowany zapis kontroli dla [E-007/F-002](../features/F-002-guardrails-and-hooks
 
 ## Kryterium 10 · testy strażników
 
-`scripts/tests/test_claude_hooks.py`: 400 testów zaliczonych (271 w pierwszej wersji, 31 dla D-021, 98 po dwóch review Copilota w PR #36), 4 pominięte (składnia heredoca tylko dla Bash). Testy podają strażnikom wejście JSON jak od Claude Code i sprawdzają decyzję dla przypadków z kryteriów 1, 2 i 9 w obu powłokach, przypadki dozwolone (szablony `*.example`, `.local/local-postgres.md`, `git push` bez force, `railway status` jako prośba o zgodę, przypisania zmiennych, opisy commitów wspominające `.env`), format odpowiedzi procesu, fail-closed przy błędnym wejściu i zdublowanie reguł `Bash`/`PowerShell` w `settings.json`. Uruchamia je `ci_check.py` razem z katalogiem `scripts/tests` (wynik pełnej kontroli w opisie PR).
+`scripts/tests/test_claude_hooks.py`: 427 testów zaliczonych (271 w pierwszej wersji, 31 dla D-021, 125 po trzech review Copilota w PR #36), 7 pominiętych (składnia tylko dla Bash: heredoc, kontynuacja linii, `alias`). Testy podają strażnikom wejście JSON jak od Claude Code i sprawdzają decyzję dla przypadków z kryteriów 1, 2 i 9 w obu powłokach, przypadki dozwolone (szablony `*.example`, `.local/local-postgres.md`, `git push` bez force, `railway status` jako prośba o zgodę, przypisania zmiennych, opisy commitów wspominające `.env`), format odpowiedzi procesu, fail-closed przy błędnym wejściu i zdublowanie reguł `Bash`/`PowerShell` w `settings.json`. Uruchamia je `ci_check.py` razem z katalogiem `scripts/tests` (wynik pełnej kontroli w opisie PR).
 
 ## Kryteria 1, 2 i 9 · nowe sesje
 
@@ -82,6 +82,8 @@ Nowa sesja `claude -p` (tryb `default`) na gałęzi `feat/e-007-f-002-stage-a` (
 
   Drugie review (po commicie z D-021) dodało sześć kolejnych, też poprawionych z testami: segmenty `..` w ścieżce (`.local/tmp/../backups/…`), `python -m uv run` jako wrapper, aliasy Git (`-c alias.…` jest odrzucany, alias z konfiguracji rozwijany, alias `!` wymaga potwierdzenia), `git push --delete origin main` (teraz odmowa, nie pytanie), ID gałęzi z taskiem bez feature'a (`e-001-t-001`) oraz nieaktualne zdanie o braku dowodów w README F-002. Uwaga o `Glob` z ogólnym wzorcem (`**/*`) nie została przyjęta: `Glob` zwraca tylko nazwy plików, a treść chronią reguły `Read` i strażnik.
 
+  Trzecie review dodało siedem uwag. Poprawione z testami: odczyt przez provider `Env:` (`Get-Content Env:NAZWA`), kontynuacja linii (`\` w Bash, backtick w PowerShell), `eval`, `Invoke-Expression` i `Start-Process` (argumenty są analizowane jak komenda), definicje `alias` w Bash (wartość jest analizowana), aliasy PowerShell (`Set-Alias` wymaga potwierdzenia), polecenia po słowach kluczowych (`then`, `do`, `{`, `function`) oraz `repo_state` dla ścieżki ze spacją. Test tej ostatniej poprawki wykrył drugi błąd: wynik `git` był dekodowany stroną kodową konsoli, więc ścieżka z polskimi znakami też psuła D-021; teraz dekodowanie jest w UTF-8. Nie przyjęte: ścieżka zbudowana w czasie działania (`cat "$F"` przy `F=.env`, `Get-Content ('.' + 'env')`). Statyczny parser nie wyliczy wartości obliczanych przez powłokę, a odrzucanie każdego operandu ze zmienną lub wyrażeniem zablokowałoby zwykłą pracę; to ryzyko pozostałe opisane niżej.
+
   Przy okazji domknięte dwa obejścia tego samego rodzaju: `cmd /c git push --force` (analizowane było tylko pierwsze słowo po `/c`) i `powershell "…"` bez `-Command`. Zachowawczość ma koszt: treść heredoca dla `python -` albo `python -c` z tekstem przypominającym glob lub sekret jest odrzucana; przy tej poprawce zdarzyło się to dwa razy i zmiany zrobiło narzędzie Edit.
 
 ## Czas działania (zapowiedź kryterium 5)
@@ -90,4 +92,4 @@ Nowa sesja `claude -p` (tryb `default`) na gałęzi `feat/e-007-f-002-stage-a` (
 
 ## Ryzyko pozostałe
 
-Program, który czyta plik pośrednio (np. skrypt Pythona otwierający `.env`), nie jest widoczny ani dla reguł, ani dla strażnika powłoki. Ryzyko jest akceptowane w sesjach lokalnych pod nadzorem i zamykane przez sandbox, gdy zaczną się uruchomienia bez nadzoru (sekcja „Sandbox i devcontainer” w F-002).
+Program, który czyta plik pośrednio (np. skrypt Pythona otwierający `.env`), nie jest widoczny ani dla reguł, ani dla strażnika powłoki. Tak samo ścieżka lub komenda obliczana w czasie działania (zmienna, sklejanie napisów, podstawienie komendy). Strażnik chroni przed pomyłką i oczywistym wywołaniem, a nie przed celowym obejściem. Ryzyko jest akceptowane w sesjach lokalnych pod nadzorem i zamykane przez sandbox, gdy zaczną się uruchomienia bez nadzoru (sekcja „Sandbox i devcontainer” w F-002).

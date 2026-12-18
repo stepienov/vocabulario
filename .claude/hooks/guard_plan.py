@@ -27,11 +27,13 @@ def repo_state(cwd: str | None) -> tuple[str, str] | None:
             cwd=cwd or None,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=3,
         )
     except (OSError, subprocess.SubprocessError):
         return None
-    lines = proc.stdout.split()
+    lines = proc.stdout.splitlines()  # ścieżka repozytorium może zawierać spacje
     if proc.returncode != 0 or len(lines) != 2:
         return None
     return lines[0], lines[1]

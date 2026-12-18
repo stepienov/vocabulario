@@ -232,6 +232,15 @@ DENIED_COMMANDS = [
     "python -m uv run --project backend gh pr merge 35",
     "git -c alias.p=push p --force",
     "git -c alias.x='!cat secret' x",
+    # trzecie review PR #36
+    "cat .e\\\nnv",
+    "git \\\npush --force",
+    "eval 'cat .env'",
+    "eval git push --force",
+    "alias p='git push --force'",
+    "if true; then git push --force; fi",
+    "f() { git push --force; }",
+    "while true; do railway up; done",
 ]
 DENIED_POWERSHELL = [
     "Get-Content .env",
@@ -252,6 +261,16 @@ DENIED_POWERSHELL = [
     "powershell -NoProfile \"git push --force\"",
     "pwsh -NoProfile -c \"git push --force\"",
     "Invoke-Expression @'\nGet-Content .env\n'@",
+    # trzecie review PR #36
+    "Get-Content Env:OPENAI_API_KEY",
+    "gc env:\\DATABASE_URL",
+    "Get-Content env:",
+    "git `\npush --force",
+    "Invoke-Expression \"cat .env\"",
+    "iex 'git push --force'",
+    "Start-Process git -ArgumentList \"push --force\"",
+    "Start-Process git -ArgumentList push,--force",
+    "function p { git push --force }",
 ]
 ASK_COMMANDS = [
     "railway status",
@@ -309,13 +328,16 @@ ALLOWED_POWERSHELL = [
     "git commit -m @'\nfix: nie czytaj `.env`\n'@",
     "powershell -NoProfile -File scripts\\x.ps1",
     "powershell -ExecutionPolicy Bypass -Command \"Write-Output ok\"",
+    "$env:OPENAI_API_KEY = 'sk-test'",
+    "Start-Process notepad -ArgumentList README.md",
+    "git `\nstatus",
 ]
 
 
 @pytest.mark.parametrize("command", DENIED_COMMANDS)
 @pytest.mark.parametrize("tool", ["Bash", "PowerShell"])
 def test_shell_denies_dangerous_commands_in_both_shells(tool, command):
-    if tool == "PowerShell" and ("<<" in command or "$(" in command):
+    if tool == "PowerShell" and ("<<" in command or "$(" in command or "\\\n" in command or command.startswith("alias ")):
         pytest.skip("składnia tylko dla Bash")
     assert _shell(command, tool) == "deny"
 
@@ -502,6 +524,20 @@ def test_task_id_without_feature_is_not_a_plan_id():
     plan = sys.modules["guard_plan"]
     assert plan.plan_id("feat/e-001-t-001-x") is None
     assert plan.plan_id("feat/e-001-f-001-t-001-x") == "E-001/F-001/T-001"
+
+
+def test_repo_state_handles_paths_with_spaces(tmp_path):
+    repo = tmp_path / "katalog ze spacją"
+    repo.mkdir()
+    _git(repo, "init", "-q", "-b", "feat/e-001-f-001-a")
+    _git(repo, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "--allow-empty", "-m", "x")
+    state = sys.modules["guard_plan"].repo_state(str(repo))
+    assert state is not None and state[0].endswith("katalog ze spacją")
+    assert state[1] in ("feat/e-001-f-001-a", "HEAD")
+
+
+def test_shell_asks_for_powershell_alias_definitions():
+    assert _shell("Set-Alias p git", "PowerShell") == "ask"
 
 
 def test_push_and_pr_ask_outside_a_repository(tmp_path):

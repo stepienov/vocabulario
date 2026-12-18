@@ -35,6 +35,14 @@ WRAPPER_OPTS_WITH_ARG = {
     "xargs": {"-n", "-I", "-i", "-P", "-d", "-L", "-l", "-s", "-E", "-e", "-a", "--max-args", "--replace",
               "--max-procs", "--delimiter", "--max-lines", "--max-chars", "--eof", "--arg-file"},
 }
+# Słowa kluczowe przed właściwym poleceniem (`if x; then git push --force; fi`, `f() { ...; }`).
+SHELL_KEYWORDS = {"{", "}", "!", "if", "then", "else", "elif", "do", "while", "until", "begin", "process", "end"}
+# Dynamiczne wykonanie: argumenty są komendą.
+EVALUATORS = {"eval", "iex", "invoke-expression"}
+START_PROCESS = {"start-process", "saps", "start"}
+START_PROCESS_FLAGS_WITH_ARG = {"-workingdirectory", "-verb", "-windowstyle", "-redirectstandardoutput",
+                                "-redirectstandarderror", "-redirectstandardinput", "-credential"}
+ALIAS_DEFINERS = {"set-alias", "new-alias", "sal", "nal"}
 SHELL_INNER = {"bash", "sh", "zsh", "dash", "ksh", "powershell", "pwsh", "cmd"}
 INNER_FLAGS = {"-c", "/c", "/k"}
 # Opcje powershell.exe/pwsh z argumentem, które nie są komendą (przy komendzie podanej bez `-Command`).
@@ -90,6 +98,8 @@ def strip_literal_bodies(command: str) -> str:
 def segments(command: str, powershell: bool = False) -> list[str]:
     """Dzieli komendę na części poza cudzysłowami pojedynczymi (operatory, podstawienia komend)."""
     command = strip_literal_bodies(command)
+    # kontynuacja linii: `\` + nowa linia w Bash, backtick + nowa linia w PowerShell
+    command = re.sub(r"`\r?\n" if powershell else r"\\\r?\n", "", command)
     parts, current, quote, i = [], [], None, 0
     while i < len(command):
         ch = command[i]
@@ -157,8 +167,10 @@ def command_words(tokens: list[str]) -> list[str]:
     while i < len(tokens):
         tok = tokens[i]
         name = tool_name(tok)
-        if is_assignment(tok):
+        if is_assignment(tok) or name in SHELL_KEYWORDS:
             i += 1
+        elif name == "function":
+            i += 2  # `function nazwa { ... }`: ciało funkcji to zwykła komenda
         elif name in WRAPPERS:
             tokens, j = skip_wrapper(tokens, i, name)
             while j < len(tokens) and is_assignment(tokens[j]):
@@ -275,7 +287,8 @@ def git_alias(sub: str, cwd: str | None) -> str | None:
     """Rozwinięcie aliasu Git z konfiguracji (`alias.<sub>`), albo None, gdy aliasu nie ma."""
     try:
         proc = subprocess.run(
-            ["git", "config", "--get", f"alias.{sub}"], cwd=cwd or None, capture_output=True, text=True, timeout=2
+            ["git", "config", "--get", f"alias.{sub}"], cwd=cwd or None, capture_output=True, text=True, encoding="utf-8",
+            errors="replace", timeout=2,
         )
     except (OSError, subprocess.SubprocessError):
         return None
@@ -512,6 +525,27 @@ def inner_commands(name: str, words: list[str]) -> list[tuple[str | None, bool]]
     return [(" ".join(rest), True)] if rest else []
 
 
+def dynamic_command(name: str, words: list[str]) -> str | None:
+    """Komenda wykonywana dynamicznie: `eval`/`Invoke-Expression`, `Start-Process`, definicja `alias` w Bash."""
+    args = words[1:]
+    if name in EVALUATORS:
+        return " ".join(a for a in args if not a.lower().startswith("-command"))
+    if name in START_PROCESS:
+        rest, i = [], 0
+        while i < len(args):
+            key = args[i].lower()
+            if key in START_PROCESS_FLAGS_WITH_ARG:
+                i += 2
+                continue
+            if not key.startswith("-"):
+                rest.append(args[i].replace(",", " "))
+            i += 1
+        return " ".join(rest)
+    if name == "alias":
+        return " ".join(a.split("=", 1)[1] for a in args if "=" in a) or None
+    return None
+
+
 def check_segment(segment: str, payload: dict, depth: int = 0, powershell: bool = False) -> list[tuple[str, str]]:
     tokens = split_tokens(segment, powershell)
     found: list[tuple[str, str]] = []
@@ -534,6 +568,12 @@ def check_segment(segment: str, payload: dict, depth: int = 0, powershell: bool 
                 continue
             for inner in segments(inner_command, powershell=inner_ps):
                 found.extend(check_segment(inner, payload, depth + 1, inner_ps))
+    dynamic = dynamic_command(name, words)
+    if dynamic is not None and depth < 3:
+        for inner in segments(dynamic, powershell=powershell):
+            found.extend(check_segment(inner, payload, depth + 1, powershell))
+    if name in ALIAS_DEFINERS:
+        add(("ask", "alias PowerShell może ukryć polecenie przed strażnikiem; wymaga potwierdzenia"))
     if name == "git":
         add(check_git(words[1:], payload.get("cwd")))
     elif name == "gh":
