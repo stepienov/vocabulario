@@ -1,6 +1,6 @@
 # E-007/F-004 · Wyspecjalizowane subagenty
 
-**Status:** `draft` · **Epic:** [E-007](../../README.md)
+**Status:** `ready` · **Epic:** [E-007](../../README.md)
 
 ## Problem
 
