@@ -38,7 +38,8 @@ DOCUMENTED_FIELDS = {
     "autoCompactWindow",
 }
 # Agenci projektu nie zmieniają uprawnień, hooków, serwerów MCP ani izolacji (F-004, „Zasady subagentów”).
-FORBIDDEN_FIELDS = {"permissionMode", "hooks", "mcpServers", "isolation"}
+# `memory` daje subagentowi także `Write` i `Edit` do plików pamięci, więc łamie zasadę tylko do odczytu.
+FORBIDDEN_FIELDS = {"permissionMode", "hooks", "mcpServers", "isolation", "memory"}
 REQUIRED_FIELDS = {"name", "description", "tools", "model"}
 # Jedyne narzędzia agentów projektu (F-004, „Zasady subagentów”): tylko odczyt, bez powłoki,
 # delegowania (`Agent`), skilli i MCP.
@@ -189,6 +190,7 @@ VALID = {
         ({"experimental": True}, "nieznane pole `experimental`"),
         ({"disable-model-invocation": True}, "nieznane pole `disable-model-invocation`"),
         ({"permissionMode": "acceptEdits"}, "pole `permissionMode` jest zabronione"),
+        ({"memory": "project"}, "pole `memory` jest zabronione"),
         ({"description": "Krótki."}, "`description` musi opisywać"),
     ],
 )
