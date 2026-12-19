@@ -126,6 +126,9 @@ def problems(meta: dict) -> list[str]:
                     found.append(
                         f"narzędzie `{tool}` jest zabronione: agenci projektu mają tylko {sorted(ALLOWED_TOOLS)}"
                     )
+            missing = ALLOWED_TOOLS - set(names)
+            if names and missing:
+                found.append(f"brak narzędzi {sorted(missing)}: każdy agent ma pełne `tools: Read, Grep, Glob`")
 
     model = meta.get("model")
     if "model" in meta and (
@@ -177,6 +180,8 @@ VALID = {
         ({"tools": "Read, Skill"}, "narzędzie `Skill`"),
         ({"tools": "Read, WebFetch"}, "narzędzie `WebFetch`"),
         ({"tools": "*"}, "narzędzie `*`"),
+        ({"tools": "Read, Grep"}, "brak narzędzi ['Glob']"),
+        ({"tools": ["Read"]}, "brak narzędzi ['Glob', 'Grep']"),
         ({"experimental": True}, "nieznane pole `experimental`"),
         ({"disable-model-invocation": True}, "nieznane pole `disable-model-invocation`"),
         ({"permissionMode": "acceptEdits"}, "pole `permissionMode` jest zabronione"),
@@ -191,7 +196,7 @@ def test_problems_detects_violation(change: dict, expected: str):
 
 def test_problems_accepts_valid_definition():
     assert problems(VALID) == []
-    assert problems({**VALID, "tools": ["Read", "Grep"], "model": "claude-opus-5-5"}) == []
+    assert problems({**VALID, "tools": ["Glob", "Read", "Grep"], "model": "claude-opus-5-5"}) == []
 
 
 @pytest.mark.parametrize(
