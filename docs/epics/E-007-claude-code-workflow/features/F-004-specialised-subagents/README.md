@@ -1,6 +1,6 @@
 # E-007/F-004 · Wyspecjalizowane subagenty
 
-**Status:** `ready` · **Epic:** [E-007](../../README.md)
+**Status:** `in_progress` · **Epic:** [E-007](../../README.md)
 
 ## Problem
 
@@ -84,7 +84,7 @@ Każdy etap to jeden PR z własnymi kontrolami.
 
 | Etap | Zakres | Kryteria | Rozmiar |
 |---|---|---|---|
-| a · `docs-steward` i test | `docs-steward`, test definicji agentów, krok review w skillach specyfikacji F-003 (jeśli istnieją) | 1, 6, 7 (dla tego agenta) | S |
+| a · `docs-steward` i test | Kontrole 1, 6 i 7 dla `docs-steward` zaliczone, zapis w [kontrolach etapu a](../../sources/f-004-kontrole-etap-a-2026-12-19.md). `docs-steward`, test definicji agentów `scripts/tests/test_claude_agents.py`; skille specyfikacji F-003 jeszcze nie istnieją, więc krok review dopisze F-003 etap a | 1, 6, 7 (dla tego agenta) | S |
 | b · Recenzenci backendu | `llm-cost-reviewer`, `backend-invariants-reviewer` | 1–3, 7, 8 | M |
 | c · Android, LSP i uruchamianie | `android-reviewer`, `lsp-linguist`, procedura uruchamiania przed PR i wzór zlecenia w `CLAUDE.md` | 1, 4, 5, 7, 8 | M |
 

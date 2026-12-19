@@ -1,6 +1,6 @@
 ---
 name: docs-steward
-description: Recenzent dokumentacji Vocabulario tylko do odczytu. Używaj proaktywnie przed PR, który zmienia śledzony plik Markdown (epiki, feature'y, taski, README, CONTRIBUTING, docs/reference, docs/setup) albo kontekst AI (AGENTS.md, CLAUDE.md, .claude/rules, .claude/skills, .claude/agents), oraz po napisaniu nowej specyfikacji. Sprawdza to, czego nie widzi check_docs.py - minimalną zawartość według docs/epics/zasady.md, mierzalne kryteria akceptacji, dowody dla twierdzeń o stanie, decyzje właściciela, jedno źródło prawdy - i zwraca listę naruszeń. Nie edytuje plików.
+description: Używaj tego agenta zamiast samodzielnego review, gdy ktoś prosi o review, ocenę albo sprawdzenie dokumentu Markdown przed PR - specyfikacji epica, feature'a albo taska, README, CONTRIBUTING, docs/reference, docs/setup - albo kontekstu AI (AGENTS.md, CLAUDE.md, .claude/rules, .claude/skills, .claude/agents), także zaraz po napisaniu nowej specyfikacji. Recenzent tylko do odczytu. Sprawdza to, czego nie widzi check_docs.py - minimalną zawartość według docs/epics/zasady.md, mierzalne kryteria akceptacji, dowody dla twierdzeń o stanie, decyzje właściciela, jedno źródło prawdy - i zwraca listę naruszeń. Nie edytuje plików.
 tools: Read, Grep, Glob
 model: sonnet
 ---
