@@ -55,6 +55,8 @@ BUILTIN_AGENTS = {
     "web-fetch",
 }
 MODEL_ALIASES = {"sonnet", "opus", "haiku", "fable"}
+# Pełne ID modelu, np. `claude-opus-5-5`: po `claude-` co najmniej dwa segmenty.
+MODEL_ID_PATTERN = re.compile(r"^claude-[a-z0-9]+(-[a-z0-9]+)+$")
 
 
 def _agent_files() -> list[Path]:
@@ -132,7 +134,7 @@ def problems(meta: dict) -> list[str]:
 
     model = meta.get("model")
     if "model" in meta and (
-        not isinstance(model, str) or not (model in MODEL_ALIASES or model.startswith("claude-"))
+        not isinstance(model, str) or not (model in MODEL_ALIASES or MODEL_ID_PATTERN.match(model))
     ):
         found.append("`model` musi być aliasem (`sonnet`, `opus`, `haiku`, `fable`) albo pełnym ID; nie `inherit`")
     return found
@@ -171,6 +173,8 @@ VALID = {
         ({"tools": "Read, PowerShell"}, "narzędzie `PowerShell`"),
         ({"tools": "Read, mcp__github__create_issue"}, "narzędzie `mcp__github__create_issue`"),
         ({"model": "inherit"}, "`model` musi być aliasem"),
+        ({"model": "claude-"}, "`model` musi być aliasem"),
+        ({"model": "claude-opus"}, "`model` musi być aliasem"),
         ({"name": "Explore"}, "pokrywa się z wbudowanym agentem"),
         ({"name": "zly:agent"}, "`name` musi mieć postać"),
         ({"name": "docs_steward"}, "`name` musi mieć postać"),

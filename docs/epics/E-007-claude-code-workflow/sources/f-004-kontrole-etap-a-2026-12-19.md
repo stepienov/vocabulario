@@ -10,7 +10,7 @@ Datowany zapis kontroli dla [E-007/F-004](../features/F-004-specialised-subagent
 
 ## Kryterium 7 · test definicji agentów
 
-`scripts/tests/test_claude_agents.py`, uruchamiany przez `ci_check.py`: 31 testów przechodzi (21 w pierwszej wersji, 31 po uwagach z review w PR #42). Test sprawdza wymagane pola, brak pól spoza dokumentacji i pól zabronionych (`permissionMode`, `hooks`, `mcpServers`, `isolation`), nazwę w postaci `male-litery-i-cyfry` z pojedynczymi myślnikami i różną od wbudowanych agentów, jawne `tools` z dokładnie zestawem `Read`, `Grep`, `Glob` (bez innych i bez braków), jawny `model` (alias albo pełne ID, nie `inherit`) oraz pliki, które Claude Code by pominął (brak `---` w pierwszej linii, błędny YAML, pusty prompt). Przypadki negatywne są w tym samym pliku.
+`scripts/tests/test_claude_agents.py`, uruchamiany przez `ci_check.py`: 33 testy przechodzą (21 w pierwszej wersji, 33 po uwagach z review w PR #42). Test sprawdza wymagane pola, brak pól spoza dokumentacji i pól zabronionych (`permissionMode`, `hooks`, `mcpServers`, `isolation`), nazwę w postaci `male-litery-i-cyfry` z pojedynczymi myślnikami i różną od wbudowanych agentów, jawne `tools` z dokładnie zestawem `Read`, `Grep`, `Glob` (bez innych i bez braków), jawny `model` (alias albo pełne ID w postaci `claude-<segment>-<segment>`, nie `inherit`) oraz pliki, które Claude Code by pominął (brak `---` w pierwszej linii, błędny YAML, pusty prompt). Przypadki negatywne są w tym samym pliku.
 
 Pełny `ci_check.py` (`REQUIRE_PG_TESTS=1`): „All CI checks passed”.
 
