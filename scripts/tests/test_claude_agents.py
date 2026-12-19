@@ -7,6 +7,7 @@ wszystkie narzędzia. Ten test zamienia te ciche błędy w błąd CI.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -35,13 +36,15 @@ DOCUMENTED_FIELDS = {
     "initialPrompt",
     "omitClaudeMd",
     "autoCompactWindow",
-    "experimental",
 }
 # Agenci projektu nie zmieniają uprawnień, hooków, serwerów MCP ani izolacji (F-004, „Zasady subagentów”).
 FORBIDDEN_FIELDS = {"permissionMode", "hooks", "mcpServers", "isolation"}
 REQUIRED_FIELDS = {"name", "description", "tools", "model"}
-# Narzędzia zapisu i powłoki: każdy agent projektu jest tylko do odczytu.
-FORBIDDEN_TOOLS = {"Edit", "Write", "NotebookEdit", "Bash", "PowerShell", "MultiEdit"}
+# Jedyne narzędzia agentów projektu (F-004, „Zasady subagentów”): tylko odczyt, bez powłoki,
+# delegowania (`Agent`), skilli i MCP.
+ALLOWED_TOOLS = {"Read", "Grep", "Glob"}
+# Konwencja projektu: małe litery i cyfry rozdzielone pojedynczymi myślnikami.
+NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 BUILTIN_AGENTS = {
     "explore",
     "plan",
@@ -101,8 +104,8 @@ def problems(meta: dict) -> list[str]:
     if not isinstance(name, str) or not name.strip():
         found.append("`name` musi być niepustym tekstem")
     else:
-        if ":" in name or name.startswith("-") or len(name) > 256:
-            found.append("`name` nie może zawierać `:`, zaczynać się od `-` ani mieć ponad 256 znaków")
+        if not NAME_PATTERN.match(name) or len(name) > 256:
+            found.append("`name` musi mieć postać `male-litery-i-cyfry` z pojedynczymi myślnikami (do 256 znaków)")
         if name.lower() in BUILTIN_AGENTS:
             found.append(f"`name` `{name}` pokrywa się z wbudowanym agentem")
 
@@ -119,8 +122,10 @@ def problems(meta: dict) -> list[str]:
             if not names:
                 found.append("`tools` jest puste")
             for tool in names:
-                if tool in FORBIDDEN_TOOLS or tool == "*" or tool.startswith("mcp__"):
-                    found.append(f"narzędzie `{tool}` jest zabronione: agenci projektu są tylko do odczytu")
+                if tool not in ALLOWED_TOOLS:
+                    found.append(
+                        f"narzędzie `{tool}` jest zabronione: agenci projektu mają tylko {sorted(ALLOWED_TOOLS)}"
+                    )
 
     model = meta.get("model")
     if "model" in meta and (
@@ -164,7 +169,15 @@ VALID = {
         ({"tools": "Read, mcp__github__create_issue"}, "narzędzie `mcp__github__create_issue`"),
         ({"model": "inherit"}, "`model` musi być aliasem"),
         ({"name": "Explore"}, "pokrywa się z wbudowanym agentem"),
-        ({"name": "zly:agent"}, "nie może zawierać `:`"),
+        ({"name": "zly:agent"}, "`name` musi mieć postać"),
+        ({"name": "docs_steward"}, "`name` musi mieć postać"),
+        ({"name": "Docs Steward"}, "`name` musi mieć postać"),
+        ({"name": "docs--steward"}, "`name` musi mieć postać"),
+        ({"tools": "Read, Agent"}, "narzędzie `Agent`"),
+        ({"tools": "Read, Skill"}, "narzędzie `Skill`"),
+        ({"tools": "Read, WebFetch"}, "narzędzie `WebFetch`"),
+        ({"tools": "*"}, "narzędzie `*`"),
+        ({"experimental": True}, "nieznane pole `experimental`"),
         ({"disable-model-invocation": True}, "nieznane pole `disable-model-invocation`"),
         ({"permissionMode": "acceptEdits"}, "pole `permissionMode` jest zabronione"),
         ({"description": "Krótki."}, "`description` musi opisywać"),
