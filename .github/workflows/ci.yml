@@ -11,6 +11,13 @@ concurrency:
   group: ci-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Git domyślnie czeka bez końca na połączenie HTTPS, które przestało przesyłać dane, a
+# actions/checkout ponawia fetch tylko po błędzie (#43). Poniżej 1000 B/s przez 20 s fetch
+# kończy się błędem i checkout sam go ponawia; limit kroku checkout łapie inne zawieszenia.
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: "1000"
+  GIT_HTTP_LOW_SPEED_TIME: "20"
+
 jobs:
   # Decyduje, czy można pominąć job Androida. Pomija go tylko wtedy, gdy różnica zmian
   # jest znana i nie dotyka żadnego wejścia Androida; każda wątpliwość (pierwszy push,
@@ -23,6 +30,7 @@ jobs:
       android: ${{ steps.diff.outputs.android }}
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 3
         with:
           fetch-depth: 0
 
@@ -50,6 +58,7 @@ jobs:
 
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     services:
       # Syntetyczna baza tylko na czas jobu; conftest wymaga localhost i nazwy *_test.
       postgres:
@@ -70,6 +79,7 @@ jobs:
       REQUIRE_PG_TESTS: "1"
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 3
 
       - uses: actions/setup-python@v5
         with:
@@ -102,6 +112,7 @@ jobs:
         working-directory: android
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 3
         with:
           fetch-depth: 0
 
